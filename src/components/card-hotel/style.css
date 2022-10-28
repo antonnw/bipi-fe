@@ -1,0 +1,26 @@
+.main-img {
+  overflow: hidden;
+}
+.inner img {
+  transition: all 1.5s ease;
+}
+.inner:hover img {
+  transform: scale(1.4);
+}
+.overlay-icon {
+  position: absolute;
+}
+.main-img {
+  position: relative;
+}
+.wishlist p{
+  color: white;
+  margin-top: 160px;
+  font-size: 20px;
+}
+.bg-red{
+  color: red;
+}
+.bg-white{
+  color: white;
+}
