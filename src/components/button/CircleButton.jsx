@@ -4,9 +4,9 @@ export function CircleButton(props) {
   const icons = props.icon;
   const color = "circle-button " + props.color;
   return (
-    <div class={color}>
-      <a href="#exampleModal" data-bs-toggle="modal">
-        <i class={icons}></i>
+    <div className={color}>
+      <a href={props.url} data-bs-toggle="modal">
+        <i className={icons}></i>
       </a>
     </div>
   );

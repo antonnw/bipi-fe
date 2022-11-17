@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Navbar } from "../components/navbar/Navbar";
-import { Footer } from "../components/footer/Footer";
+
 import { CircleButton } from "../components/button/CircleButton";
 import { SearchBar } from "../components/search-bar/SearchBar";
 import { Label } from "../components/label/Label";
@@ -14,68 +13,66 @@ import "./style.css";
 export function Home() {
   return (
     <div className="home">
-      {/*navbar start*/}
-      <Navbar />
-      {/* navbar ends */}
-
       {/* banner start */}
       <section id="intro">
-        <div class="jumbotron jumbotron-fluid">
-          <div class="container">
-            <h1 class="display-4">Find your next stay</h1>
-            <p class="lead">Get the best princes on 2,000,000+ properties, worldwide</p>
+        <div className="jumbotron jumbotron-fluid">
+          <div className="container">
+            <h1 className="display-4">Find your next stay</h1>
+            <p className="lead">
+              Get the best princes on 2,000,000+ properties, worldwide
+            </p>
           </div>
         </div>
       </section>
       {/* banner ends */}
 
       {/* container */}
-      <div class="container">
+      <div className="container">
         {/* link panel */}
-        <div class="row justify-content-center">
-          <div class="col-lg-11 info-panel">
-            <div class="row text-center">
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+        <div className="row justify-content-center">
+          <div className="col-lg-11 info-panel">
+            <div className="row text-center">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Culinary
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Cultur
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Landscap
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Beach
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Shopping
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Park
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Landmark
                 </a>
               </div>
-              <div class="col-lg pt-2">
-                <a class="link-panel" href="#">
+              <div className="col-lg pt-2">
+                <a className="link-panel" href="#">
                   Cafe
                 </a>
               </div>
-              <div class="col-lg pt-0">
+              <div className="col-lg pt-0">
                 <CircleButton color="bgblack" icon="fa-solid fa-search" />
               </div>
             </div>
@@ -84,12 +81,12 @@ export function Home() {
 
         {/* poster */}
         <section id="poster">
-          <div class="header-poster">
-            <div class="row justify-content-center">
-              <div class="col-lg-6">
+          <div className="header-poster">
+            <div className="row justify-content-center">
+              <div className="col-lg-6">
                 <CardPoster />
               </div>
-              <div class="col-lg-6">
+              <div className="col-lg-6">
                 <CardPoster />
               </div>
             </div>
@@ -98,26 +95,26 @@ export function Home() {
 
         {/* city */}
         <section id="city-card">
-          <div class="section-header text-center pb-5">
+          <div className="section-header text-center pb-5">
             <h2>Where do you want to go?</h2>
           </div>
-          <div class="row">
-            <div class="col-lg-4">
+          <div className="row">
+            <div className="col-lg-4">
               <CardCity />
             </div>
-            <div class="col-lg-4">
+            <div className="col-lg-4">
               <CardCity />
             </div>
-            <div class="col-lg-4">
+            <div className="col-lg-4">
               <CardCity />
             </div>
-            <div class="col-lg-4">
+            <div className="col-lg-4">
               <CardCity />
             </div>
-            <div class="col-lg-4">
+            <div className="col-lg-4">
               <CardCity />
             </div>
-            <div class="col-lg-4">
+            <div className="col-lg-4">
               <CardCity />
             </div>
           </div>
@@ -125,27 +122,27 @@ export function Home() {
 
         {/* article */}
         <section id="article">
-          <div class="section-header pb-5 pt-5">
-            <div class="row">
-              <div class="col-lg-6 pb-3">
+          <div className="section-header pb-5 pt-5">
+            <div className="row">
+              <div className="col-lg-6 pb-3">
                 <h2>Travel Recommendation</h2>
               </div>
-              <div class="col-lg-6">
+              <div className="col-lg-6">
                 <SearchBar />
               </div>
             </div>
           </div>
-          <div class="row">
-            <div class="col-lg-3">
+          <div className="row">
+            <div className="col-lg-3">
               <CardArticle />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardArticle />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardArticle />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardArticle />
             </div>
           </div>
@@ -153,34 +150,30 @@ export function Home() {
 
         {/* hotel */}
         <section id="hotel">
-          <div class="section-header pb-5 text-center">
+          <div className="section-header pb-5 text-center">
             <h2>Find inn to stay</h2>
-            <div class="row justify-content-center">
-              <div class="col-lg-8 pt-3 pb-4">
+            <div className="row justify-content-center">
+              <div className="col-lg-8 pt-3 pb-4">
                 <SearchBar />
               </div>
             </div>
           </div>
-          <div class="row">
-            <div class="col-lg-3">
+          <div className="row">
+            <div className="col-lg-3">
               <CardHotel />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardHotel />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardHotel />
             </div>
-            <div class="col-lg-3">
+            <div className="col-lg-3">
               <CardHotel />
             </div>
           </div>
         </section>
       </div>
-
-
-      {/* footer */}
-      <Footer />
     </div>
   );
 }

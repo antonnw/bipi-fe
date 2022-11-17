@@ -3,12 +3,12 @@ import { CircleButton } from "../button/CircleButton";
 
 export function Footer(props) {
   return (
-    <div class="footer">
-      <footer id="footer" class="bg-light pt-5">
-        <div class="container text-md-left">
-          <div class="row text-md-left">
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 class="mb-4 font-weight-bold">Support</h5>
+    <div className="footer">
+      <footer id="footer" className="bg-light pt-5">
+        <div className="container text-md-left">
+          <div className="row text-md-left">
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+              <h5 className="mb-4 font-weight-bold">Support</h5>
               <p>
                 <a href="#">Help Center</a>
               </p>
@@ -22,8 +22,8 @@ export function Footer(props) {
                 <a href="#">Safety Information</a>
               </p>
             </div>
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 class="mb-4 font-weight-bold">Company</h5>
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+              <h5 className="mb-4 font-weight-bold">Company</h5>
               <p>
                 <a href="#">About Us</a>
               </p>
@@ -40,8 +40,8 @@ export function Footer(props) {
                 <a href="#">Terms of service</a>
               </p>
             </div>
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 class="mb-4 font-weight-bold">Contact</h5>
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+              <h5 className="mb-4 font-weight-bold">Contact</h5>
               <p>
                 <a href="#">Partnership</a>
               </p>
@@ -52,16 +52,16 @@ export function Footer(props) {
                 <a href="#">Get in touch</a>
               </p>
             </div>
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 class="mb-4 font-weight-bold">Social</h5>
-              <div class="d-flex">
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+              <h5 className="mb-4 font-weight-bold">Social</h5>
+              <div className="d-flex">
                 <CircleButton color="bgwhite" icon="fa-brands fa-youtube" />
                 <CircleButton color="bgwhite" icon="fa-brands fa-instagram" />
                 <CircleButton color="bgwhite" icon="fa-brands fa-twitter" />
                 <CircleButton color="bgwhite" icon="fa-brands fa-facebook" />
               </div>
             </div>
-            <div class="copyright pb-4 pt-5">
+            <div className="copyright pb-4 pt-5">
               &copy; Copyright <strong>Bipi</strong>. 2022
             </div>
           </div>

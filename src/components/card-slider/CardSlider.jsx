@@ -3,16 +3,22 @@ import { Label } from "../label/Label";
 
 export function CardSlider(props) {
   return (
-    <div class="card-slider">
-      <div class="row ">
-        <div class="col">
-          <div class="card">
-            <div class="card-body">
+    <div className="card-slider">
+      <div className="row ">
+        <div className="col">
+          <div className="card">
+            <div className="card-body">
               <Label circle={"circle-green"} />
-              <h5 class="card-title">Meet the Steve Jobs of the Travel Industry</h5>
+              <h5 className="card-title">
+                Meet the Steve Jobs of the Travel Industry
+              </h5>
             </div>
-            <div class="inner">
-              <img src="https://source.unsplash.com/400x300?garden" class="card-img-top" alt="" />
+            <div className="inner">
+              <img
+                src="https://source.unsplash.com/400x300?garden"
+                className="card-img-top"
+                alt=""
+              />
             </div>
           </div>
         </div>
