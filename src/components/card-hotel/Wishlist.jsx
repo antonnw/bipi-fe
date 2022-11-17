@@ -10,9 +10,7 @@ export function Wishlist(props) {
 
   return (
     <div class="wishlist">
-        <div class="card-img-overlay text-end p-4">
-        <button id="btn-favorite" onClick={handleClick}  class="btn"><i className={`fa-solid fa-heart fa-2xl ${(changeColor === true)? 'bg-red' : 'bg-white' }`}></i></button> 
-        </div>
+        <button id="btn-favorite" onClick={handleClick}  class="btn btn-favorite"><i className={`fa-solid fa-heart fa-2xl ${(changeColor === true)? 'bg-red' : 'bg-white' }`}></i></button> 
     </div>
   );
 }

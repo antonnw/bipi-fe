@@ -94,10 +94,10 @@ export function Navbar(props) {
             <div class="modal-body">
             <h6 class="mb-4">Sign in to your account</h6>
             <form>
-              <div class="mb-3">
+              <div class="mb-2">
                 <input type="email" placeholder="Email or Username" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" />
               </div>
-              <div class="mb-3">
+              <div class="mb-2">
                 <input type="password" placeholder="Password" class="form-control" id="exampleInputPassword1" />
               </div>
               <div class="d-grid gap-2">
@@ -152,9 +152,9 @@ export function Navbar(props) {
                 </button>
               </div>
             </div>
-            <div class="modal-footer d-flex justify-content-center">
+            <div class="modal-footer d-flex justify-content-center p-1">
             <div class="signup-section"><a href="#a" class="text-info">Create an account</a>.</div>
-          </div>
+            </div>
           </div>
         </div>
       </div>
