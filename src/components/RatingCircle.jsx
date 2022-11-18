@@ -1,5 +1,3 @@
-import "./style.css";
-
 export function RatingCircle(props) {
   return (
     <div className="rating pb-3">

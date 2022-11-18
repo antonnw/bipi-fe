@@ -1,9 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
 import { Home, Notes } from "./pages";
-import { Navbar } from "./components/Navbar/Navbar";
-import { Footer } from "./components/footer/Footer";
-import { ModalAuth } from "./components/modal-auth/ModalAuth";
+import { Navbar, Footer, ModalAuth } from "./components";
 
 function App() {
   return (

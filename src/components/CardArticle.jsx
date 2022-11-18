@@ -1,6 +1,11 @@
-import "./style.css";
-import { Label } from "../label/Label";
-import { RatingCircle } from "../rating-circle/RatingCircle";
+import styled from "styled-components";
+
+import { Label, RatingCircle } from ".";
+
+const StyledInner = styled.div`
+  overflow: hidden;
+  border-radius: 5%;
+`;
 
 export function CardArticle(props) {
   return (
@@ -8,13 +13,13 @@ export function CardArticle(props) {
       <div className="row ">
         <div className="col">
           <div className="card">
-            <div className="inner">
+            <StyledInner>
               <img
                 src="https://source.unsplash.com/400x300?traveler"
                 className="card-img-top"
-                alt=""
+                alt={"props.title"}
               />
-            </div>
+            </StyledInner>
             <div className="card-body">
               <div>
                 <RatingCircle />

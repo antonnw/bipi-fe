@@ -1,12 +1,15 @@
 .main-img {
   overflow: hidden;
 }
-.inner{
+
+.inner {
   position: relative;
 }
+
 .inner img {
   transition: all 1.5s ease;
 }
+
 .inner:hover img {
   transform: scale(1.4);
 }
@@ -14,7 +17,8 @@
 .main-img {
   position: relative;
 }
-.wishlist{
+
+.wishlist {
   margin: 20px;
   position: absolute;
   right: -6px;
@@ -24,10 +28,4 @@
   color: white;
   margin-top: 160px;
   font-size: 20px;
-}
-.bg-red {
-  color: red;
-}
-.bg-white {
-  color: white;
 }

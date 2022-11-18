@@ -1,5 +1,3 @@
-import styles from "./style.css";
-
 export function CardCity(props) {
   return (
     <div className="card-city">

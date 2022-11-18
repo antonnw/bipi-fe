@@ -1,5 +1,4 @@
-import styles from "./style.css";
-import { CircleButton } from "../button/CircleButton";
+import { CircleButton } from "./button/CircleButton";
 
 export function Footer(props) {
   return (
