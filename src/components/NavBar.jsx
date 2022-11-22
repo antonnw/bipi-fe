@@ -36,7 +36,7 @@ export function Navbar(props) {
                 </Link>
               </li>
               <li className="nav-item pe-4">
-                <Link to="/notes" className="nav-link">
+                <Link to="/articles" className="nav-link">
                   Article
                 </Link>
               </li>
