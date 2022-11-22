@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+
+ul li a.nav-link {
+  font-family: "DM Sans", sans-serif;
+  font-size: 23px;
+  text-decoration: none;
+  font-weight: 500;
+  color: black;
+}
+ul li a.nav-link:hover {
+  color: darkgreen;
+}
+.navbar-toggler {
+  /* background: black; */
+  /* border: 3px double; */
+  padding: 10px 6px;
+  outline: none;
+}
+.navbar-toggler:focus,
+.navbar-toggler:focus,
+.navbar-toggler-icon:focus {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.navbar-toggler span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: black;
+}
+.navbar-toggler span + span {
+  margin-top: 4px;
+  width: 15px;
+  /* margin-left: 4px; */
+}
+.navbar-toggler span + span + span {
+  width: 10px;
+  /* margin-left: 10px; */
+}
+.navbar-expand-lg .navbar-nav .nav-link:hover {
+  border-bottom: 4px solid black;
+}
+.navbar-expand-lg .navbar-nav .nav-link:active {
+  border-bottom: 4px solid black;
+  color: darkgreen;
+}
+
+/* jumbotron */
+.jumbotron {
+  background-image: url(https://source.unsplash.com/400x300?sea);
+  background-size: cover;
+  height: 300px;
+}
+.jumbotron .display-4 {
+  color: white;
+  text-align: center;
+  padding-top: 80px;
+  font-weight: 500;
+  font-family: "DM Sans", sans-serif;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+.jumbotron .lead {
+  color: white;
+  text-align: center;
+  font-weight: 300;
+  font-size: 18px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* info panel */
+.info-panel {
+  background-color: white;
+  border-radius: 12px;
+  margin-top: -40px;
+  box-shadow: 0 3px 20px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+}
+.info-panel a {
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  color: black;
+}
+.info-panel a:hover {
+  color: darkgreen;
+}
+
+/* title header */
+.section-header h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 2em;
+}
+
+/* footer */
+#footer a {
+  text-decoration: none;
+  color: black;
+}
+
+#poster,
+#city-card,
+#article,
+#hotel,
+#footer {
+  margin-top: 80px;
+}
+
+/* dropdown sort by */
+/* .dropdown {
+  background-color: rgb(18, 115, 199) o !important;
+  color: black !important;
+  transition: 0.2s ease;
+} */
+
+/* filter interest */
+.country a {
+  text-decoration: none;
+  color: rgb(95, 95, 95);
+}
+.country a:hover {
+  color: rgb(0, 194, 191);
+}
+
+/* scroller */
+.media-scroller {
+  display: grid;
+  gap: 2rem;
+  grid-auto-flow: column;
+  grid-auto-columns: 31%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-bottom: 30px;
+}
+
+.media-scroller::-webkit-scrollbar {
+  width: 20px;
+  height: 7px;
+  border-radius: 20px;
+}
+
+.media-scroller::-webkit-scrollbar-track {
+  background-color: #e7e7e7;
+  border-radius: 20px;
+  margin: 0 400px;
+}
+
+.media-scroller::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(#04e69b, #16ead0);
+  border-radius: 20px;
+}
+
+#inspiring .section-header {
+  margin-top: 100px;
+}
+
+/* desktop version */
+@media (min-width: 992px) {
+  .section-header h2 {
+    font-size: 2.5em;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 570px) {
+  /* .info-panel div {
+    box-shadow: 0px 6px 9px 0px rgba(0, 0, 0, 0.06);
+    padding: 10px;
+  } */
+  .navbar-expand-lg .navbar-nav .nav-link:active {
+    border-bottom: 4px solid black;
+    color: darkgreen;
+  }
+  .card-poster {
+    padding-bottom: 40px;
+    border-radius: 30%;
+  }
+  #city-card h2 {
+    font-size: 1.8em;
+  }
+  .card {
+    padding: 8px 14px;
+  }
+
+  .media-scroller {
+    display: block;
+  }
+
+  
+}
