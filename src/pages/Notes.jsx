@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
 
-import { CircleButton } from "../components/button/CircleButton";
-import { SearchBar } from "../components/search-bar/SearchBar";
-import { Label } from "../components/label/Label";
-import { CardHotel } from "../components/card-hotel/CardHotel";
-import { CardPoster } from "../components/card-poster/CardPoster";
-import { CardSlider } from "../components/card-slider/CardSlider";
-import { CardArticle } from "../components/card-article/CardArticle";
-import { CardCity } from "../components/card-city/CardCity";
-import { CardInterest } from "../components/card-interest/CardInterest";
-import { CardInspiring } from "../components/card-inspiring/CardInspiring";
-import logo from "../assets/images/BipiLogoBlack.png";
+import {
+  SearchBar,
+  CardPoster,
+  CardSlider,
+  CardInterest,
+  CardInspiring
+} from "../components";
 import "./style.css";
 
 export function Notes() {

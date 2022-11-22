@@ -1,16 +1,14 @@
-import { Link } from "react-router-dom";
-
-import { CircleButton } from "../components/button/CircleButton";
-import { SearchBar } from "../components/search-bar/SearchBar";
-import { Label } from "../components/label/Label";
-import { CardHotel } from "../components/card-hotel/CardHotel";
-import { CardPoster } from "../components/card-poster/CardPoster";
-import { CardArticle } from "../components/card-article/CardArticle";
-import { CardCity } from "../components/card-city/CardCity";
-import logo from "../assets/images/BipiLogoBlack.png";
+import {
+  CircleButton,
+  SearchBar,
+  CardHotel,
+  CardPoster,
+  CardArticle,
+  CardCity,
+} from "../components";
 import "./style.css";
 
-export function Home() {
+export function Article() {
   return (
     <div className="home">
       {/* banner start */}
