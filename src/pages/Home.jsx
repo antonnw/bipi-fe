@@ -7,6 +7,7 @@ import {
   CardArticleDescTop,
   CardArticleHorizontal,
   TopContributor,
+  FilterArticle,
 } from "../components";
 import "./style.css";
 
@@ -30,49 +31,7 @@ export function Home() {
       <div className="container d-flex flex-column" style={{ gap: "6rem" }}>
         {/* link panel */}
         <div className="row justify-content-center">
-          <div className="col-lg-6 info-panel">
-            <div className="row">
-              <div className="col-lg  p-3 d-flex align-items-center gap-3 w-100 border-end">
-                <p style={{ fontSize: "20px" }}>
-                  <i className="fa-brands fa-google"></i>
-                </p>
-                <div className="w-100">
-                  <span>Country</span>
-                  <select className="border-none w-100">
-                    <option value="Indonesia">Indonesia</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                    <option value="4">Four</option>
-                  </select>
-                </div>
-              </div>
-              <div className="col-lg p-3 d-flex align-items-center gap-3 w-100">
-                <p style={{ fontSize: "20px" }}>
-                  <i className="fa-brands fa-google"></i>
-                </p>
-                <div className="w-100">
-                  <span>City</span>
-                  <select className="border-none w-100">
-                    <option value="Denpasar">Denpasar</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                  </select>
-                </div>
-              </div>
-              <div className="col-lg p-3 w-100 d-flex align-items-center">
-                <button
-                  className="btn btn-dark w-100"
-                  style={{
-                    filter: `drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))`,
-                  }}
-                >
-                  Search
-                </button>
-              </div>
-            </div>
-          </div>
+          <FilterArticle />
         </div>
 
         <div className="container mb-5">
