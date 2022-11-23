@@ -17,3 +17,4 @@ export * from "./Navbar";
 export * from "./RatingCircle";
 export * from "./SearchBar";
 export * from "./TopContributor";
+export * from "./CardPost";

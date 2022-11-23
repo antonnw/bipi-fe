@@ -8,6 +8,10 @@ import {
   CardArticleHorizontal,
   TopContributor,
 } from "../components";
+import{
+  Button
+} from "../components/Button"
+
 import "./style.css";
 
 export function Home() {
@@ -62,14 +66,8 @@ export function Home() {
                 </div>
               </div>
               <div className="col-lg p-3 w-100 d-flex align-items-center">
-                <button
-                  className="btn btn-dark w-100"
-                  style={{
-                    filter: `drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))`,
-                  }}
-                >
-                  Search
-                </button>
+              <Button url="#authModal" text="Search"/>
+                
               </div>
             </div>
           </div>
