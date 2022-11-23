@@ -18,3 +18,4 @@ export * from "./RatingCircle";
 export * from "./SearchBar";
 export * from "./TopContributor";
 export * from "./FilterArticle";
+export * from "./Comment";
