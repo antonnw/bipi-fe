@@ -1,8 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
-import { Home, Notes } from "./pages";
+import { Home, Articles, Article } from "./pages";
 import { Navbar, Footer, ModalAuth } from "./components";
-import { Articles } from "./pages/Articles";
 
 function App() {
   return (
@@ -12,6 +11,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/articles" element={<Articles />} />
+        <Route path="/articles/:id" element={<Article />} />
       </Routes>
       <Footer />
     </div>
