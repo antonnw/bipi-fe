@@ -12,12 +12,12 @@ export function Navbar(props) {
           <a className="navbar-brand" href="#">
             <img src={logo} alt="" width="60px" />
           </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            <span class="navbar-toggler-icon"></span>
-            <span class="navbar-toggler-icon"></span>
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span className="navbar-toggler-icon"></span>
+            <span className="navbar-toggler-icon"></span>
+            <span className="navbar-toggler-icon"></span>
           </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <form className="me-auto mb-2 mb-lg-0">
               <SearchBar placeholder="Where do you travel?" />
             </form>
@@ -41,12 +41,32 @@ export function Navbar(props) {
                   Notification
                 </a>
               </li>
-              <li className="nav-item ">
+              <li className="nav-item dropdown">
                 {/* <ButtonModal url="#authModal" text="Sign In" /> */}
-                <a className="nav-link ps-lg-3" href="#">
+                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                   <img src="https://source.unsplash.com/400x400?people" style={{ height: "40px", width: "40px", borderRadius: "25px" }} />
                   <p className="d-inline ms-3 d-lg-none text-decoration-none">Name</p>
                 </a>
+                <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Writter Article
+                    </a>
+                  </li>
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Articles
+                    </a>
+                  </li>
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Settings
+                    </a>
+                  </li>
+                </ul>
               </li>
             </ul>
           </div>

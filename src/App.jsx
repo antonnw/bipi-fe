@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
-import { Home, Notes, News, PostUser} from "./pages";
+import { Home, Articles, Article, Notes, News, PostUser} from "./pages";
 import { Navbar, Footer, ModalAuth } from "./components";
 
 function App() {
@@ -10,6 +10,8 @@ function App() {
       <ModalAuth />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/articles" element={<Articles />} />
+        <Route path="/articles/:id" element={<Article />} />
         <Route path="/notes" element={<Notes />} />
         <Route path="/news" element={<News />} />
         <Route path="/postuser" element={<PostUser />} />
