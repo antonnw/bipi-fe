@@ -11,7 +11,7 @@ const StyledButton = styled.button`
 
 export function Button(props) {
   return (
-    <StyledButton type="button" onClick={props.onclick} className="btn btn-dark" href={props.url}>
+    <StyledButton type="button" className="btn btn-dark" href={props.url} onClick={props.onClick}>
       {props.text}
     </StyledButton>
   );

@@ -38,6 +38,14 @@ code {
   color: white;
 }
 
+.border-bottom-blue {
+  border-bottom: 2px #0D6EFD solid;
+}
+
+.text-blue {
+  color: #0D6EFD !important;
+}
+
 .inner {
   overflow: hidden;
   border-radius: 5%;

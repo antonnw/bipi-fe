@@ -20,6 +20,7 @@ const StyledInner = styled.div`
 `;
 
 export function CardArticleDescBottom(props) {
+  const { article } = props;
   return (
     <div className="row ">
       <div className="col">
@@ -34,10 +35,10 @@ export function CardArticleDescBottom(props) {
           </StyledInner>
           <div className="card-body">
             <p className="card-text">
-              {`props.author`} -{" "}
-              <span className="fw-light">{"props.createdAt"}</span>
+              {article.author} -{" "}
+              <span className="fw-light">{article.readTime}</span>
             </p>
-            <h5 className="card-title">{"props.title"}</h5>
+            <h5 className="card-title">{article.title}</h5>
           </div>
         </div>
       </div>

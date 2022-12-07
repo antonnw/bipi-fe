@@ -3,66 +3,45 @@ import { CircleButton } from "./button/CircleButton";
 export function Footer(props) {
   return (
     <div className="footer">
-      <footer id="footer" className="bg-light pt-5">
+      <footer id="footer" className="bg-dark text-light pt-5">
         <div className="container text-md-left">
-          <div className="row text-md-left">
-            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 className="mb-4 font-weight-bold">Support</h5>
+          <div className="row text-md-left justify-content-between">
+            <div className="col-md-4 col-lg-4 col-xl-4 mt-3 me-5">
+              <h1 className="mb-4 font-weight-bold">Bipi</h1>
               <p>
-                <a href="#">Help Center</a>
+              Bipi is Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque eos, iure cumque voluptatibus ipsum ad totam blanditiis repellat, magni excepturi minus
               </p>
-              <p>
-                <a href="#">Our COVID-19 Response</a>
+              <p className="pt-3">
+                <a href="#" style={{ color: "white", marginTop: "20px" }}>Privacy policy </a> &emsp; <a href="#" style={{ color: "white" }}>Terms of service</a>
               </p>
-              <p>
-                <a href="#">Cancellation option</a>
-              </p>
-              <p>
-                <a href="#">Safety Information</a>
-              </p>
+
             </div>
-            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 className="mb-4 font-weight-bold">Company</h5>
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3" >
+              <h5 className="mb-4 font-weight-bold">Explore</h5>
               <p>
-                <a href="#">About Us</a>
+                <a href="#" style={{ color: "white" }}>Articles</a>
               </p>
               <p>
-                <a href="#">Community Blog</a>
+                <a href="#" style={{ color: "white" }}>News</a>
               </p>
               <p>
-                <a href="#">Careers</a>
+                <a href="#" style={{ color: "white" }}>Contributors</a>
               </p>
-              <p>
-                <a href="#">Privacy policy</a>
-              </p>
-              <p>
-                <a href="#">Terms of service</a>
-              </p>
+
             </div>
-            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-              <h5 className="mb-4 font-weight-bold">Contact</h5>
-              <p>
-                <a href="#">Partnership</a>
-              </p>
-              <p>
-                <a href="#">FAQ</a>
-              </p>
-              <p>
-                <a href="#">Get in touch</a>
-              </p>
-            </div>
+            
             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
               <h5 className="mb-4 font-weight-bold">Social</h5>
               <div className="d-flex">
-                <CircleButton color="bgwhite" icon="fa-brands fa-youtube" />
-                <CircleButton color="bgwhite" icon="fa-brands fa-instagram" />
-                <CircleButton color="bgwhite" icon="fa-brands fa-twitter" />
-                <CircleButton color="bgwhite" icon="fa-brands fa-facebook" />
+                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-instagram" />
+                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-twitter" />
+                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-facebook" />
               </div>
-            </div>
-            <div className="copyright pb-4 pt-5">
+              <div className="copyright mt-5 pt-5 mb-5 pb-5">
               &copy; Copyright <strong>Bipi</strong>. 2022
             </div>
+            </div>
+            
           </div>
         </div>
       </footer>

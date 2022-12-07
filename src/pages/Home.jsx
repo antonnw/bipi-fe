@@ -1,5 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 import {
   CardCategory,
@@ -7,14 +8,28 @@ import {
   CardArticleDescTop,
   CardArticleHorizontal,
   TopContributor,
+  FilterArticle,
 } from "../components";
 import{
   Button
 } from "../components/Button"
 
 import "./style.css";
+import * as articlesData from '../data/articles'
 
 export function Home() {
+  const [articles, setArticles] = useState([]);
+  useEffect(async () => {
+    const queryParam = "limit=6";
+    const res = await articlesData.getArticles(queryParam);
+
+    if (res.code !== 200) {
+      
+    }
+    setArticles(() => res.data);
+
+    console.log({res})
+  }, [])
   return (
     <div className="home">
       {/* banner start */}
@@ -29,48 +44,12 @@ export function Home() {
         </div>
       </section>
       {/* banner ends */}
-
+      
       {/* container */}
       <div className="container d-flex flex-column" style={{ gap: "6rem" }}>
         {/* link panel */}
         <div className="row justify-content-center">
-          <div className="col-lg-6 info-panel">
-            <div className="row">
-              <div className="col-lg  p-3 d-flex align-items-center gap-3 w-100 border-end">
-                <p style={{ fontSize: "20px" }}>
-                  <i className="fa-brands fa-google"></i>
-                </p>
-                <div className="w-100">
-                  <span>Country</span>
-                  <select className="border-none w-100">
-                    <option value="Indonesia">Indonesia</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                    <option value="4">Four</option>
-                  </select>
-                </div>
-              </div>
-              <div className="col-lg p-3 d-flex align-items-center gap-3 w-100">
-                <p style={{ fontSize: "20px" }}>
-                  <i className="fa-brands fa-google"></i>
-                </p>
-                <div className="w-100">
-                  <span>City</span>
-                  <select className="border-none w-100">
-                    <option value="Denpasar">Denpasar</option>
-                    <option value="1">One</option>
-                    <option value="2">Two</option>
-                    <option value="3">Three</option>
-                  </select>
-                </div>
-              </div>
-              <div className="col-lg p-3 w-100 d-flex align-items-center">
-              <Button url="#authModal" text="Search"/>
-                
-              </div>
-            </div>
-          </div>
+          <FilterArticle />
         </div>
 
         <div className="container mb-5">
@@ -92,9 +71,14 @@ export function Home() {
           </div>
           <hr />
           <div className="media-scroller">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, index) => (
-              <CardArticleDescBottom key={index} />
-            ))}
+          {
+            articles.length ?
+              articles.map((article, index) => (
+            <CardArticleDescBottom key={index} article={article} />
+            ))
+            : 'LOADING'
+          }
+            
           </div>
         </section>
 
@@ -103,9 +87,13 @@ export function Home() {
             <h2>More To Explore</h2>
           </div>
           <div className="media-scroller">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, index) => (
-              <CardArticleDescTop key={index} />
-            ))}
+          {
+            articles.length ?
+              articles.map((article, index) => (
+            <CardArticleDescTop key={index} article={article} />
+            ))
+            : 'LOADING'
+          }
           </div>
         </section>
 
@@ -164,9 +152,13 @@ export function Home() {
             </div>
             {/* end big content */}
             <div className="col-sm-12 col-md-5 d-flex flex-column gap-2">
-              {[1, 2, 3, 4, 5].map((item, index) => (
-                <CardArticleHorizontal key={index} />
-              ))}
+            {
+                articles.length ?
+                  articles.map((article, index) => (
+                  <CardArticleHorizontal key={index} article={article} />
+                ))
+                : 'LOADING'
+              }
             </div>
           </div>
         </section>
@@ -189,14 +181,20 @@ export function Home() {
             <h2>Popular Articles from Users</h2>
           </div>
           <div className="row justify-content-center g-3">
-            {[1, 2, 3, 4, 5, 6].map((item, index) => (
-              <div className="col-sm-12 col-md-6">
-                <CardArticleHorizontal key={index} />
-              </div>
-            ))}
+          {
+            articles.length ?
+              articles.map((article, index) => (
+                <div className="col-sm-12 col-md-6">
+            <CardArticleHorizontal key={index} article={article} />
+            </div>
+            ))
+            : 'LOADING'
+          }
+
           </div>
         </section>
       </div>
+      
     </div>
   );
 }

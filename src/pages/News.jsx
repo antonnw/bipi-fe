@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { Link } from "react-router-dom";
 
-import { CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar } from "../components";
+import { CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar, UserArticle } from "../components";
 import { Button } from "../components/Button";
 
 import "./style.css";
 
 export function News() {
   return (
-    <div className="news">
+    <div className="news mt-3">
       <div className="container">
         <div className="row justify-content-between">
           <div className="col-sm-12 col-md-8">
@@ -37,7 +37,7 @@ export function News() {
                 </div>
                 <div className="card-body pe-0">
                   <p className="card-text">
-                    {`props.author`} - <span className="fw-light">{"props.createdAt"}</span>
+                    {`props.author`} - <span className="fw-light">{"props.readTime"}</span>
                   </p>
                   <h5 className="card-title">{"props.title"}</h5>
                   <p className="card-text">
@@ -89,57 +89,7 @@ export function News() {
                 </button>
               </div>
             </div>
-            <div className="col-12">
-              <h4>Recommended Article</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2].map((item, index) => (
-                  <div key={index}>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "16px",
-                        lineHeight: "24px",
-                        color: "#393939",
-                        marginBottom: "0",
-                      }}
-                    >
-                      Craig Bator
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "700",
-                        fontSize: "16px",
-                        lineHeight: "21px",
-                        color: "#393939",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Taste the World in One City: Cleveland
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "12px",
-                        lineHeight: "24px",
-                        color: "rgba(57, 57, 57, 0.6)",
-                      }}
-                    >
-                      4 min read
-                    </p>
-                  </div>
-                ))}
-                <a
-                  href="#"
-                  style={{
-                    fontWeight: "500",
-                    fontSize: "16px",
-                    lineHeight: "21px",
-                  }}
-                >
-                  See All
-                </a>
-              </div>
-            </div>
+            <UserArticle />
             <div className="col-12">
               <h4>Recently Saved</h4>
               <div className="d-flex flex-column gap-3">
