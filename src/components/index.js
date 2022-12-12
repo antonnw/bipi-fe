@@ -25,3 +25,4 @@ export * from "./Nav";
 export * from "./PopNotification";
 export * from "./UserNotification";
 export * from "./CardUserPosts";
+export * from "./BarChart";

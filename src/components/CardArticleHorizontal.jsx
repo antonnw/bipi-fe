@@ -27,7 +27,7 @@ export function CardArticleHorizontal(props) {
               <span className="fw-light">{article.readTime ?? " 0 min read"}</span>
             </h5>
             <p className="card-text">
-            {article.content}
+            {article.content.substring(0,100)}
             </p>
           </div>
         </div>
