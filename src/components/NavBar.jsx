@@ -1,65 +1,61 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { Link } from "react-router-dom";
-
-import { CircleButton } from ".";
+import { ButtonModal } from "./ButtonModal";
+import { SearchBar } from "./SearchBar";
 import logo from "../assets/images/BipiLogoBlack.png";
-
 export function Navbar(props) {
+  // const [button,  setLogin] = React.useState(false);
   return (
-    <div className="header">
-      <nav className="navbar navbar-expand-lg navbar-light bgred bg-light">
-        <div className="container-fluid pt-3 pb-3 ps-5 pe-5">
+    <div className="navbar">
+      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
+        <div className="container-fluid ps-5 pe-5">
           <a className="navbar-brand" href="#">
             <img src={logo} alt="" width="60px" />
           </a>
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div
-            className="collapse navbar-collapse justify-content-center"
-            id="navbarSupportedContent"
-          >
-            <ul className="navbar-nav ms-auto mb-2 mb-lg-0 ">
-              <li className="nav-item pe-4">
-                <Link to="/" className="nav-link active">
-                  Home
-                </Link>
+          <div className="collapse navbar-collapse" id="navbarSupportedContent">
+            <form className="me-auto mb-2 mb-lg-0">
+              <SearchBar placeholder="Where do you travel?" />
+            </form>
+
+            <ul className="navbar-nav d-flex ">
+              <li className="nav-item">
+                <a className="nav-link active" aria-current="page" href="#">
+                  <i className="fa-solid fa-pen-to-square pe-3"></i>
+                  Experience
+                </a>
               </li>
-              <li className="nav-item pe-4">
-                <Link to="/articles" className="nav-link">
-                  Article
-                </Link>
+              <li className="nav-item">
+                <a className="nav-link" href="#">
+                  <i className="fa-regular fa-heart pe-3 ps-lg-3"></i>
+                  Favorite
+                </a>
               </li>
-              <li className="nav-item dropdown pe-4">
-                <a
-                  className="nav-link dropdown-toggle"
-                  href="#"
-                  id="navbarDropdown"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  Country
+              <li className="nav-item">
+                <a className="nav-link" href="#">
+                  <i className="fa-regular fa-bell pe-3 ps-lg-3"></i>
+                  Notification
+                </a>
+              </li>
+              <li className="nav-item dropdown">
+                {/* <ButtonModal url="#authModal" text="Sign In" /> */}
+                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="https://source.unsplash.com/400x400?people" style={{ height: "40px", width: "40px", borderRadius: "25px" }} />
+                  <p className="d-inline ms-3 d-lg-none text-decoration-none">Name</p>
                 </a>
                 <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
                   <li>
                     <a className="dropdown-item" href="#">
-                      Action
+                      Writter Article
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      Another action
+                      Articles
                     </a>
                   </li>
                   <li>
@@ -67,55 +63,10 @@ export function Navbar(props) {
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      Something else here
+                      Settings
                     </a>
                   </li>
                 </ul>
-              </li>
-              <li className="nav-item pe-4">
-                <a
-                  className="nav-link "
-                  href="#"
-                  tabIndex="-1"
-                  aria-disabled="true"
-                >
-                  Interest
-                </a>
-              </li>
-              <li className="nav-item pe-4">
-                <a
-                  className="nav-link "
-                  href="#"
-                  tabIndex="-1"
-                  aria-disabled="true"
-                >
-                  Service
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  className="nav-link "
-                  href="#"
-                  tabIndex="-1"
-                  aria-disabled="true"
-                >
-                  Itinenary
-                </a>
-              </li>
-            </ul>
-            <ul className="navbar-nav ms-auto">
-              <li>
-                <div className="d-flex">
-                  <CircleButton
-                    color="bgwhite"
-                    icon="fa-solid fa-cart-shopping"
-                  />
-                  <CircleButton
-                    color="bgwhite"
-                    url="#authModal"
-                    icon="fa-solid fa-user"
-                  />
-                </div>
               </li>
             </ul>
           </div>
