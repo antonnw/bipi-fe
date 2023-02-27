@@ -1,46 +1,114 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
+import blankImg from "../assets/images/404.jpg";
 
 const StyledInner = styled.div`
   overflow: hidden;
-  border-radius: 5%;
-  position: relative;
+  border-radius: 10px;
+  ${'' /* width: 270px;
+  height: 180px; */}
+  background-color: grey;
 
   > img {
-    transition: all 1s ease;
+    ${'' /* width: 100%; */}
+    height:100%;
+  object-fit:cover;
+
+  }
+`;
+
+const ArticleDescBottom = styled.div`
+  width: 190px;
+  line-height: 5px;
+  overflow:hidden;
+
+  p.card-text {
+    font-size: 12px;
+  }
+  .reading-time {
+    font-size: 9px;
+  }
+  .card-title {
+    font-size: 14px;
+    text-decoration: none;
   }
 
-  > .top-label {
-    background-color: orange;
-    color: white;
-    padding: 2px;
-    position: absolute;
-    top: 10px;
-    left: 10px;
+  /* Extra small devices (phones, 600px and down) */
+  @media only screen and (max-width: 600px) {
+    width: 210px;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    width: 270px;
+    line-height: 5px;
+
+    p.card-text {
+      font-size: 16px;
+    }
+    .reading-time {
+      font-size: 12px;
+    }
+    .card-title {
+      font-size: 18px;
+    }
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    width: 230px;
+    p.card-text {
+      font-size: 16px;
+    }
+    .reading-time {
+      font-size: 13px;
+    }
+    .card-title {
+      font-size: 20px;
+    }
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+    width: 270px;
+    p.card-body {
+      font-size: 12px;
+    }
   }
 `;
 
 export function CardArticleDescBottom(props) {
   const { article } = props;
+  // console.log(props.article.image)
+  // console.log(props.key)
+  // setTimeout(() => {
+  //   props.setArticlesLength(props.key);
+  // }, 1000);
+  function isImage(url) {
+    return /\.(jpg|jpeg|png|webp|avif|gif|svg)$/.test(url);
+  }
   return (
     <div className="row ">
       <div className="col">
-        <div className="card">
+        <ArticleDescBottom className="card">
           <StyledInner>
-            <img
-              src="https://source.unsplash.com/400x300?article"
-              className="card-img-top"
-              alt={props.title ?? "article"}
-            />
-            <div className="top-label rounded py-1 px-3">{"props.label"}</div>
+            <img src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "article"} />
           </StyledInner>
           <div className="card-body">
-            <p className="card-text">
-              {article.author} -{" "}
-              <span className="fw-light">{article.readTime}</span>
-            </p>
-            <h5 className="card-title">{article.title}</h5>
+            <div className="d-flex justify-content-between">
+              <p className="card-text fw-normal">{article.user.traveler?.name ?? "not title"}</p>
+              <span className="reading-time d-none d-lg-block">{article.readingTime.text}</span>
+            </div>
+
+            <h5 className="card-title">
+              <Link className="card-title" to={`/articles/${article.id}`}>
+                {" "}
+                {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
+              </Link>
+            </h5>
+            <span className="reading-time d-md-block d-lg-none">{article.readingTime.text}</span>
           </div>
-        </div>
+        </ArticleDescBottom>
       </div>
     </div>
   );

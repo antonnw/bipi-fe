@@ -1,5 +1,6 @@
 import styled from "styled-components";
-
+import { Link } from "react-router-dom";
+import { Like, Save, ButtonModal, ShareModal } from "../components";
 const WishListContainer = styled.div`
   position: absolute;
   top: 5px;
@@ -7,18 +8,22 @@ const WishListContainer = styled.div`
 `;
 
 export function CardArticleBig(props) {
+  const { article } = props;
+
   return (
     <div id="popular-articles">
       {/* big content */}
       <div className="card border-none" style={{ boxShadow: "none" }}>
-        <h5 className="card-title">{"props.title"}</h5>
+        <h3>
+          <Link to={`/articles/${article.id}`}>{article.title} </Link>
+        </h3>
         <div
           style={{
             overflow: "hidden",
             borderRadius: "3%",
           }}
         >
-          <img src="https://source.unsplash.com/400x300?article" className="card-img-top" alt={"article"} />
+          <img src="https://source.unsplash.com/400x300?article" className="card-img-top" alt={article.imageCaption} />
           <div
             style={{
               backgroundColor: "orange",
@@ -29,29 +34,31 @@ export function CardArticleBig(props) {
           ></div>
         </div>
         <div className="card-body pe-0">
-          <p className="card-text">
-            Lorem ipsum dolor sit, amet consectetur adipisicing Lorem ipsum dolor sit, amet  elit. Necessitatibus autem, provident, a iusto nulla eius corporis dolor iure, ad blanditiis aut repellendus! Inventore eligendi quaerat rerum sint, quo suscipit voluptatibus.
-          </p>
-          <div className="d-flex justify-content-between" >
+          <p className="card-text">{article.content.substring(0, 150)}...</p>
+          <div className="d-flex justify-content-between">
             <div>
               <p className="">
-                {`props.author`} - <span className="fw-light">{"props.readTime"}</span>
+                {article.category?.name} - <span className="fw-light">{"props.readTime"}</span>
               </p>
             </div>
             <div className="d-flex">
-              <div className="ml-2 p-2 px-3" style={{ color: "#5A5A5A" }}>
-                <i className="fa fa-heart fa-lg"></i>
+              <div className="ml-2 p-2 px-3">
+                <Like id={article.id} />
+              </div>
+              <div className="p-2 px-3">
+                <Save id={article.id} />
               </div>
               <div className="p-2 px-3" style={{ color: "#5A5A5A" }}>
-                <i className="fa fa-bookmark fa-lg"></i>
-              </div>
-              <div className="p-2 px-3" style={{ color: "#5A5A5A" }}>
-                <i className="fa fa-share fa-lg"></i>
+                <a href="#shareModal" style={{ color: "#000000" }} className="bg-black" data-bs-toggle="modal" type="button">
+                  <i className="fa-sharp fa-xl fa-solid fa-paper-plane"></i>
+                </a>
+                {/* <ButtonModal url="#authModal" text="Sign In" /> */}
               </div>
             </div>
           </div>
         </div>
       </div>
+      <ShareModal articleTitle={article.title} />
     </div>
   );
 }

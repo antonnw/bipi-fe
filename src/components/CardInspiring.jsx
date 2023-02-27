@@ -14,16 +14,9 @@ export function CardInspiring(props) {
     <div className="card-inspiring">
       <div className="row ">
         <div className="col">
-          <div
-            className="card none-shadow"
-            style={{ boxShadow: "0px 0px 0px 0px rgba(0, 0, 0, 0)" }}
-          >
+          <div className="card none-shadow" style={{ boxShadow: "0px 0px 0px 0px rgba(0, 0, 0, 0)" }}>
             <div className="inner">
-              <img
-                src="https://source.unsplash.com/random/400x300?architecture"
-                className="card-img"
-                alt=""
-              />
+              <img src="https://source.unsplash.com/random/400x300?architecture" className="card-img" alt="" />
             </div>
             <Wishlist />
             <div className="city-name">

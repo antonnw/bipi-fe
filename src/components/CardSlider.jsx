@@ -13,11 +13,7 @@ export function CardSlider(props) {
               </h5>
             </div>
             <div className="inner">
-              <img
-                src="https://source.unsplash.com/400x300?garden"
-                className="card-img-top"
-                alt=""
-              />
+              <img src="https://source.unsplash.com/400x300?garden" className="card-img-top" alt="" />
             </div>
           </div>
         </div>

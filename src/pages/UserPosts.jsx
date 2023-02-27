@@ -1,223 +1,137 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { CardUserPosts} from "../components";
+import { CardUserPosts, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
 import "./style.css";
+import axios from "axios";
+import swal from 'sweetalert';
 
-import * as articlesData from '../data/articles'
 
 export function UserPosts() {
-  const [activeCategory, setActiveCategory] = useState("Show All");
   const [articles, setArticles] = useState([]);
 
-  useEffect(async () => {
-    const queryParam = "limit=10";
-    const res = await articlesData.getArticles(queryParam);
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
 
-    if (res.code !== 200) {
-      
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setArticles(response.data));
+      return response;
     }
-    setArticles(() => res.data);
+    fetchData();
+  }, [token]);
+  console.log(articles.data);
+  const published = articles.data?.articles.published?.length;
+  const draft = articles.data?.articles.draft?.length;
+  const review = articles.data?.articles.review?.length;
+  const comments = articles.data?.comments.length;
+  const [activeCategory, setActiveCategory] = useState();
+  // articles.data? setActiveCategory("coba"): setActiveCategory("males")
+  // setActiveCategory("Published (" + published + ")");
+  if (activeCategory === undefined) {
+    setTimeout(() => {
+      setActiveCategory("Published (" + published + ")");
+    }, 1000);
+  }
 
-    console.log({res})
-  }, [])
+  const deleteArticle = async (articleId) => {
+    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    swal({
+      title: "Are you sure?",
+      text: "Once deleted, you will not be able to recover this article!",
+      icon: "warning",
+      buttons: true,
+      dangerMode: true,
+    })
+    .then((willDelete) => {
+      if (willDelete) {
+        axios
+        .delete(`http://localhost:3000/articles/${articleId}`, {})
+        .then(() => {
+          swal("Poof! Your article has been deleted!", {
+            icon: "success",
+          });
+          window.location.reload()
+        })
+        .catch((error) => {
+          console.log(error.response?.data);
+        });
+        
+      } else {
+        swal("Your article is safe!");
+      }
+    });
+         
+    
+  };
+
+//   const params = useParams();
+//   const [articleEdit, setArticleEdit] = useState()
+// useEffect(async () => {
+//   const queryParam = "/" + params.id;
+//   const res = await articlesData.getArticles(queryParam);
+
+//   if (res.code !== 200) {
+//   }
+//   setArticleEdit(res.data);
+
+//   console.log({ res });
+// }, [params]);
+
+//   if (mode === "edit") {
+//     setSelectCountry(articleEdit?.country?.name)
+//     setSelectCity(articleEdit?.city.name)
+//     setSelectCategory(articleEdit.name)
+//     // setListLabel([articleEdit.tags])
+//     setTitle(articleEdit.title)
+//     setSlug(articleEdit.slug)
+//     // setContent(articleEdit.content)
+//     // setImageFeatured(articleEdit.image)
+//     // setIsLocation()
+//     setPlaceName(articleEdit.placeName)
+//     setPlaceAddress(articleEdit.placeAddress)
+//     setPlaceLatitude(articleEdit.placeLatitude)
+//     setPlaceLongitude(articleEdit.placeLongitude)
+//     // setListSubArticle(articleEdit.subArticles)
+//     // setListImageGallery(articleEdit.ArticleGallery)
+// }
 
   return (
-    <div
-      className="articles d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
-    >
-      
-
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
-      <h1>Your Articles</h1>
-        <div
-          className="d-flex flex-wrap justify-content-between align-items-center gap-2 "
-          style={{ borderBottom: "1px grey solid" }}
-        >
+        <div className="d-flex justify-content-between">
+          <h1>Your Articles</h1>
+
+          <a type="button" href="/post?mode=add" className="rounded mb-2 me-3 btn btn-dark btn-lg">
+            Write Your Article
+          </a>
+        </div>
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex flex-wrap gap-4">
-            {[
-              "Show All",
-              "Published (1)",
-              "Draft (4)",
-              "Comments (2)",
-            ].map((item, index) => (
-              <div
-                className={`p-2 ${
-                  activeCategory === item && "border-bottom-blue"
-                }`}
-              >
-                <a
-                  href="#"
-                  onClick={() => setActiveCategory(item)}
-                  className={`text-black text-decoration-none ${
-                    activeCategory === item && "text-blue"
-                  }`}
-                  style={{ fontSize: "18px", color: "black" }}
-                >
+            {["Published (" + published + ")", "Review (" + review + ")", "Draft (" + draft + ")", "Comments (" + comments + ")"].map((item, index) => (
+              <div key={item} className={`p-2 ${activeCategory === item && "border-bottom-blue"}`}>
+                <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue"}`} style={{ fontSize: "18px", color: "black" }}>
                   {item}
                 </a>
               </div>
             ))}
           </div>
-          
         </div>
         <div className="row g-4 justify-content-center">
           <div className="col-sm-12 col-md-8">
             <div className="flex flex-column gap-4">
-            {[1, 2, 3, 4].map((item, index) => (
-                        <CardUserPosts 
-                        key={index}/>
-                ))}
+              {activeCategory === "Published (" + published + ")" && articles.data?.articles.published?.length
+                ? articles.data?.articles.published?.map((article, index) => <CardUserPosts deleteArticle={deleteArticle} key={index} article={article} type="published" />)
+                : ""}
+              {activeCategory === "Review (" + review + ")" && articles.data?.articles.review?.length ? articles.data?.articles.review?.map((article, index) => <CardUserPosts key={index} article={article} type="review" />) : ""}
+              {activeCategory === "Draft (" + draft + ")" && articles.data?.articles.draft?.length ? articles.data?.articles.draft?.map((article, index) => <CardUserPosts key={index} article={article} type="draft" />) : ""}
+              {activeCategory === "Comments (" + comments + ")" && articles.data?.comments?.length ? articles.data?.comments?.map((article, index) => <CardUserPosts key={index} article={article} type="comments" />) : ""}
             </div>
           </div>
-          <div className="d-sm-none d-md-block col-md-4 row g-5">
-            <div className="col-12">
-              <h4>Recommended Topics</h4>
-              <div className="d-flex flex-wrap gap-3">
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Jepang
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  New York
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Landscape
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Shopping
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Culture
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Shopping
-                </button>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recommended Article</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2].map((item, index) => (
-                  <div key={index}>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "16px",
-                        lineHeight: "24px",
-                        color: "#393939",
-                        marginBottom: "0",
-                      }}
-                    >
-                      Craig Bator
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "700",
-                        fontSize: "16px",
-                        lineHeight: "21px",
-                        color: "#393939",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Taste the World in One City: Cleveland
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "12px",
-                        lineHeight: "24px",
-                        color: "rgba(57, 57, 57, 0.6)",
-                      }}
-                    >
-                      4 min read
-                    </p>
-                  </div>
-                ))}
-                <a
-                  href="#"
-                  style={{
-                    fontWeight: "500",
-                    fontSize: "16px",
-                    lineHeight: "21px",
-                  }}
-                >
-                  See All
-                </a>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recently Saved</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2].map((item, index) => (
-                  <div key={index}>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "16px",
-                        lineHeight: "24px",
-                        color: "#393939",
-                        marginBottom: "0",
-                      }}
-                    >
-                      Craig Bator
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "700",
-                        fontSize: "16px",
-                        lineHeight: "21px",
-                        color: "#393939",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Taste the World in One City: Cleveland
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "12px",
-                        lineHeight: "24px",
-                        color: "rgba(57, 57, 57, 0.6)",
-                      }}
-                    >
-                      4 min read
-                    </p>
-                  </div>
-                ))}
-                <a
-                  href="#"
-                  style={{
-                    fontWeight: "500",
-                    fontSize: "16px",
-                    lineHeight: "21px",
-                  }}
-                >
-                  See All
-                </a>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recommended Buddies</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2, 3, 4].map((item, index) => (
-                  <div className="d-flex align-items-center gap-3">
-                    <img
-                      src="https://source.unsplash.com/300x300?person"
-                      style={{ width: "75px" }}
-                      className="rounded-circle"
-                      alt={"item.name"}
-                    />
-                    <div>
-                      <p>
-                        <span className="fw-bolder">{"James"}</span>
-                        <br />
-                        {"Thank you! That was very helpful!"}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="col-md-4 row mt-0 g-5">
+            <RecommendedTopics />
+            <RecommendedArticles />
+            <RecommendedBuddies context="Recommended Buddies" />
           </div>
         </div>
       </div>

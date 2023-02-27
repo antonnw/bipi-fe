@@ -1,226 +1,167 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { UserNotification} from "../components";
+import { UserNotification, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
 import "./style.css";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
-import * as articlesData from '../data/articles'
+import * as articlesData from "../data/articles";
+import { useNavigation } from "react-router-dom";
 
 export function Notification() {
-  const [activeCategory, setActiveCategory] = useState("Show All");
-  const [articles, setArticles] = useState([]);
+  const navigate = useNavigate();
 
-  useEffect(async () => {
-    const queryParam = "limit=10";
-    const res = await articlesData.getArticles(queryParam);
+  const [notifications, setNotifications] = useState([]);
 
-    if (res.code !== 200) {
-      
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const response = await axios.get("http://localhost:3000/notifications?limit=100").then((response) => setNotifications(response.data));
+      return response;
     }
-    setArticles(() => res.data);
+    fetchData();
+  }, [token]);
+  const [activeCategory, setActiveCategory] = useState("Show All");
 
-    console.log({res})
-  }, [])
+  const readNotif = async (idNotif, idArticle) => {
+    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    const updatecomment = await axios
+      .patch(`http://localhost:3000/notifications/${idNotif}`, {})
+      .then(() => {
+        // setComments([...comments])
+        // window.location.reload();
+        navigate("/articles/" + idArticle);
+      })
+      .catch((error) => {
+        alert(error.response?.data);
+      });
+  };
+  const deleteNotif = async (idNotif) => {
+    if (window.confirm("Are you sure that you want to remove notification?")) {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      const updatecomment = await axios
+        .delete(`http://localhost:3000/notifications/${idNotif}`, {})
+        .then(() => {
+          // setComments([...comments])
+          window.location.reload();
+        })
+        .catch((error) => {
+          alert(error.response?.data);
+        });
+    }
+  };
+
+  const deleteAllNotif = async () => {
+    if (window.confirm("Are you sure that you want to remove all notifications?")) {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      await axios
+        .delete(`http://localhost:3000/notifications/action/removeAllReaded`, {})
+        .then(() => {
+          window.location.reload();
+        })
+        .catch((error) => {
+          console.log(error.response?.data);
+        });
+    }
+  };
+
+  const readAll = async () => {
+    if (window.confirm("Are you sure that you want to read all notifications?")) {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      await axios
+        .patch(`http://localhost:3000/notifications/action/readAll`, {})
+        .then(() => {
+          window.location.reload();
+        })
+        .catch((error) => {
+          console.log(error.response?.data);
+        });
+    }
+  };
+  console.log(notifications.data)
 
   return (
-    <div
-      className="articles d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
-    >
-      
-
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
-      <h1>Notification</h1>
-        <div
-          className="d-flex flex-wrap justify-content-between align-items-center gap-2 "
-          style={{ borderBottom: "1px grey solid" }}
-        >
+        <h2 className="section-title">Notification</h2>
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex flex-wrap gap-4">
-            {[
-              "Show All",
-              "Comments",
-              "Like",
-            ].map((item, index) => (
-              <div
-                className={`p-2 ${
-                  activeCategory === item && "border-bottom-blue"
-                }`}
-              >
-                <a
-                  href="#"
-                  onClick={() => setActiveCategory(item)}
-                  className={`text-black text-decoration-none ${
-                    activeCategory === item && "text-blue"
-                  }`}
-                  style={{ fontSize: "18px", color: "black" }}
-                >
+            {["Show All", "Comments", "Like"].map((item, index) => (
+              <div className={`p-2 ${activeCategory === item && "border-bottom-blue"}`}>
+                <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue"}`} style={{ fontSize: "18px", color: "black" }}>
                   {item}
                 </a>
               </div>
             ))}
           </div>
-          
+          <div>
+            <button type="button" onClick={() => readAll()} className="rounded mb-2 me-2 btn btn-outline-dark btn-lg">
+              Read All
+            </button>
+            <button type="button" onClick={() => deleteAllNotif()} className="rounded mb-2 btn btn-outline-dark btn-lg">
+              Delete All Read
+            </button>
+          </div>
         </div>
         <div className="row g-4 justify-content-center">
           <div className="col-sm-12 col-md-8">
             <div className="flex flex-column gap-4">
-            {[1, 2, 3, 4].map((item, index) => (
-                        <a class="dropdown-item" 
-                        href="#"><UserNotification 
-                        author="Tirta" 
-                        activity="Comment on you post" 
-                        content="'' Hey, That's good man, Thank's for your information ''" 
-                        time="Friday, 20 Sep 2022 2:30"/></a>
-                ))}
+              {activeCategory === "Show All" && notifications.data?.length
+                ? notifications.data?.map((notification, index) => (
+                    <UserNotification
+                      deleteNotif={deleteNotif}
+                      readNotif={readNotif}
+                      id={notification.id}
+                      idArticle={notification.relationId}
+                      author={notification.userFrom.username}
+                      activity={notification.subject}
+                      content={notification.description}
+                      time={notification.createdAt}
+                      read={notification.isRead}
+                      imageUser={notification?.userFrom?.traveler?.image}
+                      imageArticle={notification?.article?.image}
+                    />
+                  ))
+                : ""}
+              {activeCategory === "Comments" && notifications.data?.length
+                ? notifications.data
+                    ?.filter((notification) => notification.type === 2)
+                    .map((notification, index) => (
+                      <UserNotification
+                        deleteNotif={deleteNotif}
+                        readNotif={readNotif}
+                        author={notification.userFrom.username}
+                        activity={notification.subject}
+                        content={notification.description}
+                        time={notification.createdAt}
+                        read={notification.isRead}
+                      />
+                    ))
+                : ""}
+              {activeCategory === "Like" && notifications.data?.length
+                ? notifications.data
+                    ?.filter((notification) => notification.type === 1)
+                    .map((notification, index) => (
+                      <UserNotification
+                        deleteNotif={deleteNotif}
+                        readNotif={readNotif}
+                        author={notification.userFrom.username}
+                        activity={notification.subject}
+                        content={notification.description}
+                        time={notification.createdAt}
+                        read={notification.isRead}
+                      />
+                    ))
+                : ""}
             </div>
           </div>
-          <div className="d-sm-none d-md-block col-md-4 row g-5">
-            <div className="col-12">
-              <h4>Recommended Topics</h4>
-              <div className="d-flex flex-wrap gap-3">
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Jepang
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  New York
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Landscape
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Shopping
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Culture
-                </button>
-                <button className="btn btn-outline-dark py-1 px-3">
-                  Shopping
-                </button>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recommended Article</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2].map((item, index) => (
-                  <div key={index}>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "16px",
-                        lineHeight: "24px",
-                        color: "#393939",
-                        marginBottom: "0",
-                      }}
-                    >
-                      Craig Bator
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "700",
-                        fontSize: "16px",
-                        lineHeight: "21px",
-                        color: "#393939",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Taste the World in One City: Cleveland
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "12px",
-                        lineHeight: "24px",
-                        color: "rgba(57, 57, 57, 0.6)",
-                      }}
-                    >
-                      4 min read
-                    </p>
-                  </div>
-                ))}
-                <a
-                  href="#"
-                  style={{
-                    fontWeight: "500",
-                    fontSize: "16px",
-                    lineHeight: "21px",
-                  }}
-                >
-                  See All
-                </a>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recently Saved</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2].map((item, index) => (
-                  <div key={index}>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "16px",
-                        lineHeight: "24px",
-                        color: "#393939",
-                        marginBottom: "0",
-                      }}
-                    >
-                      Craig Bator
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "700",
-                        fontSize: "16px",
-                        lineHeight: "21px",
-                        color: "#393939",
-                        marginBottom: "2px",
-                      }}
-                    >
-                      Taste the World in One City: Cleveland
-                    </p>
-                    <p
-                      style={{
-                        fontWeight: "400",
-                        fontSize: "12px",
-                        lineHeight: "24px",
-                        color: "rgba(57, 57, 57, 0.6)",
-                      }}
-                    >
-                      4 min read
-                    </p>
-                  </div>
-                ))}
-                <a
-                  href="#"
-                  style={{
-                    fontWeight: "500",
-                    fontSize: "16px",
-                    lineHeight: "21px",
-                  }}
-                >
-                  See All
-                </a>
-              </div>
-            </div>
-            <div className="col-12">
-              <h4>Recommended Buddies</h4>
-              <div className="d-flex flex-column gap-3">
-                {[1, 2, 3, 4].map((item, index) => (
-                  <div className="d-flex align-items-center gap-3">
-                    <img
-                      src="https://source.unsplash.com/300x300?person"
-                      style={{ width: "75px" }}
-                      className="rounded-circle"
-                      alt={"item.name"}
-                    />
-                    <div>
-                      <p>
-                        <span className="fw-bolder">{"James"}</span>
-                        <br />
-                        {"Thank you! That was very helpful!"}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="col-md-4 mt-3 g-5 d-flex flex-column">
+            <RecommendedTopics />
+            <RecommendedArticles />
+            <RecommendedBuddies context="Recommended Buddies" />
           </div>
         </div>
       </div>
