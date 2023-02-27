@@ -196,6 +196,7 @@ export function Article() {
               </h3>
               {mSubArticle.length ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) : "LOADING"}
             </div>
+            <Comment />
           </div>
         ) : (
           <div className="row">
