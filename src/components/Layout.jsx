@@ -6,7 +6,7 @@ import AuthContext from "./shared/AuthContext";
 export function Layout(props) {
   const { user } = useContext(AuthContext);
   return (
-    <div className="layout">
+    <div className="layout pb-0 mb-0">
       <Navbar />
       <ModalAuth />
       <Outlet />

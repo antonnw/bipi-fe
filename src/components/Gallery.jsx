@@ -6,14 +6,16 @@ export function Gallery(props) {
   const params = useParams();
   const { gallery } = props;
   const [article, setArticle] = useState([]);
-  useEffect(async () => {
-    const queryParam = "/" + params.id;
-    const res = await articlesData.getArticles(queryParam);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + params.id;
+      const res = await articlesData.getArticles(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setArticle(() => res.data);
-
+      if (res.code !== 200) {
+      }
+      setArticle(() => res.data);
+    };
+    getArticles();
     // console.log({ res });
   }, [params]);
   const galleries = [];
@@ -23,20 +25,16 @@ export function Gallery(props) {
   }
   return (
     <div id="carouselExampleCaptions" className="carousel slide" data-bs-ride="false">
-      <div className="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" className="active" aria-current="true" aria-label="1"></button>
-        <button typex="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="2"></button>
-      </div>
       <div className="carousel-inner">
         <div className="carousel-item active">
-          <img src={galleries?.[0]?.image} className="d-block w-100" alt="..." />
+          <img src={galleries?.[0]?.image} className="d-block w-100" alt="..." style={{ borderRadius: "10px" }} />
           <div className="carousel-caption d-none d-md-block">
             <h5>{galleries?.[0]?.imageCaption}</h5>
           </div>
         </div>
         {galleries.length
           ? galleries.slice(1, 6).map((gallery, index) => (
-              <div className="carousel-item">
+              <div className="carousel-item" key={index}>
                 <img src={gallery.image} className="d-block w-100" alt="..." />
                 <div className="carousel-caption d-none d-md-block">
                   <h5>{gallery.imageCaption}</h5>

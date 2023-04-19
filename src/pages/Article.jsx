@@ -1,61 +1,245 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { Comments, Like, Save, Gallery, TitleArticle, CardArticleDescBottom } from "../components";
+import { Comments, Share, ShareModal, Button, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, CardArticleHorizontal } from "../components";
 import { useState, useEffect } from "react";
 import * as articlesData from "../data/articles";
 import { json, useParams, Link } from "react-router-dom";
-import blankImg from "../assets/images/404.jpg";
+import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
+import defaultImageUser from "../assets/images/defaultUser.svg";
+import axios from "axios";
 
 const Banner = styled.div`
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
-  height:550px;
-  width:100%;
-  overflow:hidden;
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  width: 100%;
+  overflow: hidden;
 
-  >img{
-    width:100%;
+  > img {
+    width: 100%;
     height: 100%;
-    position:center;
+    position: center;
     object-fit: cover;
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    p.card-text {
-      font-size: 15px;
-    }
-    p.card-content {
-      font-size: 13px;
-    }
-    .card-time {
-      font-size: 11px;
-    }
-    .card-title {
-      font-size: 19px;
-    }
+    height: 40vh;
   }
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
-    p.card-text {
-      font-size: 18px;
-    }
-    .reading-time {
-      font-size: 13px;
-    }
-    .card-title {
-      font-size: 20px;
-    }
+    height: 50em;
   }
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
   @media only screen and (min-width: 1200px) {
-    
-    p.card-content {
+  }
+`;
+const Tag = styled.a`
+    font-size: 12px;
+    padding:0;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 12px;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 14px;
+
+  }
+
+`;
+const ImageSubArticle = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    position: center;
+    object-fit: cover;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    height: 30vh;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    height: 75vh;
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+  }
+`;
+const Title = styled.h1`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+const TitleSubArticle = styled.h3`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+const CommentText = styled.h2`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+
+const Breadcrumb = styled.p`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: #8d8d8d;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 15px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 18px;
+  }
+`;
+
+const Profile = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  display: flex;
+  border-top: 1.5px solid black;
+  padding-top: 1.5em;
+  margin-top: -1em;
+  margin-left: 8px;
+
+  img {
+    width: 50px;
+    height: 50px;
+  }
+  .bio {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    line-height: 20px;
+  }
+  .time {
+    font-size: 12px;
+  }
+
+  .name-user {
+    font-size: 12px;
+    text-decoration: none;
+
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    .bio {
+      font-size: 13px;
+    }
+    .name-user {
+      font-size: 14px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    img {
+      width: 80px;
+      height: 80px;
+    }
+    .bio {
+      font-size: 15px;
+    }
+    .name-user {
       font-size: 16px;
     }
-    p.card-text {
-      font-size: 19px;
+    .time {
+      font-size: 14px;
+    }
+    .main-article {
+      font-size: 16px;
+    }
+    .name-user {
+      font-size: 20px;
+      text-decoration: none;
+    }
+  }
+`;
+const Content = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  margin-left: 8px;
+  margin-right: 8px;
+  .main-article {
+    font-size: 15px;
+    font-family: "DM Sans", sans-serif;
+    ${"" /* text-indent: 3em; */}
+    line-height: 1.5em;
+    ${"" /* text-align: justify; */}
+  }
+  .caption {
+    font-size: 12px;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    p {
+      font-size: 14px;
+    }
+    .caption {
+      font-size: 14px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .caption {
+      font-size: 16px;
+    }
+    p {
+      font-size: 16px;
     }
   }
 `;
@@ -65,58 +249,81 @@ export function Article() {
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
-  useEffect(async () => {
-    const queryParam = "?limit=6";
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "?limit=6";
 
-    const res = await articlesData.getArticles(queryParam);
+      const res = await articlesData.getArticles(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setArticles(() => res.data);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res.data);
 
-    // console.log({ res });
+      // console.log({ res });
+    };
+    getArticles();
   }, []);
-  useEffect(async () => {
-    const queryParam = "/" + params.id;
-    const res = await articlesData.getArticles(queryParam);
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  
+  useEffect(() => {
+    const readArticle = async (idNotif, idArticle) => {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      await axios
+        .post(`http://localhost:3000/articles/${params.id}/read`, {})
+        .then((res) => {
+          // console.log(res)
+        })
+        .catch((error) => {
+          // console.log(error.response?.data);
+        });
+    };
+    readArticle();
+  }, []);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + params.id;
+      const res = await articlesData.getArticles(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setArticle(res.data);
+      if (res.code !== 200) {
+      }
+      setArticle(res.data);
 
-    console.log({ res });
+      // console.log({ res });
 
-    const queryParam2 = "/" + res.data.mainArticle?.id;
-    const res2 = await articlesData.getArticles(queryParam2);
+      const queryParam2 = "/" + res.data?.mainArticle?.id;
+      const res2 = await articlesData.getArticles(queryParam2);
 
-    if (res2.code !== 200) {
-    }
-    setMainArticles(() => res2.data);
+      if (res2.code !== 200) {
+      }
+      setMainArticles(() => res2.data);
 
-    // console.log(res2.data)
+      // console.log(res2.data);
+    };
+    getArticles();
   }, [params]);
 
   const galleries = [];
-  const galleriesLength = article.articleGallery?.length;
+  const galleriesLength = article?.articleGallery?.length;
   for (var i = 0; i < galleriesLength; i++) {
-    galleries.push(article.articleGallery?.[i]);
+    galleries.push(article?.articleGallery?.[i]);
   }
 
   const tags = [];
-  const tagsLenght = article.tags?.length;
+  const tagsLenght = article?.tags?.length;
   for (var i = 0; i < tagsLenght; i++) {
-    tags.push(article.tags?.[i].name);
+    tags.push(article?.tags?.[i].name);
   }
   const subArticle = [];
-  const subArticlesLength = article.subArticles?.length;
+  const subArticlesLength = article?.subArticles?.length;
   for (var i = 0; i < subArticlesLength; i++) {
-    subArticle.push(article.subArticles?.[i]);
+    subArticle.push(article?.subArticles?.[i]);
   }
   const mSubArticle = [];
   const mSubArticlesLength = mainArticles?.subArticles?.length;
   for (var i = 0; i < mSubArticlesLength; i++) {
     mSubArticle.push(mainArticles.subArticles?.[i]);
   }
+  
   // jsonStr.forEach((g, index) => (
   //   galleries.push([index])
   // ));
@@ -130,137 +337,151 @@ export function Article() {
   // console.log(map);
   // console.log(mainArticles.subArticles?.[0])
   function isImage(url) {
-    return /\.(jpg|jpeg|png|webp|avif|gif|svg)$/.test(url);
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
+
+  function NewLineText(props) {
+    const text = props.text;
+    const newText = text?.split("\n").map((str) => <p>{str}</p>);
+    return newText;
+  }
+    const arrContent = article.content?.split("<br/>")
+    const [like, setLike] = useState();
+  console.log(like)
   return (
-    <article className="article d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
-      <div className="d-flex flex-column gap-5">
-        <p className="text-center" style={{ fontSize: "16px", color: "#8D8D8D" }}>
-          Article/{article.country?.name}/{article.city?.name}/{article.category?.name}/{article.title}
-        </p>
+    <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
+      <div className="d-flex flex-column gap-1">
+        <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 
-        <h1 className="text-center font-bolder" style={{ fontSize: "48px" }}>
-          {article.title}
-        </h1>
+        <Title className="text-center font-bolder">{article?.title}</Title>
         <Banner>
-        <img src={!isImage(article.image) ? blankImg : article.image} alt="banner"  />
-
+          <img src={!isImage(article?.image) ? blankImg : article?.image} alt="banner" />
         </Banner>
       </div>
-      <div className="container d-flex flex-column gap-5 pt-4 col-9" style={{ borderTop: "2px solid black" }}>
-        <section className="profile d-flex flex-sm-column flex-md-row justify-content-between gap-3">
-          <div className="d-flex align-items-center gap-3">
-            <img src="https://source.unsplash.com/300x300?person" style={{ width: "80px" }} className="rounded-circle" alt={"props.author"} />
+      <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
+        <Profile className=" align-items-center  justify-content-between gap-3 mb-3">
+          <div className="d-flex gap-3 align-items-center">
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"props.author"} />
             <div>
-              <p>
-                <span className="fw-bolder" style={{ fontSize: "24px" }}>
-                  <Link to={`/user-articles/${article.user?.username}`}>{article.user?.traveler?.name} </Link>
-                </span>
-                <br />
-                <span style={{ fontSize: "18px", color: "gray" }}>{article.user?.traveler?.occupation === null && "Traveler"}</span>
-                <br />
-                <span style={{ fontSize: "16px", fontWeight: "400" }}>Apr 15, 2020 - 4 min read</span>
-              </p>
+              <Link className="fw-bolder name-user" to={`/user-articles/${article?.user?.username}`}>
+                {article?.user?.traveler?.name}{" "}
+              </Link>
+              {/* <h6 className="occupation">{article?.user?.traveler?.occupation === null && "Traveler"}</h6> */}
+              <p className="time">Apr 15, 2020 - 4 min read</p>
             </div>
           </div>
           <div className="d-flex align-items-center">
-            <p>{article.likes} Likes </p>
-            <div className="ms-2  p-2 px-3" style={{ color: "#5A5A5A" }}>
-              <Like id={params.id} />
+            <div className="me-4"><span className="me-2">{like? like : article?.likes}</span> 
+              <Like id={params.id} setLike={setLike}/>
             </div>
-            <div className=" p-2 px-3" style={{ color: "#5A5A5A" }}>
+            <div className=" me-4">
               <Save id={params.id} />
             </div>
-            <div className=" p-2 px-3" style={{ color: "#5A5A5A" }}>
-              <i className="fa fa-share fa-xl"></i>
+            <div className="me-2">
+              <Share id={params.id} />
             </div>
           </div>
-        </section>
-        {article.isSubArticle === true ? (
-          <div className="row">
-            <div className="col-8">
-              <section className="main-article">{article.content}</section>
+        </Profile>
+        <Content>
+          {article?.isSubArticle === true ? (
+            <div className="row justify-content-between">
+              <div className="col-md-8 pe-md-5">
+                <div className="main-article" style={{ textIndent: "2em" }}>
+                {arrContent.map((content, index) =>
+                <p>{content}</p>
+                )}
+                </div>
+              </div>
+              <div className="col-md-4">
+                <iframe
+                  src={`https://www.google.com/maps?q=${article?.placeLatitude}, ${article?.placeLongitude}&z=15&output=embed`}
+                  // -7.215650, 112.769650
+                  width="100%"
+                  height="200"
+                  style={{ border: 0, marginBottom: "20px", borderRadius: "10px" }}
+                  allowFullScreen=""
+                  aria-hidden="false"
+                  tabIndex="0"
+                />
+                <h4 className="mt-1 mt-md-2  mb-0">
+                  <Link to={`/articles/${mainArticles?.id}`} className="text-decoration-none">
+                    {mainArticles?.title}{" "}
+                  </Link>
+                </h4>
+                {mSubArticle.length ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) : ""}
+                <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
+                  {galleries.length ? <Gallery /> : ""}
+                </section>
+              </div>
             </div>
-            <div className="col-4">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662873.2451231668!2d139.76981209999997!3d35.50924044999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x605d1b87f02e57e7%3A0x2e01618b22571b89!2sTokyo%2C%20Jepang!5e0!3m2!1sid!2sid!4v1672185595475!5m2!1sid!2sid"
-                width="300"
-                height="200"
-                style={{ border: 0, marginBottom: "20px" }}
-                allowFullScreen=""
-                aria-hidden="false"
-                tabIndex="0"
-              />
-              <h3 className="mt-4 mb-">
-                <Link to={`/articles/${mainArticles.id}`}>{mainArticles.title} </Link>
-              </h3>
-              {mSubArticle.length ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) : "LOADING"}
-            </div>
-          </div>
-        ) : (
-          <div className="row">
-            <div className="col-12">
-              <section className="main-article">{article.content}</section>
-              {subArticle.length
-                ? subArticle?.map((subArticle, index) => (
-                    <div className="mt-4">
-                      <h3>
-                        <Link to={`/articles/${subArticle.id}`}>{subArticle?.title}</Link>
-                      </h3>
+          ) : (
+            <div className="row">
+              <div className="col-12">
+                <div className="main-article" style={{ textIndent: "3em" }}>
+                  <NewLineText text={article?.content} />
+                </div>
+                {subArticle.length
+                  ? subArticle?.map((subArticle, index) => (
+                      <div className="my-4" key={index}>
+                        <Link className="text-decoration-none" to={`/articles/${subArticle.id}`}>
+                          <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
+                        </Link>
+                        <ImageSubArticle>
+                          <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt="banner" />
+                        </ImageSubArticle>
+                        <p className="cation text-center">{subArticle?.imageCaption}</p>
 
-                      <section className="main-article">{subArticle?.content}</section>
-                    </div>
-                  ))
-                : "LOADING"}
+                        <section className="main-article mt-2">{subArticle?.description}</section>
+                      </div>
+                    ))
+                  : ""}
+              </div>
             </div>
-          </div>
-        )}
-        <section className="gallery" style={{ borderRadius: "30px" }}>
-          {galleries.length ? <Gallery /> : ""}
-        </section>
+          )}
 
-        <div className="d-flex flex-wrap align-items-center gap-2">
-          <p>Tags :</p>
-          {tags.length ? tags.map((tag, index) => <button className="btn btn-outline-dark px-3">{tag}</button>) : "LOADING"}
-        </div>
-        <section
+          <div className="d-flex mt-5 gap-2">
+            <div>
+              <p>Tags :</p>
+            </div>
+            <div className="text-wrap">{tags.length ? tags.map((tag, index) => <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-1 px-3 mx-1">
+                {tag}
+              </Tag>) : "-"}</div>
+          </div>
+        </Content>
+        <Profile
           className="author-desc py-4 px-1"
           style={{
-            borderTop: "1px dashed black",
-            borderBottom: "1px dashed black",
+            borderTop: "1px solid black",
+            borderBottom: "1px solid black",
           }}
         >
           <div className="d-flex align-items-center gap-3">
-            <img src="https://source.unsplash.com/300x300?person" style={{ width: "80px" }} className="rounded-circle" alt={"author"} />
-            <p style={{ fontSize: "16px" }}>
-              <span style={{ fontWeight: "700" }}>{article.user?.traveler?.name} </span>
-              <span style={{ fontWeight: "400" }}>{article.user?.traveler?.bio}</span>
-            </p>
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"author"} />
+            <div style={{ lineHeight:"10px" }}>
+              <p className="name-user mb-2" style={{ fontWeight: "700" }}>
+                {article?.user?.traveler?.name}{" "}
+              </p>
+              <p style={{ fontWeight: "400" }} className="bio m-0">
+                {article?.user?.traveler?.bio}
+              </p>
+            </div>
           </div>
-        </section>
-        <section id="commentsHeader" className="d-flex justify-content-between align-items-center gap-3">
-          <p style={{ fontSize: "20px", fontWeight: "700" }}> Comments</p>
-          <div className="d-flex align-items-center gap-3"></div>
-        </section>
-        <section
-          className="mx-2 py-4 "
-          style={{
-            borderTop: "1px dashed black",
-            borderBottom: "1px dashed black",
-          }}
-          id="comments"
-        >
+        </Profile>
+        <div id="commentsHeader" className="d-flex justify-content-between align-items-center pt-3">
+          <CommentText> Comments</CommentText>
+        </div>
+        <div className="mx-2 pt-0 mt-0" id="comments">
           <Comments currentId={params.id} />
-        </section>
+        </div>
 
         <section>
-          <h2 className="text-center font-bolder mb-3" style={{ fontSize: "48px" }}>
-            What to read next
-          </h2>
-
-          <div className="d-flex flex-wrap justify-content-center gap-3">{articles.length ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) : "LOADING"}</div>
+          <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
+          <div className="scroll">
+            <div className="d-flex  justify-content-center gap-3 ">{articles.length ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) : "LOADING"}</div>
+          </div>
         </section>
       </div>
+      <ShareModal articleTitle={article?.title} />
     </article>
   );
 }

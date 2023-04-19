@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { ButtonModal } from "./ButtonModal";
 import { SearchBar } from "./SearchBar";
-import logo from "../assets/images/BipiLogoBlack.png";
+import logo from "../assets/images/BipiLogoBlack.svg";
 export function Nav(props) {
   return (
     <div className="nav">

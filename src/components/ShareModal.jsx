@@ -2,7 +2,7 @@
 import { useContext, useRef, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import logo from "./../assets/images/BipiLogoBlack.png";
+import logo from "./../assets/images/BipiLogoBlack.svg";
 import { FacebookShareButton, FacebookIcon, WhatsappShareButton, WhatsappIcon, TelegramShareButton, TelegramIcon, TwitterShareButton, TwitterIcon, LinkedinShareButton, LinkedinIcon } from "react-share";
 export function ShareModal(articleTitle) {
   const shareUrl = "https://www.google.com/";
@@ -19,34 +19,34 @@ export function ShareModal(articleTitle) {
             <div className="d-flex justify-content-between mb-3">
               <div className="col">
                 <FacebookShareButton url={shareUrl} quote={articleTitle} hashtag="Bipi">
-                  <FacebookIcon size={48} round={true} />
+                  <FacebookIcon size={35} round={true} />
                 </FacebookShareButton>
               </div>
               <div className="col">
                 <WhatsappShareButton url={shareUrl} title={articleTitle} separator="Bipi">
-                  <WhatsappIcon size={48} round={true} />
+                  <WhatsappIcon size={35} round={true} />
                 </WhatsappShareButton>
               </div>
               <div className="col">
                 <TwitterShareButton url={shareUrl} title={articleTitle} hashtag="Bipi" via="">
-                  <TwitterIcon size={48} round={true} />
+                  <TwitterIcon size={35} round={true} />
                 </TwitterShareButton>
               </div>
               <div className="col">
                 <TelegramShareButton url={shareUrl} title={articleTitle}>
-                  <TelegramIcon size={48} round={true} />
+                  <TelegramIcon size={35} round={true} />
                 </TelegramShareButton>
               </div>
               <div className="col">
                 <LinkedinShareButton url={shareUrl} title={articleTitle}>
-                  <LinkedinIcon size={48} round={true} />
+                  <LinkedinIcon size={35} round={true} />
                 </LinkedinShareButton>
               </div>
             </div>
 
             <h6 className="mt-4">Or copy link</h6>
             <div className="input-group mb-3">
-              <input type="text" className="form-control" value={shareUrl} id="" />
+              <input type="text" className="form-control" style={{ fontSize: "14px" }} value={shareUrl} id="" />
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(shareUrl);
@@ -58,6 +58,7 @@ export function ShareModal(articleTitle) {
                 data-bs-toggle="popover"
                 data-bs-placement="bottom"
                 data-bs-content="Bottom popover"
+                style={{ fontSize: "14px" }}
               >
                 Copy Link
               </button>

@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { Home, Post, Articles, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import React, { useReducer, createContext } from "react";
 import { redirect } from "@remix-run/router";
@@ -65,23 +65,81 @@ function App() {
             <Route path="/articles" element={<Articles />} />
             <Route path="/login" element={<ModalAuth />} />
             <Route path="/articles/:id" element={<Article />} />
+            <Route path="/articles/:slug" element={<Article />} />
             <Route path="/notes" element={<Notes />} />
             <Route path="/news" element={<News />} />
-            <Route path="/favorite" element={<Favorite />} />
+            <Route
+              path="/favorite"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Favorite />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/user-articles/:username" element={<UserArticles />} />
             <Route path="/news-list" element={<NewsList />} />
             <Route path="/article-list" element={<ArticleList />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/post" element={<Post />} />
-            <Route path="/post/:id" element={<Post />} />
-            <Route path="/Notification" element={<Notification />} />
-            <Route path="/Statistic" element={<Statistic />} />
+            <Route
+              path="/settings"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Settings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/post"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Post />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/post/:id"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Post />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/notification"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Notification />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/Statistic"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Statistic />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/after-register" element={<AfterRegister />} />
             <Route path="/contributors" element={<Contributors />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
             <Route path="*" element={<NotFound />} />
-            {/* <Route path="/user-posts" element={ <ProtectedRoute accessBy="non-authenticated"><UserPosts /></ProtectedRoute>} /> */}
-            <Route path="/user-posts" element={<UserPosts />} />
-            <Route path="/user-profile/:username" element={<UserProfile />} />
+            <Route
+              path="/user-posts"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <UserPosts />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/user-profile/:username"
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <UserProfile />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/help" element={<Help />} />
           </Route>
         </Routes>
       </AuthContextProvider>

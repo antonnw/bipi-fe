@@ -1,11 +1,11 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import blankImg from "../assets/images/404.jpg";
+import blankImg from "../assets/images/404.svg";
 import moment from "moment";
 
 const StyledInner = styled.div`
   overflow: hidden;
-  border-radius: 5%;
+  border-radius: 15px;
   position: relative;
 
   > img {
@@ -14,7 +14,7 @@ const StyledInner = styled.div`
 `;
 
 const HighlighNewsStyle = styled.div`
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   p .card-title .cart-text {
     font-family: "DM Sans", sans-serif;
   }
@@ -23,6 +23,10 @@ const HighlighNewsStyle = styled.div`
   }
   p.card-content {
     font-size: 13px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
   }
   .card-time {
     font-size: 10px;
@@ -64,7 +68,6 @@ const HighlighNewsStyle = styled.div`
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
   @media only screen and (min-width: 1200px) {
-    
     p.card-content {
       font-size: 16px;
     }
@@ -76,24 +79,28 @@ const HighlighNewsStyle = styled.div`
 
 export function HighlightNews(props) {
   const { news } = props;
-  const lorem = " Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cupiditate nobis delectus commodi atque, et eveniet quae iste reprehenderit adipisci asperiores, consequatur laboriosam corrupti explicabo molestias ad dignissim";
+  // console.log(news.image)
   return (
-    <div className="col-sm-12 col-md-11">
+    <div className="">
       <div className="border-none" style={{ boxShadow: "none" }}>
         <StyledInner>
-          <img src={!news.image ? blankImg : news.image} className="card-img-top" alt={"article"} />
+          <img src={!news.image ? blankImg : news.image} className="card-img-top" alt={"article"} width="516px" height="314px" />
         </StyledInner>
         <HighlighNewsStyle className="card-body ps-2 pt-2">
           <p>
             <span className="card-text fw-normal">{news.user?.traveler?.name}</span> - <span className="card-time"> {moment(news.createdAt).format("MMM D, YYYY")} </span>
           </p>
-          <h5 className="card-title">
-            <Link to="#" className="fw-bold card-title">
+          <h2 className="card-title">
+            <Link to={`/articles/${news.id}`} className="fw-bold card-title">
               {news.title}
             </Link>
-          </h5>
-          <p className="card-content">
-            {lorem.substring(0, 100)} ... <a href="#">read more</a>
+          </h2>
+          <p className="card-content position-relative">
+            {news.content}{" "}
+            <a href="#" className="position-absolute bottom-0 end-0 bg-white text-primary text-decoration-none">
+              {" "}
+              ... read more
+            </a>
           </p>
           <br />
         </HighlighNewsStyle>

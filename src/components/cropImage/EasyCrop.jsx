@@ -70,7 +70,7 @@ export default async function getCroppedImg(imageSrc, pixelCrop, rotation = 0, f
   // As a blob
   return new Promise((resolve, reject) => {
     canvas.toBlob((file) => {
-      file.name = "cropped.jpg";
+      file.name = "cropped.svg";
       resolve({ file: file, url: URL.createObjectURL(file) });
     }, "image/jpeg");
   });

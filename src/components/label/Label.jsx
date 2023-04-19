@@ -2,21 +2,22 @@ import styled from "styled-components";
 
 export function Label(props) {
   const Label = styled.div`
-    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
-
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap');
     .label-link {
-      font-family: "DM Sans", sans-serif;
+      font-family: 'Roboto', sans-serif;
       color: #565656;
       border-radius: 50px;
       text-decoration: none;
       padding: 2px 11px;
-      text-transform: uppercase;
+      text-transform: capitalize;
       left: -20px;
       font-size: 11px;
     }
 
     .circle {
       left: 11px;
+      width:5px;
+      height:5px;
     }
     .circle-green {
       background-color: var(--green);
@@ -56,8 +57,9 @@ export function Label(props) {
 
     /* Extra small devices (phones, 600px and down) */
     @media only screen and (max-width: 600px) {
+
       .label-link {
-      font-size: 9px;
+      font-size: 8px;
     }
 
     .circle {

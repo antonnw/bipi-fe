@@ -7,6 +7,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 // import { Country, State, City } from "country-state-city";
 import "./../pages/style.css";
+// import { setActionValue } from "sweetalert/typings/modules/state";
 
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -18,7 +19,7 @@ const NameLabel = styled.label`
 `;
 const LabelFeatured = styled.label`
   width: 100%;
-  height: 22vmax;
+  aspect-ratio: 3/2;
   border: 1px dashed grey;
   font-size: 1rem;
   overflow: hidden;
@@ -36,19 +37,40 @@ const LabelFeatured = styled.label`
 const Button = styled.button`
   background: transparent;
   border-radius: 4px;
-  border: 2px solid gray;
+  border: 1px solid grey;
   ${"" /* color: palevioletred; */}
   margin: 0 0.5em;
   padding: 0.25em 0.75em;
   font-size: 0.9rem;
+  color: grey;
 
   &:hover {
-    background-color: black;
-    color: white;
+    background-color: white;
+    color: black;
   }
 
   @media (max-width: 768px) {
     font-size: 0.5rem;
+  }
+`;
+const ButtonSubArticle = styled.button`
+  background: transparent;
+  border-radius: 4px;
+  border: 1px solid grey;
+  ${"" /* color: palevioletred; */}
+  margin: 0 0.5em;
+  padding: 0.25em 0.75em;
+  font-size: 1.5rem;
+  color: black;
+  background-color: white;
+
+  &:hover {
+    color: white;
+    background-color: black;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.7rem;
   }
 `;
 
@@ -78,9 +100,59 @@ const Tag = styled.div`
   }
 `;
 
-export function PostForm({ mode, idArticle, articleEdit }) {
+const Suggestions = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d4d4d4;
+  background-color: #f7f7f7;
+  border-radius: 0 0 10px 10px;
+  max-height: 200px;
+  overflow: scroll;
+
+  > li {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 12px;
+  }
+  li:hover {
+    background-color: #d4d4d4;
+  }
+
+  @media (max-width: 928px) {
+  }
+`;
+
+const SuggestionsArticle = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d4d4d4;
+  background-color: #f7f7f7;
+  border-radius: 0 0 10px 10px;
+  max-height: 200px;
+  overflow: scroll;
+  width: 100%;
+
+  > li {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 12px;
+  }
+  li:hover {
+    background-color: #d4d4d4;
+  }
+
+  @media (max-width: 928px) {
+  }
+`;
+
+export function PostForm({ mode, idArticle }) {
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   // sub article
-  const [isSubArticle, setIsSubArticle] = useState();
+  const [isSubArticle, setIsSubArticle] = useState(true);
   // const [newSubArticle, setNewSubArticle] = useState();
   const [titleSubArticle, setTitleSubArticle] = useState("");
   const [slugSubArticle, setSlugSubArticle] = useState("");
@@ -88,53 +160,56 @@ export function PostForm({ mode, idArticle, articleEdit }) {
   const [contentSubArticle, setContentSubArticle] = useState("");
   const [listSubArticle, setListSubArticle] = useState([]);
   const [typeSubArticle, setTypeSubArticle] = useState("");
-  const [slugEdit, setSlugEdit] = useState();
+  const [idEdit, setIdEdit] = useState();
+
+  const [articleEdit, setArticleEdit] = useState();
+
+  const [showSuggestionsTitle, setShowSuggestionsArticle] = useState(false);
+  const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
+  const [selectArticleId, setSelectArticleId] = useState("");
+
+  // console.log(selectArticleId);
 
   function addSubArticle() {
     setListSubArticle([
       ...listSubArticle,
       {
-        title: titleSubArticle,
-        slug: slugSubArticle,
+        id: selectArticleId,
         description: contentSubArticle,
-        image: subArticleImage,
 
         // id: Date.now(),
         // newSubArticle: newSubArticle,
       },
     ]);
-    setTitleSubArticle("");
-    setSlugSubArticle("");
+    setSelectArticleId("");
+    setSuggestionsArticleValue("");
     setContentSubArticle("");
-    setSubArticleImage();
+    setTitleSubArticle("");
     setTypeSubArticle("");
-    setSubArticleImagePreview();
   }
 
-  function saveSubArticle(slugArticle) {
+  function saveSubArticle(id) {
     const updateSubArticle = {
-      title: titleSubArticle,
-      slug: slugSubArticle,
+      id: selectArticleId,
       description: contentSubArticle,
-      image: subArticleImage,
     };
 
     const editIndex = listSubArticle.findIndex(function (list) {
-      return list.slug === slugArticle;
+      return list.id === id;
     });
     const updateSubArticles = [...listSubArticle];
     updateSubArticles[editIndex] = updateSubArticle;
     setListSubArticle(updateSubArticles);
     setTitleSubArticle("");
-    setSlugSubArticle("");
+    setSelectArticleId("");
     setContentSubArticle("");
     setSubArticleImage();
-    setSlugEdit();
+    setIdEdit();
   }
   // console.log(subArticleImage)
 
-  function removeSubArticle(subArticleSlug) {
-    const filtered = listSubArticle.filter((subArticle) => subArticle.slug !== subArticleSlug);
+  function removeSubArticle(id) {
+    const filtered = listSubArticle.filter((subArticle) => subArticle.id !== id);
     setListSubArticle(filtered);
   }
 
@@ -157,9 +232,28 @@ export function PostForm({ mode, idArticle, articleEdit }) {
 
   // -------------
 
+  const [articles, setArticles] = useState();
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setArticles(response.data.data.articles.published));
+      return response;
+    }
+    fetchData();
+  }, [token]);
+  // console.log(articles);
+
+  const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
+
   // Location
   const [isLocation, setIsLocation] = useState();
 
+  const [showSuggestionsCountries, setShowSuggestionsCountries] = useState(false);
+  const [showSuggestionsCity, setShowSuggestionsCities] = useState(false);
+  const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
+  const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
+  const [suggestionsCountries, setSuggestionsCountries] = useState(false);
   // country
   const [selectCountryId, setSelectCountryId] = useState();
   const [selectProvinceId, setSelectProvinceId] = useState();
@@ -180,19 +274,6 @@ export function PostForm({ mode, idArticle, articleEdit }) {
 
     getCountries();
   }, []);
-  const [provinces, setProvinces] = useState([]);
-  useEffect(() => {
-    const getProvinces = async () => {
-      const queryParam = "?limit=4994";
-      const res = await articlesData.getProvinces(queryParam);
-
-      if (res.code !== 200) {
-      }
-      setProvinces(() => res.data);
-    };
-
-    getProvinces();
-  }, [countryCode]);
 
   const [cities, setCities] = useState([]);
   useEffect(() => {
@@ -227,10 +308,13 @@ export function PostForm({ mode, idArticle, articleEdit }) {
 
   function addLabel(e) {
     if (e.target.value !== "") {
-      if (e.key === "Enter") {
+      if (e.key === ",") {
         setListLabel([...listLabel, e.target.value]);
         e.target.value = "";
       }
+    }
+    if (e.target.value === ",") {
+      e.target.value = "";
     }
   }
 
@@ -262,19 +346,17 @@ export function PostForm({ mode, idArticle, articleEdit }) {
   const [imageCaption, setImageCaption] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  console.log(selectCountry + selectProvince);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   const addArticle = async () => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
-      provinceId: selectProvinceId,
+      // provinceId: selectProvinceId,
       category: selectCategory,
       tags: listLabel,
       title: title,
       slug: slug,
-      content: content,
+      content: parseLines(content),
       image: imageFeatured,
       hasMap: isLocation ? isLocation : false,
       placeName: placeName,
@@ -284,6 +366,7 @@ export function PostForm({ mode, idArticle, articleEdit }) {
       publishStatus: 3,
       subArticles: listSubArticle,
       gallery: listImageGallery,
+      isSubArticle: isSubArticle,
     };
     axios({
       method: "post",
@@ -297,12 +380,13 @@ export function PostForm({ mode, idArticle, articleEdit }) {
         // navigate("/user-posts");
       })
       .catch((error) => {
-        console.log(error.response?.data);
-        setError(error.response?.data.message);
-        console.log(newArticle);
+        // console.log(error.response?.data);
+        // setError(error.response?.data.message);
+        // console.log(newArticle);
+        console.log(error);
       });
   };
-  console.log(error[17]);
+  // console.log(imageFeatured)
 
   // edit
   if (title === undefined && mode === "edit") {
@@ -329,10 +413,9 @@ export function PostForm({ mode, idArticle, articleEdit }) {
   const updateArticle = async () => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
-      countryId: selectCountryId ? selectCountryId : articleEdit?.country.name,
-      cityId: selectCity ? selectCity : articleEdit?.city.name,
-      provinceId: selectProvinceId ? selectProvinceId : articleEdit.province.name,
-      category: selectCategory ? selectCategory : articleEdit?.category.name,
+      countryId: selectCountryId,
+      cityId: selectCity,
+      category: selectCategory ? selectCategory : articleEdit?.category?.name,
       tags: listLabel,
       title: title ? title : articleEdit?.title,
       slug: slug ? slug : articleEdit?.slug,
@@ -346,6 +429,7 @@ export function PostForm({ mode, idArticle, articleEdit }) {
       publishStatus: 3,
       subArticles: listSubArticle,
       gallery: listImageGallery,
+      isSubArticle: isSubArticle,
     };
     axios({
       method: "patch",
@@ -353,7 +437,8 @@ export function PostForm({ mode, idArticle, articleEdit }) {
       data: newArticle,
     })
       .then((newArticle) => {
-        window.location.reload();
+        window.location.href = "/user-posts";
+
         alert("success");
       })
       .catch((error) => {
@@ -363,37 +448,17 @@ export function PostForm({ mode, idArticle, articleEdit }) {
   };
 
   // edit
-  if (selectCountryId === undefined && mode === "edit") {
-    setTimeout(() => {
-      setSelectCountryId(articleEdit?.country?.id);
-    }, 1000);
-  }
-  if (selectProvinceId === undefined && mode === "edit") {
-    setTimeout(() => {
-      setSelectProvinceId(articleEdit?.province?.id);
-    }, 1000);
-  }
-  if (mode === "edit" && listLabel.length === 0) {
-    articleEdit?.tags.map(
-      (tag) => listLabel.push(tag.name)
-      // setListLabel([... listLabel, tag.name])
-    );
-  }
-  if (mode === "edit" && isLocation === undefined) {
-    setTimeout(() => {
-      setIsLocation(articleEdit?.hasMap);
-    }, 1000);
-  }
-  if (mode === "edit" && isSubArticle === undefined && articleEdit?.subArticles.length === 0 && listSubArticle.length === 0) {
-    setTimeout(() => {
-      setIsSubArticle(true);
-    }, 1000);
-  }
-  if (mode === "edit" && isSubArticle === undefined && articleEdit?.subArticles.length !== 0 && listSubArticle.length !== 0) {
-    setTimeout(() => {
-      setIsSubArticle(false);
-    }, 1000);
-  }
+
+  // if (mode === "edit" && isSubArticle === undefined && articleEdit?.subArticles.length === 0 && listSubArticle.length === 0) {
+  //   setTimeout(() => {
+  //     setIsSubArticle(true);
+  //   }, 1000);
+  // }
+  // if (mode === "edit" && isSubArticle === undefined && articleEdit?.subArticles.length !== 0 && listSubArticle.length !== 0) {
+  //   setTimeout(() => {
+  //     setIsSubArticle(false);
+  //   }, 1000);
+  // }
   const encodeFileBase64 = (file) => {
     var reader = new FileReader();
     if (file) {
@@ -401,7 +466,7 @@ export function PostForm({ mode, idArticle, articleEdit }) {
       reader.onload = () => {
         var Base64 = reader.result;
         // return Base64;
-        console.log(Base64);
+        // console.log(Base64);
       };
       reader.oneerror = (error) => {
         console.log("error: ", error);
@@ -465,6 +530,7 @@ export function PostForm({ mode, idArticle, articleEdit }) {
   const [imageName, setImageName] = useState("");
   const [imagePreview, setImagePreview] = useState();
   const [indexGallery, setIndexGallery] = useState();
+  const [imageEdit, setImageEdit] = useState();
 
   // Gallery
 
@@ -485,11 +551,11 @@ export function PostForm({ mode, idArticle, articleEdit }) {
     }
   };
 
-  if (mode === "edit" && listImageGallery.length === 0) {
-    articleEdit?.articleGallery.map((gallery, index) => {
-      convertUrlToGallery(gallery);
-    });
-  }
+  // if (mode === "edit" && listImageGallery.length === 0) {
+  //   articleEdit?.articleGallery.map((gallery, index) => {
+  //     convertUrlToGallery(gallery);
+  //   });
+  // }
 
   // Gallery
 
@@ -509,133 +575,375 @@ export function PostForm({ mode, idArticle, articleEdit }) {
     }
   };
 
-  if (mode === "edit" && imageFeatured === undefined) {
-    convertUrlToFeatured(articleEdit?.image, articleEdit?.imageCaption);
-  }
+  // if (mode === "edit" && imageFeatured === undefined) {
+  //   convertUrlToFeatured(articleEdit?.image, articleEdit?.imageCaption);
+  // }
+
+  const suggestionsCountry = countries?.filter((countries) => countries.name.toLowerCase().includes(suggestionsCountriesValue.toLowerCase()));
+  const suggestionsCity = cities?.filter((cities) => cities.countryId === selectCountryId && cities.name.toLowerCase().includes(suggestionsCitiesValue.toLowerCase()));
+  const handleSuggestionCountry = (suggestion) => {
+    setSuggestionsCountriesValue(suggestion.name);
+    setSelectCountryId(suggestion.id);
+    setShowSuggestionsCountries(false);
+    setSuggestionsCitiesValue("");
+    setSelectCity("");
+  };
+  const handleSuggestionCity = (suggestion) => {
+    setSuggestionsCitiesValue(suggestion.name);
+    setSelectCity(suggestion.id);
+    setShowSuggestionsCities(false);
+    setPlaceLatitude(suggestion.latitude);
+    setPlaceLongitude(suggestion.longitude);
+    // console.log(suggestion);
+  };
 
   // console.log(imageFeatured)
   // console.log(articleEdit);
 
-  return (
-    <form>
-      <div className="mt-5 pt-5 justify-content-between d-flex">
-        <div>
-          <h1>{mode === "add" && "New Post"}</h1>
-          <h1>{mode === "edit" && "Edit Post"}</h1>
-        </div>
+  const [duplicateSlug, setDuplicateSlug] = useState(true);
 
-        <div>
-          {mode === "add" && (
-            <>
-              <button type="button" className="rounded mb-2 me-3 btn btn-outline-dark btn-lg">
-                Save
-              </button>
-              <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={() => addArticle()}>
-                Published
-              </button>
-            </>
-          )}
-          {mode === "edit" && (
-            <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={() => updateArticle()}>
-              Save & Published
-            </button>
-          )}
-        </div>
-      </div>
-      <div className="mb-3 mt-4 d-flex flex-column">
-        <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-          Featured image
-        </NameLabel>
-        {/* <input type="file" id="file" style={{ display: "none" }} /> */}
-        <LabelFeatured
-          type="button"
-          onClick={() => {
-            setModeUpload("featured");
-            setImageBase64(imageFeatured.base64);
-            setImageCaption(imageFeatured.imageCaption);
-            setImagePreview(imageFeatured?.base64);
-          }}
-          data-bs-toggle="modal"
-          data-bs-target="#uploadImage"
-          role="button"
-          className={`position-relative d-flex flex-column justify-content-center ${error[11] && "is-invalid"}`}
-        >
-          {featuredPreview || articleEdit?.image ? (
-            <img src={featuredPreview === undefined && mode === "edit" ? articleEdit?.image : featuredPreview} style={{ width: "100%", overflow: "hidden" }} className=" position-absolute top-0" alt="..." />
-          ) : (
-            ""
-          )}
-          <div className="position-absolute text-center top-50 start-50 translate-middle">
-            <i className="fa-regular fa-image fa-lg pb-2"></i>
-            <div>{!featuredPreview ? "Upload Image" : "Change Image"}</div>
+  const checkSlug = async (slug) => {
+    await axios
+      .get("http://localhost:3000/articles/checkSlug?slug=" + slug)
+      .then((res) => {
+        // console.log(slug);
+        setDuplicateSlug(res.data.data.status);
+      })
+      .catch((error) => {
+        alert(error.response?.data);
+      });
+  };
+  // console.log(duplicateSlug);
+
+  const [validated, setValidated] = useState(false);
+
+  const handleSubmit = (event) => {
+    const form = event.currentTarget;
+    if (form.checkValidity() === false) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    setValidated(true);
+    if (validated) {
+      addArticle();
+    }
+  };
+
+  const parseLines = (value) => {
+    return value.replace(/\n/g, "<br/>");
+  };
+  const parseLinesForm = (value) => {
+    return value.replace("<br/>", "\n");
+  };
+  const parseSlug = (value) => {
+    const text = value.replace(/ /g, "-");
+    setSlug(text);
+  };
+
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + idArticle;
+      const res = await articlesData.getArticles(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setArticleEdit(res.data);
+      if (mode === "edit") {
+        setTitle(res.data.title);
+        setSlug(res.data.slug);
+        res.data?.tags.map((tag) => setListLabel([...listLabel, tag.name]));
+        setSelectCountryId(res.data?.country?.id);
+        setSelectCity(res.data?.city?.id);
+        setIsLocation(res.data?.hasMap);
+        setIsSubArticle(isSubArticle);
+        setIsSubArticle(res.data?.isSubArticle)
+        convertUrlToFeatured(res.data.image, res.data?.imageCaption);
+        convertUrlToImageData(res.data?.subArticles);
+        res.data?.articleGallery.map((gallery, index) => {
+          convertUrlToGallery(gallery);
+        });
+        res.data?.subArticles.map((article,index) => {
+          setListSubArticle([
+            ...listSubArticle,
+            {
+              id: article.id,
+              description: article.description,
+      
+            },
+          ])}
+        )
+      }
+      // console.log({ res });
+    };
+    getArticles();
+  }, [idArticle]);
+
+  console.log(articleEdit);
+  return (
+    <>
+      <form className="row g-3">
+        <div className="mt-5 pt-5 justify-content-between d-flex">
+          <div>
+            <h1>{mode === "add" && "New Post"}</h1>
+            <h1>{mode === "edit" && "Edit Post"}</h1>
           </div>
-        </LabelFeatured>
-        <div class="invalid-feedback">error</div>
-      </div>
-      <div className="mb-3  mt-4">
-        <NameLabel htmlFor="title" className="form-label">
-          Title
-        </NameLabel>
-        <input
-          type="text"
-          className={`form-control ${error[8] && "is-invalid"}`}
-          value={title === "" && mode === "edit" ? articleEdit?.title : title}
-          onChange={(e) => setTitle(e.target.value)}
-          name="title"
-          id="title"
-          placeholder="Add title ..."
-          required
-        />
-        <div id="validationServer03Feedback" class="invalid-feedback">
-          {error[8]}
         </div>
-      </div>
-      <div className="mb-3  mt-4">
-        <NameLabel htmlFor="slug" className="form-label">
-          Slug
-        </NameLabel>
-        <input type="text" className="form-control" value={slug === "" && mode === "edit" ? articleEdit?.slug : slug} onChange={(e) => setSlug(e.target.value)} name="slug" id="slug" placeholder="Add slug ..." required />
-      </div>
-      <div className="mb-3  mt-4">
-        <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label">
-          Content
-        </NameLabel>
-        <textarea
-          type="text"
-          className="form-control"
-          value={content === "" && mode === "edit" ? articleEdit?.content : content}
-          onChange={(e) => setContent(e.target.value)}
-          name="content"
-          id="content"
-          placeholder="Add content ..."
-          rows="3"
-          required
-        ></textarea>
-      </div>
-      <div className="mb-3  mt-4 form-check">
-        <input
-          className="form-check-input me-2"
-          style={{ width: "17px", height: "17px" }}
-          type="checkbox"
-          checked={!isSubArticle}
-          onChange={() => {
-            setIsSubArticle(!isSubArticle);
-          }}
-          id="flexCheckDefault"
-        />
-        <NameLabel className="form-check-label" htmlFor="flexCheckDefault">
-          Sub Article
-        </NameLabel>
-      </div>
-      {!isSubArticle && (
-        <div className="mb-3 p-3" style={{ border: "1px solid gray" }}>
-          {listSubArticle.map((subArticle) => (
+        {mode === "add" && (
+          <div className="form-check mb-2 ms-1 mt-4 form-switch">
+            <input className="form-check-input" checked={!isSubArticle} onChange={() => setIsSubArticle(!isSubArticle)} type="checkbox" id="flexSwitchCheckDefault" />
+            <NameLabel className="form-check-label" htmlFor="flexSwitchCheckDefault">
+              <h6>This article will be classified as category articles</h6>
+            </NameLabel>
+          </div>
+        )}
+
+        <div className="mb-3 mt-3 d-flex flex-column">
+          <NameLabel htmlFor="exampleInputEmail1" className="form-label">
+            Featured image
+          </NameLabel>
+          {/* <input type="file" id="file" style={{ display: "none" }} /> */}
+          <LabelFeatured
+            type="button"
+            onClick={() => {
+              setModeUpload("featured");
+              setImageBase64(imageFeatured?.base64);
+              setImageCaption(imageFeatured?.imageCaption);
+              setImagePreview(imageFeatured?.base64);
+              setImageEdit(articleEdit?.image);
+            }}
+            data-bs-toggle="modal"
+            data-bs-target="#uploadImage"
+            role="button"
+            className={`position-relative d-flex flex-column justify-content-center }`}
+          >
+            {featuredPreview || articleEdit?.image ? (
+              <img src={featuredPreview === undefined && mode === "edit" ? articleEdit?.image : featuredPreview} style={{ width: "100%", overflow: "hidden" }} className=" position-absolute top-0" alt="..." />
+            ) : (
+              ""
+            )}
+            <div className="position-absolute text-center top-50 start-50 translate-middle">
+              <i className="fa-regular fa-image fa-lg pb-2"></i>
+              <div>{!featuredPreview ? "Upload Image" : "Change Image"}</div>
+            </div>
+          </LabelFeatured>
+        </div>
+        <div className="mb-3  mt-4">
+          <NameLabel htmlFor="title" className="form-label">
+            Title
+          </NameLabel>
+          <input
+            type="text"
+            className="form-control"
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              parseSlug(e.target.value);
+              checkSlug(e.target.value);
+            }}
+            name="title"
+            placeholder="Add title ..."
+            required
+          />
+        </div>
+        <div className="mb-3  mt-4">
+          <NameLabel htmlFor="slug" className="form-label">
+            Slug
+          </NameLabel>
+          <input
+            type="text"
+            className="form-control"
+            value={slug}
+            onChange={(e) => {
+              setSlug(e.target.value);
+              checkSlug(e.target.value);
+            }}
+            name="slug"
+            id="slug"
+            placeholder="Add slug ..."
+            required
+          />
+          {!duplicateSlug && <div className="text-danger">Slug already exists</div>}
+        </div>
+        <div className="mb-3  mt-4">
+          <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label fw-bold">
+            Content
+          </NameLabel>
+          <textarea
+            type="text"
+            multiline
+            className="form-control"
+            value={content === "" && mode === "edit" ? articleEdit?.content : parseLinesForm(content)}
+            onChange={(e) => {
+              setContent(e.target.value);
+            }}
+            name="content"
+            placeholder="Add content ..."
+            rows="5"
+            required
+          ></textarea>
+        </div>
+        {!isSubArticle && (
+          <div className="mb-3  mt-4">
+            <NameLabel htmlFor="exampleInputEmail1" className="form-label">
+              Another articles
+            </NameLabel>
+
+            <div className="mb-3 px-3 py-2" style={{ borderRadius: "8px", border: "1px solid gray", backgroundColor: "grey" }}>
+              {listSubArticle.map((subArticle, index) => (
+                <div key={index} className="p-3 shadow-sm rounded bg-body mb-2 text-dark">
+                  <SubArticleForm
+                    key={listSubArticle.idArticle}
+                    subArticleImage={subArticleImage}
+                    subArticleImagePreview={subArticleImagePreview}
+                    setModeUpload={setModeUpload}
+                    subArticle={subArticle}
+                    removeSubArticle={removeSubArticle}
+                    titleSubArticle={titleSubArticle}
+                    setTitleSubArticle={setTitleSubArticle}
+                    slugSubArticle={slugSubArticle}
+                    setSlugSubArticle={setSlugSubArticle}
+                    contentSubArticle={contentSubArticle}
+                    setContentSubArticle={setContentSubArticle}
+                    typeSubArticle={typeSubArticle}
+                    // editSubArticle={editSubArticle}
+                    setTypeSubArticle={setTypeSubArticle}
+                    setSubArticleImagePreview={setSubArticleImagePreview}
+                    saveSubArticle={saveSubArticle}
+                    idEdit={idEdit}
+                    setIdEdit={setIdEdit}
+                    modeUploadImage={modeUploadImage}
+                    setModeUploadImage={setModeUploadImage}
+                    setImagePopUp={setImagePopUp}
+                    imageCaption={imageCaption}
+                    setImageCaption={setImageCaption}
+                    imageBase64={imageBase64}
+                    setImageBase64={setImageBase64}
+                    imageName={imageName}
+                    setImageName={setImageName}
+                    setImagePreview={setImagePreview}
+                    imagePreview={imagePreview}
+                  />
+                </div>
+              ))}
+              <h5 style={{ color: "white" }} className="pt-3">
+                New Article
+              </h5>
+              <SubArticleForm
+                setModeUpload={setModeUpload}
+                removeSubArticle={removeSubArticle}
+                titleSubArticle={titleSubArticle}
+                setTitleSubArticle={setTitleSubArticle}
+                suggestionsArticleValue={suggestionsArticleValue}
+                contentSubArticle={contentSubArticle}
+                setContentSubArticle={setContentSubArticle}
+                typeSubArticle="new Sub Article"
+                setShowSuggestionsArticle={setShowSuggestionsArticle}
+                setSuggestionsArticleValue={setSuggestionsCitiesValue}
+                showSuggestionsTitle={showSuggestionsTitle}
+                suggestionsArticle={suggestionsArticle}
+                articles={articles}
+                setSelectArticleId={setSelectArticleId}
+              />
+              <div className="mb-3 d-flex justify-content-end mt-4">
+                <ButtonSubArticle type="button" required onClick={() => addSubArticle()}>
+                  Add Article
+                </ButtonSubArticle>
+              </div>
+            </div>
+
+            {/* <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
+            {listLabel.map((label, index) => (
+              <Tag key={label}>
+                <span className="pe-3">{label}</span>
+                <label type="button" style={{ border: "none", borderRadius: "50%" }} onClick={() => removeLabel(label)}>
+                  &#10005;
+                </label>
+              </Tag>
+            ))}
+            <input required
+              className="form-control"
+              placeholder="Choose article"
+              style={{ flexGrow: "1", border: "none", outline: "none" }}
+              value={suggestionsArticleValue ? suggestionsArticleValue : articleEdit?.country?.name}
+              onFocus={() => setShowSuggestionsArticle(true)}
+              onChange={(e) => setSuggestionsArticleValue(e.target.value)}
+            />
+            <Button type="button" required onClick={() => addSubArticle()}>
+                Add
+              </Button>
+            {showSuggestionsTitle && (
+              <SuggestionsArticle className="suggestions">
+                {suggestionsArticle.length
+                  ? suggestionsArticle.map((article, index) => (
+                      <li key={article.id} onClick={() => handleSuggestionArticle(article)}>
+                        {article.title}
+                      </li>
+                    ))
+                  : "LOADING"}
+              </SuggestionsArticle>
+            )}
+          </div> */}
+          </div>
+        )}
+        {/* <div className="mb-3  mt-4 form-check">
+          <input
+            className="form-check-input me-2"
+            style={{ width: "17px", height: "17px" }}
+            type="checkbox"
+            checked={isSubArticle}
+            onChange={() => {
+              setIsSubArticle(!isSubArticle);
+            }}
+            id="flexCheckDefault"
+          />
+          <NameLabel className="form-check-label" htmlFor="flexCheckDefault">
+            This article has sub article
+          </NameLabel>
+        </div>
+        {isSubArticle && (
+          <div className="mb-3 px-3 py-2" style={{ border: "1px solid gray" }}>
+            {listSubArticle.map((subArticle) => (
+              <div className="p-3 shadow-sm rounded bg-body mb-2 text-dark">
+                <SubArticleForm
+                  key={listSubArticle.id}
+                  subArticleImage={subArticleImage}
+                  subArticleImagePreview={subArticleImagePreview}
+                  setModeUpload={setModeUpload}
+                  subArticle={subArticle}
+                  removeSubArticle={removeSubArticle}
+                  titleSubArticle={titleSubArticle}
+                  setTitleSubArticle={setTitleSubArticle}
+                  slugSubArticle={slugSubArticle}
+                  setSlugSubArticle={setSlugSubArticle}
+                  contentSubArticle={contentSubArticle}
+                  setContentSubArticle={setContentSubArticle}
+                  typeSubArticle={typeSubArticle}
+                  // editSubArticle={editSubArticle}
+                  setTypeSubArticle={setTypeSubArticle}
+                  setSubArticleImagePreview={setSubArticleImagePreview}
+                  saveSubArticle={saveSubArticle}
+                  idEdit={idEdit}
+                  setIdEdit={setIdEdit}
+                  modeUploadImage={modeUploadImage}
+                  setModeUploadImage={setModeUploadImage}
+                  setImagePopUp={setImagePopUp}
+                  imageCaption={imageCaption}
+                  setImageCaption={setImageCaption}
+                  imageBase64={imageBase64}
+                  setImageBase64={setImageBase64}
+                  imageName={imageName}
+                  setImageName={setImageName}
+                  setImagePreview={setImagePreview}
+                  imagePreview={imagePreview}
+                />
+              </div>
+            ))}
+            <h5 className="pt-3">New Sub Article</h5>
             <SubArticleForm
-              key={listSubArticle.id}
               subArticleImage={subArticleImage}
               subArticleImagePreview={subArticleImagePreview}
               setModeUpload={setModeUpload}
-              subArticle={subArticle}
               removeSubArticle={removeSubArticle}
               titleSubArticle={titleSubArticle}
               setTitleSubArticle={setTitleSubArticle}
@@ -643,15 +951,9 @@ export function PostForm({ mode, idArticle, articleEdit }) {
               setSlugSubArticle={setSlugSubArticle}
               contentSubArticle={contentSubArticle}
               setContentSubArticle={setContentSubArticle}
-              typeSubArticle={typeSubArticle}
-              // editSubArticle={editSubArticle}
-              setTypeSubArticle={setTypeSubArticle}
+              typeSubArticle="new Sub Article"
               setSubArticleImagePreview={setSubArticleImagePreview}
-              saveSubArticle={saveSubArticle}
-              slugEdit={slugEdit}
-              setSlugEdit={setSlugEdit}
               modeUploadImage={modeUploadImage}
-              setModeUploadImage={setModeUploadImage}
               setImagePopUp={setImagePopUp}
               imageCaption={imageCaption}
               setImageCaption={setImageCaption}
@@ -662,307 +964,275 @@ export function PostForm({ mode, idArticle, articleEdit }) {
               setImagePreview={setImagePreview}
               imagePreview={imagePreview}
             />
-          ))}
-          <h3>New Sub Article</h3>
-          <SubArticleForm
-            subArticleImage={subArticleImage}
-            subArticleImagePreview={subArticleImagePreview}
-            setModeUpload={setModeUpload}
-            removeSubArticle={removeSubArticle}
-            titleSubArticle={titleSubArticle}
-            setTitleSubArticle={setTitleSubArticle}
-            slugSubArticle={slugSubArticle}
-            setSlugSubArticle={setSlugSubArticle}
-            contentSubArticle={contentSubArticle}
-            setContentSubArticle={setContentSubArticle}
-            typeSubArticle="new Sub Article"
-            setSubArticleImagePreview={setSubArticleImagePreview}
-            modeUploadImage={modeUploadImage}
-            setImagePopUp={setImagePopUp}
-            imageCaption={imageCaption}
-            setImageCaption={setImageCaption}
-            imageBase64={imageBase64}
-            setImageBase64={setImageBase64}
-            imageName={imageName}
-            setImageName={setImageName}
-            setImagePreview={setImagePreview}
-            imagePreview={imagePreview}
-          />
-          <div className="mb-3  mt-4">
-            <Button type="button" onClick={() => addSubArticle()}>
-              Add Sub Article
-            </Button>
-          </div>
-        </div>
-      )}
-      <div className="mb-3  mt-4 form-check">
-        <input
-          className="form-check-input me-2"
-          style={{ width: "17px", height: "17px" }}
-          type="checkbox"
-          value={isArticleGallery}
-          onChange={() => {
-            setIsArticleGallery(!isArticleGallery);
-          }}
-          id="flexCheckDefault"
-        />
-        <NameLabel className="form-check-label" htmlFor="flexCheckDefault">
-          Gallery
-        </NameLabel>
-      </div>
-      {isArticleGallery && (
-        <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
-          {listImageGallery.map((imageGallery, index) => (
-            <div
-              type="button"
-              onClick={() => {
-                setModeUpload("editGallery");
-                setModeUploadImage(true);
-                setImageCaption(imageGallery.imageCaption);
-                setImagePreview(imageGallery.base64);
-                setImageName(imageGallery.filename);
-                setImageBase64(imageGallery.base64);
-                setIndexGallery(index);
-              }}
-              data-bs-toggle="modal"
-              data-bs-target="#uploadImage"
-              key={imageGallery.base64}
-              className="pe-2 pb-2 position-relative"
-            >
-              <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={() => removeImageGallery(imageGallery.base64)}>
-                &#10005;
+            <div className="mb-3 d-flex justify-content-end mt-4">
+              <Button type="button" required onClick={() => addSubArticle()}>
+                Add Sub Article
               </Button>
-              <img src={imageGallery.base64} className="img-thumbnail" alt="..." style={{ width: "12vmax", height: "12vmax" }} />
             </div>
-          ))}
-          <div>
-            <input type="file" id="file" style={{ display: "none" }} />
-            <ButtonImage
-              onClick={() => {
-                setModeUpload("gallery");
-              }}
-              type="button"
-              data-bs-toggle="modal"
-              data-bs-target="#uploadImage"
-              className="d-flex flex-column jus"
-            >
-              {" "}
-              <div>
-                <i className="ps-3 fa-regular fa-image pe-3 fa-lg ps-lg-3"></i>
+          </div>
+        )} */}
+        {isSubArticle && (
+          <>
+            <div className="mb-3 ms-2 mt-4 form-check">
+              <input
+                className="form-check-input me-2"
+                style={{ width: "17px", height: "17px" }}
+                type="checkbox"
+                value={isArticleGallery}
+                onChange={() => {
+                  setIsArticleGallery(!isArticleGallery);
+                }}
+                id="flexCheckDefault"
+              />
+              <NameLabel className="form-check-label" htmlFor="flexCheckDefault">
+                Gallery
+              </NameLabel>
+            </div>
+            {isArticleGallery && (
+              <div className="mb-3  p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
+                {listImageGallery.map((imageGallery, index) => (
+                  <div
+                    type="button"
+                    onClick={() => {
+                      setModeUpload("editGallery");
+                      setModeUploadImage(true);
+                      setImageCaption(imageGallery.imageCaption);
+                      setImagePreview(imageGallery.base64);
+                      setImageName(imageGallery.filename);
+                      setImageBase64(imageGallery.base64);
+                      setIndexGallery(index);
+                    }}
+                    data-bs-toggle="modal"
+                    data-bs-target="#uploadImage"
+                    key={imageGallery.base64}
+                    className="pe-2 pb-2 position-relative"
+                  >
+                    <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={() => removeImageGallery(imageGallery.base64)}>
+                      &#10005;
+                    </Button>
+                    <img src={imageGallery.base64} className="img-thumbnail" alt="..." style={{ width: "12vmax", height: "12vmax" }} />
+                  </div>
+                ))}
+                {listImageGallery.length < 3 && (
+                  <div>
+                    <input type="file" id="file" style={{ display: "none" }} />
+                    <ButtonImage
+                      onClick={() => {
+                        setModeUpload("gallery");
+                      }}
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#uploadImage"
+                      className="d-flex flex-column jus"
+                    >
+                      {" "}
+                      <div>
+                        <i className="ps-3 fa-regular fa-image pe-3 fa-lg ps-lg-3"></i>
+                      </div>
+                      <div>Upload Image</div>
+                    </ButtonImage>
+                  </div>
+                )}
               </div>
-              <div>Upload Image</div>
-            </ButtonImage>
-          </div>
-        </div>
-      )}
-      <div className="mb-3  mt-4 form-check">
-        <input
-          className="form-check-input me-2"
-          style={{ width: "17px", height: "17px" }}
-          type="checkbox"
-          checked={mode === "edit" && isLocation === undefined ? articleEdit?.hasMap : isLocation}
-          onChange={() => {
-            setIsLocation(!isLocation);
-          }}
-          id="flexCheckDefault"
-        />
-        <NameLabel className="form-check-label" htmlFor="flexCheckDefault">
-          Location
-        </NameLabel>
-      </div>
-      {isLocation && (
-        <div className="mb-3 p-3" style={{ border: "1px solid gray" }}>
-          <iframe
-            src={`https://www.google.com/maps?q=${placeLatitude}, ${placeLongitude}&z=15&output=embed`}
-            // -7.215650, 112.769650
-            // src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662873.2451231668!2d139.76981209999997!3d35.50924044999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x605d1b87f02e57e7%3A0x2e01618b22571b89!2sTokyo%2C%20Jepang!5e0!3m2!1sid!2sid!4v1672185595475!5m2!1sid!2sid"
-            width="100%"
-            height="300"
-            style={{ border: 0, marginBottom: "20px" }}
-            allowFullScreen=""
-            aria-hidden="false"
-            tabIndex="0"
-          />
-          <div className="mb-3  mt-4">
-            <NameLabel htmlFor="#placeName" className="form-label">
-              Place Name
-            </NameLabel>
-            <input
-              type="text"
-              className="form-control"
-              value={mode === "edit" && placeName === "" ? articleEdit.placeName : placeName}
-              onChange={(e) => setPlaceName(e.target.value)}
-              name="placeName"
-              id="placeAddress"
-              placeholder="Add name place ..."
-            />
-          </div>
-          <div className="mb-3  mt-4">
-            <NameLabel htmlFor="#placeAddress" className="form-label">
-              Address
-            </NameLabel>
-            <input
-              type="text"
-              className="form-control"
-              value={mode === "edit" && placeAddress === "" ? articleEdit.placeAddress : placeAddress}
-              onChange={(e) => setPlaceAddress(e.target.value)}
-              name="placeAddress"
-              id="placeAddress"
-              placeholder="Add address ..."
-            />
-          </div>
-          <div className="mb-3 row mt-4">
-            <div className="col">
-              <NameLabel htmlFor="#placeLatitude" className="form-label">
-                Latitude
-              </NameLabel>
+            )}
+            <div className="mb-3 ms-2 mt-4 form-check">
               <input
-                type="text"
-                className="form-control"
-                value={mode === "edit" && placeLatitude === "" ? articleEdit.placeLatitude : placeLatitude}
-                onChange={(e) => setPlaceLatitude(e.target.value)}
-                name="placeLatitude"
-                id="placeLatitude"
-                placeholder="Add latitude ..."
+                className="form-check-input me-2"
+                style={{ width: "17px", height: "17px" }}
+                type="checkbox"
+                checked={mode === "edit" && isLocation === undefined ? articleEdit?.hasMap : isLocation}
+                onChange={() => {
+                  setIsLocation(!isLocation);
+                }}
+                id="flexCheckDefault"
               />
-            </div>
-            <div className="col">
-              <NameLabel htmlFor="#placeLongitude" className="form-label">
-                Longitude
+              <NameLabel className=" form-check-label" htmlFor="flexCheckDefault">
+                Location
               </NameLabel>
-              <input
-                type="text"
-                className="form-control"
-                value={mode === "edit" && placeLongitude === "" ? articleEdit.placeLongitude : placeLongitude}
-                onChange={(e) => setPlaceLongitude(e.target.value)}
-                name="placeLongitude"
-                id="placeLongitude"
-                placeholder="Add Longitude ..."
-              />
             </div>
+            {isLocation && (
+              <div className="mb-3 p-3" style={{ border: "1px solid gray" }}>
+                <iframe
+                  src={`https://www.google.com/maps?q=${placeLatitude}, ${placeLongitude}&z=15&output=embed`}
+                  // -7.215650, 112.769650
+                  // src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662873.2451231668!2d139.76981209999997!3d35.50924044999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x605d1b87f02e57e7%3A0x2e01618b22571b89!2sTokyo%2C%20Jepang!5e0!3m2!1sid!2sid!4v1672185595475!5m2!1sid!2sid"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0, marginBottom: "20px" }}
+                  allowFullScreen=""
+                  aria-hidden="false"
+                  tabIndex="0"
+                />
+                <div className="mb-3  mt-4">
+                  <NameLabel htmlFor="#placeName" className="form-label">
+                    Place Name
+                  </NameLabel>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={mode === "edit" && placeName === "" ? articleEdit.placeName : placeName}
+                    onChange={(e) => setPlaceName(e.target.value)}
+                    name="placeName"
+                    id="placeAddress"
+                    placeholder="Add name place ..."
+                  />
+                </div>
+                <div className="mb-3  mt-4">
+                  <NameLabel htmlFor="#placeAddress" className="form-label">
+                    Address
+                  </NameLabel>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={mode === "edit" && placeAddress === "" ? articleEdit.placeAddress : placeAddress}
+                    onChange={(e) => setPlaceAddress(e.target.value)}
+                    name="placeAddress"
+                    id="placeAddress"
+                    placeholder="Add address ..."
+                  />
+                </div>
+                <div className="mb-3 row mt-4">
+                  <div className="col">
+                    <NameLabel htmlFor="#placeLatitude" className="form-label">
+                      Latitude
+                    </NameLabel>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={mode === "edit" && placeLatitude === "" ? articleEdit.placeLatitude : placeLatitude}
+                      onChange={(e) => setPlaceLatitude(e.target.value)}
+                      name="placeLatitude"
+                      id="placeLatitude"
+                      placeholder="Add latitude ..."
+                    />
+                  </div>
+                  <div className="col">
+                    <NameLabel htmlFor="#placeLongitude" className="form-label">
+                      Longitude
+                    </NameLabel>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={mode === "edit" && placeLongitude === "" ? articleEdit.placeLongitude : placeLongitude}
+                      onChange={(e) => setPlaceLongitude(e.target.value)}
+                      name="placeLongitude"
+                      id="placeLongitude"
+                      placeholder="Add Longitude ..."
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        <div className="d-md-flex justify-content-between ">
+          <div className="mb-3 mt-4 me-2" style={{ width: "100%" }}>
+            <NameLabel className="form-label">Country</NameLabel>
+            <input
+              required
+              className="form-control"
+              placeholder="search"
+              value={suggestionsCountriesValue ? suggestionsCountriesValue : articleEdit?.country?.name}
+              onFocus={() => setShowSuggestionsCountries(true)}
+              onChange={(e) => setSuggestionsCountriesValue(e.target.value)}
+            />
+            {showSuggestionsCountries && (
+              <Suggestions className="suggestions">
+                {suggestionsCountry.length
+                  ? suggestionsCountry.map((countries, index) => (
+                      <li key={countries.id} onClick={() => handleSuggestionCountry(countries)}>
+                        {countries.name}
+                      </li>
+                    ))
+                  : "LOADING"}
+              </Suggestions>
+            )}
           </div>
-        </div>
-      )}
-      <div className="d-flex justify-content-between">
-        <div className="mb-3 col mt-4 me-2">
-          <NameLabel className="form-label">Country</NameLabel>
-          <select
-            value={mode === "edit" && selectCountry === undefined ? articleEdit?.country.id : selectCountryId}
-            className={`form-select  w-100 p-2 ${error[0] && "is-invalid"}`}
-            onChange={function (event) {
-              setSelectCountryId(event.target.value);
-              setCountryCode(event.target.value);
-              setSelectCountry(event.target.options[event.target.selectedIndex].text);
-            }}
-          >
-            <option value=""></option>
-            {countries.length
-              ? countries.map((countries, index) => (
-                  <option key={countries.id} value={countries?.id}>
-                    {countries.name}
-                  </option>
-                ))
-              : "LOADING"}
-          </select>
-          <div id="validationServer04Feedback" class="invalid-feedback">
-            {error[0]}
+          <div className="mb-3 mt-4 me-2" style={{ width: "100%" }}>
+            <NameLabel className="form-label">City</NameLabel>
+            <input
+              required
+              className="form-control"
+              placeholder="search"
+              value={suggestionsCitiesValue ? suggestionsCitiesValue : articleEdit?.city?.name}
+              onFocus={() => setShowSuggestionsCities(true)}
+              onChange={(e) => setSuggestionsCitiesValue(e.target.value)}
+            />
+            {showSuggestionsCity && (
+              <Suggestions className="suggestions">
+                {suggestionsCity.length
+                  ? suggestionsCity.map((cities, index) => (
+                      <li key={cities.id} onClick={() => handleSuggestionCity(cities)}>
+                        {cities.name}
+                      </li>
+                    ))
+                  : "LOADING"}
+              </Suggestions>
+            )}
           </div>
-        </div>
-        <div className="mb-3 col mt-4 me-2">
-          <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-            Province
-          </NameLabel>
-          <select
-            value={mode === "edit" && selectProvince === undefined ? articleEdit?.province.id : selectProvinceId}
-            className="form-select w-100 p-2"
-            onChange={function (event) {
-              const index = event.target.selectedIndex;
-              setSelectProvinceId(event.target.value);
-              setStateCode(event.target.value);
-              setSelectProvince(event.target.options[event.target.selectedIndex].text);
-            }}
-            required
-          >
-            <option value=""></option>
-            {provinces.length
-              ? provinces
-                  .filter((province) => province.countryId === selectCountryId)
-                  .map((provinces, index) => (
-                    <option key={provinces.id} value={provinces.id}>
-                      {provinces?.name}
+
+          <div className="mb-3 mt-4 " style={{ width: "100%" }}>
+            <NameLabel htmlFor="exampleInputEmail1" className="form-label">
+              Category
+            </NameLabel>
+            <select
+              value={mode === "edit" && selectCategory === undefined ? articleEdit?.category?.name : selectCategory}
+              className="form-select w-100 "
+              onChange={function (event) {
+                const index = event.target.selectedIndex;
+                setSelectCategory(event.target.value);
+              }}
+              required
+            >
+              <option value=""></option>
+              {categories.length
+                ? categories.map((category, index) => (
+                    <option key={category.id} value={category.name}>
+                      {category.name}
                     </option>
                   ))
-              : "LOADING"}
-          </select>
+                : "LOADING"}
+            </select>{" "}
+          </div>
         </div>
-        <div className="mb-3 col mt-4 me-2">
+        <div className="mb-3  mt-4">
           <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-            City
+            Label
           </NameLabel>
-          <select
-            value={mode === "edit" && selectCity === undefined ? articleEdit?.city.name : selectCity}
-            className="form-select w-100 p-2"
-            onChange={function (event) {
-              const index = event.target.selectedIndex;
-              setSelectCity(event.target.value);
-            }}
-            required
-          >
-            <option value=""></option>
-            {cities.length ? (
-              cities
-                .filter((cities) => cities.provinceId === selectProvinceId)
-                .map((cities, index) => (
-                  <option key={cities.id} value={cities.id}>
-                    {cities?.name}
-                  </option>
-                ))
-            ) : (
-              <option>loading</option>
-            )}
-          </select>{" "}
-        </div>
-        <div className="mb-3 col mt-4">
-          <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-            Category
-          </NameLabel>
-          <select
-            value={mode === "edit" && selectCategory === undefined ? articleEdit?.category.name : selectCategory}
-            className="form-select w-100 p-2"
-            onChange={function (event) {
-              const index = event.target.selectedIndex;
-              setSelectCategory(event.target.value);
-            }}
-            required
-          >
-            <option value=""></option>
-            {categories.length
-              ? categories.map((category, index) => (
-                  <option key={category.id} value={category.name}>
-                    {category.name}
-                  </option>
-                ))
-              : "LOADING"}
-          </select>{" "}
-        </div>
-      </div>
-      <div className="mb-3  mt-4">
-        <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-          Label
-        </NameLabel>
 
-        <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
-          {listLabel.map((label, index) => (
-            <Tag key={label}>
-              <span className="pe-3">{label}</span>
-              <button type="button" style={{ border: "none", borderRadius: "50%" }} onClick={() => removeLabel(label)}>
-                &#10005;
-              </button>
-            </Tag>
-          ))}
-          <input onKeyDown={addLabel} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="default input example"></input>
+          <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
+            {listLabel.map((label, index) => (
+              <Tag key={label}>
+                <span className="pe-3">{label}</span>
+                <label type="button" style={{ border: "none", borderRadius: "50%" }} onClick={() => removeLabel(label)}>
+                  &#10005;
+                </label>
+              </Tag>
+            ))}
+            {listLabel.length < 5 && <input onKeyDown={addLabel} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="default input example"></input>}
+          </div>
         </div>
-      </div>
+        <div className="mb-3  mt-4 text-end">
+          {mode === "add" && (
+            <>
+              <button type="button" className="rounded mb-2 me-3 btn btn-outline-dark btn-lg">
+                Save
+              </button>
+              <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={(e) => addArticle(e)}>
+                Published
+              </button>
+            </>
+          )}
+          {mode === "edit" && (
+            <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={() => updateArticle()}>
+              Save & Published
+            </button>
+          )}
+        </div>
+
+        {/* <CropImage /> */}
+      </form>
       <CropImage />
 
       <UploadImageModal
@@ -984,7 +1254,7 @@ export function PostForm({ mode, idArticle, articleEdit }) {
         setListImageGallery={setListImageGallery}
         modeUploadImage={modeUploadImage}
         typeSubArticle={typeSubArticle}
-        slugEdit={slugEdit}
+        idEdit={idEdit}
         imagePopUp={imagePopUp}
         imageCaption={imageCaption}
         setImageCaption={setImageCaption}
@@ -995,12 +1265,10 @@ export function PostForm({ mode, idArticle, articleEdit }) {
         setImagePreview={setImagePreview}
         imagePreview={imagePreview}
         indexGallery={indexGallery}
+        imageEdit={articleEdit?.image}
         // addImageFeatured={addImageFeatured}
         // encodeFileBase64={encodeFileBase64}
       />
-      <CropImage />
-
-      {/* <CropImage /> */}
-    </form>
+    </>
   );
 }

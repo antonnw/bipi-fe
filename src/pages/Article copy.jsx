@@ -9,15 +9,18 @@ export function Article() {
   const params = useParams();
   const [articles, setArticles] = useState([]);
 
-  useEffect(async () => {
-    const queryParam = "/" + params.id;
-    const res = await articlesData.getArticles(queryParam);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + params.id;
+      const res = await articlesData.getArticles(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setArticles(() => res.data);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res.data);
 
-    console.log({ res });
+      console.log({ res });
+    };
+    getArticles();
   }, [params]);
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
@@ -79,7 +82,7 @@ export function Article() {
         </section>
         <section className="sub-article d-flex flex-column gap-4">
           {[{ title: "Tokyo Skytree" }, { title: "TeamLab Planets" }].map((article, index) => (
-            <div className="d-flex flex-column gap-2">
+            <div className="d-flex flex-column gap-2" key={index}>
               <a
                 href="#"
                 className="text-black"
@@ -177,7 +180,7 @@ export function Article() {
 
           <div className="d-flex flex-wrap justify-content-center gap-3">
             {[1, 1, 1, 1, 1, 1].map((item, index) => (
-              <div className="card" style={{ width: "18rem" }}>
+              <div className="card" style={{ width: "18rem" }} key={index}>
                 <img src="https://source.unsplash.com/700x700?landscape" className="card-img-top rounded" alt={item.title} />
                 <div className="card-body">
                   <div className="d-flex justify-content-between" style={{ fontSize: "12px", fontWeight: "400" }}>

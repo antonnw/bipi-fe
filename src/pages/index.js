@@ -16,4 +16,6 @@ export * from "./NotFound";
 export * from "./UserProfile";
 export * from "./Post";
 export * from "./Contributors";
+export * from "./Help";
+export * from "./AfterRegister";
 

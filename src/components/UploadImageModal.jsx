@@ -68,7 +68,41 @@ export function UploadImageModal({
   setImagePreview,
   imagePreview,
   indexGallery,
+  imageEdit,
 }) {
+
+  async function reduce_image_file_size(base64Str, MAX_WIDTH = 1275, MAX_HEIGHT = 850) {
+    let resized_base64 = await new Promise((resolve) => {
+        let img = new Image()
+        img.src = base64Str
+        img.onload = () => {
+            let canvas = document.createElement('canvas')
+            let width = img.width
+            let height = img.height
+
+            if (width > height) {
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width
+                    width = MAX_WIDTH
+                }
+            } else {
+                if (height > MAX_HEIGHT) {
+                    width *= MAX_HEIGHT / height
+                    height = MAX_HEIGHT
+                }
+            }
+            canvas.width = width
+            canvas.height = height
+            let ctx = canvas.getContext('2d')
+            ctx.drawImage(img, 0, 0, width, height)
+            resolve(canvas.toDataURL()) // this will return base64 image results after resize
+        }
+    });
+    setImageBase64(resized_base64)
+    return resized_base64;
+}
+
+
   const encodeFileBase64 = (file) => {
     var reader = new FileReader();
     if (file) {
@@ -77,6 +111,7 @@ export function UploadImageModal({
         var Base64 = reader.result;
         // return Base64;
         // console.log(Base64);
+        reduce_image_file_size(Base64)
         setImageBase64(Base64);
       };
       reader.oneerror = (error) => {
@@ -86,6 +121,7 @@ export function UploadImageModal({
   };
 
   function addImage() {
+    
     if (modeUpload === "featured") {
       setImageFeatured({
         filename: imageName,
@@ -134,15 +170,17 @@ export function UploadImageModal({
     setImageCaption("");
   }
   // console.log(modeUpload);
-
+  const [reviewCrop, setReviewCrop] = useState();
+  const [imgBlob, setImgBlob] = useState();
   function handleUpload(e) {
     let uploaded = e.target.files[0];
     // setImageGallery(uploaded);
-    console.log(uploaded)
-    setImagePreview(URL.createObjectURL(uploaded));
-    console.log(URL.createObjectURL(uploaded));
-    encodeFileBase64(uploaded);
-    setImageName(uploaded.name);
+    // console.log(uploaded);
+    setReviewCrop(URL.createObjectURL(uploaded));
+    // console.log(URL.createObjectURL(uploaded));
+    // encodeFileBase64(uploaded);
+    // setImageName(uploaded.name);
+    setOpenCrop(true);
     // if (modeUpload === "featured") {
     //   setFeaturedPreview(URL.createObjectURL(uploaded));
     //   setImageFeatured({
@@ -171,24 +209,43 @@ export function UploadImageModal({
   };
   const cropImage = async () => {
     setLoading(true);
-    try{
-      const {file, url} = await getCroppedImg(
-        imageBase64,
-        croppedAreaPixels,
-        rotation
-      )
-      setImagePreview(url)
-    encodeFileBase64(file);
+    try {
+      const { file, url } = await getCroppedImg(reviewCrop, croppedAreaPixels, rotation);
+      setImagePreview(url);
+      encodeFileBase64(file);
 
-      console.log(file)
-      setOpenCrop(false)
-    } catch(error){
-      console.log(error)
+      // console.log(file);
+      setOpenCrop(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  async function URLtoFile(url) {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    // Gets URL data and read to blob
+
+    const mime = blob.type;
+    const ext = mime.slice(mime.lastIndexOf("/") + 1, mime.length);
+    // Gets blob MIME type (e.g. image/png) and extracts extension
+
+    const file = new File([blob], `filename.${ext}`, {
+      type: mime,
+    });
+    // Creates new File object using blob data, extension and MIME type
+    if (reviewCrop === undefined) {
+      setReviewCrop(URL.createObjectURL(file));
     }
   }
+  if (reviewCrop === undefined && imageEdit !== undefined) {
+    URLtoFile(imageEdit);
+  }
 
+  // console.log(URLtoFile(imageEdit));
+  // console.log(reviewCrop);
+  // console.log(imageEdit);
   return (
-    <div class="modal fade" id="uploadImage" aria-hidden="true" aria-labelledby="uploadImageLabel" tabindex="0">
+    <div className="modal fade" id="uploadImage" aria-hidden="true" aria-labelledby="uploadImageLabel" tabIndex="0">
       <div className="modal-dialog" style={{ display: "block" }}>
         <div className="modal-content">
           <div className="modal-header">
@@ -214,8 +271,8 @@ export function UploadImageModal({
                       </div>
                     </LabelGallery>
                     {imageBase64 && (
-                      <button class="btn btn-primary" onClick={() => setOpenCrop(true)}>
-                        <i class="fa-solid fa-crop-simple pe-2"> </i>Crop
+                      <button className="btn btn-primary" onClick={() => setOpenCrop(true)}>
+                        <i className="fa-solid fa-crop-simple pe-2"> </i>Crop
                       </button>
                     )}
                   </div>
@@ -248,7 +305,7 @@ export function UploadImageModal({
                 <br />
                 <br />
                 <br />
-                <Cropper image={imageBase64} crop={crop} zoom={zoom} rotation={rotation}  aspect={3/2} onZoomChange={setZoom} onRotationChange={setRotation} onCropChange={setCrop} onCropComplete={cropComplete} />
+                <Cropper image={reviewCrop ? reviewCrop : imageEdit} crop={crop} zoom={zoom} rotation={rotation} aspect={3 / 2} onZoomChange={setZoom} onRotationChange={setRotation} onCropChange={setCrop} onCropComplete={cropComplete} />
               </>
             )}
           </div>
@@ -264,31 +321,16 @@ export function UploadImageModal({
           ) : (
             <div className="modal-footer d-flex flex-column">
               <div>
-                <label for="customRange2" class="form-label">
+                <label htmlFor="customRange2" className="form-label">
                   Zoom : {zoomPercent(zoom)}
                 </label>
-                <input 
-                type="range" 
-                class="form-range" 
-                min="1" 
-                max="3" 
-                step="0.1" 
-                value={zoom} 
-                onChange={(e) => setZoom(e.target.value)} 
-                id="customRange2"></input>
+                <input type="range" className="form-range" min="1" max="3" step="0.1" value={zoom} onChange={(e) => setZoom(e.target.value)} id="customRange2"></input>
               </div>
               <div>
-                <label for="customRange2" class="form-label">
+                <label htmlFor="customRange2" className="form-label">
                   Rotation : {rotation}
                 </label>
-                <input 
-                type="range" 
-                class="form-range" 
-                min="0" 
-                max="360" 
-                value={rotation} 
-                onChange={(e) => setRotation(e.target.value)} 
-                id="customRange2"></input>
+                <input type="range" className="form-range" min="0" max="360" value={rotation} onChange={(e) => setRotation(e.target.value)} id="customRange2"></input>
               </div>
               <div>
                 <button type="button" className="btn btn-outline-dark me-2" onClick={() => setOpenCrop(false)}>

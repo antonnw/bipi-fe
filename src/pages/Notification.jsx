@@ -1,10 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { UserNotification, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
+import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Button } from "../components";
 import "./style.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
 import * as articlesData from "../data/articles";
 import { useNavigation } from "react-router-dom";
 
@@ -81,37 +80,41 @@ export function Notification() {
         });
     }
   };
-  console.log(notifications.data)
+  const [editNotif, setEditNotif] = useState(false);
+  console.log(editNotif);
+
 
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
-        <h2 className="section-title">Notification</h2>
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
-          <div className="d-flex flex-wrap gap-4">
+        <h1 className="section-title">Notification</h1>
+        <h2 className="d-none">Notification</h2>
+        <div className="d-flex pb-2  justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px solid grey", paddingBottom: "15px" }}>
+          <div className="d-flex scroll  gap-4">
             {["Show All", "Comments", "Like"].map((item, index) => (
-              <div className={`p-2 ${activeCategory === item && "border-bottom-blue"}`}>
-                <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue"}`} style={{ fontSize: "18px", color: "black" }}>
-                  {item}
-                </a>
-              </div>
+              <LinkCategory item={item} key={index} activeCategory={activeCategory} setActiveCategory={setActiveCategory} onClick={() => setActiveCategory(item)} />
             ))}
           </div>
-          <div>
-            <button type="button" onClick={() => readAll()} className="rounded mb-2 me-2 btn btn-outline-dark btn-lg">
-              Read All
-            </button>
-            <button type="button" onClick={() => deleteAllNotif()} className="rounded mb-2 btn btn-outline-dark btn-lg">
-              Delete All Read
-            </button>
+          <div className="d-flex">
+            {editNotif === true ?
+            <>
+              <Button onClick={() => readAll()} text="Read All" />
+            <Button onClick={() => () => deleteAllNotif()} text="Delete All Readed" />
+            </>
+            :
+            ""
+            }
+          <Button onClick={() => setEditNotif(!editNotif)} text={`${editNotif === false ? "Edit":"Cancel"}`} />
+            
           </div>
         </div>
-        <div className="row g-4 justify-content-center">
-          <div className="col-sm-12 col-md-8">
+        <div className="row g-4 pt-0 justify-content-between">
+          <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
               {activeCategory === "Show All" && notifications.data?.length
                 ? notifications.data?.map((notification, index) => (
                     <UserNotification
+                    key={index}
                       deleteNotif={deleteNotif}
                       readNotif={readNotif}
                       id={notification.id}
@@ -123,6 +126,7 @@ export function Notification() {
                       read={notification.isRead}
                       imageUser={notification?.userFrom?.traveler?.image}
                       imageArticle={notification?.article?.image}
+                      userFrom={notification?.userFrom.traveler.name}
                     />
                   ))
                 : ""}
@@ -131,6 +135,7 @@ export function Notification() {
                     ?.filter((notification) => notification.type === 2)
                     .map((notification, index) => (
                       <UserNotification
+                      key={index}
                         deleteNotif={deleteNotif}
                         readNotif={readNotif}
                         author={notification.userFrom.username}
@@ -146,6 +151,7 @@ export function Notification() {
                     ?.filter((notification) => notification.type === 1)
                     .map((notification, index) => (
                       <UserNotification
+                      key={index}
                         deleteNotif={deleteNotif}
                         readNotif={readNotif}
                         author={notification.userFrom.username}

@@ -7,17 +7,19 @@ import { json, useParams, useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
 import axios from "axios";
 import styled from "styled-components";
-import defaultImageUser from "../assets/images/defaultUser.png";
+import defaultImageUser from "../assets/images/defaultUser.svg";
 
 const ButtonPlus = styled.a`
-  background: transparent;
-  border-radius: 20%;
-  border: 2px solid gray;
+  border-radius: 8px;
+  border: 1px solid black;
   ${"" /* color: palevioletred; */}
-  font-size: 2rem;
-  padding: 0 1vmax 4px;
+  font-size: 25px;
   text-decoration: none;
   color: black;
+  height: 35px;
+  width: 35px;
+  text-align: center;
+  line-height: 30px;
 
   &:hover {
     background-color: black;
@@ -25,7 +27,190 @@ const ButtonPlus = styled.a`
   }
 
   @media (max-width: 768px) {
-    font-size: 0.5rem;
+    font-size: 25px;
+  }
+`;
+
+const Profile = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+
+  font-family: "DM Sans", sans-serif;
+
+  .image {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 30px;
+  }
+  .image > img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .username {
+    font-weight: 500;
+    font-size: 16px;
+  }
+  .name {
+    font-size: 24px;
+    line-height: 21px;
+    margin-bottom: 6px;
+  }
+
+  .text-occupation {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .text-bio {
+    font-size: 14px;
+    display: inline;
+  }
+  a {
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    margin-top: 10px;
+  }
+  .bio {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .engagement > div {
+    margin: 0 2em;
+  }
+  .number {
+    font-size: 28px;
+  }
+
+  /* Extra small devices (phones, 600px and down) */
+  @media only screen and (max-width: 600px) {
+    padding: 0 10px;
+    flex-wrap: wrap;
+
+    .image {
+      width: 90px;
+      height: 90px;
+      min-width: 90px;
+      margin-bottom: 15px;
+      order: 1;
+    }
+    .profile {
+      order: 3;
+      margin-top: 10px;
+    }
+    .engagement {
+      order: 2;
+      margin-left: 15px;
+    }
+    .image > img {
+      text-align: center;
+    }
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    justify-content: space-between;
+    .image {
+      width: 120px;
+      height: 120px;
+      min-width: 120px;
+    }
+    .username {
+      font-size: 18px;
+    }
+    .name {
+      font-size: 26px;
+    }
+
+    .text-occupation {
+      font-size: 14px;
+    }
+    a {
+      font-size: 16px;
+    }
+    .engagement {
+      margin-left: 45px;
+    }
+    .bio {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      margin-right: 62px;
+    }
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .image {
+      width: 150px;
+      height: 150px;
+      min-width: 150px;
+      margin-right: 20px;
+    }
+    .profile {
+      width: 40vw;
+      margin-right: 10vw;
+    }
+    .username {
+      font-size: 18px;
+      margin-top: 6px;
+    }
+    .name {
+      font-size: 32px;
+    }
+    .text-occupation {
+      font-size: 16px;
+    }
+    a {
+      font-size: 16px;
+    }
+    .engagement > div {
+      margin: 0 2.5em;
+    }
+    .number {
+      font-size: 32px;
+    }
+    .engagement {
+      margin-right: 70px;
+    }
+  }
+`;
+
+const Layout = styled.div`
+  .search h6 {
+    font-size: 16px;
+  }
+
+  /* Extra small devices (phones, 600px and down) */
+  @media only screen and (max-width: 600px) {
+    flex-direction: column;
+    .search {
+      ${"" /* display: flex; */}
+      order: 1;
+      margin-bottom: 15px;
+    }
+    .articles {
+      order: 2;
+    }
+    .search h6 {
+      font-size: 16px;
+      margin-right: 10px;
+      margin-top: 23px;
+    }
+  }
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .search h6 {
+      font-size: 18px;
+    }
   }
 `;
 
@@ -38,6 +223,7 @@ export function UserProfile() {
   const orderBy = queryParameters.get("orderBy");
   const [userProfile, setUserProfile] = useState([]);
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  const lorem = "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque eos, iure cumque voluptatibus ipsum ad totam blaullam corrupti, et commodi autem tempore";
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -47,30 +233,34 @@ export function UserProfile() {
     }
     fetchData();
   }, [token]);
-  console.log(userProfile.data)
+  // console.log(userProfile.data);
   const [articlesUser, setArticlesUser] = useState([]);
-  useEffect(async () => {
-    let queryParam;
-    if (search !== null) {
-      queryParam = "?createdByUser=" + params.username + "&limit=200&" + "search=" + search;
-    }
-    if (search === null && orderBy === null) {
-      queryParam = "?createdByUser=" + params.username + "&limit=200&";
-    }
-    if (orderBy === "Newest") {
-      queryParam = "?createdByUser=user-jvtn461CVvlyTk9FKcg4&order=desc&limit=100";
-    }
-    if (orderBy === "Best") {
-      queryParam = "?createdByUser=user-jvtn461CVvlyTk9FKcg4&orderBy=likes&order=desc&limit=100";
-    }
-    if (orderBy === "Popular") {
-      queryParam = "?createdByUser=user-jvtn461CVvlyTk9FKcg4&orderBy=views&order=desc&limit=100";
-    }
-    const res = await articlesData.getArticles(queryParam);
-    if (res.code !== 200) {
-    }
-    setArticlesUser(() => res.data);
-    console.log({ res });
+  useEffect(() => {
+    const getArticles = async () => {
+      let queryParam;
+      if (search !== null) {
+        queryParam = "?createdByUser=" + params.username + "&limit=200&" + "search=" + search;
+      }
+      if (search === null && orderBy === null) {
+        queryParam = "?createdByUser=" + params.username + "&limit=200&";
+      }
+      if (orderBy === "Newest") {
+        queryParam = "?createdByUser=" + params.username + "&order=desc&limit=100";
+      }
+      if (orderBy === "Best") {
+        queryParam = "?createdByUser=" + params.username + "&orderBy=likes&order=desc&limit=100";
+      }
+      if (orderBy === "Popular") {
+        queryParam = "?createdByUser=" + params.username + "&orderBy=views&order=desc&limit=100";
+      }
+      const res = await articlesData.getArticles(queryParam).then((res) => {
+        // console.log(res);
+        setArticlesUser(() => res?.data);
+      });
+
+      // console.log({ res });
+    };
+    getArticles();
   }, []);
 
   const countArticle = [];
@@ -84,31 +274,52 @@ export function UserProfile() {
     setPageNumber(selected);
   };
 
+  const [readMore, setReadMore] = useState(false);
+
+  // console.log(readMore);
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
-        <div className="row mb-4">
-          <div className="col-3">
-            <img src={userProfile?.data?.traveler?.image !== null && userProfile.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser} style={{ width: "250px", height: "250px", borderRadius: "50%" }} />
+        <Profile className="d-flex">
+          <div className="image">
+            <img src={userProfile?.data?.traveler?.image !== "" && userProfile.data?.traveler ? userProfile.data?.traveler?.image : defaultImageUser} />
           </div>
-          <div className="col-8">
-            <h1 className="pt-3">{userProfile.data?.traveler?.name}</h1>
-            <h3>
-              {params.username} <br /> <br />
-              {userProfile.data?.traveler?.occupation === null && "traveler"} <br />
-              <small className="pt-3 pb-5">{userProfile.data?.traveler?.bio}</small>
-            </h3>
-            <h3>
-              <a href="/settings">Edit Profile</a>
-            </h3>
-          </div>
-          <hr className="mt-5"></hr>
-        </div>
+          <div className="profile">
+            <h1 className="name">
+              {userProfile.data?.traveler?.name}
+              <h2 className="username pt-1">{params.username}</h2>
+            </h1>
 
-        <div className="row g-4 justify-content-between">
-          <div className="col-sm-12 col-md-7">
+            <div>
+              <div>
+                <p className="text-bio" style={{ display: "inline" }}>
+                  {readMore !== true ? userProfile.data?.traveler?.bio?.substring(0, 90) : userProfile.data?.traveler?.bio}{" "}
+                  <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
+                    {readMore === true ? "Read less" : "Read More"}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <a href="/settings">Edit Profile</a>
+          </div>
+          <div className="d-flex engagement align-self-center">
+            <div className="text-center">
+              <div className="number pb-1">{articlesUser.length}</div>
+              <p>Post</p>
+            </div>
+            <div>
+              <div className="number text-center pb-1">12 </div>
+              <p>Likes</p>
+            </div>
+          </div>
+        </Profile>
+        <hr style={{ marginTop: "-20px", marginBottom: "-20px" }} />
+
+        <Layout className="row d-flex justify-content-between">
+          <div className="col-sm-12 col-md-7 articles">
             <div className="d-flex mb-4 align-items-center gap-3 justify-content-between">
-              <div className="gap-3 d-flex">
+              <div className="d-flex">
                 {["Newest", "Popular", "Best"].map((order, index) => (
                   <Button
                     key={index}
@@ -125,29 +336,30 @@ export function UserProfile() {
 
               <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
             </div>
-            <div className="flex flex-column gap-4">{countArticle !== 0 ? articlesUser.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleBig key={article.id} article={article} />) : "LOADING"}</div>
+            <div className="d-flex flex-column gap-4">{countArticle !== 0 ? articlesUser.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleBig key={article.id} article={article} />) : "LOADING"}</div>
             <ReactPaginate
-              previousLabel={"<"}
+              breakLabel="..."
               nextLabel={">"}
-              pageCount={pageCount}
               onPageChange={changePage}
-              containerclassName={"paginationBttns"}
-              previousLinkclassName={"previousBttn"}
-              nextLinkclassName={"nextBttn"}
-              disabledclassName={"paginationDisabled"}
-              activeclassName={"paginationActive"}
+              pageRangeDisplayed={3}
+              pageCount={pageCount}
+              previousLabel={"<"}
+              renderOnZeroPageCount={null}
+              containerClassName={"paginationBttns"}
+              pageLinkClassName="pagee-num"
+              previousLinkClassName={"previousBttn"}
+              nextLinkClassName={"nextBttn"}
+              disabledClassName={"paginationDisabled"}
+              activeClassName={"paginationActive"}
             />
           </div>
-          <div className="d-sm-none d-md-block col-md-4 row">
-            <h5>{articlesUser.length} Post</h5>
+          <div className="col-lg-3 col-md-4 d-md-block search">
             <SearchBar placeholder="Search Posts" />
-            <div className="col-12 mt-5">
-              <div className="d-flex flex-column gap-3">
-                <RecommendedBuddies context="Blogs Like this One" />
-              </div>
+            <div className="d-none d-lg-block d-md-block">
+              <RecommendedBuddies context="Blogs Like this One" />
             </div>
           </div>
-        </div>
+        </Layout>
       </div>
     </div>
   );

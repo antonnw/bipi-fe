@@ -1,17 +1,45 @@
 import { useState, useEffect } from "react";
+import * as articlesData from "../data/articles";
 import styled from "styled-components";
 
 const NameLabel = styled.label`
   font-size: 1.3rem;
-  padding-bottom: 0.7em;
+  padding-bottom: 0em;
+  color:white;
 
   @media (max-width: 768px) {
     font-size: 1em;
   }
 `;
+
+const SuggestionsArticle = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d4d4d4;
+  background-color: #f7f7f7;
+  border-radius: 0 0 10px 10px;
+  max-height: 200px;
+  overflow: scroll;
+  width:100%;
+
+  > li {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 12px;
+  }
+  li:hover {
+    background-color: #d4d4d4;
+  }
+
+  @media (max-width: 928px) {
+  }
+`;
+
 const LabelFeatured = styled.label`
   width: 100%;
-  height: 22vmax;
+  aspect-ratio: 3/2;
   border: 1px dashed grey;
   font-size: 1rem;
   overflow: hidden;
@@ -48,7 +76,7 @@ export function SubArticleForm({
   subArticle,
   titleSubArticle,
   setTitleSubArticle,
-  slugSubArticle,
+  idSubArticle,
   setSlugSubArticle,
   contentSubArticle,
   setContentSubArticle,
@@ -56,76 +84,58 @@ export function SubArticleForm({
   setTypeSubArticle,
   setSubArticleImagePreview,
   saveSubArticle,
-  slugEdit,
-  setSlugEdit,
-  setModeUploadImage,
-  setImagePopUp,
-  imageCaption,
-  setImageCaption,
-  imageBase64,
-  setImageBase64,
-  imageName,
-  setImageName,
-  setImagePreview ,
-  imagePreview 
+  idEdit,
+  setIdEdit,
+  setShowSuggestionsArticle,
+  showSuggestionsTitle,
+  articles,
+  setSelectArticleId
+  
   // editSubArticle,
 }) {
-  function editSubArticle(slugs) {
-    if (subArticle.slug === slugs) {
-      setSlugEdit(slugs);
+  function editSubArticle(id) {
+    if (subArticle.id === id) {
+      setIdEdit(id);
+      setContentSubArticle(subArticle.description)
     }
     setTitleSubArticle(subArticle.title);
-    setSlugSubArticle(subArticle.slug);
+    setSelectArticleId(subArticle.id);
     setContentSubArticle(subArticle.description);
-    setSubArticleImagePreview(subArticle.image.base64);
   }
+
+  const handleSuggestionArticle = (suggestion) => {
+    setSuggestionsArticleValue("");
+    setSelectArticleId(suggestion.id);
+    setShowSuggestionsArticle(false);
+    setTitleSubArticle(suggestion.title)
+    setContentSubArticle(suggestion.content);
+
+    // setSuggestionsArticleValue("");
+  };
+
+  const [title, setTitle] = useState("");
+
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + subArticle?.id;
+      const res = await articlesData.getArticles(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setTitle(() => res?.data?.title);
+    };
+
+    getArticles();
+  }, []);
+
+
+  const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
+
+  const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
+  console.log(suggestionsArticleValue)
 
   return (
     <div className="">
-      <div className="mb-3 d-flex flex-column">
-        <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-          Featured image
-        </NameLabel>
-        <input type="file" id="file" style={{ display: "none" }} />
-        {typeSubArticle !== "new Sub Article" && subArticle.slug !== slugEdit ? (
-          <LabelFeatured
-            type="button"
-            onClick={() => {
-              setModeUpload("subArticle");
-              setModeUploadImage(false);
-              setImagePopUp(subArticle.image);
-              setImageCaption(subArticle.image.imageCaption);
-              setImagePreview(subArticle.image.base64);
-              setImageBase64(subArticle.image.base64);
-            }}
-            data-bs-toggle="modal"
-            data-bs-target="#uploadImage"
-            className="position-relative d-flex flex-column justify-content-center"
-          >
-            <img src={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? subArticleImagePreview : subArticle?.image?.base64} style={{ width: "100%", overflow: "hidden" }} className=" position-absolute top-0" alt="..." />
-          </LabelFeatured>
-        ) : (
-          <LabelFeatured
-            type="button"
-            onClick={() => {
-              setModeUpload("subArticle");
-              setModeUploadImage(true);
-              setImagePopUp(subArticle.image);
-              setImageCaption(subArticle.image.imageCaption);
-              setImagePreview(subArticle.image.base64)
-            }}
-            data-bs-toggle="modal"
-            data-bs-target="#uploadImage"
-            className="position-relative d-flex flex-column justify-content-center"
-          >
-            <img src={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? subArticleImagePreview : subArticle?.image?.base64} style={{ width: "100%", overflow: "hidden" }} className=" position-absolute top-0" alt="..." />
-            <div className="position-absolute text-center top-50 start-50 translate-middle">
-              <i className="fa-regular fa-image fa-lg pb-2"></i>
-              <div>{!subArticle?.image?.base64 ? "Upload Image" : "Change Image"}</div>
-            </div>
-          </LabelFeatured>
-        )}
-      </div>
       <div className="mb-3  mt-4">
         <div className="d-flex">
           <NameLabel htmlFor="title" className="form-label">
@@ -133,83 +143,69 @@ export function SubArticleForm({
           </NameLabel>
           {typeSubArticle !== "new Sub Article" && (
             <div className="ms-auto">
-              {subArticle.slug !== slugEdit && (
-                <Button type="button" onClick={() => editSubArticle(subArticle.slug)}>
+              {subArticle.id !== idEdit && (
+                <Button type="button" onClick={() => editSubArticle(subArticle.id)}>
                   <i className="fa-regular fa-pen-to-square"></i> Edit
                 </Button>
               )}
-              {subArticle.slug === slugEdit && (
-                <Button type="button" onClick={() => saveSubArticle(subArticle.slug)}>
+              {subArticle.id === idEdit && (
+                <Button type="button" onClick={() => saveSubArticle(subArticle.id)}>
                   <i className="fa-regular fa-save"></i> Save
                 </Button>
               )}
 
-              <Button type="button" onClick={() => removeSubArticle(subArticle.slug)}>
+              <Button type="button" onClick={() => removeSubArticle(subArticle.id)}>
                 &#10005;
               </Button>
             </div>
           )}
         </div>
-        {typeSubArticle !== "new Sub Article" && subArticle.slug !== slugEdit ? (
+        {typeSubArticle !== "new Sub Article"  ? (
           <input
-            type="text"
             readOnly
             className="form-control"
-            value={typeSubArticle === "new Sub Article" ? titleSubArticle : subArticle.title}
-            onChange={(e) => setTitleSubArticle(e.target.value)}
+            value={typeSubArticle === "new Sub Article" ? titleSubArticle : title}
+            onFocus={() => {setShowSuggestionsArticle(true); console.log("hai")}}
+            onChange={(e) => {setSuggestionsArticleValue(titleSubArticle); setTitleSubArticle(e.target.value)}}
             name="title"
             id="title"
             placeholder="Add title ..."
           />
         ) : (
           <input
-            type="text"
-            className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? titleSubArticle : subArticle.title}
-            onChange={(e) => setTitleSubArticle(e.target.value)}
             name="title"
             id="title"
-            placeholder="Add title ..."
+            className="form-control"
+            placeholder="Choose article"
+            style={{ flexGrow: "1",  outline: "none" }}
+            value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit ? titleSubArticle : subArticle.title}
+            onFocus={() => {setShowSuggestionsArticle(true);}}
+            onChange={(e) => {setSuggestionsArticleValue(e.target.value); setTitleSubArticle(e.target.value)}}
           />
         )}
+        {showSuggestionsTitle && (
+              <SuggestionsArticle className="suggestions">
+                {suggestionsArticle.length
+                  ? suggestionsArticle.map((article, index) => (
+                      <li key={article.id} onClick={() =>{ handleSuggestionArticle(article);console.log(article)}}>
+                        {article.title}
+                      </li>
+                    ))
+                  : ""}
+              </SuggestionsArticle>
+            )}
       </div>
-      <div className="mb-3  mt-4">
-        <NameLabel htmlFor="slug" className="form-label">
-          Slug
-        </NameLabel>
-        {typeSubArticle !== "new Sub Article" && subArticle.slug !== slugEdit ? (
-          <input
-            type="text"
-            readOnly
-            className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? slugSubArticle : subArticle.slug}
-            onChange={(e) => setSlugSubArticle(e.target.value)}
-            name="slug"
-            id="slug"
-            placeholder="Add slug ..."
-          />
-        ) : (
-          <input
-            type="text"
-            className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? slugSubArticle : subArticle.slug}
-            onChange={(e) => setSlugSubArticle(e.target.value)}
-            name="slug"
-            id="slug"
-            placeholder="Add slug ..."
-          />
-        )}
-      </div>
+
       <div className="mb-3  mt-4">
         <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label">
           Content
         </NameLabel>
-        {typeSubArticle !== "new Sub Article" && subArticle.slug !== slugEdit ? (
+        {typeSubArticle !== "new Sub Article" && subArticle.id !== idEdit ? (
           <textarea
             type="text"
             readOnly
             className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? contentSubArticle : subArticle.description}
+            value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit ? contentSubArticle : subArticle.description}
             onChange={(e) => setContentSubArticle(e.target.value)}
             name="content"
             id="content"
@@ -220,7 +216,7 @@ export function SubArticleForm({
           <textarea
             type="text"
             className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.slug === slugEdit ? contentSubArticle : subArticle.description}
+            value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit && contentSubArticle !== undefined ? contentSubArticle : subArticle.description}
             onChange={(e) => setContentSubArticle(e.target.value)}
             name="content"
             id="content"
@@ -229,7 +225,6 @@ export function SubArticleForm({
           ></textarea>
         )}
       </div>
-      <hr />
     </div>
   );
 }

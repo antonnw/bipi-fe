@@ -2,20 +2,46 @@
 import { useContext } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ButtonModal, SearchBar, PopNotification } from "./";
-import logo from "../assets/images/BipiLogoBlack.png";
+import logo from "../assets/images/BipiLogoBlack.svg";
 import AuthContext from "./shared/AuthContext";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import styled from "styled-components";
-import defaultImageUser from "../assets/images/defaultUser.png";
+import defaultImageUser from "../assets/images/defaultUser.svg";
 import { useNavigate } from "react-router-dom";
 
 const NotifCount = styled.span`
   height: 18px;
-  line-height: 12px;
+  line-height: 11px;
   min-width: 18px;
   font-size: 10px;
   margin-left: 24px;
+`;
+const NavStyled = styled.div`
+  @media only screen and (min-width: 992px) {
+    .search {
+      width: 22%;
+      transition: width 2s;
+      + .navbar-nav > .nav-item > .nav-link > .navbar-link {
+        opacity: 1;
+      }
+      + .navbar-nav > .nav-item {
+        ${'' /* margin-top: 4px; */}
+      }
+    }
+
+    .search:hover {
+      width: 100%;
+      + .navbar-nav > .nav-item > .nav-link > .navbar-link {
+        display: none;
+        opacity: 0;
+        transition-delay: 1s;
+      }
+      + .navbar-nav > .nav-item > .nav-link > i {
+        ${'' /* margin-top: 3px; */}
+      }
+    }
+  }
 `;
 
 export function Navbar(props) {
@@ -47,18 +73,19 @@ export function Navbar(props) {
   }, []);
 
   const navigation = [
-    { name: "Buddies", icon: "fa-lg fa-regular fa-user pe-2", href: "/contributors" },
-    { name: "News", icon: "fa-lg fa-regular fa-newspaper pe-2", href: "/news" },
-    { name: "Explore", icon: "fa-lg fa-regular fa-compass pe-2", href: "/articles" },
-    { name: "Favorite", icon: "fa-lg fa-regular fa-heart pe-2 ", href: "/favorite" },
+    { name: "Buddies", icon: "fa-lg fa-regular fa-user pe-2 pe-lg-0", href: "/contributors" },
+    { name: "News", icon: "fa-lg fa-regular fa-newspaper pe-2 pe-lg-0", href: "/news" },
+    { name: "Explore", icon: "fa-lg fa-regular fa-compass pe-2 pe-lg-0", href: "/articles" },
+    { name: "Favorite", icon: "fa-lg fa-regular fa-heart pe-2 pe-lg-0", href: "/favorite" },
+    { name: "Notification", icon: "fa-lg fa-regular fa-bell pe-2 pe-lg-0", href: "#" },
   ];
   const [isNavCollapse, setIsNavCollapse] = useState(true);
   const handleNavCollapse = () => setIsNavCollapse(!isNavCollapse);
-  const [focusSearchBar, setFocusSearchBar] = useState(false)
+  const [focusSearchBar, setFocusSearchBar] = useState(false);
 
   const notifCount = [];
-  notifications.data?.filter((notif) => notif.isRead === false).map((notif) => notifCount.push(notif))
-  
+  notifications.data?.filter((notif) => notif.isRead === false).map((notif) => notifCount.push(notif));
+
   const readNotif = async (idNotif, idArticle) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const updatecomment = await axios
@@ -69,20 +96,21 @@ export function Navbar(props) {
         navigate("/articles/" + idArticle);
       })
       .catch((error) => {
-        alert(error.response?.data);
+        console.log(error.response?.data);
       });
   };
+  console.log(notifications)
 
   return (
     <div className="navbar">
       <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
-        <div className="container-fluid ps-5 pe-5">
-          <a className="navbar-brand" href="/">
-            <img src={logo} alt="" width="63px" />
+        <div className="container-fluid ps-lg-5 pe-lg-5">
+          <a className="navbar-brand ps-3" href="/">
+            <img src={logo} alt="" width="50px" />
           </a>
 
           <button
-            className="navbar-toggler"
+            className="navbar-toggler me-3 border-0"
             onClick={handleNavCollapse}
             type="button"
             data-toggle="collapse"
@@ -95,85 +123,85 @@ export function Navbar(props) {
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`} id="navbarSupportedContent">
-            <div className={`me-auto ms-xl-3 mb-2 mb-lg-0 ${focusSearchBar && "col"}`} onClick={() => setFocusSearchBar(!focusSearchBar)}>
+          <NavStyled className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`} id="navbarSupportedContent">
+            <div className={`me-auto ms-xl-3 mb-2 mb-lg-0 search ${focusSearchBar && "col"}`} onClick={() => setFocusSearchBar(!focusSearchBar)}>
               <SearchBar placeholder="Where do you travel?" page="article" />
             </div>
 
-            <ul className="ms-2 navbar-nav d-flex align-content-center pt-1 ">
-            {navigation.length?
-            navigation?.map((item) => 
-            <NavLink
-                key={item.name}
-                to={item.href}
-                onClick={() => window.location.href=item.href}
-                className={({ isActive }) => {
-                  return isActive ? "pe-lg-3 bg-light text-secondary d-flex bg-gradiend rounded " : "d-flex pe-lg-2 text-decoration-none text-success";
-                }}
-              >
-              <li className="nav-item ">
-                <a 
-                className="nav-link active" aria-current="page" href="/news">
-                  <i className={item.icon}></i>
-                 <span className={`${focusSearchBar? "d-lg-none" : "ps-2"}`}>{item.name}</span> 
-                </a>
-              </li></NavLink>
-              
-            ) : ""}
-              
-              <li className="nav-item dropdown d-flex d-none d-lg-block">
-                <a className="active nav-link position-relative notification dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setFocusSearchBar(false)}>
-                  <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">{notifCount.length < 100 ? notifCount.length : "99+"}</NotifCount>
-                  <i className="fa-lg fa-regular fa-bell pe-3 "></i>
-                  <span className={`${focusSearchBar && "d-lg-none"}`}>Notification</span> 
-                </a>
-                <ul className="dropdown-menu" aria-labelledby="navbarDropdown" style={{ width: "400px", borderRadius: "5%", minHeight: "200px", maxHeight: "600px", marginLeft: "-200px" }}>
-                  <h5 className="pt-2 ps-3">Notification</h5>
-                  <hr />
-                  <ul className="ps-0 pb-0" style={{ overflow: "scroll", maxHeight: "480px", listStyleType: "none" }}>
-                    {notifications?.data?.length ? (
-                      notifications?.data?.map((notification, index) => (
-                        <a key={index} className="dropdown-item" href="#">
-                          <PopNotification 
-                          author="trhss" 
-                          activity={notification.subject} 
-                          content={notification.description} 
-                          time={notification.createdAt} 
-                          read={notification.isRead} 
-                          type={notification.type}
-                          imageUser={notification?.userFrom?.traveler?.image}
-                          imageArticle={notification?.article?.image}
-                          readNotif={readNotif} />
-                        </a>
-                      ))
-                    ) : (
-                      <p className="ps-4">No Notifications</p>
-                    )}
-                  </ul>
-                  <a className="p-3 mb-5 text-decoration-none" href="/notification" style={{ color: "blue", fontSize: "12px" }}>
-                    Show All Notification
-                  </a>
-                </ul>
-              </li>
+            <ul className="ms-2 navbar-nav d-flex align-items-center">
+              {navigation.length
+                ? navigation?.map((item, index) => (
+                    <li className={`nav-item ${item.name === "Notification" && "dropdown d-none d-lg-block"}`} key={index}>
+                      <a
+                        className={`nav-link d-flex align-items-center active ${item.name === "Notification" && "position-relative notification dropdown-toggle"}`}
+                        aria-current={item.name === "Notification" ? "page" : ""}
+                        href={item.href}
+                        id={item.name === "Notification" ? "navbarDropdown" : ""}
+                        role={item.name === "Notification" ? "button" : ""}
+                        data-bs-toggle={item.name === "Notification" ? "dropdown" : ""}
+                        aria-expanded={item.name === "Notification" ? "false" : ""}
+                        onClick={() => setFocusSearchBar(false)}
+                      >
+                        {item.name === "Notification" && <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">{notifCount.length < 100 ? notifCount.length : "99+"}</NotifCount>}
+                        <i className={`${item.icon} `}></i>
+                        <span className={`navbar-link ${focusSearchBar ? "d-lg-none" : "px-2  "}`}>{item.name}</span>
+                      </a>
+                      {item.name === "Notification" && (
+                        <ul className="dropdown-menu" aria-labelledby="navbarDropdown" style={{ width: "400px", borderRadius: "5%", minHeight: "200px", maxHeight: "600px", marginLeft: "-200px" }}>
+                          <h5 className="pt-2 ps-3 ">Notification</h5>
+                          <hr />
+                          <ul className="ps-0 pb-0" style={{ overflow: "scroll", maxHeight: "400px", listStyleType: "none" }}>
+                            {notifications?.data?.length ? (
+                              notifications?.data?.map((notification, index) => (
+                                <a key={index} className="dropdown-item" href="#">
+                                  <PopNotification
+                                    author="trhss"
+                                    activity={notification.subject}
+                                    content={notification.description}
+                                    time={notification.createdAt}
+                                    read={notification.isRead}
+                                    type={notification.type}
+                                    imageUser={notification?.userFrom?.traveler?.image}
+                                    imageArticle={notification?.article?.image}
+                                    readNotif={readNotif}
+                                    userFrom={notification?.userFrom.traveler.name}
+                                    notifId={notification.id}
+                                    articleId={notification?.article?.id}
+                                  />
+                                </a>
+                              ))
+                            ) : (
+                              <p className="ps-4">No Notifications</p>
+                            )}
+                          </ul>
+                          <a className="p-3 mb-5 text-decoration-none" href="/notification" style={{ color: "blue", fontSize: "12px" }}>
+                            Show All Notification
+                          </a>
+                        </ul>
+                      )}
+                    </li>
+                  ))
+                : ""}
+
               <li className="nav-item d-md-block d-lg-none ">
                 <a className="nav-link position-relative active" href="/notification">
                   <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">{notifCount.length < 100 ? notifCount.length : "99+"}</NotifCount>
-                  <i className="fa-lg fa-regular fa-bell"></i> <span className="ps-3">Notification</span> 
+                  <i className="fa-lg fa-regular fa-bell"></i> <span className="ps-3">Notification</span>
                 </a>
               </li>
 
-              <li className="nav-item dropdown mt-0">
+              <li className="nav-item dropdown mt-0 ps-2">
                 {!user && <ButtonModal url="#authModal" text="Sign In" />}
                 {user && (
                   <div>
                     <a className="nav-link dropdown-toggle pe-5" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      <img src={userProfile?.data?.traveler?.image !== null && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser} style={{ height: "35px", width: "35px", borderRadius: "25px" }} />
+                      <img src={userProfile?.data?.traveler?.image !== "" && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser} style={{ height: "35px", width: "35px", borderRadius: "25px" }} />
                       <p className="d-inline ms-3 d-lg-none text-decoration-none">Name</p>
                     </a>
-                    <ul className="dropdown-menu" style={{marginLeft: "-15px"}} aria-labelledby="navbarDropdown">
+                    <ul className="dropdown-menu" style={{ marginLeft: "-15px" }} aria-labelledby="navbarDropdown">
                       <li>
                         <b>
-                          <a className="dropdown-item" href={`/user-profile/${userProfile?.data?.username}`}>
+                          <a className="dropdown-item fw-bold" href={`/user-profile/${userProfile?.data?.username}`}>
                             {userProfile?.data?.username}
                           </a>
                         </b>
@@ -208,7 +236,7 @@ export function Navbar(props) {
                         </a>
                       </li>
                       <li>
-                        <a className="dropdown-item" href="#">
+                        <a className="dropdown-item" href="/help">
                           Help
                         </a>
                       </li>
@@ -222,7 +250,7 @@ export function Navbar(props) {
                 )}
               </li>
             </ul>
-          </div>
+          </NavStyled>
         </div>
       </nav>
     </div>

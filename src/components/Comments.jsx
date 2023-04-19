@@ -3,24 +3,28 @@ import * as articlesData from "../data/articles";
 import { Comment, CommentForm } from "../components";
 import axios from "axios";
 import AuthContext from "./shared/AuthContext";
+import Swal from "sweetalert2";
 
 export function Comments({ currentId }) {
   const { user } = useContext(AuthContext);
   const [comments, setComments] = useState([]);
   const [activeComment, setActiveComment] = useState(null);
-  useEffect(async () => {
-    const queryParam = "/" + currentId + "/comments";
-    const res = await articlesData.getArticles(queryParam);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + currentId + "/comments";
+      const res = await articlesData.getArticles(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setComments(() => res.data);
-
+      if (res.code !== 200) {
+      }
+      setComments(() => res?.data);
     // console.log({ res });
+
+    };
+    getArticles();
   }, [currentId]);
-  const rootComments = comments.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).filter((comment) => comment.isSubComment === false);
+  const rootComments = comments?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).filter((comment) => comment.isSubComment === false);
   // console.log(comments);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   const addComment = async (text, isSubComment, mainCommentId, replyTo) => {
     console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -32,27 +36,48 @@ export function Comments({ currentId }) {
         replyTo: replyTo,
       })
       .then((comment) => {
-        setComments([comment?.data, ...comments]);
-        window.location.reload();
+        // console.log({text, isSubComment, mainCommentId, replyTo})
+        setComments(comment?.data?.data.allComments);
+
+        // window.location.reload();
         setActiveComment(null);
+        // console.log(comment.data.data.allComments)
+        console.table(comment.data.data.allComments)
       })
       .catch((error) => {
         alert(error.response?.data);
-        console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
+        // console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
       });
   };
+  console.log(comments)
   const deleteComment = async (commentId) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    if (window.confirm("Are you sure that you want to remove comment?")) {
-      const deleteComment = await axios
+    Swal.fire({
+      title: "Are you sure?",
+      text: "Once deleted, you will not be able to recover this comment!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+      axios
         .delete(`http://localhost:3000/article/comments/${commentId}`, {})
         .then((comment) => {
-          window.location.reload();
+          Swal.fire("Deleted!", "Your comment has been deleted.", "success").then((result) => {
+            if (result.isConfirmed) {
+              setComments(comment.data.data.allComments)
+            }
+          });
         })
         .catch((error) => {
           alert(error.response?.data);
         });
-    }
+      } else {
+        Swal.fire("Your comment is safe!");
+      }    
+    })
   };
   const updateComment = async (text, commentId, isSubComment, mainCommentId) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -63,35 +88,23 @@ export function Comments({ currentId }) {
         mainCommentId: mainCommentId,
       })
       .then((comment) => {
-        // setComments([...comments])
-        window.location.reload();
-        setActiveComment(null);
+        // window.location.reload();
+        setActiveComment(false)
+        setComments(comment.data.data.allComments);
+        // console.log(comment.data.data.allComments);
       })
       .catch((error) => {
         alert(error.response?.data);
-        console.log(text + " " + isSubComment + " " + mainCommentId);
+        // console.log(text + " " + isSubComment + " " + mainCommentId);
       });
   };
-  // console.log(deleteComment)
-  const likeComment = async (commentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const likeComment = await axios
-      .post("http://localhost:3000/article/comments/" + commentId + "/like", {})
-      .then(() => {
-        alert("success");
-        // window.location.reload()
-      })
-      .catch((error) => {
-        alert(error.response?.data);
-      });
-  };
+  
+  
 
-  console.log(comments);
 
-  // console.log(localStorage)
   return (
     <div className="comment">
-      <CommentForm submitLabel="Write" handleSubmit={(text) => addComment(text, false, null, null)} />
+      <CommentForm submitLabel="Send" handleSubmit={(text) => addComment(text, false, null, null)} />
       {comments.length
         ? comments
             .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -107,7 +120,7 @@ export function Comments({ currentId }) {
                 setActiveComment={setActiveComment}
                 addComment={addComment}
                 updateComment={updateComment}
-                likeComment={likeComment}
+                mainCommentId={rootComment.id}
               />
             ))
         : ""}

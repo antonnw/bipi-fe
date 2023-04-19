@@ -4,6 +4,7 @@ import * as articlesData from "../data/articles";
 import { useState, useEffect } from "react";
 
 export function Post() {
+  const params = useParams();
 
   const queryParameters = new URLSearchParams(window.location.search);
   const mode = queryParameters.get("mode");
@@ -12,22 +13,14 @@ export function Post() {
   //     setActiveCategory("Likes (" + favorite + ")");
   //   }, 1000);
   // }
-  const params = useParams();
-const [articleEdit, setArticleEdit] = useState()
-useEffect(async () => {
-  const queryParam = "/" + params.id;
-  const res = await articlesData.getArticles(queryParam);
-
-  if (res.code !== 200) {
-  }
-  setArticleEdit(res.data);
-
-  console.log({ res });
-}, [params]);
+  
   return (
     <div className="newPost mt-3">
       <div className="container">
-        <PostForm articleEdit={articleEdit} mode={mode} idArticle={params.id}/>
+      <h2 className="d-none">Posting Article</h2>
+      <h3 className="d-none">article form</h3>
+      <p className="d-none">new Article</p>
+        <PostForm mode={mode} idArticle={params.id}/>
       </div>
     </div>
   );

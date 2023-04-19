@@ -2,13 +2,13 @@
 import { useContext, useRef, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import logo from "../../assets/images/BipiLogoBlack.png";
-
+import logo from "../../assets/images/BipiLogoBlack.svg";
+import Swal from "sweetalert2";
 import "./style.css";
 import AuthContext from "../shared/AuthContext";
+
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
-  const [name, setName] = useState("");
   const email = useRef("");
   const password = useRef("");
   const [emailRegis, setEmailRegis] = useState("");
@@ -21,10 +21,29 @@ export const ModalAuth = () => {
       email: email.current.value,
       password: password.current.value,
     };
-    await login(payload);
+    await login(payload)
+      .then(() => {
+        alert("success");
+        window.location.href = "/";
+      })
+      .catch((error) =>
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "ou may be trying to log in with the wrong username or password",
+          confirmButtonColor: "#3085d6",
+          confirmButtonText: "Try Again",
+        })
+      );
   };
+  const navigate = useNavigate();
 
-  const regisSubmit = async () => {
+  //Form values
+  const [values, setValues] = useState({});
+  //Errors
+  const [errors, setErrors] = useState({});
+
+  const regisSubmit = async (event) => {
     // //initialize formData
     // const formData = new FormData();
 
@@ -33,23 +52,110 @@ export const ModalAuth = () => {
     // formData.append('email', emailRegis);
     // formData.append('password', passwordRegis);
     // formData.append('password_confirmation', passwordConfirmation);
-
     //send data to server
-    await axios
+    axios
       .post("http://localhost:3000/auth/register", {
-        email: emailRegis,
-        password: passwordRegis,
-        confirmPassword: passwordConfirmation,
-        name: name,
+        email: values.email,
+        password: values.password,
+        confirmPassword: values.password2,
+        name: values.username,
       })
       .then(() => {
-        window.location.reload();
+        // Swal.fire(
+        //   'Good job!',
+        //   'You clicked the button!',
+        //   'success'
+        // ).then((result)=>{
+        //   if(result.isConfirmed){
+        //     window.location.reload();
+        //   }
+        // })
+        // alert("success")
+        window.location.href = "/after-register";
       })
-      .catch((error) => {
-        //assign error to state "validation"
-        alert(error.response?.data);
-      });
+      .catch((error) =>
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "The data you entered is invalid",
+          confirmButtonColor: "#3085d6",
+          confirmButtonText: "Try Again",
+        })
+      );
   };
+
+  //Custom hook call
+  const validate = (event, name, value) => {
+    //A function to validate each input values
+
+    if (!value) {
+      setErrors({
+        ...errors,
+        [name]: name + " is a required field",
+      });
+    } else {
+      delete errors[name];
+    }
+    if (name === "email" && !new RegExp(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(values.email)) {
+      setErrors({
+        ...errors,
+        email: "Enter a valid email address",
+      });
+    } else {
+      delete errors[email];
+    }
+    if (name === "password2" && value !== values.password) {
+      setErrors({
+        ...errors,
+        password2: "Enter a valid password",
+      });
+    } else {
+      delete errors[password];
+    }
+  };
+  // console.log(errors);
+
+  const handleChange = (event) => {
+    //To stop default events
+    event.persist();
+
+    let name = event.target.name;
+    let val = event.target.value;
+    validate(event, name, val);
+    //Let's set these values in state
+    setValues({
+      ...values,
+      [name]: val,
+    });
+  };
+  // console.log(values);
+
+  const handleSubmit = () => {
+    // if (values.email === !new RegExp(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(values.email)) {
+    //   setErrors({
+    //     ...errors,
+    //     email: "Enter a valid email address",
+    //   });
+    // }
+    // if (values.password !== values.password) {
+    //   setErrors({
+    //     password2: "Enter a valid password",
+    //   });
+    // }
+
+    if (Object.keys(errors).length === 0 && Object.keys(values).length === 4) {
+      regisSubmit();
+    } else {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "The data you entered is invalid",
+        confirmButtonColor: "#3085d6",
+        confirmButtonText: "Try Again",
+      });
+    }
+  };
+
   return (
     <div className="modal modal-login fade position-absolute top-50 start-50 translate-middle" id="authModal" tabIndex="-1" aria-labelledby="authModalLabel" aria-hidden="true" modal="show">
       <div className="modal-dialog modal-lg">
@@ -60,7 +166,13 @@ export const ModalAuth = () => {
               <a href="#" className={`me-4 ${mode === "Sign In" && "text-decoration-none text-dark pe-none"}`} onClick={() => setMode("Sign In")}>
                 Sign in
               </a>
-              <a href="#" className={`${mode === "Sign Up" && "text-decoration-none text-dark pe-none"}`} onClick={() => setMode("Sign Up")}>
+              <a
+                href="#"
+                className={`${mode === "Sign Up" && "text-decoration-none text-dark pe-none"}`}
+                onClick={() => {
+                  setMode("Sign Up");
+                }}
+              >
                 Sign up
               </a>
             </div>
@@ -68,36 +180,43 @@ export const ModalAuth = () => {
           </div>
           <div className="modal-body">
             <h6 className="mb-4">{mode === "Sign In" ? "Sign in to your account" : "Create your account"}</h6>
-            <form className="row g-3">
-              {mode === "Sign Up" ? (
-                <>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="text" placeholder="Name" className="form-control" value={name} onChange={(e) => setName(e.target.value)} />
-                  </div>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="email" placeholder="Email" className="form-control" value={emailRegis} onChange={(e) => setEmailRegis(e.target.value)} />
-                  </div>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="password" placeholder="*******" className="form-control" value={passwordRegis} onChange={(e) => setPasswordRegis(e.target.value)} />
-                  </div>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="password" placeholder="Confirm Password" className="form-control" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="email" placeholder="Email" className="form-control" ref={email} />
-                  </div>
-                  <div className="col-sm-12 col-md-6">
-                    <input type="password" placeholder="*******" className="form-control" ref={password} />
-                  </div>
-                </>
-              )}
+            <form className="row g-3" method="post" autoComplete="none">
+              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+                <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onChange={handleChange} required />
+                <div className="text-danger">{errors.username && errors.username}</div>
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
+                <input type="email" placeholder="Email" className="form-control" ref={email} />
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
+                <input type="password" placeholder="*******" className="form-control" ref={password} />
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+                <input type="email" placeholder="Email" className="form-control" name="email" onChange={handleChange} required />
+                <div className="text-danger">{errors.email && errors.email}</div>
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+                <input
+                  type="password"
+                  id="password"
+                  pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                  title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                  placeholder="*******"
+                  className="form-control"
+                  name="password"
+                  onChange={handleChange}
+                  required
+                />
+                <div className="text-danger">{errors.password && errors.password}</div>
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+                <input type="password" placeholder="Confirm Password" className="form-control" name="password2" onChange={handleChange} required />
+                <div className="text-danger">{errors.password2 && errors.password2}</div>
+              </div>
 
               <div className="d-grid gap-2">
                 {mode === "Sign Up" ? (
-                  <button type="submit" className="btn btn-primary" onClick={() => regisSubmit()}>
+                  <button type="submit" className="btn btn-primary" onClick={() => handleSubmit()}>
                     Sign Up
                   </button>
                 ) : (

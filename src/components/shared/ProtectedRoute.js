@@ -8,7 +8,7 @@ const ProtectedRoute = ({ children, accessBy }) => {
  
   if (accessBy == "non-authenticated") {
     if (!user) {
-      return children;
+      <Navigate to="/unauthorized"></Navigate>
     }
   } else if (accessBy === "authenticated") {
     if (user) {
@@ -16,7 +16,7 @@ const ProtectedRoute = ({ children, accessBy }) => {
     }
   }
  
-  return <Navigate to="/"></Navigate>;
+  return <Navigate to="/unauthorized"></Navigate>;
 };
  
 export default ProtectedRoute;

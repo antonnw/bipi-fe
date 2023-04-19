@@ -1,35 +1,139 @@
-import defaultImageUser from "../assets/images/defaultUser.png";
+import defaultImageUser from "../assets/images/defaultUser.svg";
 import moment from "moment";
-import blankImg from "../assets/images/404.jpg";
+import blankImg from "../assets/images/404.svg";
+import styled from "styled-components";
+
+const NotifStyled = styled.a`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+
+  .card-title {
+    font-size: 13px;
+  }
+  .card-text {
+    font-size: 12px;
+  }
+  .profile > img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+  }
+  .img-article > img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .img-article {
+    width: 60px;
+    height: 50px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .close {
+    font-size: 12px;
+    text-decoration: none;
+    color: black;
+    margin-left: 10px;
+  }
+  h6{
+    font-size:1rem;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    .card-title {
+      font-size: 12px;
+    }
+    .card-text {
+      font-size: 12px;
+    }
+    .profile > img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+    .img-article > img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .img-article {
+      width: 100px;
+      min-width: 100px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .close {
+      font-size: 14px;
+    }
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .card-title {
+      font-size: 16px;
+    }
+    .card-text {
+      font-size: 14px;
+    }
+    .profile > img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+    }
+    .img-article > img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .img-article {
+      width: 120px;
+      height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .close {
+      font-size: 16px;
+    }
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+  }
+`;
 
 export function UserNotification(props) {
   //   const { article } = props;
   function isImage(url) {
-    return /\.(jpg|jpeg|png|webp|avif|gif|svg)$/.test(url);
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
+  console.log(props);
   return (
-    <a className="dropdown-item" onClick={() => props.readNotif(props.id, props.idArticle)} style={{ cursor: "pointer" }}>
-      <div className="row p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}>
-        <div className="col-md-2">
-          <img src={props.imageUser !== undefined ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} style={{ width: "90px", height: "90px", borderRadius: "50%" }} />
+    <NotifStyled className="dropdown-item pb-2" onClick={() => props.readNotif(props.id, props.idArticle)} style={{ cursor: "pointer" }}>
+      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}>
+        <div className="profile">
+          <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} />
         </div>
-        <div className="col-md-7">
-          <h6 className="lh-base">
-            <span className="fw-light">{props.activity}</span> <br />
-            {props.content}
-            <br />
-            <small>{moment(props.time).fromNow()}</small>
-          </h6>
+        <div className="text-right">
+          <span className="card-text text-wrap">
+            <h6 className="fw-bold">{props.userFrom}</h6> {props.activity}
+          </span>
+          <p className="card-title">{props.content}</p>
+          <p className="card-text">{moment(props.time).fromNow()}</p>
         </div>
-        <div className="col-md-2">
-          <img src={!isImage(props.imageArticlee) ? blankImg : props.imageArticle} style={{ width: "110px", height: "80px" }} alt="..." />
-        </div>
-        <div className="col-md-1 ms-auto">
-          <a style={{ fontSize: "1.2em", paddingLeft: "20px" }} onClick={() => props.deleteNotif(props.id)}>
-            &#10005;
-          </a>
+        <div className="ms-auto d-flex">
+          <div className="img-article ms-auto">
+            <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt="..." />
+          </div>
+          <div className="ms-auto ">
+            <a className="close" onClick={() => props.deleteNotif(props.id)}>
+              &#10005;
+            </a>
+          </div>
         </div>
       </div>
-    </a>
+    </NotifStyled>
   );
 }

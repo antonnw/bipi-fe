@@ -63,6 +63,7 @@ export function Favorite() {
       <div className="container d-flex flex-column gap-5">
         {activeCategory === "Likes (" + favorite + ")" && <h1>Favorite Articles</h1>}
         {activeCategory === "Recently Saved (" + saved + ")" && <h1>Saved Articles</h1>}
+        <h2 className="d-none">Article Favorite</h2>
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex flex-wrap gap-4">
             {["Likes (" + favorite + ")", "Recently Saved (" + saved + ")"].map((item, index) => (
@@ -78,10 +79,10 @@ export function Favorite() {
           <div className="col-sm-12 col-md-8">
             <div className="flex flex-column gap-4">
               {activeCategory === "Likes (" + favorite + ")" && articlesFavorite.data?.length
-                ? articlesFavorite.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} />)
+                ? articlesFavorite.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />)
                 : ""}
               {activeCategory === "Recently Saved (" + saved + ")" && articlesSaved.data?.length
-                ? articlesSaved.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} />)
+                ? articlesSaved.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list"/>)
                 : ""}
             </div>
             <ReactPaginate
@@ -92,12 +93,12 @@ export function Favorite() {
               pageCount={pageCount}
               previousLabel={"<"}
               renderOnZeroPageCount={null}
-              containerclassName={"paginationBttns"}
-              pageLinkclassName="pagee-num"
-              previousLinkclassName={"previousBttn"}
-              nextLinkclassName={"nextBttn"}
-              disabledclassName={"paginationDisabled"}
-              activeclassName={"paginationActive"}
+              containerClassName={"paginationBttns"}
+              pageLinkClassName="pagee-num"
+              previousLinkClassName={"previousBttn"}
+              nextLinkClassName={"nextBttn"}
+              disabledClassName={"paginationDisabled"}
+              activeClassName={"paginationActive"}
             />
           </div>
           <div className="col-md-4 row mt-0 g-5">

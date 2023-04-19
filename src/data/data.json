@@ -1,0 +1,23 @@
+{
+  "websitePage": [
+    {
+      "page": "http://localhost:3001/",
+      "title": "Home",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Bipi, Buddies, home",
+      "description": "Bipi for traveler",
+      "metaTitle": "Panduan tentang traveler",
+      "noIndex": "true"
+    },
+    {
+      "page": "http://localhost:3001/contributor",
+      "title": "Home",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Bipi, Buddies, home",
+      "description": "Bipi for traveler",
+      "metaTitle": "Panduan tentang traveler",
+      "noIndex": "true"
+
+    }
+  ]
+}

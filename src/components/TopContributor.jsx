@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import defaultImageUser from "../assets/images/defaultUser.png";
+import defaultImageUser from "../assets/images/defaultUser.svg";
 
 const ContributorStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -16,10 +16,11 @@ const ContributorStyle = styled.div`
   .name-user {
     font-size: 16px;
     text-decoration: none;
-    text-decoration:none;
+    text-decoration: none;
   }
   .count-post {
     font-size: 14px;
+    margin-top:-5px;
   }
 
   .rank {
@@ -45,10 +46,10 @@ const ContributorStyle = styled.div`
       height: 90px;
     }
     .rank {
-    font-size: 30px;
-    margin-top:-30px;
-    margin-right:-10px;
-  }
+      font-size: 30px;
+      margin-top: -30px;
+      margin-right: -10px;
+    }
   }
 
   /* Large devices (laptops/desktops, 992px and up) */
@@ -64,9 +65,9 @@ const ContributorStyle = styled.div`
       height: 120px;
     }
     .rank {
-    font-size: 45px;
-    margin-top:-50px;
-  }
+      font-size: 45px;
+      margin-top: -50px;
+    }
   }
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
@@ -76,19 +77,18 @@ const ContributorStyle = styled.div`
 
 export const TopContributor = (props) => {
   const { contributor } = props;
-  console.log(contributor.rank);
+  // console.log(contributor?.traveler?.image);
   return (
     <ContributorStyle className="d-flex align-items-center gap-3">
-      <img src={props.imageUser !== undefined? props.imageUser : defaultImageUser}  className="rounded-circle" alt={"props.name"} />
+      <img src={contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"props.name"} width="80px" height="80px" />
       <div>
-        <div className="name-user">
+        <h3 className="name-user">
           <Link className="name-user" to={`/user-articles/${contributor.username}`}>
             {contributor.traveler?.name ?? "no name"}
           </Link>
-        </div>
-        <div className="count-post">{contributor._count.articles} Posts</div>
+        </h3>
+        <p className="count-post">{contributor._count.articles} Posts</p>
       </div>
-      <p></p>
     </ContributorStyle>
   );
 };

@@ -1,7 +1,8 @@
 import styled from "styled-components";
 import { useState } from "react";
-import searchIcon from "../assets/images/loupe.png";
-import {useNavigate } from "react-router-dom";
+import searchIcon from "../assets/images/loupe.svg";
+import { useNavigate } from "react-router-dom";
+
 const StyledSearchBar = styled.form`
   width: 100%;
   background-color: rgba(255, 254, 254, 0.2);
@@ -9,9 +10,10 @@ const StyledSearchBar = styled.form`
   align-items: center;
   border-radius: 10px;
   padding: 5px 10px;
-  border: 2px solid black;
+  border: 1.5px solid black;
   height: 35px;
   backdrop-filter: blur(4px) saturate(180%);
+  position: relative;
 
   > input {
     background: transparent;
@@ -30,11 +32,13 @@ const StyledSearchBar = styled.form`
 const StyledButton = styled.button`
   border: 0;
   background: transparent;
+  position: absolute;
+  right: 0;
 `;
 
 export function SearchBar(props) {
   // const [searchParams] = useSearchParams();
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState();
 
   const [updated, setUpdated] = useState("");
   const navigate = useNavigate();
@@ -55,6 +59,11 @@ export function SearchBar(props) {
       }
     }
   };
+
+  // console.log(props)
+  if (search === undefined && props.search) {
+    setSearch(props.search);
+  }
 
   return (
     <div className="mt-3 mt-lg-0">

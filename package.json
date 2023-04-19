@@ -19,6 +19,7 @@
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18.2.0",
     "react-easy-crop": "^4.7.3",
+    "react-helmet": "^6.1.0",
     "react-image-base64": "^1.1.2",
     "react-native-base64": "^0.2.1",
     "react-paginate": "^8.1.4",
@@ -27,7 +28,7 @@
     "react-share": "^4.4.1",
     "recharts": "^2.3.2",
     "styled-components": "^5.3.6",
-    "sweetalert": "^2.1.2",
+    "sweetalert2": "^11.7.3",
     "web-vitals": "^2.1.4"
   },
   "scripts": {

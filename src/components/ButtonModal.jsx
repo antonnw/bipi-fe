@@ -3,11 +3,32 @@ import { Link, useLocation } from "react-router-dom";
 
 const StyledButton = styled.button`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
-  font-size: 20px;
-  width: 104px;
-  border-radius: 10px;
-  padding-top: -5px;
+  min-width:85px;
+  border-radius: 5px;
   font-family: "DM Sans", sans-serif;
+  text-decoration: "none";
+  border: 1px solid black;
+  background-color: black;
+  font-size: 14px;
+
+  &.black {
+    background-color: black;
+    color: white;
+  }
+
+  &:hover {
+    color: white;
+    background-color: black;
+  }
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 16px;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 18px;
+  }
 `;
 
 export function ButtonModal(props) {
