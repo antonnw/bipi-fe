@@ -13,7 +13,7 @@ export * from "./CardInterest";
 export * from "./CardPoster";
 export * from "./CardSlider";
 export * from "./Footer";
-export * from "./Navbar";
+export * from "./NavBar";
 export * from "./RatingCircle";
 export * from "./SearchBar";
 export * from "./TopContributor";
