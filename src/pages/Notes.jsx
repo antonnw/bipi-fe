@@ -1,12 +1,6 @@
 import { Link } from "react-router-dom";
 
-import {
-  SearchBar,
-  CardPoster,
-  CardSlider,
-  CardInterest,
-  CardInspiring
-} from "../components";
+import { SearchBar, CardPoster, CardSlider, CardInterest, CardInspiring } from "../components";
 import "./style.css";
 
 export function Notes() {
@@ -18,12 +12,7 @@ export function Notes() {
         <div className="row d-flex justify-content-between mt-5 mb-3">
           <div className="col-lg-5 col-md-6">
             <div className="btn-group dropend mt-2 mb-3">
-              <button
-                type="button"
-                className="btn btn-light dropdown-toggle fs-5"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
+              <button type="button" className="btn btn-light dropdown-toggle fs-5" data-bs-toggle="dropdown" aria-expanded="false">
                 <b>Browsing By Topics</b>
               </button>
               <ul className="dropdown-menu">

@@ -1,301 +1,487 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { Comment } from "../components";
-import "./style.css";
+import { Comments, Share, ShareModal, Button, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, CardArticleHorizontal } from "../components";
+import { useState, useEffect } from "react";
+import * as articlesData from "../data/articles";
+import { json, useParams, Link } from "react-router-dom";
+import blankImg from "../assets/images/404.svg";
+import styled from "styled-components";
+import defaultImageUser from "../assets/images/defaultUser.svg";
+import axios from "axios";
+
+const Banner = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  width: 100%;
+  overflow: hidden;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    position: center;
+    object-fit: cover;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    height: 40vh;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    height: 50em;
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+  }
+`;
+const Tag = styled.a`
+    font-size: 12px;
+    padding:0;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 12px;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 14px;
+
+  }
+
+`;
+const ImageSubArticle = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    position: center;
+    object-fit: cover;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    height: 30vh;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    height: 75vh;
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+  }
+`;
+const Title = styled.h1`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+const TitleSubArticle = styled.h3`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+const CommentText = styled.h2`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  margin-right: 10px;
+  margin-left: 10px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 24px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 28px;
+  }
+`;
+
+const Breadcrumb = styled.p`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: #8d8d8d;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 15px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 18px;
+  }
+`;
+
+const Profile = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  display: flex;
+  border-top: 1.5px solid black;
+  padding-top: 1.5em;
+  margin-top: -1em;
+  margin-left: 8px;
+
+  img {
+    width: 50px;
+    height: 50px;
+  }
+  .bio {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    line-height: 20px;
+  }
+  .time {
+    font-size: 12px;
+  }
+
+  .name-user {
+    font-size: 12px;
+    text-decoration: none;
+
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    .bio {
+      font-size: 13px;
+    }
+    .name-user {
+      font-size: 14px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    img {
+      width: 80px;
+      height: 80px;
+    }
+    .bio {
+      font-size: 15px;
+    }
+    .name-user {
+      font-size: 16px;
+    }
+    .time {
+      font-size: 14px;
+    }
+    .main-article {
+      font-size: 16px;
+    }
+    .name-user {
+      font-size: 20px;
+      text-decoration: none;
+    }
+  }
+`;
+const Content = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  margin-left: 8px;
+  margin-right: 8px;
+  .main-article {
+    font-size: 15px;
+    font-family: "DM Sans", sans-serif;
+    ${"" /* text-indent: 3em; */}
+    line-height: 1.5em;
+    ${"" /* text-align: justify; */}
+  }
+  .caption {
+    font-size: 12px;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    p {
+      font-size: 14px;
+    }
+    .caption {
+      font-size: 14px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .caption {
+      font-size: 16px;
+    }
+    p {
+      font-size: 16px;
+    }
+  }
+`;
 
 export function Article() {
-  return (
-    <article
-      className="article d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
-    >
-      <div className="d-flex flex-column gap-5">
-        <p
-          className="text-center"
-          style={{ fontSize: "16px", color: "#8D8D8D" }}
-        >
-          Home / Indonesia / 10 Best Places to Visit in Indonesia/ Bali has been
-          recognized as one of the most popular destinations in the world
-        </p>
-        <h1 className="text-center font-bolder" style={{ fontSize: "48px" }}>
-          The 2 Best Things to Do in Tokyo
-        </h1>
+  const params = useParams();
+  const [articles, setArticles] = useState([]);
+  const [article, setArticle] = useState([]);
+  const [mainArticles, setMainArticles] = useState([]);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "?limit=6";
 
-        <img
-          src="https://source.unsplash.com/920x360?landscape"
-          alt="banner"
-          className="img-fluid"
-        />
+      const res = await articlesData.getArticles(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setArticles(() => res.data);
+
+      // console.log({ res });
+    };
+    getArticles();
+  }, []);
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  
+  useEffect(() => {
+    const readArticle = async (idNotif, idArticle) => {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      await axios
+        .post(`http://localhost:3000/articles/${params.id}/read`, {})
+        .then((res) => {
+          // console.log(res)
+        })
+        .catch((error) => {
+          // console.log(error.response?.data);
+        });
+    };
+    readArticle();
+  }, []);
+  useEffect(() => {
+    const getArticles = async () => {
+      const queryParam = "/" + params.id;
+      const res = await articlesData.getArticles(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setArticle(res.data);
+
+      // console.log({ res });
+
+      const queryParam2 = "/" + res.data?.mainArticle?.id;
+      const res2 = await articlesData.getArticles(queryParam2);
+
+      if (res2.code !== 200) {
+      }
+      setMainArticles(() => res2.data);
+
+      // console.log(res2.data);
+    };
+    getArticles();
+  }, [params]);
+
+  const galleries = [];
+  const galleriesLength = article?.articleGallery?.length;
+  for (var i = 0; i < galleriesLength; i++) {
+    galleries.push(article?.articleGallery?.[i]);
+  }
+
+  const tags = [];
+  const tagsLenght = article?.tags?.length;
+  for (var i = 0; i < tagsLenght; i++) {
+    tags.push(article?.tags?.[i].name);
+  }
+  const subArticle = [];
+  const subArticlesLength = article?.subArticles?.length;
+  for (var i = 0; i < subArticlesLength; i++) {
+    subArticle.push(article?.subArticles?.[i]);
+  }
+  const mSubArticle = [];
+  const mSubArticlesLength = mainArticles?.subArticles?.length;
+  for (var i = 0; i < mSubArticlesLength; i++) {
+    mSubArticle.push(mainArticles.subArticles?.[i]);
+  }
+  
+  // jsonStr.forEach((g, index) => (
+  //   galleries.push([index])
+  // ));
+  // console.log(galleries)
+
+  // var jsonObj = JSON.parse(jsonStr);
+  // for(var i in jsonStr){
+  //   console.log(jsonStr?.[i].id);
+  // }
+  // const map = new Map(jsonStr.map((obj) => [obj.key, obj.value]));
+  // console.log(map);
+  // console.log(mainArticles.subArticles?.[0])
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+
+  function NewLineText(props) {
+    const text = props.text;
+    const newText = text?.split("\n").map((str) => <p>{str}</p>);
+    return newText;
+  }
+    const arrContent = article.content?.split("<br/>")
+    const [like, setLike] = useState();
+  console.log(like)
+  return (
+    <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
+      <div className="d-flex flex-column gap-1">
+        <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
+
+        <Title className="text-center font-bolder">{article?.title}</Title>
+        <Banner>
+          <img src={!isImage(article?.image) ? blankImg : article?.image} alt="banner" />
+        </Banner>
       </div>
-      <div
-        className="container d-flex flex-column gap-5 pt-4"
-        style={{ borderTop: "2px solid black" }}
-      >
-        <section className="profile d-flex flex-sm-column flex-md-row justify-content-between gap-3">
-          <div className="d-flex align-items-center gap-3">
-            <img
-              src="https://source.unsplash.com/300x300?person"
-              style={{ width: "80px" }}
-              className="rounded-circle"
-              alt={"props.author"}
-            />
+      <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
+        <Profile className=" align-items-center  justify-content-between gap-3 mb-3">
+          <div className="d-flex gap-3 align-items-center">
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"props.author"} />
             <div>
-              <p>
-                <span className="fw-bolder" style={{ fontSize: "24px" }}>
-                  {"MIKA MATIKAINEN"}
-                </span>
-                <br />
-                <span style={{ fontSize: "18px", color: "gray" }}>
-                  {"Bipi Staff Writter"}
-                </span>
-                <br />
-                <span style={{ fontSize: "16px", fontWeight: "400" }}>
-                  Apr 15, 2020 - 4 min read
-                </span>
-              </p>
+              <Link className="fw-bolder name-user" to={`/user-articles/${article?.user?.username}`}>
+                {article?.user?.traveler?.name}{" "}
+              </Link>
+              {/* <h6 className="occupation">{article?.user?.traveler?.occupation === null && "Traveler"}</h6> */}
+              <p className="time">Apr 15, 2020 - 4 min read</p>
             </div>
           </div>
           <div className="d-flex align-items-center">
-            <p>110 Likes</p>
-            <div className="ml-2 border p-2 px-3" style={{ color: "#5A5A5A" }}>
-              <i className="fa fa-heart fa-xl"></i>
+            <div className="me-4"><span className="me-2">{like? like : article?.likes}</span> 
+              <Like id={params.id} setLike={setLike}/>
             </div>
-            <div className="border p-2 px-3" style={{ color: "#5A5A5A" }}>
-              <i className="fa fa-bookmark fa-xl"></i>
+            <div className=" me-4">
+              <Save id={params.id} />
             </div>
-            <div className="border p-2 px-3" style={{ color: "#5A5A5A" }}>
-              <i className="fa fa-share fa-xl"></i>
+            <div className="me-2">
+              <Share id={params.id} />
             </div>
           </div>
-        </section>
-        <section className="main-article">
-          <p
-            style={{ fontSize: "20px", fontWeight: "400", lineHeight: "36px" }}
-          >
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cupiditate
-            nobis delectus commodi atque, et eveniet quae iste reprehenderit
-            adipisci asperiores, consequatur laboriosam corrupti explicabo
-            molestias ad dignissimos numquam expedita placeat nesciunt, ducimus
-            eius obcaecati harum vitae tempore! Amet, accusantium aliquid?
-            Consequatur, quibusdam in! Dolor quia libero culpa corporis
-            molestiae ipsum, perferendis commodi, nemo non atque at possimus
-            tenetur repellendus praesentium? Quisquam earum laborum repellendus
-            ipsum excepturi commodi quia itaque quos dicta, at sint perferendis,
-            error unde est minus exercitationem nam ex veritatis recusandae
-            mollitia quidem praesentium beatae. Cum adipisci ipsam obcaecati
-            iure quaerat earum voluptas unde beatae cupiditate provident
-            doloribus consectetur dolorem omnis nam, dolorum sit atque. Ex quod
-            dolor deleniti voluptatum unde qui commodi. Dolor, facilis iste.
-            Laudantium repellat rem in labore porro iure.
-          </p>
-          <p
-            style={{ fontSize: "20px", fontWeight: "400", lineHeight: "36px" }}
-          >
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint quod
-            at voluptate reprehenderit cupiditate doloribus, ipsa pariatur quasi
-            consectetur vero nihil maxime quas ad adipisci iusto beatae
-            repudiandae! Aperiam dolorum maiores dolor non sint repellat, ipsum
-            voluptate nam iste, quidem tempore sunt. Blanditiis nisi fugiat
-            voluptate temporibus distinctio sequi libero, possimus soluta
-            ducimus facere dolores enim minus laboriosam dolorum perspiciatis
-            accusamus rerum harum nostrum atque doloremque, debitis voluptatum
-            consectetur. Maxime distinctio iste minima voluptas obcaecati et
-            dolore adipisci, illo, sunt cum suscipit consequuntur, doloremque
-            amet ex delectus ut temporibus nihil provident maiores. Beatae
-            laudantium voluptatem expedita nostrum. Accusamus at aperiam
-            necessitatibus eius obcaecati, cumque enim voluptates reprehenderit
-            repellat delectus in dolorem repudiandae distinctio quidem? In
-            dolorem eaque sit provident error debitis dolores reiciendis magnam
-            quidem!
-          </p>
-        </section>
-        <section className="sub-article d-flex flex-column gap-4">
-          {[{ title: "Tokyo Skytree" }, { title: "TeamLab Planets" }].map(
-            (article, index) => (
-              <div className="d-flex flex-column gap-2">
-                <a
-                  href="#"
-                  className="text-black"
-                  style={{
-                    fontSize: "32px",
-                    fontWeight: "700",
-                    lineHeight: "160%",
-                  }}
-                >
-                  {article.title}
-                </a>
-                <img
-                  src="https://source.unsplash.com/1280x720?beach"
-                  alt={article.title}
-                  className="img-fluid rounded"
-                />
-                <p className="text-center">
-                  Image caption centered this way and I’ll make this a bit
-                  longer to indicate the amount of line-height.
-                </p>
-                <p
-                  style={{
-                    fontSize: "20px",
-                    fontWeight: "400",
-                    lineHeight: "36px",
-                  }}
-                >
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nobis, ab amet corrupti eaque officia quis sed, perferendis
-                  labore itaque placeat aperiam? Consequuntur ex inventore,
-                  libero et officiis, eius, totam veniam accusantium earum cum
-                  magnam vel alias ad molestias! Vero accusamus at sit porro
-                  atque illum itaque dignissimos, magnam non earum quaerat eum
-                  eaque facilis quidem, placeat iure optio numquam architecto a
-                  incidunt commodi praesentium illo? Hic, ex? Vero harum culpa
-                  ipsum aspernatur omnis, ut nostrum. Sed rerum architecto iusto
-                  similique possimus eos placeat ipsum ducimus voluptatum,
-                  excepturi temporibus nemo sint consequuntur deserunt tempore
-                  quam? Provident nesciunt architecto esse dicta nihil
-                  consectetur magni quia itaque deleniti adipisci quis sit,
-                  corrupti voluptate quo quam ex illum labore. Ducimus aliquid,
-                  nemo earum harum eum tenetur animi dolore magni deleniti! Et
-                  unde molestias consectetur, obcaecati sequi quam itaque minus
-                  soluta mollitia dolor repellat quos non iure distinctio ullam
-                  eveniet enim, delectus atque doloremque dignissimos
-                  voluptatibus vitae vero neque in? Qui nostrum possimus illo
-                  magni eum dolorum, minus corporis. Sed expedita, est
-                  voluptatum quae quas iure inventore. Quisquam corrupti debitis
-                  eaque ullam. Totam sit perferendis assumenda in nobis possimus
-                  temporibus soluta corporis ipsam placeat obcaecati, ipsa
-                  maiores porro? Architecto aliquid velit quia facere
-                  dignissimos corrupti quo iure eum incidunt ex excepturi nam
-                  odio in debitis explicabo placeat asperiores nisi illum
-                  sapiente magni, accusantium totam ut unde quod! Sint quam
-                  officia asperiores libero! Culpa dolores laudantium iusto,
-                  ducimus ab, consequuntur maxime quaerat labore cupiditate
-                  voluptas provident quasi repudiandae quisquam excepturi, quod
-                  enim repellendus. Minima saepe praesentium quas sed
-                  dignissimos placeat nobis illum repudiandae tempore quam
-                  asperiores molestias expedita, deleniti iste sit. Repudiandae
-                  beatae illum culpa itaque pariatur dolores tenetur nulla
-                  excepturi vel quaerat, ratione eligendi error reiciendis
-                  molestiae enim aliquam earum, modi, dicta corporis! Ad rerum
-                  ex architecto beatae laborum accusamus quos. Neque nostrum
-                  repudiandae dolor est rerum quam eligendi fugit inventore
-                  temporibus quo voluptate nam possimus consequuntur animi
-                  laudantium optio quidem omnis officia pariatur quasi,
-                  accusamus suscipit obcaecati vero. Pariatur, qui, laborum
-                  inventore provident doloremque distinctio placeat autem
-                  quibusdam, cumque facilis quas consequuntur. Dignissimos ad
-                  vero porro labore blanditiis! Deleniti molestias mollitia quam
-                  quod officia?
-                </p>
-              </div>
-            )
-          )}
-        </section>
-        <div className="d-flex flex-wrap align-items-center gap-2">
-          <p>Tags :</p>
-          <button className="btn btn-outline-dark px-3">Beach</button>
-          <button className="btn btn-outline-dark px-3">Culture</button>
-        </div>
-        <section
-          className="author-desc py-4 px-1"
-          style={{
-            borderTop: "1px dashed black",
-            borderBottom: "1px dashed black",
-          }}
-        >
-          <div className="d-flex align-items-center gap-3">
-            <img
-              src="https://source.unsplash.com/300x300?person"
-              style={{ width: "80px" }}
-              className="rounded-circle"
-              alt={"author"}
-            />
-            <p style={{ fontSize: "16px" }}>
-              <span style={{ fontWeight: "700" }}>Mika Matikainen </span>
-              <span style={{ fontWeight: "400" }}>
-                is a traveler. Lorem ipsum dolor sit amet, consectetur
-                adipiscing elit. Duis eu velit tempus erat egestas efficitur. In
-                hac habitasse platea dictumst. Fusce a nunc eget ligula suscipit
-                finibus. Aenean pharetra quis lacus at viverra.
-              </span>
-            </p>
-          </div>
-        </section>
-        <section
-          id="commentsHeader"
-          className="d-flex justify-content-between align-items-center gap-3"
-        >
-          <p style={{ fontSize: "20px", fontWeight: "700" }}>16 Comments</p>
-          <div className="d-flex align-items-center gap-3">
-            <p>Sort by</p>
-          </div>
-        </section>
-        <section
-          id="comments"
-          className="mx-2 py-4"
-          style={{
-            borderTop: "1px dashed black",
-            borderBottom: "1px dashed black",
-          }}
-        >
-          <div className="d-flex gap-2 mb-2">
-            <img
-              src="https://source.unsplash.com/300x300?person"
-              style={{ width: "80px", height: "80px" }}
-              className="rounded-circle"
-              alt={"author"}
-            />
-            <textarea
-              name="comment"
-              placeholder="Add a comment..."
-              className="rounded w-100 p-1"
-              style={{ minHeight: "124px" }}
-            ></textarea>
-          </div>
-          <div className="d-flex justify-content-between align-self-end mb-4">
-            <p></p>
-            <button className="btn btn-dark py-1 px-4 shadow">Send</button>
-          </div>
-          <div id="commentsSection">
-            <Comment />
-            <div
-              className="px-3"
-              style={{ borderLeft: "1px black dashed", marginLeft: "6rem" }}
-            >
-              <Comment />
-            </div>
-            <Comment />
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-center font-bolder" style={{ fontSize: "48px" }}>
-            What to read next
-          </h2>
-
-          <div className="d-flex flex-wrap justify-content-center gap-3">
-            {[1, 1, 1, 1, 1, 1].map((item, index) => (
-              <div className="card" style={{ width: "18rem" }}>
-                <img
-                  src="https://source.unsplash.com/700x700?landscape"
-                  className="card-img-top rounded"
-                  alt={item.title}
-                />
-                <div className="card-body">
-                  <div
-                    className="d-flex justify-content-between"
-                    style={{ fontSize: "12px", fontWeight: "400" }}
-                  >
-                    <p>Craig Bator</p>
-                    <p>4 min read</p>
-                  </div>
-                  <p className="card-text fw-bold">
-                    What to wear in Italy: 8 key items to pack and foolproof
-                  </p>
+        </Profile>
+        <Content>
+          {article?.isSubArticle === true ? (
+            <div className="row justify-content-between">
+              <div className="col-md-8 pe-md-5">
+                <div className="main-article" style={{ textIndent: "2em" }}>
+                {arrContent.map((content, index) =>
+                <p>{content}</p>
+                )}
                 </div>
               </div>
-            ))}
+              <div className="col-md-4">
+                <iframe
+                  src={`https://www.google.com/maps?q=${article?.placeLatitude}, ${article?.placeLongitude}&z=15&output=embed`}
+                  // -7.215650, 112.769650
+                  width="100%"
+                  height="200"
+                  style={{ border: 0, marginBottom: "20px", borderRadius: "10px" }}
+                  allowFullScreen=""
+                  aria-hidden="false"
+                  tabIndex="0"
+                />
+                <h4 className="mt-1 mt-md-2  mb-0">
+                  <Link to={`/articles/${mainArticles?.id}`} className="text-decoration-none">
+                    {mainArticles?.title}{" "}
+                  </Link>
+                </h4>
+                {mSubArticle.length ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) : ""}
+                <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
+                  {galleries.length ? <Gallery /> : ""}
+                </section>
+              </div>
+            </div>
+          ) : (
+            <div className="row">
+              <div className="col-12">
+                <div className="main-article" style={{ textIndent: "3em" }}>
+                  <NewLineText text={article?.content} />
+                </div>
+                {subArticle.length
+                  ? subArticle?.map((subArticle, index) => (
+                      <div className="my-4" key={index}>
+                        <Link className="text-decoration-none" to={`/articles/${subArticle.id}`}>
+                          <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
+                        </Link>
+                        <ImageSubArticle>
+                          <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt="banner" />
+                        </ImageSubArticle>
+                        <p className="cation text-center">{subArticle?.imageCaption}</p>
+
+                        <section className="main-article mt-2">{subArticle?.description}</section>
+                      </div>
+                    ))
+                  : ""}
+              </div>
+            </div>
+          )}
+
+          <div className="d-flex mt-5 gap-2">
+            <div>
+              <p>Tags :</p>
+            </div>
+            <div className="text-wrap">{tags.length ? tags.map((tag, index) => <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-1 px-3 mx-1">
+                {tag}
+              </Tag>) : "-"}</div>
+          </div>
+        </Content>
+        <Profile
+          className="author-desc py-4 px-1"
+          style={{
+            borderTop: "1px solid black",
+            borderBottom: "1px solid black",
+          }}
+        >
+          <div className="d-flex align-items-center gap-3">
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"author"} />
+            <div style={{ lineHeight:"10px" }}>
+              <p className="name-user mb-2" style={{ fontWeight: "700" }}>
+                {article?.user?.traveler?.name}{" "}
+              </p>
+              <p style={{ fontWeight: "400" }} className="bio m-0">
+                {article?.user?.traveler?.bio}
+              </p>
+            </div>
+          </div>
+        </Profile>
+        <div id="commentsHeader" className="d-flex justify-content-between align-items-center pt-3">
+          <CommentText> Comments</CommentText>
+        </div>
+        <div className="mx-2 pt-0 mt-0" id="comments">
+          <Comments currentId={params.id} />
+        </div>
+
+        <section>
+          <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
+          <div className="scroll">
+            <div className="d-flex  justify-content-center gap-3 ">{articles.length ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) : "LOADING"}</div>
           </div>
         </section>
       </div>
+      <ShareModal articleTitle={article?.title} />
     </article>
   );
 }

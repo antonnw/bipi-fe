@@ -9,11 +9,7 @@ export function CardHotel(props) {
         <div className="col">
           <div className="card">
             <div className="inner">
-              <img
-                src="https://source.unsplash.com/random/400x300?hotel"
-                className="card-img"
-                alt=""
-              />
+              <img src="https://source.unsplash.com/random/400x300?hotel" className="card-img" alt="" />
             </div>
             <Wishlist />
 
@@ -23,10 +19,7 @@ export function CardHotel(props) {
               <p className="card-text">New York City</p>
               <hr />
               <h6>
-                <span className="badge border border-danger text-danger">
-                  5/5
-                </span>{" "}
-                Excellent{" "}
+                <span className="badge border border-danger text-danger">5/5</span> Excellent{" "}
                 <span>
                   <small>(3 Review)</small>
                 </span>

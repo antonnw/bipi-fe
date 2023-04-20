@@ -11,16 +11,8 @@ export function Wishlist(props) {
 
   return (
     <div className="wishlist">
-      <button
-        id="btn-favorite"
-        onClick={handleClick}
-        className="btn btn-favorite"
-      >
-        <i
-          className={`fa-solid fa-heart fa-2xl ${
-            changeColor === true ? "bg-red" : "bg-white"
-          }`}
-        ></i>
+      <button id="btn-favorite" onClick={handleClick} className="btn btn-favorite">
+        <i className={`fa-solid fa-heart fa-2xl ${changeColor === true ? "bg-red" : "bg-white"}`}></i>
       </button>
     </div>
   );

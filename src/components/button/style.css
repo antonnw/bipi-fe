@@ -38,10 +38,11 @@
 /* button white */
 .circle-button.bgwhite a {
   border-radius: 50%;
-  color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+  background-color: white;
 }
 .circle-button.bgwhite a::before {
-  background-color: rgb(0, 0, 0);
+  background-color: rgb(255, 255, 255);
   border: 1px solid rgb(0, 0, 0) ;
 }
 
@@ -54,7 +55,7 @@
 
 /* button black */
 .circle-button.bgblack a {
-  border-radius: 20%;
+  border-radius: 50%;
   color: rgb(255, 255, 255);
   background-color: black;
 }

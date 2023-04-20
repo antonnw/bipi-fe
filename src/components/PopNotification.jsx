@@ -1,0 +1,43 @@
+import defaultImageUser from "../assets/images/defaultUser.svg";
+import moment from "moment";
+import styled from "styled-components";
+import blankImg from "../assets/images/404.svg";
+
+const Content = styled.p`
+  font-size: 12px;
+  p{
+    margin-bottom:0px;
+  }
+`;
+
+export function PopNotification(props) {
+  //   const { article } = props;
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+  const date = new Date(props.time);
+  return (
+    <div
+      className="row pt-2 pe-4 align-items-center d-flex"
+      type="button"
+      onClick={()=>  props.readNotif(props.notifId, props.articleId)}
+      style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px", overflow: "hidden", cursor: "pointer" }}
+      >
+      <div className="col-2">
+        <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} style={{ width: "40px", height: "40px", borderRadius: "50%" }} />
+      </div>
+      <div className="col-8">
+        <Content className="lh-base">
+          <p className="fw-normal text-wrap">
+            <span className="fw-bold">{props.userFrom}</span> {props.activity}
+          </p>
+          <p className="fw-bold"> {props.content.substring(0, 100)}</p>
+          <p>{date.getTime() / 1000 < 604800 ? moment(props.time).fromNow() : moment(props.time).format("MMM D, YYYY")}</p>
+        </Content>
+      </div>
+      <div className="col-2">
+        <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.imageArticle?.imageCaption} style={{ width: "60px", height: "50px" }} />
+      </div>
+    </div>
+  );
+}

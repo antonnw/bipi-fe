@@ -1,32 +1,135 @@
+import blankImg from "../assets/images/404.svg";
+import { Link } from "react-router-dom";
+import moment from "moment";
+import styled from "styled-components";
+
+const ArticleStyle = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  p .card-title .cart-text {
+    font-family: "DM Sans", sans-serif;
+  }
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .news-home {
+    width: 110px;
+    aspect-ratio: 3/2;
+    border-radius: 10px;
+    overflow: hidden;
+    display: block;
+  }
+  .article-img {
+    width: 110px;
+    aspect-ratio: 3/2;
+    border-radius: 10px;
+    overflow: hidden;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 13px;
+    text-decoration: none;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .card-text {
+    font-size: 11px;
+  }
+  .card-text.date {
+    font-size: 11px;
+    font-weight:bolder;
+  }
+
+  .card-body {
+    padding-right: 15px;
+    overflow: hidden;
+    max-height: 73.3px;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    .card-title {
+      font-size: 13px;
+    }
+    .card-text {
+      font-size: 12px;
+    }
+    .news-home {
+      width: 110px;
+      height: 80.3px;
+    }
+    .article {
+      width: 110px;
+      height: 76.3px;
+    }
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    .card-title {
+      font-size: 20px;
+      margin-top: -3px;
+    }
+    .card-text {
+      font-size: 14px;
+    }
+    .news-home {
+      width: 130px;
+      height: 110px;
+      margin-left: 20px;
+    }
+    .article-img {
+      width: 185px;
+      height: 120px;
+    }
+    .card-body {
+      max-height: 113.3px;
+    }
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+  }
+`;
 export function CardArticleHorizontal(props) {
+  const { article, type } = props;
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+
+  // 👇️ true
+  // console.log(isImage(article.image));
+
   return (
-    <div
-      className="card border-none mb-3"
-      style={{ maxWidth: "700px", boxShadow: "none" }}
-    >
-      <div className="row g-0">
-        <div className="col-md-4">
-          <a href="#">
-            <img
-              src="https://source.unsplash.com/400x300?culinary"
-              className="img-fluid rounded"
-              alt={"props.title"}
-            />
+    <ArticleStyle className="border-none mb-4">
+      <div className="d-flex justify-content-between">
+        <div className="pe-3">
+          <a href="#" className={`${type === "news-home" && "news-home"} ${type === "news" || type === "article-list" || type === "article" ? "article-img" : ""}`}>
+            <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} height="180px" width="270px" />
           </a>
         </div>
-        <div className="col-md-8">
-          <div className="card-body">
-            <h5 className="card-title">
-              {"props.title"} -{" "}
-              <span className="fw-light">{"props.createdAt"}</span>
-            </h5>
-            <p className="card-text">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-              repellendus dolores accusamus nisi sit architecto!
-            </p>
-          </div>
+        <div className="card-body">
+          {type === "article" || type === "article-list" ? (
+            <span className="card-text">
+              <span className="fw-bolder">{article.user?.traveler?.name}</span> - {article.readingTime.text}
+            </span>
+          ) : (
+            ""
+          )}
+
+          <Link to={`/articles/${article.id}`} className="text-decoration-none">
+            <h3 className="card-title ">{article.title}</h3>
+          </Link>
+
+          {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.createdAt).format("MMM D, YYYY")}</span> : ""}
+          {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>}
+          {/* <p className="card-text">{article.content.substring(0, 100)}</p> */}
         </div>
       </div>
-    </div>
+    </ArticleStyle>
   );
 }

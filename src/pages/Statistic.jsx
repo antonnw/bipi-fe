@@ -1,0 +1,512 @@
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import { useState, useEffect, useMemo } from "react";
+// import { HorizontalBar } from "../components";
+import { Button } from "../components/Button";
+import "./style.css";
+import axios from "axios";
+import React, { PureComponent } from "react";
+import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
+import { Line, LineChart } from "recharts";
+import { useParams } from "react-router-dom";
+import styled from "styled-components";
+import blankImg from "../assets/images/404.svg";
+
+const ButtonStats = styled.div`
+  ${"" /* padding: 0.5vmax 1vmax; */}
+  color: black;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+
+  .total-text {
+    font-size: 1.3rem;
+  }
+
+  /* Extra small devices (phones, 600px and down) */
+  @media only screen and (max-width: 600px) {
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 1.2rem;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 1.2rem;
+    .total-text {
+      font-size: 1.5rem;
+    }
+  }
+`;
+const ButtonEngagement = styled.div`
+  ${"" /* padding: 0.5vmax 1vmax; */}
+  height: 150px
+  color: black;
+  border: 1px solid grey;
+  border-radius: 7px;
+  box-sizing: border-box;
+  margin-right: 5px;
+  font-size: 1.4rem;
+  text-align: center;
+  margin-top: 25px;
+  padding: 0.6em 0;
+
+  .total-text {
+    font-size: 1.7rem;
+  }
+
+  @media (max-width: 928px) {
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    margin-left: 0.5vw;
+    font-size: 1.3rem;
+    margin-top: -20px;
+    padding: 1.55em 0;
+
+    .total-text {
+      font-size: 1.5rem;
+    }
+  }
+`;
+const Banner = styled.div`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  width: 100%;
+  overflow: hidden;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    position: center;
+    object-fit: cover;
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    height: 30vh;
+  }
+
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+  }
+
+  /* Extra large devices (large laptops and desktops, 1200px and up) */
+  @media only screen and (min-width: 1200px) {
+    height: 65vh;
+  }
+`;
+
+const Table = styled.div`
+  .image {
+    width: 80px;
+    min-width: 80px;
+    height: 60px;
+    margin-right: 10px;
+    overflow: hidden;
+  }
+  .image img {
+    height: 100%;
+    position: center;
+    object-fit: cover;
+  }
+  .title {
+    text-decoration: none;
+  }
+
+  /* Extra small devices (phones, 600px and down) */
+  @media only screen and (max-width: 600px) {
+    .table {
+      width: 700px;
+    }
+    .title {
+      font-size: 12px;
+      line-height: 1.1em;
+    }
+    .time {
+      font-size: 10px;
+      weight: 400;
+    }
+    th {
+      font-size: 13px;
+    }
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    .title {
+      font-size: 14px;
+    }
+    .time {
+      font-size: 12px;
+    }
+    th {
+      font-size: 14px;
+    }
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+  }
+`;
+const Title = styled.h2`
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+    font-size: 20px;
+  }
+  /* Large devices (laptops/desktops, 992px and up) */
+  @media only screen and (min-width: 992px) {
+    font-size: 26px;
+  }
+`;
+
+export function Statistic() {
+  let xKey = "name";
+  let yKey = "pv";
+  const [activeCategory, setActiveCategory] = useState("Engagement");
+  const [view, setView] = useState("false");
+  const [articles, setArticles] = useState([]);
+  const [article, setArticle] = useState([]);
+
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const response = await axios.get("http://localhost:3000/users/statistic/articles").then((response) => setArticles(response.data.data));
+      return response;
+    }
+    fetchData();
+  }, [token]);
+
+  const dataInsight = [
+    { time: "", view: 32, save: 40, like: 40, comments: 20 },
+    { time: "2019", view: 12, save: 30, like: 10, comments: 30 },
+    { time: "2020", view: 32, save: 50, like: 30, comments: 40 },
+    { time: "2021", view: 22, save: 10, like: 50, comments: 20 },
+    { time: "2022", view: 32, save: 20, like: 70, comments: 10 },
+  ];
+
+  const params = useParams();
+  const queryParameters = new URLSearchParams(window.location.search);
+  const id = queryParameters.get("id");
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const response = await axios.get("http://localhost:3000/users/statistic/articles/" + id).then((response) => setArticle(response.data.data));
+      return response;
+    }
+    fetchData();
+  }, [token]);
+  console.log(article);
+  // console.log(article);
+
+  const dataGender = [
+    { name: "woman", value: 400 },
+    { name: "man", value: 300 },
+  ];
+
+  const COLORS = ["#F84343", "#3663e8"];
+
+  const RADIAN = Math.PI / 180;
+  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }) => {
+    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+    return (
+      <text x={x} y={y} fill="white" textAnchor={x > cx ? "start" : "end"} dominantBaseline="central">
+        {`${(percent * 100).toFixed(0)}%`}
+      </text>
+    );
+  };
+
+  const blues = [["#3663e8"], ["#3663e8", "#3663e8"], ["#3663e8", "#3663e8", "#3663e8"], ["#3663e8", "#3663e8", "#3663e8", "#3663e8"], ["#3663e8", "#3663e8", "#3663e8", "#3663e8", "#3663e8"]];
+
+  const getColor = (length, index) => {
+    if (length <= blues.length) {
+      return blues[length - 1][index];
+    }
+
+    return blues[blues.length - 1][index % blues.length];
+  };
+
+  const data = [
+    { name: "Page A", pv: 2840 },
+    { name: "B", pv: 2510 },
+    { name: "C", pv: 2300 },
+    { name: "Page D", pv: 2000 },
+    { name: "Zero", pv: 1200 },
+    { name: "Hi", pv: 980 },
+  ];
+
+  const YAxisLeftTick = ({ y, payload: { value } }) => {
+    return (
+      <Text x={0} y={y} textAnchor="start" verticalAnchor="middle" scaleToFit>
+        {value}
+      </Text>
+    );
+  };
+
+  let ctx;
+
+  const measureText14HelveticaNeue = (text) => {
+    if (!ctx) {
+      ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = "14px 'Helvetica Neue";
+    }
+
+    return ctx.measureText(text).width;
+  };
+
+  const BAR_AXIS_SPACE = 10;
+
+  const maxTextWidth = useMemo(
+    () =>
+      data.reduce((acc, cur) => {
+        const value = cur[yKey];
+        const width = measureText14HelveticaNeue(value.toLocaleString());
+        if (width > acc) {
+          return width;
+        }
+        return acc;
+      }, 0),
+    [data, yKey]
+  );
+
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+
+  const totalEngagemen = (like, view, comment, save) => {
+    return like + view + comment + save;
+  };
+
+  return (
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+      <div className="container d-flex flex-column ">
+        <h1 className="section-title">Insight</h1>
+
+        {id && (
+          <div className="d-flex flex-column gap-4 mb-5">
+            <Title href={`/articles/${article.id}`} className=" text-decoration-none">
+              {article.title}
+            </Title>
+            <Banner>
+              <img src={!isImage(article.image) ? blankImg : article.image} alt="banner" />
+            </Banner>
+          </div>
+        )}
+        <div className="row">
+          <div className="col-sm-12 col-lg-7 mb-3" style={{ marginLeft: "-24px" }}>
+            <ResponsiveContainer width="100%" aspect={1.7}>
+              <LineChart data={dataInsight}>
+                {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="view" stroke="#F84343" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Reads") && <Line type="monotone" dataKey="save" stroke="#3663e8" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="like" stroke="#44d187" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Comments") && <Line type="monotone" dataKey="comments" stroke="#f9cb08" strokeWidth={1.25} />}
+                <CartesianGrid stroke="#cccccc" />
+                <XAxis dataKey="time" />
+                <YAxis />
+                <Tooltip />
+                {/* <Legend iconType="circle" align="center" iconSize={8} /> */}
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="col-sm-12 col-lg-5 d-flex flex-wrap  pt-0 justify-content-center align-items-center " style={{ marginTop: "-28px" }}>
+            <div className="justify-content-center row" style={{ marginLeft: "0.5vw", marginRight: "0.5vw" }}>
+              <ButtonEngagement className={`mb-2 col-12 ${activeCategory === "Engagement" && "border-bottom-blue"}`}>
+                <a href="#" onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`}>
+                  <div className="d-flex justify-content-center align-items-center">
+                    <div className="total-text me-3">{articles?.summary?.totalEngagement}</div>
+                    <div>Engagement</div>
+                  </div>
+                </a>
+              </ButtonEngagement>
+              {["Views", "Save", "Likes", "Comments"].map((item, index) => (
+                <ButtonStats key={index} className={`p-2 justify-content-between  col-6  ${activeCategory === item && "border-bottom-blue"}`}>
+                  <div className="p-3 " style={{ border: "1px solid grey", borderRadius: "10px" }}>
+                    <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue "}`}>
+                      {item !== "image" && (
+                        <>
+                          <div className="d-flex justify-content-between">
+                            <div className="total-text">
+                              {item === "Views" && (!id ? articles.summary?.totalViews : article.views)}
+                              {item === "Save" && (!id ? articles.summary?.totalBookmarks : article.bookmarks)}
+                              {item === "Likes" && (!id ? articles.summary?.totalLikes : article.likes)}
+                              {item === "Comments" && (!id ? articles.summary?.totalComments : article.comments)}
+                            </div>
+                            <p>
+                              {item === "Views" && <i className="fa-regular fa-eye fa-xl pt-4 pe-2"></i>}
+                              {item === "Save" && <i className="fa-regular fa-bookmark fa-xl pt-4 pe-2"></i>}
+                              {item === "Likes" && <i className="fa-regular fa-heart fa-xl pt-4 pe-2"></i>}
+                              {item === "Comments" && <i className="fa-regular fa-comments fa-xl pt-4 pe-2"></i>}
+                            </p>
+                          </div>
+                          <div>{item}</div>
+                        </>
+                      )}
+                    </a>
+                  </div>
+                </ButtonStats>
+              ))}
+            </div>
+          </div>
+        </div>
+        {id && (
+          <div className="row mt-5 d-flex justify-content-center">
+            <div className="col-md-12 col-lg-8">
+              <div id="carouselExampleDark" className="carousel carousel-dark slide" data-bs-ride="carousel">
+                <div className="carousel-indicators">
+                  <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>
+                  <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                </div>
+                <div className="carousel-inner p-5">
+                  <div className="carousel-item active pe-md-5 ps-md-5" data-bs-interval="2000">
+                    <div className="pb-4">
+                      <h3>Age Range</h3>
+                    </div>
+                    <ResponsiveContainer width={"100%"} height={300} debounce={50}>
+                      <BarChart data={data} layout="vertical">
+                        <XAxis hide axisLine={false} type="number" />
+                        <YAxis yAxisId={0} dataKey={xKey} type="category" axisLine={false} tickLine={false} />
+                        <YAxis
+                          orientation="right"
+                          yAxisId={1}
+                          dataKey={yKey}
+                          type="category"
+                          axisLine={false}
+                          tickLine={false}
+                          tickFormatter={(value) => value.toLocaleString()}
+                          mirror
+                          tick={{
+                            transform: `translate(${maxTextWidth + BAR_AXIS_SPACE}, 0)`,
+                          }}
+                        />
+                        <Bar dataKey={yKey} minPointSize={2} barSize={32}>
+                          {data.map((d, idx) => {
+                            return <Cell key={d[xKey]} fill={getColor(data.length, idx)} />;
+                          })}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>{" "}
+                  </div>
+                  <div className="carousel-item pe-md-5 ps-md-5">
+                    <div className="pb-4">
+                      <h3>Top Location</h3>
+                    </div>
+                    <ResponsiveContainer width={"100%"} height={300} debounce={50}>
+                      <BarChart data={data} layout="vertical" margin={{ left: 10, right: maxTextWidth + (BAR_AXIS_SPACE - 8) }}>
+                        <XAxis hide axisLine={false} type="number" />
+                        <YAxis yAxisId={0} dataKey={xKey} type="category" axisLine={false} tickLine={false} />
+                        <YAxis
+                          orientation="right"
+                          yAxisId={1}
+                          dataKey={yKey}
+                          type="category"
+                          axisLine={false}
+                          tickLine={false}
+                          tickFormatter={(value) => value.toLocaleString()}
+                          mirror
+                          tick={{
+                            transform: `translate(${maxTextWidth + BAR_AXIS_SPACE}, 0)`,
+                          }}
+                        />
+                        <Bar dataKey={yKey} minPointSize={2} barSize={32}>
+                          {data.map((d, idx) => {
+                            return <Cell key={d[xKey]} fill={getColor(data.length, idx)} />;
+                          })}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>{" "}
+                  </div>
+                </div>
+                <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+                  <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span className="visually-hidden">Previous</span>
+                </button>
+                <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+                  <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span className="visually-hidden">Next</span>
+                </button>
+              </div>
+            </div>
+            <div className="col-md-6 mt-sm-5  pt-2 mt-lg-0 col-lg-4 d-flex flex-column justify-content-center">
+              <div className="pt-4 pt-md-2 text-center">
+                <h3>Gender</h3>
+              </div>
+              <div className="text-center p-2">
+                <PieChart width={360} height={340}>
+                  <Pie data={dataGender} cx={170} cy={160} label={renderCustomizedLabel} labelLine={false} outerRadius={120} fill="#8884d8" dataKey="value" nameKey="name">
+                    {data.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                    <Tooltip />
+                  </Pie>
+                  <Legend verticalAlign="bottom" align="center" iconType="square" iconSize={10} />
+                </PieChart>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!id && (
+          <Table className="scroll mt-3 row g-4 justify-content-between">
+            <div className="col-sm-12 col-md-12 table">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th scope="col" style={{ width: "40%" }}></th>
+                    <th scope="col" style={{ width: "12%" }} className="text-center">
+                      View
+                    </th>
+                    <th scope="col" style={{ width: "12%" }} className="text-center">
+                      Save
+                    </th>
+                    <th scope="col" style={{ width: "12%" }} className="text-center">
+                      Likes
+                    </th>
+                    <th scope="col" style={{ width: "12%" }} className="text-center">
+                      Comments
+                    </th>
+                    <th scope="col" style={{ width: "12%" }} className="text-center">
+                      Engagement
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {articles
+                    ? articles.articles?.map((article, index) => (
+                        <tr key={index}>
+                          <th className="text-start d-flex" scope="row">
+                            <div className="image">
+                              <img src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} />
+                            </div>
+                            <div>
+                              <a className="title" href={`/statistic?id=${article.id}`}>
+                                {article.title}
+                              </a>
+                              <br /> <small className="time fw-normal">Published on Nov 18 </small>
+                            </div>
+                          </th>
+                          <td className="text-center">{article.views}</td>
+                          <td className="text-center">{article.bookmarks}</td>
+                          <td className="text-center">{article.bookmarks}</td>
+                          <td className="text-center">{article.comments}</td>
+                          <td className="text-center">{totalEngagemen(article.views, article.bookmarks, article.bookmarks, article.comments)}</td>
+                        </tr>
+                      ))
+                    : "No data"}
+                </tbody>
+              </table>
+            </div>
+          </Table>
+        )}
+      </div>
+    </div>
+  );
+}
