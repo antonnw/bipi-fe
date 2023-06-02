@@ -76,9 +76,6 @@ const Style = styled.div`
     }
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 
 export function Comment({ mainCommentIId, updateComment, comment, addComment, activeComment, setActiveComment, currentId, userId, deleteComment }) {
@@ -124,7 +121,6 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
         }
         // console.log(like);
         setLike(comment.data.data.commentLikes);
-        // console.log(comment.headers["content-length"]);
       })
       .catch((error) => {
         alert(error.response?.data);

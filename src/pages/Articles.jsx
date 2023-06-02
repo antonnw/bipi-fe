@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect, useContext } from "react";
-import { CardArticleHorizontal, LinkCategory, FilterArticle, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, PreferredArticle, FavoriteArticles } from "../components";
+import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles } from "../components";
 import "./style.css";
 import ReactPaginate from "react-paginate";
 import globe from "../assets/images/globe.svg";
@@ -19,7 +19,7 @@ const SortStyled = styled.div`
   font-size: 14px;
   width: 220px;
   border-left: 1px solid grey;
-  padding-left:5px;
+  padding-left: 5px;
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
@@ -130,22 +130,19 @@ export function Articles() {
   const [dataSearch, setDataSearch] = useState([]);
 
   function addCategory(category) {
-    if(category === "Show All"){
+    if (category === "Show All") {
       setActiveCategory("Show All");
-      if(dataSearch[0] === undefined && dataSearch[1] === undefined){
-        setDataSearch([])
-      }else{
-        dataSearch[2] = undefined
+      if (dataSearch[0] === undefined && dataSearch[1] === undefined) {
+        setDataSearch([]);
+      } else {
+        dataSearch[2] = undefined;
       }
-
-    }else{
+    } else {
       setActiveCategory(category);
       setDataSearch([dataSearch[0], dataSearch[1], category]);
-
     }
   }
   console.log([dataSearch]);
-
 
   let filer;
   if (dataSearch[0] !== undefined && dataSearch[1] !== undefined && dataSearch[2] !== undefined) {
@@ -183,18 +180,17 @@ export function Articles() {
   if (selectCity === undefined && city !== undefined) {
     setSelectCity(city);
   }
-  if (activeCategory === undefined ) {
+  if (activeCategory === undefined) {
     setActiveCategory(category);
   }
 
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "3rem" }}>
+      <Metadata page={window.location.href} />
       <div className="row justify-content-center mt-4">
-      <h1 className="d-none">List Article Bipi</h1>
+        <h1 className="d-none">List Article Bipi</h1>
         <h2 className="d-none">Bipi Articles</h2>
         <div className="col-lg-6 col-10 col-md-8 info-panel">
-        
-          {/* <form onSubmit={addSearch} className="row d-flex flexx-row"> */}
           <div className="row option">
             <div className="col p-3 d-flex align-items-center gap-3 w-100 border-end">
               <img src={globe} alt="globe" />
@@ -204,18 +200,20 @@ export function Articles() {
                   className="border-none w-100"
                   onChange={function (event) {
                     const index = event.target.selectedIndex;
-                    if(event.target[index].innerText === "All Country"){
-                      setDataSearch([])
-                    }else{
+                    if (event.target[index].innerText === "All Country") {
+                      setDataSearch([]);
+                    } else {
                       setDataSearch([event.target[index].innerText]);
-
                     }
                     setSelectCountry(event.target.value);
                     setActiveCategory("Show All");
                   }}
-                  style={{ 
-                      border: "none", boxShadow:"none", outline:"none", scrollBehavior:"smooth"
-                     }}
+                  style={{
+                    border: "none",
+                    boxShadow: "none",
+                    outline: "none",
+                    scrollBehavior: "smooth",
+                  }}
                   value={selectCountry === undefined ? country : selectCountry}
                 >
                   <option value="">All Country</option>
@@ -242,9 +240,12 @@ export function Articles() {
                     const sCity = event.target[index].innerText;
                     setDataSearch([dataSearch[0], sCity]);
                   }}
-                  style={{ 
-                      border: "none", boxShadow:"none", outline:"none", scrollBehavior:"smooth"
-                     }}
+                  style={{
+                    border: "none",
+                    boxShadow: "none",
+                    outline: "none",
+                    scrollBehavior: "smooth",
+                  }}
                   value={selectCity === undefined ? city : selectCity}
                 >
                   <option>All City</option>
@@ -261,19 +262,6 @@ export function Articles() {
               </div>
             </div>
           </div>
-
-          {/* <div className="col-md p-3 w-100 d-flex align-items-center">
-                <button
-                  className="btn btn-dark w-100"
-                  style={{
-                    filter: `drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))`,
-                  }}
-                  type="submit"
-                >
-                  Search
-                </button>
-              </div> */}
-          {/* </form> */}
         </div>
       </div>
 
@@ -304,7 +292,7 @@ export function Articles() {
         <div className="row g-4 justify-content-between">
           <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
-             {!dataSearch.length && !dataSearch.includes(undefined) ? (
+              {!dataSearch.length && !dataSearch.includes(undefined) ? (
                 <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
               ) : (
                 <div>{articles.length ? articles.filter(filer).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
@@ -331,9 +319,8 @@ export function Articles() {
           <div className="col-md-4 mt-0">
             <RecommendedTopics />
             <RecommendedArticles />
-            
-                <RecentlySaved />
-                <FavoriteArticles />
+            <RecentlySaved />
+            <FavoriteArticles />
             <RecommendedBuddies context="Recommended Buddies" />
           </div>
         </div>

@@ -1,7 +1,5 @@
 import axios from "axios";
 import { useState, useEffect, useContext } from "react";
-import * as articlesData from "../data/articles";
-import jwtInterceptor from "./shared/jwtInterceptor";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
@@ -119,16 +117,9 @@ export function FavoriteArticles(props) {
   const [articles, setArticles] = useState([]);
 
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
-  // useEffect(() => {
-  //   axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-  //   await axios.get("http://localhost:3000/liked/articles?limit=100")
-  //   .then((response) => setArticles(response?.data));
-
-  // }, [token]);
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
       const response = await axios.get("http://localhost:3000/liked/articles?limit=5").then((response) => setArticles(response?.data));
       return response;
     }
@@ -150,14 +141,14 @@ export function FavoriteArticles(props) {
               ? articles?.data?.map((article, index) => (
                   <Card key={index}>
                     <div className="image mt-1 d-md-none d-lg-block">
-                      <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+                      <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
                     </div>
                     <div className="card-text">
                       <p className="username">
                         {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                       </p>
                       <p className="card-title">
-                        <Link to={`/articles/${article.id}`} className="card-title">
+                        <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
                           {article.title}
                         </Link>
                       </p>
@@ -166,7 +157,7 @@ export function FavoriteArticles(props) {
                 ))
               : ""}
 
-            <SeeAll href="#">See All</SeeAll>
+            <SeeAll href="/favorite">See All</SeeAll>
           </div>
         </div>
       )}

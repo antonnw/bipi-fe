@@ -37,7 +37,6 @@ const StyledButton = styled.button`
 `;
 
 export function SearchBar(props) {
-  // const [searchParams] = useSearchParams();
   const [search, setSearch] = useState();
 
   const [updated, setUpdated] = useState("");

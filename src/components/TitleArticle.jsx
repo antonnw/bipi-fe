@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import * as articlesData from "../data/articles";
+
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 
@@ -57,7 +56,7 @@ export function TitleArticle(props) {
   return (
     <Card className="col-12 mt-3">
       <h4>
-        <Link to={`/articles/${subArticle.id}`} className="card-title">{subArticle.title} </Link>
+        <Link onClick={() => (window.location.href = `/articles/${subArticle.id}`)} className="card-title">{subArticle.title} </Link>
       </h4>
           <p
             className="reading-time"

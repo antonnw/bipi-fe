@@ -1,22 +1,18 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Metadata, CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor } from "../components";
+import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import globe from "../assets/images/globe.svg";
 import map from "../assets/images/map.svg";
-import { render } from "@testing-library/react";
 import blankImg from "../assets/images/5.svg";
-import { Helmet } from "react-helmet";
 
 export function Home() {
+  const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
 
   const [contributors, setContributors] = useState([]);
-  // nanti semua useEffect ganti model gini ya
-  // Sorry salah aku awal2
-  // udah?
+
   console.log(window.location.href)
 
   useEffect(() => {
@@ -57,18 +53,21 @@ export function Home() {
     getCities();
   }, []);
 
-  // console.log(selectCountry);
-  // const country = "&country=country-o2zkZghoCO0Ds6oUfucx";
-  // console.log(dataSearch);
+
   useEffect(() => {
     const getArticles = async () => {
-      const queryParam = "?limit=50";
+      const queryParam = "?limit=50&createdByGroup=admin";
 
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
       }
       setArticles(() => res.data);
+      const queryParamTraveler = "?limit=50&createdByGroup=traveler";
+
+      const res2 = await articlesData.getArticles(queryParamTraveler);
+      setArticlesTraveler(() => res2.data);
+
     };
 
     getArticles();
@@ -134,8 +133,8 @@ export function Home() {
     filerMainArticle = (articles) => articles.isSubArticle === false && articles.country.name === dataSearch[0] && articles.city.name === dataSearch[1];
   }
   if (dataSearch[0] !== undefined && dataSearch[1] === undefined && dataSearch[2] === undefined) {
-    filerSubArticle = (articles) => articles.isSubArticle === true && articles.country.name === dataSearch[0];
-    filerMainArticle = (articles) => articles.isSubArticle === false && articles.country.name === dataSearch[0];
+    filerSubArticle = (articles) => articles.isSubArticle === true && articles.country?.name === dataSearch[0];
+    filerMainArticle = (articles) => articles.isSubArticle === false && articles.country?.name === dataSearch[0];
   }
   if (dataSearch[0] === undefined && dataSearch[2] !== undefined) {
     filerSubArticle = (articles) => articles.isSubArticle === true && articles.category.name === dataSearch[2];
@@ -202,7 +201,7 @@ export function Home() {
                               {countries.name}
                             </option>
                           ))
-                      : "LOADING"}
+                      : ""}
                   </select>
                 </div>
               </div>
@@ -235,32 +234,18 @@ export function Home() {
                               {cities.name}
                             </option>
                           ))
-                      : "LOADING"}
+                      : ""}
                   </select>
                 </div>
               </div>
             </div>
 
-            {/* <div className="col-md p-3 w-100 d-flex align-items-center">
-                <button
-                  className="btn btn-dark w-100"
-                  style={{
-                    filter: `drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))`,
-                  }}
-                  type="submit"
-                >
-                  Search
-                </button>
-              </div> */}
-            {/* </form> */}
           </div>
         </div>
 
         <div className="container section-category">
           <div className="scroll d-flex justify-content-between">
-            {/* {[1, 2, 3, 4, 5, 6, 7].map((item, index) => (
-              <CardCategory key={index} name={item} />
-            ))} */}
+
             {categories.length
               ? categories.map((category, index) => (
                   <div
@@ -276,7 +261,7 @@ export function Home() {
                     <h5 className="text-center">{category.name}</h5>
                   </div>
                 ))
-              : "LOADING"}
+              : ""}
           </div>
         </div>
 
@@ -300,7 +285,7 @@ export function Home() {
                       .filter((articles) => articles.isSubArticle === true)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescBottom key={index} article={article} blankImg={blankImg} />)
-                  : "LOADING"}
+                  : ""}
                   {articles.length
                   ? <span className="sub-article ms-2 me-2 show-all-btn">
                   <a href="/articles" className="text-decoration-none">
@@ -322,7 +307,7 @@ export function Home() {
                       .filter(filerSubArticle)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                  : "LOADING"}
+                  : ""}
               </div>
             </div>
           ) : (
@@ -334,7 +319,7 @@ export function Home() {
                         .filter(filerSubArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                    : "LOADING"}
+                    : ""}
                     {articles.length
                     ? <span className=" ms-4 show-all-btn">
                     <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
@@ -364,7 +349,7 @@ export function Home() {
                       .filter((article) => article.isSubArticle === false && article.category.name !== "News")
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : "LOADING"}
+                  : ""}
                   {articles.length
                   ? <span className=" main-article  ms-2 me-2 show-all-btn">
                   <a href="/articles" className="text-decoration-none">
@@ -386,7 +371,7 @@ export function Home() {
                       .filter(filerMainArticle)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : "LOADING"}
+                  : ""}
               </div>
             </div>
           ) : (
@@ -398,7 +383,7 @@ export function Home() {
                         .filter(filerMainArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                    : "LOADING"}
+                    : ""}
                   <span className="main-article ms-4 show-all-btn">
                     <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
                       <div className="rounded-circle ms-2">
@@ -419,10 +404,10 @@ export function Home() {
           </div>
           <div className="row justify-content-between">
             {/* big content */}
-            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : "LOADING"}</div>
+            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : ""}</div>
 
             {/* end big content */}
-            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column">{news.length ? news.slice(1, 5).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news-home" />) : "LOADING"}</div>
+            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column">{news.length ? news.slice(1, 5).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news-home" />) : ""}</div>
           </div>
         </section>
 
@@ -437,7 +422,7 @@ export function Home() {
                     <TopContributor rank={index + 1} contributor={contributor} />
                   </div>
                 ))
-              : "LOADING"}
+              : ""}
           </div>
         </section>
 
@@ -452,7 +437,7 @@ export function Home() {
                     <CardArticleHorizontal article={article} type="article" />
                   </div>
                 ))
-              : "LOADING"}
+              : ""}
           </div>
         </section>
 
@@ -461,13 +446,13 @@ export function Home() {
             <h3 className="section-title">Popular Articles from Users</h3>
           </div>
           <div className="row justify-content-between g-3">
-            {articles.length
-              ? articles.slice(0, 6).map((article, index) => (
+            {articlesTraveler.length
+              ? articlesTraveler.slice(0, 6).map((article, index) => (
                   <div className="col-sm-12 col-md-6" key={index}>
                     <CardArticleHorizontal article={article} type="article" />
                   </div>
                 ))
-              : "LOADING"}
+              : ""}
           </div>
         </section>
       </div>

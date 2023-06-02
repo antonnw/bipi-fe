@@ -1,19 +1,13 @@
 import { PostForm } from "../components";
-import { json, useParams, Link } from "react-router-dom";
-import * as articlesData from "../data/articles";
-import { useState, useEffect } from "react";
+import { useParams} from "react-router-dom";
+
 
 export function Post() {
   const params = useParams();
 
   const queryParameters = new URLSearchParams(window.location.search);
   const mode = queryParameters.get("mode");
-  // if (activeCategory === undefined) {
-  //   setTimeout(() => {
-  //     setActiveCategory("Likes (" + favorite + ")");
-  //   }, 1000);
-  // }
-  
+
   return (
     <div className="newPost mt-3">
       <div className="container">

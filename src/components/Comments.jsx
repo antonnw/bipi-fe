@@ -36,20 +36,14 @@ export function Comments({ currentId }) {
         replyTo: replyTo,
       })
       .then((comment) => {
-        // console.log({text, isSubComment, mainCommentId, replyTo})
         setComments(comment?.data?.data.allComments);
-
-        // window.location.reload();
         setActiveComment(null);
-        // console.log(comment.data.data.allComments)
         console.table(comment.data.data.allComments)
       })
       .catch((error) => {
         alert(error.response?.data);
-        // console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
       });
   };
-  console.log(comments)
   const deleteComment = async (commentId) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     Swal.fire({
@@ -88,14 +82,11 @@ export function Comments({ currentId }) {
         mainCommentId: mainCommentId,
       })
       .then((comment) => {
-        // window.location.reload();
         setActiveComment(false)
         setComments(comment.data.data.allComments);
-        // console.log(comment.data.data.allComments);
       })
       .catch((error) => {
         alert(error.response?.data);
-        // console.log(text + " " + isSubComment + " " + mainCommentId);
       });
   };
   

@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { Link, useLocation } from "react-router-dom";
 import "./../pages/style.css";
 
 const LinkStyle = styled.div`
@@ -24,9 +23,6 @@ const LinkStyle = styled.div`
   font-size: 18px;
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 
 export function LinkCategory({ item, activeCategory, onClick }) {

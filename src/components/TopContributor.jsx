@@ -77,17 +77,16 @@ const ContributorStyle = styled.div`
 
 export const TopContributor = (props) => {
   const { contributor } = props;
-  // console.log(contributor?.traveler?.image);
   return (
     <ContributorStyle className="d-flex align-items-center gap-3">
-      <img src={contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"props.name"} width="80px" height="80px" />
+      <img src={contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="80px" height="80px" />
       <div>
         <h3 className="name-user">
-          <Link className="name-user" to={`/user-articles/${contributor.username}`}>
+          <Link className="name-user" onClick={() => (window.location.href = `/user-articles/${contributor.username}`)}>
             {contributor.traveler?.name ?? "no name"}
           </Link>
         </h3>
-        <p className="count-post">{contributor._count.articles} Posts</p>
+        <p className="count-post">{contributor._count?.articles} Posts</p>
       </div>
     </ContributorStyle>
   );

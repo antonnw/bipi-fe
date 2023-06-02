@@ -4,7 +4,6 @@ import { CropImageProfile } from "../components";
 import { Button } from "../components/Button";
 import "./style.css";
 import axios from "axios";
-import { upload } from "@testing-library/user-event/dist/upload";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
 import { Modal } from "bootstrap";
@@ -113,17 +112,6 @@ const FontStyle = styled.div`
     }
   }
 
-  /* Small devices (portrait tablets and large phones, 600px and up) */
-  @media only screen and (min-width: 768px) {
-  }
-
-  /* Large devices (laptops/desktops, 992px and up) */
-  @media only screen and (min-width: 992px) {
-  }
-
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 const Suggestions = styled.ul`
   list-style: none;
@@ -145,59 +133,12 @@ const Suggestions = styled.ul`
     background-color: #d4d4d4;
   }
 
-  @media (max-width: 928px) {
-  }
+
 `;
 
 export function Settings() {
   const [activeCategory, setActiveCategory] = useState("Account");
   const [view, setView] = useState("false");
-
-  const [userProfile, setUserProfile] = useState([]);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-  useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get("http://localhost:3000/users/setting/profile?=&=&=").then((response) => {
-        setUserProfile(response.data);
-        setBirthDate(moment(response.data.data.traveler.birthDate).format("YYYY-MM-DD"));
-        setReviewImage(response.data?.data?.traveler?.image);
-      });
-      return response;
-    }
-    fetchData();
-  }, [token]);
-
-  const [countries, setCountries] = useState([]);
-  const [selectCountryId, setSelectCountryId] = useState("");
-  useEffect(() => {
-    const getCountries = async () => {
-      const queryParam = "?limit=254";
-      const res = await articlesData.getCountries(queryParam);
-
-      if (res.code !== 200) {
-      }
-      setCountries(() => res.data);
-    };
-
-    getCountries();
-  }, []);
-
-  const [cities, setCities] = useState([]);
-  useEffect(() => {
-    const getCities = async () => {
-      const queryParam = "?limit=100000";
-      const res = await articlesData.getCities(queryParam);
-
-      if (res.code !== 200) {
-      }
-      setCities(() => res.data);
-    };
-
-    getCities();
-  }, []);
-
   const [reviewImage, setReviewImage] = useState();
   const [saveImage, setSaveImage] = useState();
   const [name, setName] = useState("");
@@ -212,8 +153,132 @@ export function Settings() {
   const [imageBase64, setImageBase64] = useState("");
   const [imageName, setImageName] = useState("");
   const [imageEdit, setImageEdit] = useState();
+  const [countries, setCountries] = useState([]);
+  const [selectCountryId, setSelectCountryId] = useState();
+  const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
+  const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
+  const [userProfile, setUserProfile] = useState([]);
+  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  useEffect(() => {
+    async function fetchData() {
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      // You can await here
+      const res = await axios.get("http://localhost:3000/users/setting/profile?=&=&=").then((res) => {
+        setUserProfile(res.data);
+        setName(res.data?.data?.traveler?.name);
+        setEmail(res.data?.data?.email);
+        setUsername(res.data?.data?.username);
+        setOccupation(res.data?.data?.traveler?.occupation);
+        setBirthDate(moment(res.data.data.traveler.birthDate).format("YYYY-MM-DD"));
+        setBio(res.data?.data?.traveler?.bio);
+        setGender(res.data?.data?.traveler?.gender);
+        setReviewImage(res.data?.data?.traveler?.image);
+        setSuggestionsCountriesValue(res.data?.data?.traveler?.country?.name);
+        setSuggestionsCitiesValue(res.data?.data?.traveler?.city?.name);
+        getCities(res.data?.data?.traveler?.country?.id);
+        convertUrlToFeatured(res.data?.data?.traveler?.image);
+        console.log(res.data?.data?.traveler?.image)
+      });
+      return res;
+    }
+    fetchData();
+  }, [token]);
+
+  const getBlobFromUrl = (myImageUrl) => {
+    return new Promise((resolve, reject) => {
+      let request = new XMLHttpRequest();
+      request.open("GET", myImageUrl, true);
+      request.responseType = "blob";
+      request.onload = () => {
+        resolve(request.response);
+      };
+      request.onerror = reject;
+      request.send();
+    });
+  };
+
+  const getDataFromBlob = (myBlob) => {
+    return new Promise((resolve, reject) => {
+      let reader = new FileReader();
+      reader.onload = () => {
+        resolve(reader.result);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(myBlob);
+    });
+  };
+  const convertUrlToFeatured = async (image) => {
+    try {
+      const url = image;
+      let blob = await getBlobFromUrl(url);
+      setReviewImage(blob)
+      let imageData = await getDataFromBlob(blob);
+      // const filename = image.substring(image.lastIndexOf("/") + 1);
+      setSaveImage({
+        filename: "image.jpg",
+        base64: imageData,
+      });
+    } catch (err) {
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    const getCountries = async () => {
+      const queryParam = "?limit=149000";
+      const res = await articlesData.getCountries(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setCountries(() => res.data);
+    };
+
+    getCountries();
+  }, []);
+
+  const [cities, setCities] = useState([]);
+  const getCities = async (idCountry) => {
+    const queryParam = "?limit=1000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
+    const res = await articlesData.getCities(queryParam);
+
+    if (res.code !== 200) {
+    }
+    setCities(() => res.data);
+
+  };
 
   // console.log(userProfile.data?.traveler?.bio)
+
+  async function reduce_image_file_size(base64Str, MAX_WIDTH = 150, MAX_HEIGHT = 150) {
+    let resized_base64 = await new Promise((resolve) => {
+      let img = new Image();
+      img.src = base64Str;
+      img.onload = () => {
+        let canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        let ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL()); // this will return base64 image results after resize
+      };
+    });
+    setImageBase64(resized_base64);
+    return resized_base64;
+  }
 
   const encodeFileBase64 = (file, imageName) => {
     var reader = new FileReader();
@@ -221,6 +286,7 @@ export function Settings() {
       reader.readAsDataURL(file);
       reader.onload = () => {
         var Base64 = reader.result;
+        reduce_image_file_size(Base64);
         setImageBase64(Base64);
         setSaveImage({ base64: Base64, filename: imageName });
       };
@@ -235,6 +301,7 @@ export function Settings() {
     console.log({ uploaded });
     setReviewImage(URL.createObjectURL(uploaded));
     setImageName(uploaded.name);
+    console.log(uploaded);
     encodeFileBase64(uploaded, uploaded.name);
     var reader = new FileReader();
     if (uploaded) {
@@ -269,7 +336,7 @@ export function Settings() {
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!",
+      confirmButtonText: "Yes",
     }).then((result) => {
       if (result.isConfirmed) {
         const newProfile = {
@@ -291,11 +358,21 @@ export function Settings() {
         })
           .then(() => {
             window.location.reload();
+            setSaveImage()
+        console.log(newProfile)
+
             // console.log(Object.fromEntries(formData));
           })
           .catch((error) => {
-            // console.log(saveImage + " " + name + " " + username + " " + email + " " + birthDate + " " + bio + " " + occupation);
-            console.log(newProfile);
+            Swal.fire({
+              title: "Data not complete",
+              text: "You want to change your profile?",
+              icon: "warning",
+              showCancelButton: true,
+              confirmButtonColor: "#3085d6",
+              cancelButtonColor: "#d33",
+              confirmButtonText: "Yes",
+            });
             console.log(error.response?.data);
           });
       }
@@ -320,47 +397,27 @@ export function Settings() {
       });
   };
 
-  async function URLtoFile(url) {
-    const res = await fetch(url);
-    const blob = await res.blob();
-    // Gets URL data and read to blob
-
-    const mime = blob.type;
-    const ext = mime.slice(mime.lastIndexOf("/") + 1, mime.length);
-    // Gets blob MIME type (e.g. image/png) and extracts extension
-
-    const file = new File([blob], `filename.${ext}`, {
-      type: mime,
-    });
-    // Creates new File object using blob data, extension and MIME type
-    if (reviewImage === undefined) {
-      setReviewImage(URL.createObjectURL(file));
-    }
-  }
-  if (reviewImage === undefined && imageEdit !== undefined) {
-    URLtoFile(imageEdit);
-  }
-
-  const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
-  const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
   const [showSuggestionsCountries, setShowSuggestionsCountries] = useState(false);
   const [showSuggestionsCity, setShowSuggestionsCities] = useState(false);
   const suggestionsCountry = countries.filter((countries) => countries?.name?.toLowerCase().includes(suggestionsCountriesValue?.toLowerCase()));
-  const suggestionsCity = cities.filter((cities) => cities.countryId === selectCountryId && cities.name.toLowerCase().includes(suggestionsCitiesValue.toLowerCase()));
   const handleSuggestionCountry = (suggestion) => {
     setSuggestionsCountriesValue(suggestion.name);
-    setCountry(suggestion.id);
     setSelectCountryId(suggestion.id);
     setShowSuggestionsCountries(false);
     setSuggestionsCitiesValue("");
     setCity("");
+    getCities(suggestion.id);
   };
+  const suggestionsCity = cities?.filter((cities) => cities?.name?.toLowerCase().includes(suggestionsCitiesValue?.toLowerCase()));
+
   const handleSuggestionCity = (suggestion) => {
     setSuggestionsCitiesValue(suggestion.name);
     setCity(suggestion.id);
     setShowSuggestionsCities(false);
-    console.log(suggestion);
   };
+  console.log(saveImage);
+  console.log(reviewImage);
+
 
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
@@ -387,13 +444,13 @@ export function Settings() {
                 <div className="col-sm-12 col-md-3 text-center pt-1 mb-4">
                   {view ? (
                     <ImageProfile>
-                      <img src={userProfile.data?.traveler?.image ? userProfile.data?.traveler?.image : defaultImageUser} />
+                      <img src={userProfile.data?.traveler?.image ? userProfile.data?.traveler?.image : defaultImageUser} width="250px" height="250px" />
                     </ImageProfile>
                   ) : (
                     <>
-                      {reviewImage !== "" ? (
+                      {reviewImage !== ""? (
                         <ImageProfile>
-                          <img src={reviewImage} className="justify-content-center" />
+                          <img src={reviewImage !== undefined ? reviewImage : userProfile.data?.traveler?.image} className="justify-content-center" width="250px" height="250px" />
                           <div className="image-upload">
                             <div className="icon-upload dropdown">
                               <Dropdown className="dropdown" style={{ float: "left" }}>
@@ -402,8 +459,8 @@ export function Settings() {
                                 </div>
                                 <ul className="dropdown-content" style={{ textDecoration: "none" }}>
                                   <li className="position-relative" href="#">
-                                    <input onChange={handleUploadChange} accept="image/*" className="form-control mt-3 position-absolute" type="file" id="formFile" style={{ opacity: "0%", top: "0px", height: "20px" }} />
-                                    <p>Upload</p> 
+                                    <input onChange={handleUploadChange} accept="image/png, image/jpeg" className="form-control mt-3 position-absolute" type="file" id="formFile" style={{ opacity: "0%", top: "0px", height: "20px" }} />
+                                    <p>Upload</p>
                                   </li>
                                   {/* <li  data-bs-toggle="modal" data-bs-target="#exampleModal">
                                     Crop
@@ -444,7 +501,7 @@ export function Settings() {
                     Name
                   </label>
                   <div className="col-sm-8 ">
-                    <input type="text" value={name ? name : userProfile.data?.traveler?.name} onChange={(e) => setName(e.target.value)} className="form-control" id="inputName3" readOnly={view} />
+                    <input type="text" value={name ? name : ""} onChange={(e) => setName(e.target.value)} className="form-control" id="inputName3" readOnly={view} />
                   </div>
                 </div>
                 <div className="row ">
@@ -452,7 +509,7 @@ export function Settings() {
                     Email
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={email ? email : userProfile.data?.email} onChange={(e) => setEmail(e.target.value)} className="form-control" id="inputEmail3" readOnly={view} />
+                    <input required type="text" value={email ? email : ""} onChange={(e) => setEmail(e.target.value)} className="form-control" id="inputEmail3" readOnly={view} />
                   </div>
                 </div>
                 <div className="row ">
@@ -460,7 +517,7 @@ export function Settings() {
                     Username
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={username ? username : userProfile.data?.username} onChange={(e) => setUsername(e.target.value)} className="form-control" id="inputUsername3" readOnly={view} />
+                    <input required type="text" value={username ? username : ""} onChange={(e) => setUsername(e.target.value)} className="form-control" id="inputUsername3" readOnly={view} />
                   </div>
                 </div>
                 <div className="row">
@@ -468,7 +525,7 @@ export function Settings() {
                     Occupation
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={occupation ? occupation : userProfile.data?.traveler?.occupation} onChange={(e) => setOccupation(e.target.value)} className="form-control" id="ooccupation" readOnly={view} />
+                    <input required type="text" value={occupation ? occupation : ""} onChange={(e) => setOccupation(e.target.value)} className="form-control" id="ooccupation" readOnly={view} />
                   </div>
                 </div>
                 <div className="row ">
@@ -479,7 +536,7 @@ export function Settings() {
                     <input
                       required
                       className="form-control"
-                      value={suggestionsCountriesValue ? suggestionsCountriesValue : userProfile.data?.traveler?.country?.name}
+                      value={suggestionsCountriesValue ? suggestionsCountriesValue : ""}
                       onFocus={() => setShowSuggestionsCountries(true)}
                       onChange={(e) => setSuggestionsCountriesValue(e.target.value)}
                       readOnly={view}
@@ -505,9 +562,11 @@ export function Settings() {
                     <input
                       required
                       className="form-control"
-                      value={suggestionsCitiesValue ? suggestionsCitiesValue : userProfile.data?.traveler?.city?.name}
+                      value={suggestionsCitiesValue !== "" ? suggestionsCitiesValue : ""}
                       onFocus={() => setShowSuggestionsCities(true)}
-                      onChange={(e) => setSuggestionsCitiesValue(e.target.value)}
+                      onChange={(e) => {
+                        setSuggestionsCitiesValue(e.target.value);
+                      }}
                       readOnly={view}
                     />
                     {showSuggestionsCity && (
@@ -530,7 +589,7 @@ export function Settings() {
                   <div className="col-sm-8">
                     <select
                       disabled={view}
-                      value={gender ? gender : userProfile.data?.traveler?.gender}
+                      value={gender ? gender : ""}
                       className="form-select w-100 p-2"
                       onChange={function (event) {
                         setGender(event.target.value);
@@ -558,7 +617,7 @@ export function Settings() {
                     Bio
                   </label>
                   <div className="col-sm-8">
-                    <textarea required maxLength="200" value={bio ? bio : userProfile.data?.traveler?.bio} onChange={(e) => setBio(e.target.value)} className="form-control" id="Bio" rows="3" readOnly={view}></textarea>
+                    <textarea required maxLength="200" value={bio ? bio : ""} onChange={(e) => setBio(e.target.value)} className="form-control" id="Bio" rows="3" readOnly={view}></textarea>
                   </div>
                 </div>
               </FontStyle>

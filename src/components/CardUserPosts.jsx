@@ -139,9 +139,6 @@ const ArticleStyle = styled.div`
     }
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 
 export function CardUserPosts(props) {
@@ -159,9 +156,9 @@ export function CardUserPosts(props) {
     <ArticleStyle className="d-flex align-items-center border-none mb-3">
       <a href={`/articles/${article?.id}`} className="image">
         {type !== "comments" ? (
-          <img src={!isImage(article?.image) ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} />
+          <img src={!isImage(article?.image) ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
         ) : (
-          <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} />
+          <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
         )}
       </a>
       <div className="card-body">

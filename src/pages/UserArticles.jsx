@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { CardArticleBig, Button, SearchBar, RecommendedBuddies } from "../components";
+import { Metadata, CardArticleBig, Button, SearchBar, RecommendedBuddies } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
-import { json, useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
@@ -168,9 +168,7 @@ const Layout = styled.div`
       margin-top: 23px;
     }
   }
-  /* Small devices (portrait tablets and large phones, 600px and up) */
-  @media only screen and (min-width: 768px) {
-  }
+
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     .search h6 {
@@ -229,22 +227,6 @@ export function UserArticles() {
     getArticles();
   }, []);
 
-  const [userStatistic, setUserStatistic] = useState([]);
-  useEffect(() => {
-    const getUserStatistic = async () => {
-      const queryParam = "/statistic/articles";
-      const res = await articlesData.getArticlesUser(queryParam);
-
-      if (res.code !== 200) {
-      }
-      setUserStatistic(() => res.data);
-    };
-
-    getUserStatistic();
-  }, []);
-
-  console.log(userStatistic?.totalLikes);
-
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
   // console.log(countArticle);
@@ -260,9 +242,9 @@ export function UserArticles() {
   function kFormatter(num) {
     return Math.abs(num) > 999 ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K" : Math.sign(num) * Math.abs(num);
   }
-  console.log(userProfile)
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+      <Metadata page={window.location.href} userProfile={userProfile}/>
       <div className="container d-flex flex-column gap-5">
         <Layout>
           <div className="row g-4 justify-content-between">
@@ -299,7 +281,7 @@ export function UserArticles() {
             <Profile className="col-md-4 profile">
               <div className="d-flex align-items-center">
                 <div className="image">
-                  <img src={userProfile?.user?.traveler?.image ? userProfile?.user?.traveler?.image : defaultImageUser} />
+                  <img src={userProfile?.user?.traveler?.image ? userProfile?.user?.traveler?.image : defaultImageUser} width="150px"  height="150px" />
                 </div>
                 <div className="d-flex engagement ">
                   <div className="text-center ">
@@ -316,16 +298,21 @@ export function UserArticles() {
               <div className="profile mt-3">
                 <h1 className="name">
                   {userProfile?.traveler?.name}
-                  <div className="username pt-1">{params.username}</div>
+                  <div className="username pt-1">{params?.username}</div>
                 </h1>
+                {
+                userProfile.traveler?.bio.length > 90 ?
+                <p className="text-bio" style={{ display: "inline" }}>
+                  {readMore !== true ? userProfile.traveler?.bio?.substring(0, 90) : userProfile.traveler?.bio}{" "}
+                  <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
+                    {readMore === true ? "Read less" : "Read More"}
+                  </a>
+                </p> :
+                <p className="text-bio" style={{ display: "inline" }}>
+                  {userProfile?.traveler?.bio}
 
-                {/* <span className="pb-1 text-occupation">{userProfile?.user?.traveler?.occupation === null ? "traveler" : userProfile?.user?.traveler?.occupation} </span> */}
-                <div className={`${readMore === false && "bio"}`}>
-                  <h2 className="text-bio">{userProfile?.traveler?.bio}</h2>
-                </div>
-                <a className="text-bio " style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
-                  {readMore === false ? "Read More" : "Read Less"}
-                </a>
+                </p>
+              }
                 <div className="mt-4">
                   <SearchBar placeholder="Search Posts" />
                 </div>

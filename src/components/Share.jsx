@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React from "react";
 import styled from "styled-components";
 
 const ButtonStyled = styled.div`
@@ -17,10 +16,9 @@ const ButtonStyled = styled.div`
 
 export function Share(props) {
   
-  // console.log(bgColor)
   return (
     <ButtonStyled href="#shareModal" data-bs-toggle="modal" type="button">
-      <i className="fa-sharp  fa-regular fa-paper-plane" style={{  }}></i>
+      <i className="fa-sharp  fa-regular fa-paper-plane"></i>
     </ButtonStyled>
   );
 }

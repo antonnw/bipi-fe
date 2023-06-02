@@ -54,7 +54,6 @@ const FormStyle = styled.div`
 
 
 export function CommentForm({ handleSubmit, submitLabel, initialText = "", handleCancel }) {
-  const [Reply, setReply] = useState(false);
   const [text, setText] = useState(initialText);
   const isTextDisabled = text.length === 0;
   const onSubmit = (e) => {
@@ -66,14 +65,12 @@ export function CommentForm({ handleSubmit, submitLabel, initialText = "", handl
     <div className="comment">
       <form onSubmit={onSubmit}>
         <FormStyle className="d-flex mb-2 row px-2">
-          {/* <img src="https://source.unsplash.com/300x300?person" style={{ width: "60px", height: "60px" }} className="rounded-circle" alt={"author"} /> */}
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             name="comment"
             placeholder="Add a comment..."
             className="rounded py-2 form-control"
-            // style={{ Width: `${submitLabel === "Reply" ? "380px" : "100%"}`, Height: `${submitLabel === "Reply" ? "20px" : "100px"}` }}
           ></textarea>
         </FormStyle>
         <div className="d-flex justify-content-end align-self-end mb-4 " style={{ marginRight:"-2px" }}>

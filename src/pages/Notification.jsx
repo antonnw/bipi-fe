@@ -4,8 +4,7 @@ import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies
 import "./style.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import * as articlesData from "../data/articles";
-import { useNavigation } from "react-router-dom";
+
 
 export function Notification() {
   const navigate = useNavigate();

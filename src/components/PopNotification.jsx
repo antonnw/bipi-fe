@@ -3,7 +3,7 @@ import moment from "moment";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 
-const Content = styled.p`
+const Content = styled.div`
   font-size: 12px;
   p{
     margin-bottom:0px;
@@ -11,7 +11,6 @@ const Content = styled.p`
 `;
 
 export function PopNotification(props) {
-  //   const { article } = props;
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -24,7 +23,7 @@ export function PopNotification(props) {
       style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px", overflow: "hidden", cursor: "pointer" }}
       >
       <div className="col-2">
-        <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} style={{ width: "40px", height: "40px", borderRadius: "50%" }} />
+        <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} style={{ width: "40px", height: "40px", borderRadius: "50%" }} width="40px" height="40px" />
       </div>
       <div className="col-8">
         <Content className="lh-base">
@@ -36,7 +35,7 @@ export function PopNotification(props) {
         </Content>
       </div>
       <div className="col-2">
-        <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.imageArticle?.imageCaption} style={{ width: "60px", height: "50px" }} />
+        <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.imageArticle?.imageCaption} style={{ width: "60px", height: "50px" }} width="60px" height="60px" />
       </div>
     </div>
   );

@@ -138,14 +138,14 @@ export function RecommendedArticles(props) {
           ? articles.map((article, index) => (
               <Card key={index}>
                 <div className="image mt-1 d-md-none d-lg-block">
-                  <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+                  <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
                 </div>
                 <div className="card-text">
                   <p className="username">
                     {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                   </p>
                   <p className="card-title">
-                    <Link to={`/articles/${article.id}`} className="card-title">
+                    <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
                       {article.title}
                     </Link>
                   </p>
@@ -153,8 +153,6 @@ export function RecommendedArticles(props) {
               </Card>
             ))
           : "LOADING"}
-
-        <SeeAll href="#">See All</SeeAll>
       </div>
     </div>
   );

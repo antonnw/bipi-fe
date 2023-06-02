@@ -9,15 +9,10 @@ import {
   RecommendedBuddies,
   RecommendedTopics,
   RecentlySaved,
-  CardCategory,
-  CardArticleDescBottom,
-  CardArticleDescTop,
   CardArticleHorizontal,
-  TopContributor,
   SearchBar,
-  UserArticle,
+  Metadata
 } from "../components";
-import { Button } from "../components/Button";
 
 import "./style.css";
 
@@ -38,6 +33,7 @@ export function News() {
 
   return (
     <div className="news mt-3">
+      <Metadata page={window.location.href}/>
       <div className="container">
         <div className="row mt-5 pt-5 justify-content-between">
           <div className="col-sm-12 col-md-8 col-lg-7">

@@ -1,13 +1,16 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import styled from "styled-components";
 import { useState } from "react";
-import { OpenCrop } from "../components";
 import Cropper from "react-easy-crop";
 import getCroppedImg from "./cropImage/EasyCrop";
 
 const NameLabel = styled.label`
   font-size: 1.3rem;
   padding-bottom: 0.7em;
+  &.required:after {
+    content: " *";
+    color: red;
+  }
 
   @media (max-width: 768px) {
     font-size: 1em;
@@ -18,7 +21,6 @@ const LabelGallery = styled.label`
   height: 300px;
   border: 1px dashed grey;
   text-align: center;
-  ${"" /* padding-top: 5vmax; */}
   line-height: 2em;
   font-size: 1rem;
   background-color: #aaaaaa;
@@ -32,8 +34,6 @@ const LabelGallery = styled.label`
 const Button = styled.button`
   background: transparent;
   border-radius: 4px;
-  ${"" /* border: 2px solid palevioletred; */}
-  ${"" /* color: palevioletred; */}
   margin: 0 0.5em;
   padding: 0.25em 0.75em;
   font-size: 0.9rem;
@@ -50,17 +50,13 @@ export function UploadImageModal({
   setSubArticleImage,
   setSubArticleImagePreview,
   setImageFeatured,
-  setModeUpload,
   setFeaturedPreview,
   modeUpload,
-  imageGalleryPreview,
   addImageGallery,
   setImageGalleryPreview,
   modeUploadImage,
-  imagePopUp,
   imageCaption,
   setImageCaption,
-  imageFeatured,
   imageBase64,
   setImageBase64,
   imageName,
@@ -174,24 +170,13 @@ export function UploadImageModal({
   const [imgBlob, setImgBlob] = useState();
   function handleUpload(e) {
     let uploaded = e.target.files[0];
-    // setImageGallery(uploaded);
-    // console.log(uploaded);
+    setImageName(uploaded.name);
+
+
     setReviewCrop(URL.createObjectURL(uploaded));
-    // console.log(URL.createObjectURL(uploaded));
-    // encodeFileBase64(uploaded);
-    // setImageName(uploaded.name);
+
     setOpenCrop(true);
-    // if (modeUpload === "featured") {
-    //   setFeaturedPreview(URL.createObjectURL(uploaded));
-    //   setImageFeatured({
-    //     filename: "",
-    //     base64: "",
-    //   });
-    //   // setModeUpload();
-    // }
-    // if (modeUpload === undefined) {
-    //   setImageGalleryPreview(URL.createObjectURL(uploaded));
-    // }
+
   }
   // console.log(imagePreview);
   const [openCrop, setOpenCrop] = useState(false);
@@ -212,7 +197,7 @@ export function UploadImageModal({
     try {
       const { file, url } = await getCroppedImg(reviewCrop, croppedAreaPixels, rotation);
       setImagePreview(url);
-      encodeFileBase64(file);
+      encodeFileBase64(file, file.name);
 
       // console.log(file);
       setOpenCrop(false);
@@ -241,13 +226,10 @@ export function UploadImageModal({
     URLtoFile(imageEdit);
   }
 
-  // console.log(URLtoFile(imageEdit));
-  // console.log(reviewCrop);
-  // console.log(imageEdit);
   return (
     <div className="modal fade" id="uploadImage" aria-hidden="true" aria-labelledby="uploadImageLabel" tabIndex="0">
       <div className="modal-dialog" style={{ display: "block" }}>
-        <div className="modal-content">
+        <form className="modal-content">
           <div className="modal-header">
             <h1 className="modal-title fs-5" id="exampleModalLabel">
               Image
@@ -259,7 +241,7 @@ export function UploadImageModal({
               <>
                 {modeUploadImage === true && (
                   <div className="mb-3 mt-4 d-flex flex-column">
-                    <input onChange={handleUpload} accept="image/*" type="file" id="imagePreview" style={{ display: "none" }} />
+                    <input onChange={handleUpload} accept="image/png, image/jpeg" type="file" id="imagePreview" style={{ display: "none" }} />
                     <LabelGallery htmlFor="imagePreview" className="position-relative d-flex flex-column justify-content-center">
                       {imagePreview && <img src={imageBase64} style={{ width: "100%", height: "300px" }} className="img-fluid position-absolute top-0" alt="..." />}
 
@@ -285,13 +267,13 @@ export function UploadImageModal({
                   </div>
                 )}
                 <div className="mb-3  mt-4">
-                  <NameLabel htmlFor="imageCaption" className="form-label">
+                  <NameLabel htmlFor="imageCaption" className="form-label required">
                     Caption Image
                   </NameLabel>
                   {modeUploadImage === true ? (
-                    <input type="text" className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
+                    <input type="text"  required className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
                   ) : (
-                    <input type="text" readOnly className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
+                    <input type="text" required readOnly className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
                   )}
                 </div>
               </>
@@ -314,7 +296,7 @@ export function UploadImageModal({
               <button type="button" className="btn btn-outline-dark" data-bs-dismiss="modal">
                 Cancel
               </button>
-              <button type="button" className="btn btn-dark" data-bs-dismiss="modal" onClick={addImage}>
+              <button type="submit" className="btn btn-dark" data-bs-dismiss="modal" onClick={addImage}>
                 Upload
               </button>
             </div>
@@ -342,7 +324,7 @@ export function UploadImageModal({
               </div>
             </div>
           )}
-        </div>
+        </form>
       </div>
     </div>
   );

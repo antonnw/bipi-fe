@@ -99,9 +99,6 @@ const NotifStyled = styled.a`
     }
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 
 export function UserNotification(props) {
@@ -114,7 +111,7 @@ export function UserNotification(props) {
     <NotifStyled className="dropdown-item pb-2" onClick={() => props.readNotif(props.id, props.idArticle)} style={{ cursor: "pointer" }}>
       <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}>
         <div className="profile">
-          <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ?? "article"} />
+          <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ? props.title : "article"}  width="80px" height="80px"/>
         </div>
         <div className="text-right">
           <span className="card-text text-wrap">
@@ -125,7 +122,7 @@ export function UserNotification(props) {
         </div>
         <div className="ms-auto d-flex">
           <div className="img-article ms-auto">
-            <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt="..." />
+            <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.title} width="120px" height="80px" />
           </div>
           <div className="ms-auto ">
             <a className="close" onClick={() => props.deleteNotif(props.id)}>

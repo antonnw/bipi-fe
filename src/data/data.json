@@ -1,23 +1,62 @@
 {
   "websitePage": [
     {
-      "page": "http://localhost:3001/",
-      "title": "Home",
+      "page": "",
+      "title": "Bipi : Your Virtual Travel Buddies",
       "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
-      "keyword": "Bipi, Buddies, home",
-      "description": "Bipi for traveler",
-      "metaTitle": "Panduan tentang traveler",
+      "keyword": "Destinasi wisata terfavorit dan terpopuler, Komunitas Traveling dan Backpacker",
+      "description": "Bipi merupakan teman virtual yang akan menemani perjalanan kalian dan memberikan berbagai inspirasi dan informasi seputar dunia traveling. Bipi juga merupakan media portal untuk para komunitas traveler dan backpacker bisa saling bertukar pengalaman lewat artikel.",
+      "metaTitle": "Bipi : Your Personal Travel Buddies",
       "noIndex": "true"
     },
     {
-      "page": "http://localhost:3001/contributor",
-      "title": "Home",
+      "page": "articles",
+      "title": "Temukan destinasi wisata luar negeri terpopuler di Bipi",
       "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
-      "keyword": "Bipi, Buddies, home",
-      "description": "Bipi for traveler",
-      "metaTitle": "Panduan tentang traveler",
+      "keyword": "Tempat Wisata Terpopuler, Jalan-jalan ke luar negeri",
+      "description": "Portal inspirasi destinasi wisata terbaik di Jepang, Korea Selatan, Hong Kong, Singapura, dan Macau. Jelajahi berbagai tempat wisata di kota-kota metropolitan yang modern, tempat-tempat yang instagramable, tempat shopping, mengunjungi situs bersejarah yang menarik, hidden gem hingga menikmati keindahan panorama  alam yang menakjubkan. Buat liburan ke luar negeri anda makin maksimal!",
+      "metaTitle": "Temukan destinasi wisata luar negeri terpopuler di Bipi",
       "noIndex": "true"
-
+    },
+    {
+      "page": "article-list",
+      "title": "Menjelajahi tempat-tempat wisata yang wajib kalian kunjungi di Jepang, Korea, Singapura, Thailand, Hong Kong, Macau",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Artikel Traveling, Destinasi Wisata Populer, Top Destinasi Wisata",
+      "description": "Nikmati pengalaman liburan tak terlupakan dengan menjelajahi destinasi wisata populer di Asia Timur : Jepang, Korea Selatan, Hong Kong, Singapura, dan Macau. Bipi menyajikan informasi terbaru terkait berbagai tempat wisata menarik dan populer mulai dari keunikan budaya, wisata kuliner khas, serta tips perjalanan yang berguna untuk memastikan liburan kalian berjalan lancar dan menyenangkan. Jangan lewatkan kesempatan untuk menikmati keindahan kota metropolitan yang modern, wisata sejarah yang menarik, serta keindahan alam yang menakjubkan di Asia Timur. Segera baca artikel kami untuk memperoleh inspirasi perjalanan dan rencanakan liburan impian anda!",
+      "metaTitle": "Menjelajahi tempat-tempat wisata yang wajib kalian kunjungi di Jepang, Korea, Singapura, Thailand, Hong Kong, Macau",
+      "noIndex": "true"
+    },
+    {
+      "page": "contributors",
+      "title": "Bikin akun travel mu sendiri dan share pengalaman travelingmu di Bipi!",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Bipi, Buddies, contributors",
+      "description": "Buat artikel perjalanan travelingmu sekarang! Tulis dan ceritakan pengalaman yang kamu punya! Berkenalan degan berbagai traveler dari seluruh penjuru nusantara dan temukan partner buddiesmu disini!",
+      "metaTitle": "Bikin akun travel mu sendiri dan share pengalaman travelingmu di Bipi!",
+      "noIndex": "true"
+    },
+    {
+      "page": "news",
+      "title": "Portal berita seputar dunia traveling",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Berita traveling, berita",
+      "description": "Ikuti update informasi dan berita terbaru seputar dunia traveling",
+      "metaTitle": "Portal berita seputar dunia traveling",
+      "noIndex": "true"
+    },
+    {
+      "page": "news",
+      "title": "Portal berita seputar dunia traveling",
+      "image": "https://sribulancer-production-sg.s3.ap-southeast-1.amazonaws.com/attachment/1680259928156_Porto%201.jpg",
+      "keyword": "Berita traveling, berita",
+      "description": "Ikuti update informasi dan berita terbaru seputar dunia traveling",
+      "metaTitle": "Portal berita seputar dunia traveling",
+      "noIndex": "true"
+    },
+    {
+      "page": "user-articles",
+      "noIndex": "true"
     }
   ]
 }

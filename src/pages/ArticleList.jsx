@@ -1,12 +1,8 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import { Link } from "react-router-dom";
 
-import { RecommendedArticles, RecommendedBuddies, RecommendedTopics, CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar } from "../components";
-import { Button } from "../components/Button";
+import { Metadata, RecommendedArticles, RecommendedBuddies, RecommendedTopics,  CardArticleHorizontal,  SearchBar } from "../components";
 import * as articlesData from "../data/articles";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useParams } from "react-router-dom";
 
 import "./style.css";
 import ReactPaginate from "react-paginate";
@@ -42,27 +38,6 @@ export function ArticleList() {
     };
     getArticles();
   }, []);
-  // useEffect(() => {
-  //   let queryParam;
-  //   if (orderBy === "Newest" || orderBy === null) {
-  //     queryParam = "?limit=50";
-  //   }
-  //   if (orderBy === "Best") {
-  //     queryParam = "?orderBy=likes&order=desc&limit=10";
-  //   }
-  //   if (orderBy === "Popular") {
-  //     queryParam = "?orderBy=views&order=desc&limit=10";
-  //   }
-  //   // const  queryParam = "?limit=50";
-
-  //   const res = await articlesData.getArticles(queryParam);
-
-  //   if (res.code !== 200) {
-  //   }
-  //   setArticles((data) => res.data);
-
-  //   // console.log({ res });
-  // }, []);
   const search = queryParameters.get("search");
   const byTag = queryParameters.get("byTag");
   const [pageNumber, setPageNumber] = useState(0);
@@ -70,15 +45,16 @@ export function ArticleList() {
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
 
-  const displayUser = articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />);
+  const displayUser = articles?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />);
 
-  const pageCount = Math.ceil(articles.length / usersPerPage);
+  const pageCount = Math.ceil(articles?.length / usersPerPage);
   const changePage = ({ selected }) => {
     setPageNumber(selected);
   };
 
   return (
     <div className="news">
+      <Metadata page={window.location.href} />
       <div className="container">
         <div className="row justify-content-between mt-5 pt-5">
           <div className="col-sm-12 col-md-7 pb-4 pt-3">
@@ -116,8 +92,8 @@ export function ArticleList() {
               </div>
             )}
 
-            <div className="flex flex-column gap-4 mt-4">{articles.length ? displayUser : "Your search did not matchany articles"}</div>
-            {articles.length && (
+            <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not matchany articles"}</div>
+            {articles?.length && (
               <ReactPaginate
                 breakLabel="..."
                 nextLabel={">"}
@@ -138,7 +114,6 @@ export function ArticleList() {
           <div className="d-sm-none d-md-block col-md-4 ">
             <RecommendedTopics />
             <RecommendedArticles />
-            {/* <RecentlySaved /> */}
             <RecommendedBuddies context="Recommended Buddies" />
           </div>
         </div>

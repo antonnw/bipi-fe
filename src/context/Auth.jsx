@@ -10,7 +10,6 @@ export const AuthProvider = ({ children }) => {
 
   return <AuthContext.Provider value={{ user, setUser }}>{children}</AuthContext.Provider>;
 };
-// logic loginnya man ya
 
 export const RequireAuth = () => {
   const { user } = useAuth();

@@ -11,9 +11,6 @@ export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
   const email = useRef("");
   const password = useRef("");
-  const [emailRegis, setEmailRegis] = useState("");
-  const [passwordRegis, setPasswordRegis] = useState("");
-  const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const { login } = useContext(AuthContext);
 
   const loginSubmit = async () => {
@@ -44,15 +41,6 @@ export const ModalAuth = () => {
   const [errors, setErrors] = useState({});
 
   const regisSubmit = async (event) => {
-    // //initialize formData
-    // const formData = new FormData();
-
-    // //append data to formData
-    // formData.append('name', name);
-    // formData.append('email', emailRegis);
-    // formData.append('password', passwordRegis);
-    // formData.append('password_confirmation', passwordConfirmation);
-    //send data to server
     axios
       .post("http://localhost:3000/auth/register", {
         email: values.email,
@@ -61,16 +49,6 @@ export const ModalAuth = () => {
         name: values.username,
       })
       .then(() => {
-        // Swal.fire(
-        //   'Good job!',
-        //   'You clicked the button!',
-        //   'success'
-        // ).then((result)=>{
-        //   if(result.isConfirmed){
-        //     window.location.reload();
-        //   }
-        // })
-        // alert("success")
         window.location.href = "/after-register";
       })
       .catch((error) =>
@@ -86,8 +64,6 @@ export const ModalAuth = () => {
 
   //Custom hook call
   const validate = (event, name, value) => {
-    //A function to validate each input values
-
     if (!value) {
       setErrors({
         ...errors,
@@ -116,33 +92,18 @@ export const ModalAuth = () => {
   // console.log(errors);
 
   const handleChange = (event) => {
-    //To stop default events
     event.persist();
 
     let name = event.target.name;
     let val = event.target.value;
     validate(event, name, val);
-    //Let's set these values in state
     setValues({
       ...values,
       [name]: val,
     });
   };
-  // console.log(values);
 
   const handleSubmit = () => {
-    // if (values.email === !new RegExp(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(values.email)) {
-    //   setErrors({
-    //     ...errors,
-    //     email: "Enter a valid email address",
-    //   });
-    // }
-    // if (values.password !== values.password) {
-    //   setErrors({
-    //     password2: "Enter a valid password",
-    //   });
-    // }
-
     if (Object.keys(errors).length === 0 && Object.keys(values).length === 4) {
       regisSubmit();
     } else {
