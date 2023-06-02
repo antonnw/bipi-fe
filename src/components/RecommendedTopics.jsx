@@ -45,7 +45,7 @@ export function RecommendedTopics(props) {
   const [tags, setTags] = useState([]);
   useEffect(() => {
     const getTags = async () => {
-    const queryParam = "?limit=6&random=true&&onlyHaveActiveArticle=true";
+    const queryParam = "?limit=6&random=true&onlyHaveActiveArticle=true";
     const res = await articlesData.getTags(queryParam);
     if (res.code !== 200) {
     }

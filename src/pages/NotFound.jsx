@@ -46,7 +46,7 @@ const Style = styled.div`
       font-size: 18px;
       padding-bottom: 10px;
     }
-    height: 75vh;
+    height: 26em;
   }
 `;
 
@@ -54,7 +54,7 @@ export function NotFound() {
   return (
     <Style className="mt-5 pt-5 px-2  d-flex justify-content-center align-items-center">
       <div className="text-center">
-        <img src={robot} />
+        <img src={robot} width="220px" height="220px" />
         <h1>Not Found page</h1>
         <p>The page you tried to access doesn't exist.</p>
         <a href="/">

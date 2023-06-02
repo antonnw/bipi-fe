@@ -1,8 +1,5 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import { Link } from "react-router-dom";
 
-import { RecommendedArticles,RecentlySaved, FavoriteArticles, RecommendedBuddies, RecommendedTopics, CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar } from "../components";
-import { Button } from "../components/Button";
+import { Metadata, RecommendedArticles,RecentlySaved, FavoriteArticles, RecommendedBuddies, RecommendedTopics, CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar } from "../components";
 import * as articlesData from "../data/articles";
 import { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
@@ -43,6 +40,7 @@ export function NewsList() {
   };
   return (
     <div className="news pt-4">
+      <Metadata page={window.location.href}/>
       <div className="container">
         <div className="row justify-content-between">
           <div className="col-sm-12 col-md-7">

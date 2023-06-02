@@ -8,10 +8,8 @@ export function Footer(props) {
           <div className="row text-md-left d-flex ">
             <div className="col-md-4 col-lg-4 col-xl-4 mt-3 me-5">
               <h1 className="mb-4 font-weight-bold">Bipi</h1>
-              <p>Bipi is Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque eos, iure cumque voluptatibus ipsum ad totam blanditiis repellat, magni excepturi minus</p>
-              <div className="copyright mt-5  pb-5">
-                &copy; Copyright <strong>Bipi</strong>. 2022
-              </div>
+              <p style={{ fontSize: "12px" }}>Bipi merupakan teman virtual yang akan menemani perjalanan kalian dan memberikan berbagai inspirasi dan informasi seputar dunia traveling. Bipi juga merupakan media portal untuk para komunitas traveler dan backpacker bisa saling bertukar pengalaman lewat artikel.</p>
+              
               
             </div>
             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
@@ -55,6 +53,9 @@ export function Footer(props) {
               
             </div>
           </div>
+          <div style={{ fontSize: "12px" }} className="copyright mt-5  pb-5">
+                &copy; Copyright <strong>Bipi</strong>. 2022
+              </div>
         </div>
       </footer>
     </div>

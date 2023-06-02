@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext } from "react";
-import { Button } from "bootstrap";
 import axios from "axios";
 import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";

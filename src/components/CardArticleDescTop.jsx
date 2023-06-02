@@ -1,14 +1,8 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { Like, Save, ButtonModal, ShareModal } from "../components";
 import { Label } from "./label/Label";
 import blankImg from "../assets/images/404.svg";
 
-const WishListContainer = styled.div`
-  position: absolute;
-  top: 10px;
-  right: 10px;
-`;
 const ArticleDescTop = styled.div`
   width: 150px;
 
@@ -91,18 +85,15 @@ export function CardArticleDescTop(props) {
   return (
     <ArticleDescTop className="card  mb-lg-5" style={{ boxShadow: "none" }}>
       <div className="card-body ps-2">
-        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} />
+        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} icon={article.category.image}/>
         <h3 className="card-title">
-          <Link className="card-title" to={`/articles/${article.id}`}>
+          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>
       </div>
       <div className="inner">
         <img src={!isImage(article.image) ? blankImg : article.image} className="card-img-top" alt={"props.title"} width="150px" height="auto" />
-        {/* <WishListContainer className="rounded-circle">
-          <Like id={article.id} />
-        </WishListContainer> */}
       </div>
     </ArticleDescTop>
   );

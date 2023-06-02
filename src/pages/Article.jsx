@@ -1,8 +1,7 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import { Comments, Share, ShareModal, Button, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, CardArticleHorizontal } from "../components";
+import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom } from "../components";
 import { useState, useEffect } from "react";
 import * as articlesData from "../data/articles";
-import { json, useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
@@ -31,13 +30,10 @@ const Banner = styled.div`
     height: 50em;
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 const Tag = styled.a`
-    font-size: 12px;
-    padding:0;
+  font-size: 12px;
+  padding: 0;
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
@@ -47,9 +43,7 @@ const Tag = styled.a`
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     font-size: 14px;
-
   }
-
 `;
 const ImageSubArticle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -75,9 +69,7 @@ const ImageSubArticle = styled.div`
     height: 75vh;
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
+
 `;
 const Title = styled.h1`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -172,7 +164,6 @@ const Profile = styled.div`
   .name-user {
     font-size: 12px;
     text-decoration: none;
-
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -251,7 +242,7 @@ export function Article() {
   const [mainArticles, setMainArticles] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
-      const queryParam = "?limit=6";
+      const queryParam = "?limit=6&random=true";
 
       const res = await articlesData.getArticles(queryParam);
 
@@ -264,7 +255,7 @@ export function Article() {
     getArticles();
   }, []);
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-  
+
   useEffect(() => {
     const readArticle = async (idNotif, idArticle) => {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -290,7 +281,7 @@ export function Article() {
 
       // console.log({ res });
 
-      const queryParam2 = "/" + res.data?.mainArticle?.id;
+      const queryParam2 = "/" + res.data?.mainArticle?.id ;
       const res2 = await articlesData.getArticles(queryParam2);
 
       if (res2.code !== 200) {
@@ -323,19 +314,7 @@ export function Article() {
   for (var i = 0; i < mSubArticlesLength; i++) {
     mSubArticle.push(mainArticles.subArticles?.[i]);
   }
-  
-  // jsonStr.forEach((g, index) => (
-  //   galleries.push([index])
-  // ));
-  // console.log(galleries)
 
-  // var jsonObj = JSON.parse(jsonStr);
-  // for(var i in jsonStr){
-  //   console.log(jsonStr?.[i].id);
-  // }
-  // const map = new Map(jsonStr.map((obj) => [obj.key, obj.value]));
-  // console.log(map);
-  // console.log(mainArticles.subArticles?.[0])
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -345,25 +324,26 @@ export function Article() {
     const newText = text?.split("\n").map((str) => <p>{str}</p>);
     return newText;
   }
-    const arrContent = article.content?.split("<br/>")
-    const [like, setLike] = useState();
-  console.log(like)
+  const arrContent = article.content?.split("<br/>");
+  const [like, setLike] = useState();
+  console.log(article.id);
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
+      <Metadata page={window.location.href} article={article} />
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 
         <Title className="text-center font-bolder">{article?.title}</Title>
         <Banner>
-          <img src={!isImage(article?.image) ? blankImg : article?.image} alt="banner" />
+          <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} width="1280px" height="853px" />
         </Banner>
       </div>
       <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
         <Profile className=" align-items-center  justify-content-between gap-3 mb-3">
           <div className="d-flex gap-3 align-items-center">
-            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"props.author"} />
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={article?.user?.username} />
             <div>
-              <Link className="fw-bolder name-user" to={`/user-articles/${article?.user?.username}`}>
+              <Link className="fw-bolder name-user" onClick={() => (window.location.href = `/user-articles/${article?.user?.username}`)}>
                 {article?.user?.traveler?.name}{" "}
               </Link>
               {/* <h6 className="occupation">{article?.user?.traveler?.occupation === null && "Traveler"}</h6> */}
@@ -371,14 +351,15 @@ export function Article() {
             </div>
           </div>
           <div className="d-flex align-items-center">
-            <div className="me-4"><span className="me-2">{like? like : article?.likes}</span> 
-              <Like id={params.id} setLike={setLike}/>
+            <div className="me-4">
+              <span className="me-2">{like ? like : article?.likes}</span>
+              <Like id={article.id} setLike={setLike} />
             </div>
             <div className=" me-4">
-              <Save id={params.id} />
+              <Save id={article.id} />
             </div>
             <div className="me-2">
-              <Share id={params.id} />
+              <Share id={article.id} />
             </div>
           </div>
         </Profile>
@@ -387,9 +368,9 @@ export function Article() {
             <div className="row justify-content-between">
               <div className="col-md-8 pe-md-5">
                 <div className="main-article" style={{ textIndent: "2em" }}>
-                {arrContent.map((content, index) =>
-                <p>{content}</p>
-                )}
+                  {arrContent.map((content, index) => (
+                    <p key={index}>{content}</p>
+                  ))}
                 </div>
               </div>
               <div className="col-md-4">
@@ -404,7 +385,7 @@ export function Article() {
                   tabIndex="0"
                 />
                 <h4 className="mt-1 mt-md-2  mb-0">
-                  <Link to={`/articles/${mainArticles?.id}`} className="text-decoration-none">
+                  <Link onClick={() => (window.location.href = `/articles/${mainArticles?.id}`)} className="text-decoration-none">
                     {mainArticles?.title}{" "}
                   </Link>
                 </h4>
@@ -423,11 +404,11 @@ export function Article() {
                 {subArticle.length
                   ? subArticle?.map((subArticle, index) => (
                       <div className="my-4" key={index}>
-                        <Link className="text-decoration-none" to={`/articles/${subArticle.id}`}>
+                        <Link className="text-decoration-none" onClick={() => (window.location.href = `/articles/${subArticle.id}`)}>
                           <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
                         </Link>
                         <ImageSubArticle>
-                          <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt="banner" />
+                          <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt={subArticle?.imageCaption} width="917px" height="560px" />
                         </ImageSubArticle>
                         <p className="cation text-center">{subArticle?.imageCaption}</p>
 
@@ -443,9 +424,15 @@ export function Article() {
             <div>
               <p>Tags :</p>
             </div>
-            <div className="text-wrap">{tags.length ? tags.map((tag, index) => <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-1 px-3 mx-1">
-                {tag}
-              </Tag>) : "-"}</div>
+            <div className="text-wrap">
+              {tags.length
+                ? tags.map((tag, index) => (
+                    <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-1 px-3 mx-1">
+                      {tag}
+                    </Tag>
+                  ))
+                : "-"}
+            </div>
           </div>
         </Content>
         <Profile
@@ -456,10 +443,12 @@ export function Article() {
           }}
         >
           <div className="d-flex align-items-center gap-3">
-            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"author"} />
-            <div style={{ lineHeight:"10px" }}>
+            <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={article?.user?.username} width="80px" height="80px" />
+            <div style={{ lineHeight: "10px" }}>
               <p className="name-user mb-2" style={{ fontWeight: "700" }}>
-                {article?.user?.traveler?.name}{" "}
+                <Link className="name-user" onClick={() => (window.location.href = `/user-articles/${article?.user?.username}`)}>
+                  {article?.user?.traveler?.name ?? "no name"}
+                </Link>
               </p>
               <p style={{ fontWeight: "400" }} className="bio m-0">
                 {article?.user?.traveler?.bio}
@@ -481,7 +470,7 @@ export function Article() {
           </div>
         </section>
       </div>
-      <ShareModal articleTitle={article?.title} />
+      <ShareModal article={article} />
     </article>
   );
 }

@@ -91,18 +91,13 @@ const ArticleStyle = styled.div`
     }
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
+
 `;
 export function CardArticleHorizontal(props) {
   const { article, type } = props;
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-
-  // 👇️ true
-  // console.log(isImage(article.image));
 
   return (
     <ArticleStyle className="border-none mb-4">
@@ -121,13 +116,12 @@ export function CardArticleHorizontal(props) {
             ""
           )}
 
-          <Link to={`/articles/${article.id}`} className="text-decoration-none">
+          <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="text-decoration-none">
             <h3 className="card-title ">{article.title}</h3>
           </Link>
 
-          {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.createdAt).format("MMM D, YYYY")}</span> : ""}
+          {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
           {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>}
-          {/* <p className="card-text">{article.content.substring(0, 100)}</p> */}
         </div>
       </div>
     </ArticleStyle>

@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Button, CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
+import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
 import "./style.css";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -87,37 +87,6 @@ export function UserPosts() {
     });
   };
 
-  //   const params = useParams();
-  //   const [articleEdit, setArticleEdit] = useState()
-  // useEffect(() => {
-  //   const queryParam = "/" + params.id;
-  //   const res = await articlesData.getArticles(queryParam);
-
-  //   if (res.code !== 200) {
-  //   }
-  //   setArticleEdit(res.data);
-
-  //   console.log({ res });
-  // }, [params]);
-
-  //   if (mode === "edit") {
-  //     setSelectCountry(articleEdit?.country?.name)
-  //     setSelectCity(articleEdit?.city.name)
-  //     setSelectCategory(articleEdit.name)
-  //     // setListLabel([articleEdit.tags])
-  //     setTitle(articleEdit.title)
-  //     setSlug(articleEdit.slug)
-  //     // setContent(articleEdit.content)
-  //     // setImageFeatured(articleEdit.image)
-  //     // setIsLocation()
-  //     setPlaceName(articleEdit.placeName)
-  //     setPlaceAddress(articleEdit.placeAddress)
-  //     setPlaceLatitude(articleEdit.placeLatitude)
-  //     setPlaceLongitude(articleEdit.placeLongitude)
-  //     // setListSubArticle(articleEdit.subArticles)
-  //     // setListImageGallery(articleEdit.ArticleGallery)
-  // }
-  // console.log(articles.data?.comments[0].comment)
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">

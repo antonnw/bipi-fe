@@ -1,11 +1,8 @@
 import { useState, useEffect } from "react";
-import { CardArticleHorizontal, FilterArticle } from "../components";
+import { CardArticleHorizontal } from "../components";
 import "./style.css";
 import axios from "axios";
 import ReactPaginate from "react-paginate";
-
-import * as articlesData from "../data/articles";
-
 import { RecommendedArticles, RecommendedTopics, RecommendedBuddies } from "../components";
 import "./style.css";
 

@@ -3,9 +3,8 @@ import { useState, useEffect } from "react";
 import { CardArticleBig, Button, SearchBar, RecommendedBuddies, UserArticle } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
-import { json, useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
-import axios from "axios";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 
@@ -32,10 +31,6 @@ const ButtonPlus = styled.a`
 `;
 
 const Profile = styled.div`
-  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
-
-  font-family: "DM Sans", sans-serif;
-
   .image {
     width: 120px;
     height: 120px;
@@ -80,7 +75,7 @@ const Profile = styled.div`
     -webkit-box-orient: vertical;
   }
   .engagement > div {
-    margin: 0 2em;
+    margin-right: 2em;
   }
   .number {
     font-size: 28px;
@@ -203,9 +198,7 @@ const Layout = styled.div`
       margin-top: 23px;
     }
   }
-  /* Small devices (portrait tablets and large phones, 600px and up) */
-  @media only screen and (min-width: 768px) {
-  }
+
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     .search h6 {
@@ -221,18 +214,21 @@ export function UserProfile() {
   const search = queryParameters.get("search");
   const [activeCategory, setActiveCategory] = useState();
   const orderBy = queryParameters.get("orderBy");
+
   const [userProfile, setUserProfile] = useState([]);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-  const lorem = "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Itaque eos, iure cumque voluptatibus ipsum ad totam blaullam corrupti, et commodi autem tempore";
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setUserProfile(response.data));
-      return response;
-    }
-    fetchData();
-  }, [token]);
+    const getArticles = async () => {
+      const queryParam = "/" + params.username;
+      const res = await articlesData.getArticlesUser(queryParam);
+
+      if (res.code !== 200) {
+      }
+      setUserProfile(res.data);
+
+      console.log({ res });
+    };
+    getArticles();
+  }, []);
   // console.log(userProfile.data);
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
@@ -258,7 +254,7 @@ export function UserProfile() {
         setArticlesUser(() => res?.data);
       });
 
-      // console.log({ res });
+      console.log({ res });
     };
     getArticles();
   }, []);
@@ -276,40 +272,49 @@ export function UserProfile() {
 
   const [readMore, setReadMore] = useState(false);
 
-  // console.log(readMore);
+  console.log(userProfile.traveler?.bio.length);
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
         <Profile className="d-flex">
           <div className="image">
-            <img src={userProfile?.data?.traveler?.image !== "" && userProfile.data?.traveler ? userProfile.data?.traveler?.image : defaultImageUser} />
+            <img src={userProfile?.traveler?.image !== "" && userProfile.traveler ? userProfile.traveler?.image : defaultImageUser} width="150px" height="150px" />
           </div>
           <div className="profile">
             <h1 className="name">
-              {userProfile.data?.traveler?.name}
-              <h2 className="username pt-1">{params.username}</h2>
+              {userProfile.traveler?.name}
             </h1>
+            <h2 className="username pt-1">{params.username}</h2>
 
             <div>
               <div>
+              {
+                userProfile.traveler?.bio.length > 90 ?
                 <p className="text-bio" style={{ display: "inline" }}>
-                  {readMore !== true ? userProfile.data?.traveler?.bio?.substring(0, 90) : userProfile.data?.traveler?.bio}{" "}
+                  {readMore !== true ? userProfile.traveler?.bio?.substring(0, 90) : userProfile.traveler?.bio}{" "}
                   <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
                     {readMore === true ? "Read less" : "Read More"}
                   </a>
+                </p> :
+                <p className="text-bio" style={{ display: "inline" }}>
+                  {userProfile.traveler?.bio}
+
                 </p>
+              }
+                
               </div>
             </div>
 
-            <a href="/settings">Edit Profile</a>
+            <a href="/s
+            ettings">Edit Profile</a>
           </div>
           <div className="d-flex engagement align-self-center">
-            <div className="text-center">
-              <div className="number pb-1">{articlesUser.length}</div>
+            <div className="text-center pe-3">
+              <div className="number pb-1">{userProfile?.articles?.length}</div>
               <p>Post</p>
             </div>
             <div>
-              <div className="number text-center pb-1">12 </div>
+              <div className="number text-center pb-1">{userProfile?.statistic?.totalLikes}</div>
               <p>Likes</p>
             </div>
           </div>

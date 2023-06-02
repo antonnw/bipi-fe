@@ -1,5 +1,4 @@
 export * from "./Home";
-export * from "./Notes";
 export * from "./Articles";
 export * from "./Article";
 export * from "./News";
@@ -18,4 +17,5 @@ export * from "./Post";
 export * from "./Contributors";
 export * from "./Help";
 export * from "./AfterRegister";
+export * from "./Itinenary";
 

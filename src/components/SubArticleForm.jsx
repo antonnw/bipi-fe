@@ -33,8 +33,6 @@ const SuggestionsArticle = styled.ul`
     background-color: #d4d4d4;
   }
 
-  @media (max-width: 928px) {
-  }
 `;
 
 const LabelFeatured = styled.label`
@@ -56,8 +54,6 @@ const LabelFeatured = styled.label`
 const Button = styled.button`
   background: transparent;
   border-radius: 4px;
-  ${"" /* border: 2px solid palevioletred; */}
-  ${"" /* color: palevioletred; */}
   margin: 0 0.5em;
   padding: 0.25em 0.75em;
   font-size: 0.9rem;
@@ -69,20 +65,13 @@ const Button = styled.button`
 `;
 
 export function SubArticleForm({
-  subArticleImage,
-  subArticleImagePreview,
-  setModeUpload,
   removeSubArticle,
   subArticle,
   titleSubArticle,
   setTitleSubArticle,
-  idSubArticle,
-  setSlugSubArticle,
   contentSubArticle,
   setContentSubArticle,
   typeSubArticle,
-  setTypeSubArticle,
-  setSubArticleImagePreview,
   saveSubArticle,
   idEdit,
   setIdEdit,
@@ -90,8 +79,6 @@ export function SubArticleForm({
   showSuggestionsTitle,
   articles,
   setSelectArticleId
-  
-  // editSubArticle,
 }) {
   function editSubArticle(id) {
     if (subArticle.id === id) {
@@ -109,8 +96,6 @@ export function SubArticleForm({
     setShowSuggestionsArticle(false);
     setTitleSubArticle(suggestion.title)
     setContentSubArticle(suggestion.content);
-
-    // setSuggestionsArticleValue("");
   };
 
   const [title, setTitle] = useState("");

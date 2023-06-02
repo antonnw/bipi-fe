@@ -79,19 +79,19 @@ const HighlighNewsStyle = styled.div`
 
 export function HighlightNews(props) {
   const { news } = props;
-  // console.log(news.image)
+  console.log(news)
   return (
     <div className="">
       <div className="border-none" style={{ boxShadow: "none" }}>
         <StyledInner>
-          <img src={!news.image ? blankImg : news.image} className="card-img-top" alt={"article"} width="516px" height="314px" />
+          <img src={!news.image ? blankImg : news.image} className="card-img-top" alt={news.imageCaption} width="516px" height="314px" />
         </StyledInner>
         <HighlighNewsStyle className="card-body ps-2 pt-2">
           <p>
             <span className="card-text fw-normal">{news.user?.traveler?.name}</span> - <span className="card-time"> {moment(news.createdAt).format("MMM D, YYYY")} </span>
           </p>
           <h2 className="card-title">
-            <Link to={`/articles/${news.id}`} className="fw-bold card-title">
+            <Link onClick={() => (window.location.href = `/articles/${news.id}`)} className="fw-bold card-title">
               {news.title}
             </Link>
           </h2>

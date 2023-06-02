@@ -30,15 +30,6 @@ export const ModalAuth = () => {
   const [errors, setErrors] = useState({});
 
   const regisSubmit = async (event) => {
-    // //initialize formData
-    // const formData = new FormData();
-
-    // //append data to formData
-    // formData.append('name', name);
-    // formData.append('email', emailRegis);
-    // formData.append('password', passwordRegis);
-    // formData.append('password_confirmation', passwordConfirmation);
-    //send data to server
     await axios
       .post("http://localhost:3000/auth/register", {
         email: values.email,
@@ -66,8 +57,6 @@ export const ModalAuth = () => {
 
   //Custom hook call
   const validate = (event, name, value) => {
-    //A function to validate each input values
-
     if (value === "" || value === undefined) {
       setErrors({
         ...errors,
@@ -97,73 +86,37 @@ export const ModalAuth = () => {
   };
 
   const handleChange = (event) => {
-    //To stop default events
     event.persist();
     let name = event.target.name;
     let val = event.target.value;
-
-    // set[name]([name] : val)
     validate(event, name, val);
-    //Let's set these values in state
     setValues({
       ...values,
       [name]: val,
     });
-    // if (name === username) {
-    //   setUsername(values.username);
-    // }
   };
   console.log(values);
   console.log(errors);
 
   const handleFormOnSubmitValidation = (event) => {
-    // const {values} = this.useState
     const names = Object.keys(values);
     const errors = {};
     names.forEach((name) => {
       const value = values[name];
       validate(event, name, value);
-      // errors[name] = errors
     });
-    // return errors
   };
   console.log(values.email);
 
   const handleSubmit = () => {
-    // event.preventDefault()
-    // console.log("save")
-    // const {values} = this.state
-    // const validation = handleFormOnSubmitValidation()
-    // const hasError = Object.values(validation).some((item) => item !== false)
-    // if(hasError){
-    //   this.setState({errors:})
-    // }
-    // if (values.email === !new RegExp(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(values.email)) {
-    //   setErrors({
-    //     ...errors,
-    //     email: "Enter a valid email address",
-    //   });
-    // }
-    // if (values.password !== values.password) {
-    //   setErrors({
-    //     password2: "Enter a valid password",
-    //   });
-    // }
     if (Object.keys(errors).length === 0 && Object.keys(values).length === 4) {
       regisSubmit();
     } else {
-      // Swal.fire({
-      //   icon: "error",
-      //   title: "Oops...",
-      //   text: "The data you entered is invalid",
-      //   cancelButtonText: "No, cancel plx!",
-      // });
       const names = Object.keys(values);
       names.forEach((name) => {
         const value = values.name;
         validate(values, name, values.name);
         console.log(values.name);
-        // errors[name] = errors
       });
     }
   };

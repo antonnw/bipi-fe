@@ -34,6 +34,7 @@ export function Like(props) {
   const [click, setClick] = useState(false);
   const [bg, setBg] = useState("bg-red");
   const idArticle = props.id;
+  console.log(idArticle)
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   let bgColor;
   const likePost = async () => {
@@ -69,7 +70,7 @@ export function Like(props) {
         
       })
       .catch((error) => {
-        alert(error.response?.data);
+        // alert(error.response?.data);
       });
   };
   articlesFavorite?.data?.map((order, index) => {

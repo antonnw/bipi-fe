@@ -88,11 +88,11 @@ export const RecommendedBuddies = (props) => {
           ? contributors.map((contributor, index) => (
               <div key={contributor.id} className="d-flex align-items-center  gap-3">
                 <div>
-                  <img src={isImage(contributor?.traveler?.image) ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"item.name"} />
+                  <img src={isImage(contributor?.traveler?.image) ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="66px" height="66px" />
                 </div>
                 <div className="card-text">
                   <h6>
-                    <Link to={`/user-articles/${contributor.username}`} className="text-decoration-none">
+                    <Link onClick={() => (window.location.href = `/user-articles/${contributor.username}`)} className="text-decoration-none">
                       <span className="fw-bolde">{contributor.traveler?.name ?? "no name"}</span>
                     </Link>
                   </h6>

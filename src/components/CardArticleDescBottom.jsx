@@ -79,11 +79,6 @@ const ArticleDescBottom = styled.div`
 
 export function CardArticleDescBottom(props) {
   const { article } = props;
-  // console.log(props.article.image)
-  // console.log(props.key)
-  // setTimeout(() => {
-  //   props.setArticlesLength(props.key);
-  // }, 1000);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -95,16 +90,15 @@ export function CardArticleDescBottom(props) {
       <div className="card-body ps-2 ps-md-3 pe-1 ">
         <div className="d-flex justify-content-between">
           <p className="card-text fw-normal">
-          <Link className="name-user"  onClick={() => (window.location.href = `/user-articles/${article.user.username}`)}>
-          {article.user.traveler?.name ?? "not name"}
-          </Link>
-          
+            <Link className="name-user" onClick={() => (window.location.href = `/user-articles/${article.user.username}`)}>
+              {article.user.traveler?.name ?? "not name"}
+            </Link>
           </p>
           <span className="reading-time d-none d-lg-block">{article.readingTime.text}</span>
         </div>
 
         <h3 className="card-title">
-          <Link className="card-title"  onClick={() => (window.location.href = `/articles/${article.id}`)}>
+          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>

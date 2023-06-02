@@ -1,6 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useContext } from "react";
-import { Link, NavLink } from "react-router-dom";
 import { ButtonModal, SearchBar, PopNotification } from "./";
 import logo from "../assets/images/BipiLogoBlack.svg";
 import AuthContext from "./shared/AuthContext";
@@ -26,7 +25,8 @@ const NavStyled = styled.div`
         opacity: 1;
       }
       + .navbar-nav > .nav-item {
-        ${'' /* margin-top: 4px; */}
+        transition: 2s;
+
       }
     }
 
@@ -35,11 +35,15 @@ const NavStyled = styled.div`
       + .navbar-nav > .nav-item > .nav-link > .navbar-link {
         display: none;
         opacity: 0;
+        transition:2s;
         transition-delay: 1s;
       }
-      + .navbar-nav > .nav-item > .nav-link > i {
-        ${'' /* margin-top: 3px; */}
+      + .navbar-nav > .nav-item > .nav-link > a {
+        transition:2s;
       }
+    }
+    .navbar-nav {
+      align-items: center;
     }
   }
 `;
@@ -65,7 +69,6 @@ export function Navbar(props) {
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
       const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setUserProfile(response.data));
       return response;
     }
@@ -77,6 +80,7 @@ export function Navbar(props) {
     { name: "News", icon: "fa-lg fa-regular fa-newspaper pe-2 pe-lg-0", href: "/news" },
     { name: "Explore", icon: "fa-lg fa-regular fa-compass pe-2 pe-lg-0", href: "/articles" },
     { name: "Favorite", icon: "fa-lg fa-regular fa-heart pe-2 pe-lg-0", href: "/favorite" },
+    { name: "Itinerary", icon: "fa-lg fa-regular fa-rectangle-list pe-2 pe-lg-0", href: "/itinenary" },
     { name: "Notification", icon: "fa-lg fa-regular fa-bell pe-2 pe-lg-0", href: "#" },
   ];
   const [isNavCollapse, setIsNavCollapse] = useState(true);
@@ -91,22 +95,19 @@ export function Navbar(props) {
     const updatecomment = await axios
       .patch(`http://localhost:3000/notifications/${idNotif}`, {})
       .then(() => {
-        // setComments([...comments])
-        // window.location.reload();
         navigate("/articles/" + idArticle);
       })
       .catch((error) => {
         console.log(error.response?.data);
       });
   };
-  console.log(notifications)
 
   return (
     <div className="navbar">
       <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
         <div className="container-fluid ps-lg-5 pe-lg-5">
           <a className="navbar-brand ps-3" href="/">
-            <img src={logo} alt="" width="50px" />
+            <img src={logo} alt="Bipi Logo" width="50px" height="50px" />
           </a>
 
           <button
@@ -128,7 +129,7 @@ export function Navbar(props) {
               <SearchBar placeholder="Where do you travel?" page="article" />
             </div>
 
-            <ul className="ms-2 navbar-nav d-flex align-items-center">
+            <ul className="ms-2 navbar-nav d-flex">
               {navigation.length
                 ? navigation?.map((item, index) => (
                     <li className={`nav-item ${item.name === "Notification" && "dropdown d-none d-lg-block"}`} key={index}>
@@ -195,8 +196,13 @@ export function Navbar(props) {
                 {user && (
                   <div>
                     <a className="nav-link dropdown-toggle pe-5" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      <img src={userProfile?.data?.traveler?.image !== "" && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser} style={{ height: "35px", width: "35px", borderRadius: "25px" }} />
-                      <p className="d-inline ms-3 d-lg-none text-decoration-none">Name</p>
+                      <img
+                        src={userProfile?.data?.traveler?.image !== "" && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser}
+                        style={{ height: "35px", width: "35px", borderRadius: "25px" }}
+                        width="35px"
+                        height="35px"
+                      />
+                      <p className="d-inline ms-3 d-lg-none text-decoration-none">{userProfile?.data?.traveler.name}</p>
                     </a>
                     <ul className="dropdown-menu" style={{ marginLeft: "-15px" }} aria-labelledby="navbarDropdown">
                       <li>

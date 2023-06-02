@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Like, Save, Share, ShareModal } from "../components";
 import blankImg from "../assets/images/404.svg";
@@ -24,10 +25,6 @@ const ArticleStyle = styled.div`
     margin-bottom: 1em;
   }
 
-  /* Extra small devices (phones, 600px and down) */
-  @media only screen and (max-width: 600px) {
-  }
-
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
     .card-title {
@@ -48,14 +45,12 @@ const ArticleStyle = styled.div`
     }
   }
 
-  /* Extra large devices (large laptops and desktops, 1200px and up) */
-  @media only screen and (min-width: 1200px) {
-  }
 `;
 
 export function CardArticleBig(props) {
   const { article } = props;
-  // console.log(article)
+  const [like, setLike] = useState()
+  console.log(article)
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -64,7 +59,7 @@ export function CardArticleBig(props) {
       {/* big content */}
       <div className="card border-none" style={{ boxShadow: "none" }}>
         <h3 className="card-title">
-          <Link className="card-title" to={`/articles/${article.id}`}>
+          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
             {article.title}{" "}
           </Link>
         </h3>
@@ -88,21 +83,19 @@ export function CardArticleBig(props) {
             </div>
             <div className="d-flex">
               <div className="px-2 px-lg-3">
-                <Like id={article.id} />
+                <Like id={article.id} setLike={setLike}/>
               </div>
               <div className="px-2 px-lg-3">
                 <Save id={article.id} />
               </div>
               <div className="px-2 px-lg-3" style={{ color: "#5A5A5A" }}>
                 <Share />
-
-                {/* <ButtonModal url="#authModal" text="Sign In" /> */}
               </div>
             </div>
           </div>
         </div>
       </div>
-      <ShareModal articleTitle={article.title} />
+      <ShareModal article={article} />
     </ArticleStyle>
   );
 }

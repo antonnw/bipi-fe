@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { Link, useLocation } from "react-router-dom";
 import "./../pages/style.css";
 
 const Buttons = styled.button`

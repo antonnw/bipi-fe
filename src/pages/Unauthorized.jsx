@@ -18,11 +18,7 @@ const Style = styled.div`
   p {
     font-size: 14px;
   }
-  ${
-    "" /* .content{
-    margin-bottom: 100px;
-  } */
-  }
+
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
@@ -53,14 +49,14 @@ const Style = styled.div`
       font-size: 18px;
       padding-bottom: 10px;
     }
-    height: 75vh;
+    height: 26em;
   }
 `;
 
 const Unauthorized = () => (
   <Style className="px-2  d-flex justify-content-center align-items-center">
     <div className="text-center content">
-      <img src={robot} />
+      <img src={robot} width="220px" height="220px" />
       <h1>Unauthorized page</h1>
       <h2 className="d-none">Unauthorized page</h2>
       <h3 className="d-none">Unauthorized page</h3>

@@ -1,15 +1,11 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect, useMemo } from "react";
-// import { HorizontalBar } from "../components";
-import { Button } from "../components/Button";
-import "./style.css";
 import axios from "axios";
-import React, { PureComponent } from "react";
+import React from "react";
 import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
 import { Line, LineChart } from "recharts";
-import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
+import { Link } from "react-router-dom";
 
 const ButtonStats = styled.div`
   ${"" /* padding: 0.5vmax 1vmax; */}
@@ -20,10 +16,6 @@ const ButtonStats = styled.div`
 
   .total-text {
     font-size: 1.3rem;
-  }
-
-  /* Extra small devices (phones, 600px and down) */
-  @media only screen and (max-width: 600px) {
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -55,8 +47,6 @@ const ButtonEngagement = styled.div`
     font-size: 1.7rem;
   }
 
-  @media (max-width: 928px) {
-  }
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     margin-left: 0.5vw;
@@ -85,10 +75,6 @@ const Banner = styled.div`
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
     height: 30vh;
-  }
-
-  /* Large devices (laptops/desktops, 992px and up) */
-  @media only screen and (min-width: 992px) {
   }
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
@@ -165,50 +151,66 @@ const Title = styled.h2`
 
 export function Statistic() {
   let xKey = "name";
+  let zKey = "age";
   let yKey = "pv";
   const [activeCategory, setActiveCategory] = useState("Engagement");
   const [view, setView] = useState("false");
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
-
+  const [dataInsight, setDataInsight] = useState();
+  const [dataInsightArticle, setDataInsightArticle] = useState();
+  const [dataAge, setDataAge] = useState();
+  const [dataLocation, setDataLocation] = useState();
+  const [dataGender, setDataGender] = useState();
+  const queryParameters = new URLSearchParams(window.location.search);
+  const id = queryParameters.get("id");
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get("http://localhost:3000/users/statistic/articles").then((response) => setArticles(response.data.data));
+      const response = await axios.get("http://localhost:3000/users/statistic/articles").then((response) => {
+        setArticles(response.data.data);
+        setDataInsight(response.data.data.summary?.articlesReadsSummaryGroupByMonthYear);
+      });
+
       return response;
     }
     fetchData();
   }, [token]);
 
-  const dataInsight = [
-    { time: "", view: 32, save: 40, like: 40, comments: 20 },
-    { time: "2019", view: 12, save: 30, like: 10, comments: 30 },
-    { time: "2020", view: 32, save: 50, like: 30, comments: 40 },
-    { time: "2021", view: 22, save: 10, like: 50, comments: 20 },
-    { time: "2022", view: 32, save: 20, like: 70, comments: 10 },
-  ];
-
-  const params = useParams();
-  const queryParameters = new URLSearchParams(window.location.search);
-  const id = queryParameters.get("id");
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get("http://localhost:3000/users/statistic/articles/" + id).then((response) => setArticle(response.data.data));
+      const response = await axios.get(`http://localhost:3000/users/statistic/articles/${id}`).then((response) => {
+        setArticle(response.data.data.article);
+        setDataInsightArticle(response.data.data.article.summary?.articleReadsSummaryGroupByMonthYear);
+        setDataAge(response.data.data.article.summary?.articleReadsByAge);
+        setDataLocation(response.data.data.article.summary?.articleReadsByCity);
+        setDataGender(response.data.data.article.summary?.articleReadsByGender);
+
+        console.log(dataAge);
+      });
       return response;
     }
     fetchData();
   }, [token]);
-  console.log(article);
-  // console.log(article);
 
-  const dataGender = [
-    { name: "woman", value: 400 },
-    { name: "man", value: 300 },
-  ];
+  console.log(dataInsight);
+
+  console.log(article.summary?.articleReadsSummaryGroupByMonthYear);
+  console.log(dataAge);
+
+  function getMonthName(monthNumber) {
+    const date = new Date();
+    date.setMonth(monthNumber - 1);
+
+    return date.toLocaleString("en-US", { month: "long" });
+  }
+
+  console.log(article);
+  const year = articles.summary?.articleReadsSummary?.years;
 
   const COLORS = ["#F84343", "#3663e8"];
 
@@ -235,15 +237,6 @@ export function Statistic() {
     return blues[blues.length - 1][index % blues.length];
   };
 
-  const data = [
-    { name: "Page A", pv: 2840 },
-    { name: "B", pv: 2510 },
-    { name: "C", pv: 2300 },
-    { name: "Page D", pv: 2000 },
-    { name: "Zero", pv: 1200 },
-    { name: "Hi", pv: 980 },
-  ];
-
   const YAxisLeftTick = ({ y, payload: { value } }) => {
     return (
       <Text x={0} y={y} textAnchor="start" verticalAnchor="middle" scaleToFit>
@@ -265,9 +258,21 @@ export function Statistic() {
 
   const BAR_AXIS_SPACE = 10;
 
-  const maxTextWidth = useMemo(
+  const maxTextWidthAge = useMemo(
     () =>
-      data.reduce((acc, cur) => {
+      dataAge?.reduce((acc, cur) => {
+        const value = cur[yKey] / 100;
+        const width = measureText14HelveticaNeue(value.toLocaleString());
+        if (width > acc) {
+          return width;
+        }
+        return acc;
+      }, 0),
+    [dataAge, yKey]
+  );
+  const maxTextWidthLocation = useMemo(
+    () =>
+      dataLocation?.reduce((acc, cur) => {
         const value = cur[yKey];
         const width = measureText14HelveticaNeue(value.toLocaleString());
         if (width > acc) {
@@ -275,7 +280,7 @@ export function Statistic() {
         }
         return acc;
       }, 0),
-    [data, yKey]
+    [dataLocation, yKey]
   );
 
   function isImage(url) {
@@ -293,36 +298,39 @@ export function Statistic() {
 
         {id && (
           <div className="d-flex flex-column gap-4 mb-5">
-            <Title href={`/articles/${article.id}`} className=" text-decoration-none">
-              {article.title}
+            <Title href={`/articles/${article.slug}`} className=" text-decoration-none">
+              <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
+                {article.title}
+              </Link>
             </Title>
             <Banner>
-              <img src={!isImage(article.image) ? blankImg : article.image} alt="banner" />
+              <img src={article?.image && isImage(article?.image) ? article?.image : blankImg} alt="banner" width="1116px" height="520px" />
             </Banner>
           </div>
         )}
         <div className="row">
           <div className="col-sm-12 col-lg-7 mb-3" style={{ marginLeft: "-24px" }}>
             <ResponsiveContainer width="100%" aspect={1.7}>
-              <LineChart data={dataInsight}>
-                {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="view" stroke="#F84343" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Reads") && <Line type="monotone" dataKey="save" stroke="#3663e8" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="like" stroke="#44d187" strokeWidth={1.25} />}
+              <LineChart data={id ? dataInsightArticle : dataInsight}>
+                {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="views" stroke="#F84343" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Reads") && <Line type="monotone" dataKey="bookmarks" stroke="#3663e8" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="likes" stroke="#44d187" strokeWidth={1.25} />}
                 {(activeCategory === "Engagement" || activeCategory === "Comments") && <Line type="monotone" dataKey="comments" stroke="#f9cb08" strokeWidth={1.25} />}
                 <CartesianGrid stroke="#cccccc" />
-                <XAxis dataKey="time" />
+                <XAxis dataKey="monthYear" />
                 <YAxis />
                 <Tooltip />
                 {/* <Legend iconType="circle" align="center" iconSize={8} /> */}
               </LineChart>
             </ResponsiveContainer>
           </div>
+
           <div className="col-sm-12 col-lg-5 d-flex flex-wrap  pt-0 justify-content-center align-items-center " style={{ marginTop: "-28px" }}>
             <div className="justify-content-center row" style={{ marginLeft: "0.5vw", marginRight: "0.5vw" }}>
               <ButtonEngagement className={`mb-2 col-12 ${activeCategory === "Engagement" && "border-bottom-blue"}`}>
                 <a href="#" onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`}>
                   <div className="d-flex justify-content-center align-items-center">
-                    <div className="total-text me-3">{articles?.summary?.totalEngagement}</div>
+                    <div className="total-text me-3">{!id ? articles?.summary?.totalEngagement : article.engagement}</div>
                     <div>Engagement</div>
                   </div>
                 </a>
@@ -371,9 +379,18 @@ export function Statistic() {
                       <h3>Age Range</h3>
                     </div>
                     <ResponsiveContainer width={"100%"} height={300} debounce={50}>
-                      <BarChart data={data} layout="vertical">
+                      <BarChart data={dataAge} layout="vertical" margin={{ left: 10, right: maxTextWidthAge + (BAR_AXIS_SPACE - 8) }}>
                         <XAxis hide axisLine={false} type="number" />
-                        <YAxis yAxisId={0} dataKey={xKey} type="category" axisLine={false} tickLine={false} />
+                        <YAxis
+                          yAxisId={0}
+                          dataKey={zKey}
+                          type="category"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{
+                            fontSize: "14px",
+                          }}
+                        />
                         <YAxis
                           orientation="right"
                           yAxisId={1}
@@ -384,12 +401,13 @@ export function Statistic() {
                           tickFormatter={(value) => value.toLocaleString()}
                           mirror
                           tick={{
-                            transform: `translate(${maxTextWidth + BAR_AXIS_SPACE}, 0)`,
+                            transform: `translate(${maxTextWidthAge + BAR_AXIS_SPACE}, 0)`,
+                            fontSize: "14px",
                           }}
                         />
-                        <Bar dataKey={yKey} minPointSize={2} barSize={32}>
-                          {data.map((d, idx) => {
-                            return <Cell key={d[xKey]} fill={getColor(data.length, idx)} />;
+                        <Bar dataKey={yKey} minPointSize={2} height={32} barSize={25} maxPointSize={10}>
+                          {dataAge?.map((d, idx) => {
+                            return <Cell key={d[zKey]} fill={getColor(dataAge.length, idx)} />;
                           })}
                         </Bar>
                       </BarChart>
@@ -400,9 +418,18 @@ export function Statistic() {
                       <h3>Top Location</h3>
                     </div>
                     <ResponsiveContainer width={"100%"} height={300} debounce={50}>
-                      <BarChart data={data} layout="vertical" margin={{ left: 10, right: maxTextWidth + (BAR_AXIS_SPACE - 8) }}>
+                      <BarChart data={dataLocation} layout="vertical" margin={{ left: 10, right: maxTextWidthLocation + (BAR_AXIS_SPACE - 8) }}>
                         <XAxis hide axisLine={false} type="number" />
-                        <YAxis yAxisId={0} dataKey={xKey} type="category" axisLine={false} tickLine={false} />
+                        <YAxis
+                          yAxisId={0}
+                          dataKey={xKey}
+                          type="category"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{
+                            fontSize: "10px",
+                          }}
+                        />
                         <YAxis
                           orientation="right"
                           yAxisId={1}
@@ -413,12 +440,13 @@ export function Statistic() {
                           tickFormatter={(value) => value.toLocaleString()}
                           mirror
                           tick={{
-                            transform: `translate(${maxTextWidth + BAR_AXIS_SPACE}, 0)`,
+                            transform: `translate(${maxTextWidthLocation + BAR_AXIS_SPACE}, 0)`,
+                            fontSize: "14px",
                           }}
                         />
-                        <Bar dataKey={yKey} minPointSize={2} barSize={32}>
-                          {data.map((d, idx) => {
-                            return <Cell key={d[xKey]} fill={getColor(data.length, idx)} />;
+                        <Bar dataKey={yKey} fontSize={10} minPointSize={2} height={32} barSize={25} fill="#8884d8">
+                          {dataLocation?.map((d, idx) => {
+                            return <Cell key={d[xKey]} fill={getColor(dataLocation.length, idx)} />;
                           })}
                         </Bar>
                       </BarChart>
@@ -439,10 +467,10 @@ export function Statistic() {
               <div className="pt-4 pt-md-2 text-center">
                 <h3>Gender</h3>
               </div>
-              <div className="text-center p-2">
-                <PieChart width={360} height={340}>
-                  <Pie data={dataGender} cx={170} cy={160} label={renderCustomizedLabel} labelLine={false} outerRadius={120} fill="#8884d8" dataKey="value" nameKey="name">
-                    {data.map((entry, index) => (
+              <div className="d-flex justify-content-center">
+                <PieChart width={300} height={340} background={{ fill: "#eee" }}>
+                  <Pie data={dataGender} cx={170} cy={160} label={renderCustomizedLabel} labelLine={false} outerRadius={120} fill="#8884d8" dataKey="pv" nameKey="gender">
+                    {dataGender?.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                     <Tooltip />
@@ -481,10 +509,10 @@ export function Statistic() {
                 <tbody>
                   {articles
                     ? articles.articles?.map((article, index) => (
-                        <tr key={index}>
+                        <tr key={index} className="align-middle">
                           <th className="text-start d-flex" scope="row">
                             <div className="image">
-                              <img src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} />
+                              <img src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} width="80px" height="60px" />
                             </div>
                             <div>
                               <a className="title" href={`/statistic?id=${article.id}`}>

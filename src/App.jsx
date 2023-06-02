@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import React, { useReducer, createContext } from "react";
 import { redirect } from "@remix-run/router";
@@ -46,17 +46,6 @@ function App() {
   // panggil reducer
   const [state, dispatch] = useReducer(reduceer, initialState);
   return (
-    // <AuthContext.Provider value={{
-    //     state,
-    //     dispatch
-    //    }}>
-    //     <Navbar />
-    //     {!state.isAuthenticated ?
-    //     redirect("/") :
-    //    redirect("/articles")}
-    //    <Route exact path="/" element={<Home />} />
-    // <Route exact path="/articles" element={<Articles />} />
-    //    </AuthContext.Provider>
     <div className="App">
       <AuthContextProvider>
         <Routes>
@@ -66,7 +55,6 @@ function App() {
             <Route path="/login" element={<ModalAuth />} />
             <Route path="/articles/:id" element={<Article />} />
             <Route path="/articles/:slug" element={<Article />} />
-            <Route path="/notes" element={<Notes />} />
             <Route path="/news" element={<News />} />
             <Route
               path="/favorite"
@@ -120,6 +108,7 @@ function App() {
               }
             />
             <Route path="/after-register" element={<AfterRegister />} />
+            <Route path="/itinenary" element={<Itinenary />} />
             <Route path="/contributors" element={<Contributors />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
             <Route path="*" element={<NotFound />} />

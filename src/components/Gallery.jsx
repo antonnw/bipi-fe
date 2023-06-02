@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 
 export function Gallery(props) {
   const params = useParams();
-  const { gallery } = props;
   const [article, setArticle] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -16,7 +15,6 @@ export function Gallery(props) {
       setArticle(() => res.data);
     };
     getArticles();
-    // console.log({ res });
   }, [params]);
   const galleries = [];
   const galleriesLength = article.articleGallery?.length;
@@ -27,7 +25,7 @@ export function Gallery(props) {
     <div id="carouselExampleCaptions" className="carousel slide" data-bs-ride="false">
       <div className="carousel-inner">
         <div className="carousel-item active">
-          <img src={galleries?.[0]?.image} className="d-block w-100" alt="..." style={{ borderRadius: "10px" }} />
+          <img src={galleries?.[0]?.image} className="d-block w-100" alt={galleries?.[0]?.imageCaption} style={{ borderRadius: "10px" }} />
           <div className="carousel-caption d-none d-md-block">
             <h5>{galleries?.[0]?.imageCaption}</h5>
           </div>
@@ -35,7 +33,7 @@ export function Gallery(props) {
         {galleries.length
           ? galleries.slice(1, 6).map((gallery, index) => (
               <div className="carousel-item" key={index}>
-                <img src={gallery.image} className="d-block w-100" alt="..." />
+                <img src={gallery.image} className="d-block w-100" alt={gallery.imageCaption} />
                 <div className="carousel-caption d-none d-md-block">
                   <h5>{gallery.imageCaption}</h5>
                 </div>
