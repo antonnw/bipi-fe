@@ -5,6 +5,7 @@ import axios from "axios";
 import ReactPaginate from "react-paginate";
 import { RecommendedArticles, RecommendedTopics, RecommendedBuddies } from "../components";
 import "./style.css";
+import { BASE_URL } from "../config/config";
 
 export function Favorite() {
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
@@ -14,7 +15,7 @@ export function Favorite() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-      const response = await axios.get("http://localhost:3000/liked/articles?limit=100").then((response) => setArticlesFavorite(response.data));
+      const response = await axios.get(`${BASE_URL}/liked/articles?limit=100`).then((response) => setArticlesFavorite(response.data));
       return response;
     }
     fetchData();
@@ -25,7 +26,7 @@ export function Favorite() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-      const response = await axios.get("http://localhost:3000/bookmarked/articles?limit=100").then((response) => setArticlesSaved(response.data));
+      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticlesSaved(response.data));
       return response;
     }
     fetchData();

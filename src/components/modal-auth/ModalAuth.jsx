@@ -6,6 +6,7 @@ import logo from "../../assets/images/BipiLogoBlack.svg";
 import Swal from "sweetalert2";
 import "./style.css";
 import AuthContext from "../shared/AuthContext";
+import { BASE_URL } from "../../config/config";
 
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
@@ -42,7 +43,7 @@ export const ModalAuth = () => {
 
   const regisSubmit = async (event) => {
     axios
-      .post("http://localhost:3000/auth/register", {
+      .post(`${BASE_URL}/auth/register`, {
         email: values.email,
         password: values.password,
         confirmPassword: values.password2,

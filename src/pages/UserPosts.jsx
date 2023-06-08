@@ -6,6 +6,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
+import { BASE_URL } from "../config/config";
 
 const ButtonPlus = styled.a`
   border-radius: 8px;
@@ -38,7 +39,7 @@ export function UserPosts() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setArticles(response.data));
+      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data));
       return response;
     }
     fetchData();
@@ -70,7 +71,7 @@ export function UserPosts() {
     }).then((result) => {
       if (result.isConfirmed) {
         axios
-          .delete(`http://localhost:3000/articles/${articleId}`, {})
+          .delete(`${BASE_URL}/articles/${articleId}`, {})
           .then(() => {
             Swal.fire("Deleted!", "Your file has been deleted.", "success").then((result) => {
               if (result.isConfirmed) {

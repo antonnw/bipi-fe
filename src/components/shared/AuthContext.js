@@ -2,6 +2,7 @@ import axios from "axios";
 import { createContext, useState } from "react";
 import jwt_decode from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import { BASE_URL } from "../../config/config";
 
 const AuthContext = createContext();
 export function AuthContextProvider({ children }) {
@@ -16,7 +17,7 @@ export function AuthContextProvider({ children }) {
 
   const navigate = useNavigate();
   const login = async (payload) => {
-    const res = await axios.post("http://localhost:3000/auth/login", payload);
+    const res = await axios.post(`${BASE_URL}/auth/login`, payload);
     localStorage.setItem("tokens", JSON.stringify(res.data));
     axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.access_token}`;
     if (res.code !== 200) {

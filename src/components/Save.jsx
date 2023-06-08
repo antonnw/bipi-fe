@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";
+import { BASE_URL } from "../config/config";
 
 const ButtonStyled = styled.div`
   font-size: 18px;
@@ -25,7 +26,7 @@ export function Save(props) {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-      const response = await axios.get("http://localhost:3000/bookmarked/articles?limit=100").then((response) => setArticlesFavorite(response?.data));
+      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticlesFavorite(response?.data));
       return response;
     }
     fetchData();
@@ -40,7 +41,7 @@ export function Save(props) {
     e.preventDefault();
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     await axios
-      .post("http://localhost:3000/articles/" + idArticle + "/bookmark")
+      .post(`${BASE_URL}/articles/${idArticle}/bookmark`)
       .then(() => {
         if (changeColor === "bg-blue") {
           setChangeColor("bg-dark");
