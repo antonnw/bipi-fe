@@ -301,7 +301,7 @@ export function UserArticles() {
                   <div className="username pt-1">{params?.username}</div>
                 </h1>
                 {
-                userProfile.traveler?.bio.length > 90 ?
+                userProfile.traveler?.bio?.length > 90 ?
                 <p className="text-bio" style={{ display: "inline" }}>
                   {readMore !== true ? userProfile.traveler?.bio?.substring(0, 90) : userProfile.traveler?.bio}{" "}
                   <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>

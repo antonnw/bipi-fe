@@ -127,7 +127,6 @@ const Card = styled.div`
   }
 `;
 export const Contributor = ({ contributor, article }) => {
-  console.log(article);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -149,7 +148,7 @@ export const Contributor = ({ contributor, article }) => {
                 </div>
                 <div className="d-flex gap-1">
                   <i className="fa-regular fa-thumbs-up"></i>
-                  <p> 43 Likes</p>
+                  <p> {contributor.articleLikes}</p>
                 </div>
               </div>
             </div>
@@ -162,7 +161,7 @@ export const Contributor = ({ contributor, article }) => {
           <h5>Popular Article</h5>
           {article.length
             ? article.map((article, index) => (
-                <Card>
+                <Card key={index}>
                   <div className="image mt-1 d-md-none d-lg-block">
                     <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
                   </div>

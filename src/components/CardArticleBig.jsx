@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { useState } from "react";
+import moment from "moment";
 import { Link } from "react-router-dom";
 import { Like, Save, Share, ShareModal } from "../components";
 import blankImg from "../assets/images/404.svg";
@@ -78,7 +79,7 @@ export function CardArticleBig(props) {
           <div className="d-flex justify-content-between align-items-center">
             <div>
               <p className="card-text">
-                {article.category?.name} - <span className="fw-light">{article.readingTime.text}</span>
+              {moment(article.updatedAt).format("MMM D, YYYY")} - <span className="fw-light">{article.readingTime.text}</span>
               </p>
             </div>
             <div className="d-flex">

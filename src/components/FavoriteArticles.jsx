@@ -4,6 +4,7 @@ import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
 import AuthContext from "./../components/shared/AuthContext";
+import { BASE_URL } from "../config/config";
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -120,7 +121,7 @@ export function FavoriteArticles(props) {
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get("http://localhost:3000/liked/articles?limit=5").then((response) => setArticles(response?.data));
+      const response = await axios.get(`${BASE_URL}/liked/articles?limit=5`).then((response) => setArticles(response?.data));
       return response;
     }
     fetchData();

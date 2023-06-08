@@ -6,6 +6,7 @@ import { Line, LineChart } from "recharts";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
+import { BASE_URL } from "../config/config";
 
 const ButtonStats = styled.div`
   ${"" /* padding: 0.5vmax 1vmax; */}
@@ -169,7 +170,7 @@ export function Statistic() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get("http://localhost:3000/users/statistic/articles").then((response) => {
+      const response = await axios.get(`${BASE_URL}/users/statistic/articles`).then((response) => {
         setArticles(response.data.data);
         setDataInsight(response.data.data.summary?.articlesReadsSummaryGroupByMonthYear);
       });
@@ -183,7 +184,7 @@ export function Statistic() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get(`http://localhost:3000/users/statistic/articles/${id}`).then((response) => {
+      const response = await axios.get(`${BASE_URL}/users/statistic/articles/${id}`).then((response) => {
         setArticle(response.data.data.article);
         setDataInsightArticle(response.data.data.article.summary?.articleReadsSummaryGroupByMonthYear);
         setDataAge(response.data.data.article.summary?.articleReadsByAge);

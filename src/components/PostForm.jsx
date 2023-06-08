@@ -6,6 +6,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./../pages/style.css";
 import Swal from "sweetalert2";
+import { BASE_URL } from "../config/config";
 
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -211,7 +212,7 @@ export function PostForm({ mode, idArticle }) {
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setArticles(response.data.data.articles.published));
+      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data.data.articles.published));
       return response;
     }
     fetchData();
@@ -352,7 +353,7 @@ export function PostForm({ mode, idArticle }) {
     };
     axios({
       method: "post",
-      url: "http://localhost:3000/articles",
+      url: `${BASE_URL}/articles`,
       data: newArticle,
     })
       .then((newArticle) => {
@@ -413,7 +414,7 @@ export function PostForm({ mode, idArticle }) {
     };
     axios({
       method: "post",
-      url: "http://localhost:3000/articles",
+      url: `${BASE_URL}/articles`,
       data: newArticle,
     })
       .then((newArticle) => {
@@ -466,7 +467,7 @@ export function PostForm({ mode, idArticle }) {
     };
     axios({
       method: "patch",
-      url: "http://localhost:3000/articles/" + idArticle,
+      url: `${BASE_URL}/articles/` + idArticle,
       data: newArticle,
     })
       .then((newArticle) => {
@@ -514,7 +515,7 @@ export function PostForm({ mode, idArticle }) {
     };
     axios({
       method: "patch",
-      url: "http://localhost:3000/articles/" + idArticle,
+      url: `${BASE_URL}/articles/` + idArticle,
       data: newArticle,
     })
       .then((newArticle) => {
@@ -657,7 +658,7 @@ export function PostForm({ mode, idArticle }) {
 
   const checkSlug = async (slug) => {
     await axios
-      .get("http://localhost:3000/articles/checkSlug?slug=" + slug)
+      .get(`${BASE_URL}/articles/checkSlug?slug=${slug}`)
       .then((res) => {
         // console.log(slug);
         setDuplicateSlug(res.data.data.status);

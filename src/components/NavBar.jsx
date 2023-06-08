@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import { useNavigate } from "react-router-dom";
+import { BASE_URL } from "../config/config";
 
 const NotifCount = styled.span`
   height: 18px;
@@ -60,7 +61,7 @@ export function Navbar(props) {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get("http://localhost:3000/notifications?limit=10").then((response) => setNotifications(response.data));
+      const response = await axios.get(`${BASE_URL}/notifications?limit=10`).then((response) => setNotifications(response.data));
       return response;
     }
     fetchData();
@@ -69,7 +70,7 @@ export function Navbar(props) {
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get("http://localhost:3000/users/account/articles").then((response) => setUserProfile(response.data));
+      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setUserProfile(response.data));
       return response;
     }
     fetchData();
@@ -93,7 +94,7 @@ export function Navbar(props) {
   const readNotif = async (idNotif, idArticle) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const updatecomment = await axios
-      .patch(`http://localhost:3000/notifications/${idNotif}`, {})
+      .patch(`${BASE_URL}/notifications/${idNotif}`, {})
       .then(() => {
         navigate("/articles/" + idArticle);
       })
@@ -195,7 +196,7 @@ export function Navbar(props) {
                 {!user && <ButtonModal url="#authModal" text="Sign In" />}
                 {user && (
                   <div>
-                    <a className="nav-link dropdown-toggle pe-5" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a className="nav-link dropdown-toggle pe-5" style={{ marginLeft:"-15px" }} href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                       <img
                         src={userProfile?.data?.traveler?.image !== "" && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser}
                         style={{ height: "35px", width: "35px", borderRadius: "25px" }}

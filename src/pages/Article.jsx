@@ -6,6 +6,7 @@ import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import axios from "axios";
+import { BASE_URL } from "../config/config";
 
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -260,7 +261,7 @@ export function Article() {
     const readArticle = async (idNotif, idArticle) => {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       await axios
-        .post(`http://localhost:3000/articles/${params.id}/read`, {})
+        .post(`${BASE_URL}/articles/${params.id}/read`, {})
         .then((res) => {
           // console.log(res)
         })

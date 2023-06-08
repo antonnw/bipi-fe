@@ -1,9 +1,8 @@
 import logo from "./../assets/images/BipiLogoBlack.svg";
 import { FacebookShareButton, FacebookIcon, WhatsappShareButton, WhatsappIcon, TelegramShareButton, TelegramIcon, TwitterShareButton, TwitterIcon, LinkedinShareButton, LinkedinIcon } from "react-share";
-import { BASE_URL, BASE_URL_PAGE } from "../config/config";
 export function ShareModal(props) {
   const { article } = props;
-  const shareUrl = BASE_URL_PAGE + "/articles/" + article.slug;
+  const shareUrl = window.location.href + "/articles/" + article.slug;
   // WA MU MEMANGGIL TOK SIL
   // sek bentar hp matii lagi, ok2
   return (

@@ -4,6 +4,7 @@ import { Comment, CommentForm } from "../components";
 import axios from "axios";
 import AuthContext from "./shared/AuthContext";
 import Swal from "sweetalert2";
+import { BASE_URL } from "../config/config";
 
 export function Comments({ currentId }) {
   const { user } = useContext(AuthContext);
@@ -29,7 +30,7 @@ export function Comments({ currentId }) {
     console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const comment = await axios
-      .post("http://localhost:3000/articles/" + currentId + "/comments", {
+      .post(`${BASE_URL}/articles/${currentId}/comments`, {
         comment: text,
         isSubComment: isSubComment,
         mainCommentId: mainCommentId,
@@ -57,7 +58,7 @@ export function Comments({ currentId }) {
     }).then((result) => {
       if (result.isConfirmed) {
       axios
-        .delete(`http://localhost:3000/article/comments/${commentId}`, {})
+        .delete(`${BASE_URL}/article/comments/${commentId}`, {})
         .then((comment) => {
           Swal.fire("Deleted!", "Your comment has been deleted.", "success").then((result) => {
             if (result.isConfirmed) {
@@ -76,7 +77,7 @@ export function Comments({ currentId }) {
   const updateComment = async (text, commentId, isSubComment, mainCommentId) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const updatecomment = await axios
-      .patch(`http://localhost:3000/article/comments/${commentId}`, {
+      .patch(`${BASE_URL}/article/comments/${commentId}`, {
         comment: text,
         isSubComment: isSubComment,
         mainCommentId: mainCommentId,

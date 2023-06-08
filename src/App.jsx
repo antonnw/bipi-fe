@@ -7,6 +7,7 @@ import Unauthorized from "./pages/Unauthorized";
 import { AuthProvider, RequireAuth } from "./context/Auth";
 import { AuthContextProvider } from "./components/shared/AuthContext";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+
 // context
 export const AuthContext = createContext();
 

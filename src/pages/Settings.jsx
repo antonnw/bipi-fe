@@ -10,6 +10,7 @@ import { Modal } from "bootstrap";
 import * as articlesData from "../data/articles";
 import moment from "moment";
 import Swal from "sweetalert2";
+import { BASE_URL } from "../config/config";
 
 const ImageProfile = styled.label`
   width: 250px;
@@ -163,7 +164,7 @@ export function Settings() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const res = await axios.get("http://localhost:3000/users/setting/profile?=&=&=").then((res) => {
+      const res = await axios.get(`${BASE_URL}/users/setting/profile?=&=&=`).then((res) => {
         setUserProfile(res.data);
         setName(res.data?.data?.traveler?.name);
         setEmail(res.data?.data?.email);
@@ -353,7 +354,7 @@ export function Settings() {
         };
         axios({
           method: "patch",
-          url: "http://localhost:3000/users/setting/profile",
+          url: `${BASE_URL}/users/setting/profile`,
           data: newProfile,
         })
           .then(() => {
@@ -382,7 +383,7 @@ export function Settings() {
   const updateNotif = async (recommendedReading, newPostFromBipiStaff, allowEmailNotification) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const updateNotif = await axios
-      .patch(`http://localhost:3000/users/settings`, {
+      .patch(`${BASE_URL}/users/settings`, {
         recommendedReading: recommendedReading,
         newPostFromBipiStaff: newPostFromBipiStaff,
         allowEmailNotification: allowEmailNotification,

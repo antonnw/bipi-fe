@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata, Contributor, RecommendedArticles,RecommendedTopics} from "../components";
+import { Metadata, Contributor, RecommendedArticles, RecommendedTopics } from "../components";
 import "./style.css";
 import blankImg from "../assets/images/404.svg";
 import moment from "moment";
@@ -326,7 +326,7 @@ export function Contributors() {
               <div className="d-flex scroll gap-4" id="accordionExample">
                 {contributors.length
                   ? contributors.map((contributor, index) => (
-                      <ContributorStyle onClick={() => setContributor(contributor)}>
+                      <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
                         <div className="image mt-1">
                           <img src={!isImage(contributor?.traveler?.image) ? defaultImageUser : contributor?.traveler?.image} alt={contributor.imageCaption} width="70px" height="60px" />
                         </div>
@@ -338,13 +338,13 @@ export function Contributors() {
                   : ""}
               </div>
               <Profile>
-                <div className="d-flex align-items-center d-lg-none">
+                <div className="d-flex align-items-center d-lg-none p-2">
                   <div className="image">
                     <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" />
                   </div>
-                  <div className="d-flex engagement ">
+                  <div className="d-flex engagement">
                     <div className="text-center ">
-                      <div className="number pb-1">{contributor?.articles?.length > 0 ? kFormatter(contributor?.articles?.length) : 0}</div>
+                      <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
                       <p>Post</p>
                     </div>
                     <div>
@@ -356,34 +356,34 @@ export function Contributors() {
                 <div className="d-lg-flex pt-md-4">
                   <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
                     <div className="d-none  d-lg-block">
-                    <div className="image">
-                    <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" />
-                  </div>
-                  <div className="d-flex engagement ">
-                    <div className="text-center ">
-                      <div className="number pb-1">{contributor?.articles?.length > 0 ? kFormatter(contributor?.articles?.length) : 0}</div>
-                      <p>Post</p>
-                    </div>
-                    <div>
-                      <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
-                      <p>Likes</p>
-                    </div>
-                  </div>
+                      <div className="image">
+                        <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" />
+                      </div>
+                      <div className="d-flex engagement ">
+                        <div className="text-center ">
+                          <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
+                          <p>Post</p>
+                        </div>
+                        <div>
+                          <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
+                          <p>Likes</p>
+                        </div>
+                      </div>
                     </div>
                     <Link onClick={() => (window.location.href = `/user-articles/${contributor.username}`)} className="text-decoration-none">
-                      <h2 className="name text-decoration-underline">{contributor?.traveler?.name}</h2>
+                      <h2 className="name text-decoration-underline ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
                     </Link>
 
                     {/* <span className="pb-1 text-occupation">{contributor?.traveler?.occupation === null ? "traveler" : contributor?.traveler?.occupation} </span> */}
                     <div>
-                      <h4 className="text-bio">{contributor?.traveler?.bio}</h4>
+                      <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
                     </div>
                   </div>
                   <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px" }}>
                     <h5>Popular Article</h5>
                     {contributor?.articles.length
                       ? contributor?.articles.map((article, index) => (
-                          <Card>
+                          <Card key={index}>
                             <div className="image mt-3">
                               <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
                             </div>
