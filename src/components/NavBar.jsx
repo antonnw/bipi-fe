@@ -3,12 +3,12 @@ import { useContext } from "react";
 import { ButtonModal, SearchBar, PopNotification } from "./";
 import logo from "../assets/images/BipiLogoBlack.svg";
 import AuthContext from "./shared/AuthContext";
-import axios from "axios";
 import { useState, useEffect } from "react";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import { useNavigate } from "react-router-dom";
-import { BASE_URL } from "../config/config";
+import * as notificationsData from "../data/notifications";
+import { getUsersProfile } from "../data/users";
 
 const NotifCount = styled.span`
   height: 18px;
@@ -55,23 +55,13 @@ export function Navbar(props) {
 
   const [notifications, setNotifications] = useState([]);
 
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
 
-  useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/notifications?limit=10`).then((response) => setNotifications(response.data));
-      return response;
-    }
-    fetchData();
-  }, []);
   const [userProfile, setUserProfile] = useState([]);
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setUserProfile(response.data));
-      return response;
+      const notifications = await notificationsData.getNotifications('?limit=10').then((response) => setNotifications(response.data));
+      const response = await getUsersProfile().then((response) => setUserProfile(response.data));
+      return {response, notifications};
     }
     fetchData();
   }, []);
@@ -89,12 +79,10 @@ export function Navbar(props) {
   const [focusSearchBar, setFocusSearchBar] = useState(false);
 
   const notifCount = [];
-  notifications.data?.filter((notif) => notif.isRead === false).map((notif) => notifCount.push(notif));
+  notifications?.data?.filter((notif) => notif.isRead === false).map((notif) => notifCount.push(notif));
 
   const readNotif = async (idNotif, idArticle) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const updatecomment = await axios
-      .patch(`${BASE_URL}/notifications/${idNotif}`, {})
+    await notificationsData.readNotification(idNotif)
       .then(() => {
         navigate("/articles/" + idArticle);
       })

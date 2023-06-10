@@ -137,12 +137,12 @@ export function Home() {
     filerMainArticle = (articles) => articles.isSubArticle === false && articles.country?.name === dataSearch[0];
   }
   if (dataSearch[0] === undefined && dataSearch[2] !== undefined) {
-    filerSubArticle = (articles) => articles.isSubArticle === true && articles.category.name === dataSearch[2];
-    filerMainArticle = (articles) => articles.isSubArticle === false && articles.category.name === dataSearch[2];
+    filerSubArticle = (articles) => articles.isSubArticle === true && articles.category?.name === dataSearch[2];
+    filerMainArticle = (articles) => articles.isSubArticle === false && articles.category?.name === dataSearch[2];
   }
   if (dataSearch[0] !== undefined && dataSearch[1] === undefined && dataSearch[2] !== undefined) {
-    filerSubArticle = (articles) => articles.isSubArticle === true && articles.country.name === dataSearch[0] && articles.category.name === dataSearch[2];
-    filerMainArticle = (articles) => articles.isSubArticle === false && articles.country.name === dataSearch[0] && articles.category.name === dataSearch[2];
+    filerSubArticle = (articles) => articles.isSubArticle === true && articles.country.name === dataSearch[0] && articles.category?.name === dataSearch[2];
+    filerMainArticle = (articles) => articles.isSubArticle === false && articles.country.name === dataSearch[0] && articles.category?.name === dataSearch[2];
   }
 
   if (articles.length !== 0 && filerSubArticle !== undefined) {

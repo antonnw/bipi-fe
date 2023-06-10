@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
-import axios from "axios";
 import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";
-import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
 
 const ButtonStyled = styled.div`
   font-size: 18px;
@@ -24,9 +23,8 @@ export function Save(props) {
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticlesFavorite(response?.data));
+      const response = await articlesData.getbookmarkedArticles('?limit=100').then((response) => setArticlesFavorite(response?.data));
       return response;
     }
     fetchData();
@@ -35,13 +33,10 @@ export function Save(props) {
   const [changeColor, setChangeColor] = useState("bg-dark");
   const [bg, setBg] = useState("bg-blue");
   const idArticle = props.id;
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   let bgColor;
   const savePost = async (e) => {
     e.preventDefault();
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    await axios
-      .post(`${BASE_URL}/articles/${idArticle}/bookmark`)
+    await articlesData.bookmarkArticle(idArticle)
       .then(() => {
         if (changeColor === "bg-blue") {
           setChangeColor("bg-dark");

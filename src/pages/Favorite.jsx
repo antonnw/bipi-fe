@@ -1,33 +1,19 @@
 import { useState, useEffect } from "react";
 import { CardArticleHorizontal } from "../components";
 import "./style.css";
-import axios from "axios";
 import ReactPaginate from "react-paginate";
 import { RecommendedArticles, RecommendedTopics, RecommendedBuddies } from "../components";
-import "./style.css";
-import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
 
 export function Favorite() {
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-
   const [articlesFavorite, setArticlesFavorite] = useState([]);
-  useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-
-      const response = await axios.get(`${BASE_URL}/liked/articles?limit=100`).then((response) => setArticlesFavorite(response.data));
-      return response;
-    }
-    fetchData();
-  }, []);
-
   const [articlesSaved, setArticlesSaved] = useState([]);
+
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-
-      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticlesSaved(response.data));
-      return response;
+      const likedArticles = await articlesData.getLikedArticles(`?limit=100`).then((response) => setArticlesFavorite(response.data));
+      const bookmarkedArticles = await articlesData.getbookmarkedArticles(`?limit=100`).then((response) => setArticlesSaved(response.data));
+      return {likedArticles, bookmarkedArticles};
     }
     fetchData();
   }, []);

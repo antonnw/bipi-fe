@@ -1,10 +1,9 @@
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { Comment, CommentForm } from "../components";
-import axios from "axios";
 import AuthContext from "./shared/AuthContext";
 import Swal from "sweetalert2";
-import { BASE_URL } from "../config/config";
+import * as commentsData from "../data/comments";
 
 export function Comments({ currentId }) {
   const { user } = useContext(AuthContext);
@@ -24,13 +23,10 @@ export function Comments({ currentId }) {
     getArticles();
   }, [currentId]);
   const rootComments = comments?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).filter((comment) => comment.isSubComment === false);
-  // console.log(comments);
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
+  
   const addComment = async (text, isSubComment, mainCommentId, replyTo) => {
     console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const comment = await axios
-      .post(`${BASE_URL}/articles/${currentId}/comments`, {
+    const comment = await commentsData.postComment(currentId, {
         comment: text,
         isSubComment: isSubComment,
         mainCommentId: mainCommentId,
@@ -46,7 +42,6 @@ export function Comments({ currentId }) {
       });
   };
   const deleteComment = async (commentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     Swal.fire({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this comment!",
@@ -55,10 +50,9 @@ export function Comments({ currentId }) {
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-      axios
-        .delete(`${BASE_URL}/article/comments/${commentId}`, {})
+      await commentsData.deleteComment(commentId)
         .then((comment) => {
           Swal.fire("Deleted!", "Your comment has been deleted.", "success").then((result) => {
             if (result.isConfirmed) {
@@ -75,9 +69,7 @@ export function Comments({ currentId }) {
     })
   };
   const updateComment = async (text, commentId, isSubComment, mainCommentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const updatecomment = await axios
-      .patch(`${BASE_URL}/article/comments/${commentId}`, {
+    const updatedComment = await commentsData.updateComment(commentId, {
         comment: text,
         isSubComment: isSubComment,
         mainCommentId: mainCommentId,

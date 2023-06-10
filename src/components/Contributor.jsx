@@ -4,6 +4,7 @@ import moment from "moment";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
+
 const CardText = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;

@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
-import axios from "axios";
 import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";
-import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
 
 const ButtonStyled = styled.div`
   font-size:18px;
@@ -23,9 +22,8 @@ export function Like(props) {
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-      const response = await axios.get(`${BASE_URL}/liked/articles?limit=100`).then((response) => setArticlesFavorite(response?.data));
+      const response = await articlesData.getLikedArticles('?limit=100').then((response) => setArticlesFavorite(response?.data));
       return response;
     }
     fetchData();
@@ -35,12 +33,9 @@ export function Like(props) {
   const [click, setClick] = useState(false);
   const [bg, setBg] = useState("bg-red");
   const idArticle = props.id;
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   let bgColor;
   const likePost = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    await axios
-      .post(`${BASE_URL}/articles/${idArticle}/like`)
+    await articlesData.likeArticle(idArticle)
       .then((like) => {
         // console.log(like.data.data.articleLikes)
         props.setLike(like.data.data.articleLikes)

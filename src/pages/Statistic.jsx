@@ -1,12 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
-import axios from "axios";
 import React from "react";
 import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
 import { Line, LineChart } from "recharts";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
-import { BASE_URL } from "../config/config";
+import * as usersData from "../data/users";
 
 const ButtonStats = styled.div`
   ${"" /* padding: 0.5vmax 1vmax; */}
@@ -168,9 +167,7 @@ export function Statistic() {
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/statistic/articles`).then((response) => {
+      const response = await usersData.getArticlesStatistics().then((response) => {
         setArticles(response.data.data);
         setDataInsight(response.data.data.summary?.articlesReadsSummaryGroupByMonthYear);
       });
@@ -182,9 +179,7 @@ export function Statistic() {
 
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/statistic/articles/${id}`).then((response) => {
+      const response = await usersData.getArticleStatistic(id).then((response) => {
         setArticle(response.data.data.article);
         setDataInsightArticle(response.data.data.article.summary?.articleReadsSummaryGroupByMonthYear);
         setDataAge(response.data.data.article.summary?.articleReadsByAge);
