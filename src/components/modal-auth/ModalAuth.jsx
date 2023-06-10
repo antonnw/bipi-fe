@@ -1,12 +1,11 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useContext, useRef, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/images/BipiLogoBlack.svg";
 import Swal from "sweetalert2";
 import "./style.css";
 import AuthContext from "../shared/AuthContext";
-import { BASE_URL } from "../../config/config";
+import * as authData from "../../data/auth";
 
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
@@ -28,7 +27,7 @@ export const ModalAuth = () => {
         Swal.fire({
           icon: "error",
           title: "Oops...",
-          text: "ou may be trying to log in with the wrong username or password",
+          text: "You may be trying to log in with the wrong username or password",
           confirmButtonColor: "#3085d6",
           confirmButtonText: "Try Again",
         })
@@ -42,8 +41,7 @@ export const ModalAuth = () => {
   const [errors, setErrors] = useState({});
 
   const regisSubmit = async (event) => {
-    axios
-      .post(`${BASE_URL}/auth/register`, {
+    await authData.register({
         email: values.email,
         password: values.password,
         confirmPassword: values.password2,

@@ -3,8 +3,8 @@ import { CommentForm } from "../components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import moment from "moment";
 import styled from "styled-components";
-import axios from "axios";
-import { BASE_URL } from "../config/config";
+import * as usersData from "../data/users";
+import * as commentsData from "../data/comments";
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -96,9 +96,8 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
   const [userProfile, setUserProfile] = useState([]);
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setUserProfile(response.data));
+      const response = await usersData.getUsersProfile().then((response) => setUserProfile(response.data));
       return response;
     }
     fetchData();
@@ -107,9 +106,7 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
   const [like, setLike] = useState();
   const h = comment?._count?.commentLikes;
   const likeComment = async (commentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    await axios
-      .post(`${BASE_URL}/article/comments/${commentId}/like`, {})
+    await commentsData.likeComment(commentId)
       .then((comment) => {
         if (comment.headers["content-length"] === 51 && like === undefined) {
           setLike(h - 1);

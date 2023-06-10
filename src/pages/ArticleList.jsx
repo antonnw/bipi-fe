@@ -23,10 +23,10 @@ export function ArticleList() {
         queryParam = "?limit=50&tag=" + byTag + "&orderBy=Newest";
       }
       if (orderBy === "Best" && byTag !== null) {
-        queryParam = "?orderBy=likes&tag=" + byTag + "&orderBy=likes" + "&order=desc&limit=10";
+        queryParam = "?orderBy=likes&tag=" + byTag + "&orderBy=likes&order=desc&limit=10";
       }
       if (orderBy === "Popular" && byTag !== null) {
-        queryParam = "?orderBy=views&tag=" + byTag + "&orderBy=view" + "&order=desc&limit=10";
+        queryParam = "?orderBy=views&tag=" + byTag + "&orderBy=view&order=desc&limit=10";
       }
       const res = await articlesData.getArticles(queryParam);
 

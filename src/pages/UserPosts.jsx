@@ -2,11 +2,11 @@
 import { useState, useEffect } from "react";
 import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
 import "./style.css";
-import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import { BASE_URL } from "../config/config";
+import * as usersData from "../data/users";
+import * as articlesData from "../data/articles";
 
 const ButtonPlus = styled.a`
   border-radius: 8px;
@@ -37,9 +37,8 @@ export function UserPosts() {
 
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       // You can await here
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data));
+      const response = await usersData.getUsersProfile().then((response) => setArticles(response.data));
       return response;
     }
     fetchData();
@@ -59,7 +58,6 @@ export function UserPosts() {
   }
 
   const deleteArticle = async (articleId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     Swal.fire({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this article!",
@@ -68,10 +66,9 @@ export function UserPosts() {
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        axios
-          .delete(`${BASE_URL}/articles/${articleId}`, {})
+        await articlesData.deleteArticle(articleId)
           .then(() => {
             Swal.fire("Deleted!", "Your file has been deleted.", "success").then((result) => {
               if (result.isConfirmed) {

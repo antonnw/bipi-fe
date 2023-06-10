@@ -5,8 +5,6 @@ import { useParams, Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
-import axios from "axios";
-import { BASE_URL } from "../config/config";
 
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -251,26 +249,17 @@ export function Article() {
       }
       setArticles(() => res.data);
 
-      // console.log({ res });
     };
     getArticles();
   }, []);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
 
   useEffect(() => {
     const readArticle = async (idNotif, idArticle) => {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      await axios
-        .post(`${BASE_URL}/articles/${params.id}/read`, {})
-        .then((res) => {
-          // console.log(res)
-        })
-        .catch((error) => {
-          // console.log(error.response?.data);
-        });
+      await articlesData.readArticle(params.id)
     };
     readArticle();
   }, []);
+
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "/" + params.id;
@@ -302,17 +291,17 @@ export function Article() {
 
   const tags = [];
   const tagsLenght = article?.tags?.length;
-  for (var i = 0; i < tagsLenght; i++) {
+  for (let i = 0; i < tagsLenght; i++) {
     tags.push(article?.tags?.[i].name);
   }
   const subArticle = [];
   const subArticlesLength = article?.subArticles?.length;
-  for (var i = 0; i < subArticlesLength; i++) {
+  for (let i = 0; i < subArticlesLength; i++) {
     subArticle.push(article?.subArticles?.[i]);
   }
   const mSubArticle = [];
   const mSubArticlesLength = mainArticles?.subArticles?.length;
-  for (var i = 0; i < mSubArticlesLength; i++) {
+  for (let i = 0; i < mSubArticlesLength; i++) {
     mSubArticle.push(mainArticles.subArticles?.[i]);
   }
 
@@ -376,6 +365,7 @@ export function Article() {
               </div>
               <div className="col-md-4">
                 <iframe
+                  title="Map"
                   src={`https://www.google.com/maps?q=${article?.placeLatitude}, ${article?.placeLongitude}&z=15&output=embed`}
                   // -7.215650, 112.769650
                   width="100%"

@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { SubArticleForm, UploadImageModal, CropImage } from "../components";
-import * as articlesData from "../data/articles";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./../pages/style.css";
 import Swal from "sweetalert2";
-import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
+import * as usersData from "../data/users";
 
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -127,7 +126,7 @@ const Suggestions = styled.ul`
 
 
 export function PostForm({ mode, idArticle }) {
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
   // sub article
   const [isSubArticle, setIsSubArticle] = useState(true);
   const [titleSubArticle, setTitleSubArticle] = useState("");
@@ -211,8 +210,7 @@ export function PostForm({ mode, idArticle }) {
   const [articles, setArticles] = useState();
   useEffect(() => {
     async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data.data.articles.published));
+      const response = await usersData.getUsersProfile().then((response) => setArticles(response.data.data.articles.published));
       return response;
     }
     fetchData();
@@ -227,14 +225,10 @@ export function PostForm({ mode, idArticle }) {
   const [showSuggestionsCity, setShowSuggestionsCities] = useState(false);
   const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
   const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
-  const [suggestionsCountries, setSuggestionsCountries] = useState(false);
   // country
   const [selectCountryId, setSelectCountryId] = useState();
-  const [selectProvinceId, setSelectProvinceId] = useState();
   const [selectCity, setSelectCity] = useState();
   const [selectCategory, setSelectCategory] = useState();
-  const [countryCode, setCountryCode] = useState();
-  const [stateCode, setStateCode] = useState();
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
@@ -328,13 +322,11 @@ export function PostForm({ mode, idArticle }) {
   const [imagePopUp, setImagePopUp] = useState();
   const [imageCaption, setImageCaption] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
+
   const addArticle = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
-      // provinceId: selectProvinceId,
       category: selectCategory,
       tags: listLabel,
       title: title,
@@ -351,11 +343,7 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
-    axios({
-      method: "post",
-      url: `${BASE_URL}/articles`,
-      data: newArticle,
-    })
+    await articlesData.storeArticle(newArticle)
       .then((newArticle) => {
         // window.location.reload();
         window.onmouseleave = "";
@@ -391,7 +379,6 @@ export function PostForm({ mode, idArticle }) {
   console.log(listImageGallery);
 
   const saveArticle = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -412,11 +399,7 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
-    axios({
-      method: "post",
-      url: `${BASE_URL}/articles`,
-      data: newArticle,
-    })
+    await articlesData.storeArticle(newArticle)
       .then((newArticle) => {
         // window.location.reload();
         setSaved(true);
@@ -445,7 +428,6 @@ export function PostForm({ mode, idArticle }) {
   }
   const updateArticle = async () => {
     setSaved(true);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -465,11 +447,7 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
-    axios({
-      method: "patch",
-      url: `${BASE_URL}/articles/` + idArticle,
-      data: newArticle,
-    })
+    await articlesData.updateArticle(idArticle, newArticle)
       .then((newArticle) => {
         setSaved(true);
         window.onmouseleave = "";
@@ -493,7 +471,6 @@ export function PostForm({ mode, idArticle }) {
 
   const updateSaveArticle = async () => {
     setSaved(true);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -513,11 +490,7 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
-    axios({
-      method: "patch",
-      url: `${BASE_URL}/articles/` + idArticle,
-      data: newArticle,
-    })
+    await articlesData.updateArticle(idArticle, newArticle)
       .then((newArticle) => {
         setSaved(true);
         window.onmouseleave = "";
@@ -657,8 +630,7 @@ export function PostForm({ mode, idArticle }) {
   const [duplicateSlug, setDuplicateSlug] = useState(true);
 
   const checkSlug = async (slug) => {
-    await axios
-      .get(`${BASE_URL}/articles/checkSlug?slug=${slug}`)
+    await articlesData.checkSlug(slug)
       .then((res) => {
         // console.log(slug);
         setDuplicateSlug(res.data.data.status);
@@ -691,7 +663,7 @@ export function PostForm({ mode, idArticle }) {
     return value.replace("<br/>", "\n");
   };
   const parseSlug = (value) => {
-    const text = value.replace(/ /g, "-");
+    const text = value.toLowerCase().replace(/ /g, "-");
     setSlug(text);
   };
 
@@ -947,7 +919,7 @@ export function PostForm({ mode, idArticle }) {
                     <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={() => removeImageGallery(imageGallery.base64)}>
                       &#10005;
                     </Button>
-                    <img src={imageGallery.base64} className="img-thumbnail" alt="image gallery" style={{ width: "12vmax", height: "12vmax" }} />
+                    <img src={imageGallery.base64} className="img-thumbnail" alt="gallery" style={{ width: "12vmax", height: "12vmax" }} />
                   </div>
                 ))}
                 {listImageGallery.length < 3 && (
@@ -990,6 +962,7 @@ export function PostForm({ mode, idArticle }) {
             {isLocation && (
               <div className="mb-3 p-3" style={{ border: "1px solid gray" }}>
                 <iframe
+                title="location"
                   src={`https://www.google.com/maps?q=${placeLatitude}, ${placeLongitude}&z=15&output=embed`}
                   // -7.215650, 112.769650
                   // src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662873.2451231668!2d139.76981209999997!3d35.50924044999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x605d1b87f02e57e7%3A0x2e01618b22571b89!2sTokyo%2C%20Jepang!5e0!3m2!1sid!2sid!4v1672185595475!5m2!1sid!2sid"

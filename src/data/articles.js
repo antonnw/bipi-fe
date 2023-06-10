@@ -1,10 +1,9 @@
-import axios from "axios";
-
-import { BASE_URL } from "../config/config";
+import axios from "../plugins/axios";
+import { setHeaderToken } from "../utils/auth";
 
 export async function getArticles(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/articles` + query).then((response) => {
+    const articles = await axios.get(`articles` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -14,9 +13,74 @@ export async function getArticles(query) {
   }
 }
 
+export async function readArticle(id) {
+  try {
+    setHeaderToken()
+    const article = await axios.post(`articles/${id}/read`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function storeArticle(data) {
+  try {
+    setHeaderToken()
+    const article = await axios.post(`articles`, data).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function updateArticle(id, data) {
+  try {
+    setHeaderToken()
+    const article = await axios.patch(`articles/${id}`, data).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function deleteArticle(id) {
+  try {
+    setHeaderToken()
+    const article = await axios.delete(`articles/${id}`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function checkSlug(slug) {
+  try {
+    setHeaderToken()
+    const article = await axios.get(`articles/checkSlug?slug=${slug}`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
 export async function getCategories(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/categories` + query).then((response) => {
+    const articles = await axios.get(`categories` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -28,7 +92,7 @@ export async function getCategories(query) {
 
 export async function getCities(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/cities` + query).then((response) => {
+    const articles = await axios.get(`cities` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -40,7 +104,7 @@ export async function getCities(query) {
 
 export async function getTags(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/tags` + query).then((response) => {
+    const articles = await axios.get(`tags` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -52,7 +116,7 @@ export async function getTags(query) {
 
 export async function getCountries(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/countries` + query).then((response) => {
+    const articles = await axios.get(`countries` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -63,7 +127,7 @@ export async function getCountries(query) {
 }
 export async function getProvinces(query) {
   try {
-    const articles = await axios.get(`${BASE_URL}/provinces` + query).then((response) => {
+    const articles = await axios.get(`provinces` + query).then((response) => {
       return response.data;
     });
     return articles;
@@ -77,7 +141,7 @@ export async function getContributors(query) {
   try {
     const articles = await axios
       .get(
-        `${BASE_URL}/users?limit=6&topContributor=true
+        `users?limit=6&topContributor=true
     ` + query
       )
       .then((response) => {
@@ -90,11 +154,37 @@ export async function getContributors(query) {
   }
 }
 
+export async function bookmarkArticle(id) {
+  try {
+    setHeaderToken()
+    const article = await axios.post(`articles/${id}/bookmark`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function likeArticle(id) {
+  try {
+    setHeaderToken()
+    const article = await axios.post(`articles/${id}/like`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
 export async function getArticlesUser(query) {
   try {
     const articles = await axios
       .get(
-        `${BASE_URL}/users` + query
+        `users` + query
       )
       .then((response) => {
         return response.data;
@@ -106,3 +196,32 @@ export async function getArticlesUser(query) {
   }
 }
 
+export async function getLikedArticles(query) {
+  try {
+    setHeaderToken()
+    const articles = await axios.get(`liked/articles${query}`)
+      .then((response) => {
+        return response.data;
+      });
+
+    return articles;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
+
+export async function getbookmarkedArticles(query) {
+  try {
+    setHeaderToken()
+    const articles = await axios.get(`bookmarked/articles${query}`)
+      .then((response) => {
+        return response.data;
+      });
+
+    return articles;
+  } catch (error) {
+    console.log(error.response.data);
+    return error.response.data;
+  }
+}
