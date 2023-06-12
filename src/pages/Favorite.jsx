@@ -6,32 +6,34 @@ import ReactPaginate from "react-paginate";
 import { RecommendedArticles, RecommendedTopics, RecommendedBuddies } from "../components";
 import "./style.css";
 import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
 
 export function Favorite() {
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    const getArticlesFavorite = async () => {
+      const queryParam = "?limit=100";
+      const res = await articlesData.getArticlesFavorite(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticlesFavorite(() => res);
+    };
 
-      const response = await axios.get(`${BASE_URL}/liked/articles?limit=100`).then((response) => setArticlesFavorite(response.data));
-      return response;
-    }
-    fetchData();
+    getArticlesFavorite();
   }, []);
 
   const [articlesSaved, setArticlesSaved] = useState([]);
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    const getArticlesSaved = async () => {
+      const queryParam = "?limit=100";
+      const res = await articlesData.getArticlesSaved(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticlesSaved(() => res);
+    };
 
-      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticlesSaved(response.data));
-      return response;
-    }
-    fetchData();
+    getArticlesSaved();
   }, []);
-
   const favorite = articlesFavorite.data?.length;
   const saved = articlesSaved.data?.length;
   const [activeCategory, setActiveCategory] = useState();
@@ -80,7 +82,7 @@ export function Favorite() {
                 ? articlesFavorite.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />)
                 : ""}
               {activeCategory === "Recently Saved (" + saved + ")" && articlesSaved.data?.length
-                ? articlesSaved.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list"/>)
+                ? articlesSaved.data?.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />)
                 : ""}
             </div>
             <ReactPaginate

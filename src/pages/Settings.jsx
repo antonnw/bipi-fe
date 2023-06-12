@@ -11,6 +11,8 @@ import * as articlesData from "../data/articles";
 import moment from "moment";
 import Swal from "sweetalert2";
 import { BASE_URL } from "../config/config";
+import * as auth from "../utils/auth";
+import * as userData from "../data/user";
 
 const ImageProfile = styled.label`
   width: 250px;
@@ -159,31 +161,29 @@ export function Settings() {
   const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
   const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
   const [userProfile, setUserProfile] = useState([]);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const res = await axios.get(`${BASE_URL}/users/setting/profile?=&=&=`).then((res) => {
-        setUserProfile(res.data);
-        setName(res.data?.data?.traveler?.name);
-        setEmail(res.data?.data?.email);
-        setUsername(res.data?.data?.username);
-        setOccupation(res.data?.data?.traveler?.occupation);
+    const getArticlesFavorite = async () => {
+      const queryParam = "";
+      const res = await userData.getProfile(queryParam);
+      if (res.code !== 200) {
+      }
+      setUserProfile(() => res);
+        setName(() => res.data?.traveler?.name);
+        setEmail(() => res.data?.email);
+        setUsername(() => res.data?.username);
+        setOccupation(() => res.data?.traveler?.occupation);
         setBirthDate(moment(res.data.data.traveler.birthDate).format("YYYY-MM-DD"));
-        setBio(res.data?.data?.traveler?.bio);
-        setGender(res.data?.data?.traveler?.gender);
-        setReviewImage(res.data?.data?.traveler?.image);
-        setSuggestionsCountriesValue(res.data?.data?.traveler?.country?.name);
-        setSuggestionsCitiesValue(res.data?.data?.traveler?.city?.name);
-        getCities(res.data?.data?.traveler?.country?.id);
-        convertUrlToFeatured(res.data?.data?.traveler?.image);
-        console.log(res.data?.data?.traveler?.image)
-      });
-      return res;
-    }
-    fetchData();
-  }, [token]);
+        setBio(() => res.data?.traveler?.bio);
+        setGender(() => res.data?.traveler?.gender);
+        setReviewImage(() => res.data?.traveler?.image);
+        setSuggestionsCountriesValue(() => res.data?.traveler?.country?.name);
+        setSuggestionsCitiesValue(() => res.data?.traveler?.city?.name);
+        getCities(() => res.data?.traveler?.country?.id);
+        convertUrlToFeatured(() => res.data?.traveler?.image);
+    };
+
+    getArticlesFavorite();
+  }, []);
 
   const getBlobFromUrl = (myImageUrl) => {
     return new Promise((resolve, reject) => {
@@ -329,7 +329,7 @@ export function Settings() {
   // console.log(imageBase64);
   const updateProfile = async (e) => {
     e.preventDefault();
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     Swal.fire({
       title: "Are you sure?",
       text: "You want to change your profile?",
@@ -381,7 +381,7 @@ export function Settings() {
   };
 
   const updateNotif = async (recommendedReading, newPostFromBipiStaff, allowEmailNotification) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const updateNotif = await axios
       .patch(`${BASE_URL}/users/settings`, {
         recommendedReading: recommendedReading,

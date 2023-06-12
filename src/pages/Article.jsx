@@ -7,6 +7,7 @@ import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import axios from "axios";
 import { BASE_URL } from "../config/config";
+import * as auth from "../utils/auth";
 
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -255,11 +256,10 @@ export function Article() {
     };
     getArticles();
   }, []);
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
 
   useEffect(() => {
     const readArticle = async (idNotif, idArticle) => {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      auth.setHeaderToken();
       await axios
         .post(`${BASE_URL}/articles/${params.id}/read`, {})
         .then((res) => {

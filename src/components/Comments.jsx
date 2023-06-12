@@ -1,10 +1,12 @@
 import { useState, useEffect, useContext } from "react";
-import * as articlesData from "../data/articles";
 import { Comment, CommentForm } from "../components";
 import axios from "axios";
 import AuthContext from "./shared/AuthContext";
 import Swal from "sweetalert2";
 import { BASE_URL } from "../config/config";
+import * as auth from "../utils/auth";
+import * as articlesData from "../data/articles";
+
 
 export function Comments({ currentId }) {
   const { user } = useContext(AuthContext);
@@ -25,10 +27,9 @@ export function Comments({ currentId }) {
   }, [currentId]);
   const rootComments = comments?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).filter((comment) => comment.isSubComment === false);
   // console.log(comments);
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   const addComment = async (text, isSubComment, mainCommentId, replyTo) => {
     console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const comment = await axios
       .post(`${BASE_URL}/articles/${currentId}/comments`, {
         comment: text,
@@ -46,7 +47,7 @@ export function Comments({ currentId }) {
       });
   };
   const deleteComment = async (commentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     Swal.fire({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this comment!",
@@ -75,7 +76,7 @@ export function Comments({ currentId }) {
     })
   };
   const updateComment = async (text, commentId, isSubComment, mainCommentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const updatecomment = await axios
       .patch(`${BASE_URL}/article/comments/${commentId}`, {
         comment: text,

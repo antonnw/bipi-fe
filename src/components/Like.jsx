@@ -3,6 +3,8 @@ import axios from "axios";
 import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";
 import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
+import * as auth from "../utils/auth";
 
 const ButtonStyled = styled.div`
   font-size:18px;
@@ -22,23 +24,24 @@ const ButtonStyled = styled.div`
 export function Like(props) {
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    const getArticlesFavorite = async () => {
+      const queryParam = "?limit=300";
+      const res = await articlesData.getArticlesFavorite(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticlesFavorite(() => res);
+    };
 
-      const response = await axios.get(`${BASE_URL}/liked/articles?limit=100`).then((response) => setArticlesFavorite(response?.data));
-      return response;
-    }
-    fetchData();
+    getArticlesFavorite();
   }, []);
 
   const [changeColor, setChangeColor] = useState("bg-dark");
   const [click, setClick] = useState(false);
   const [bg, setBg] = useState("bg-red");
   const idArticle = props.id;
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   let bgColor;
   const likePost = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     await axios
       .post(`${BASE_URL}/articles/${idArticle}/like`)
       .then((like) => {

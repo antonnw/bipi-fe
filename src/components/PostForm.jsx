@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import "./../pages/style.css";
 import Swal from "sweetalert2";
 import { BASE_URL } from "../config/config";
+import * as userData from "../data/user";
+import * as auth from "../utils/auth";
 
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -127,7 +129,6 @@ const Suggestions = styled.ul`
 
 
 export function PostForm({ mode, idArticle }) {
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   // sub article
   const [isSubArticle, setIsSubArticle] = useState(true);
   const [titleSubArticle, setTitleSubArticle] = useState("");
@@ -209,14 +210,19 @@ export function PostForm({ mode, idArticle }) {
   // -------------
 
   const [articles, setArticles] = useState();
+
+
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data.data.articles.published));
-      return response;
-    }
-    fetchData();
-  }, [token]);
+    const getUserProfile = async () => {
+      const queryParam = "";
+      const res = await userData.getUserProfile(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res.data.data.articles.published);
+    };
+
+    getUserProfile();
+  }, []);
 
   const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
 
@@ -330,7 +336,7 @@ export function PostForm({ mode, idArticle }) {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const addArticle = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -391,7 +397,7 @@ export function PostForm({ mode, idArticle }) {
   console.log(listImageGallery);
 
   const saveArticle = async () => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -445,7 +451,7 @@ export function PostForm({ mode, idArticle }) {
   }
   const updateArticle = async () => {
     setSaved(true);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -493,7 +499,7 @@ export function PostForm({ mode, idArticle }) {
 
   const updateSaveArticle = async () => {
     setSaved(true);
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,

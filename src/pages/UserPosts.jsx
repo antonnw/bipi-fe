@@ -4,9 +4,10 @@ import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, R
 import "./style.css";
 import axios from "axios";
 import Swal from "sweetalert2";
-import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { BASE_URL } from "../config/config";
+import * as auth from "../utils/auth";
+import * as userData from "../data/user";
 
 const ButtonPlus = styled.a`
   border-radius: 8px;
@@ -31,20 +32,17 @@ const ButtonPlus = styled.a`
 `;
 export function UserPosts() {
   const [articles, setArticles] = useState([]);
-  const navigate = useNavigate();
-
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setArticles(response.data));
-      return response;
-    }
-    fetchData();
-  }, [token]);
-  console.log(articles);
+    const getUserProfile = async () => {
+      const queryParam = "";
+      const res = await userData.getUserProfile(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res);
+    };
+
+    getUserProfile();
+  }, []);
   const published = articles.data?.articles.published?.length;
   const draft = articles.data?.articles.draft?.length;
   const review = articles.data?.articles.review?.length;
@@ -59,7 +57,7 @@ export function UserPosts() {
   }
 
   const deleteArticle = async (articleId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     Swal.fire({
       title: "Are you sure?",
       text: "Once deleted, you will not be able to recover this article!",

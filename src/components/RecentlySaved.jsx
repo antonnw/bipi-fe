@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 import AuthContext from "./../components/shared/AuthContext";
 import { BASE_URL } from "../config/config";
+import * as articlesData from "../data/articles";
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -117,16 +118,17 @@ const SeeAll = styled.a`
 export function RecentlySaved(props) {
   const [articles, setArticles] = useState([]);
 
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
-
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      const response = await axios.get(`${BASE_URL}/bookmarked/articles?limit=100`).then((response) => setArticles(response?.data));
-      return response;
-    }
-    fetchData();
-  }, [token]);
+    const getArticlesSaved = async () => {
+      const queryParam = "?limit=100";
+      const res = await articlesData.getArticlesSaved(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res);
+    };
+
+    getArticlesSaved();
+  }, []);
 
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);

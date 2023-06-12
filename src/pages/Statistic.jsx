@@ -6,7 +6,7 @@ import { Line, LineChart } from "recharts";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
-import { BASE_URL } from "../config/config";
+import * as userData from "../data/user";
 
 const ButtonStats = styled.div`
   ${"" /* padding: 0.5vmax 1vmax; */}
@@ -165,43 +165,38 @@ export function Statistic() {
   const [dataGender, setDataGender] = useState();
   const queryParameters = new URLSearchParams(window.location.search);
   const id = queryParameters.get("id");
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
-  useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/statistic/articles`).then((response) => {
-        setArticles(response.data.data);
-        setDataInsight(response.data.data.summary?.articlesReadsSummaryGroupByMonthYear);
-      });
-
-      return response;
-    }
-    fetchData();
-  }, [token]);
 
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/statistic/articles/${id}`).then((response) => {
-        setArticle(response.data.data.article);
-        setDataInsightArticle(response.data.data.article.summary?.articleReadsSummaryGroupByMonthYear);
-        setDataAge(response.data.data.article.summary?.articleReadsByAge);
-        setDataLocation(response.data.data.article.summary?.articleReadsByCity);
-        setDataGender(response.data.data.article.summary?.articleReadsByGender);
+    const getArticlesFavorite = async () => {
+      const queryParam = "";
+      const res = await userData.getStatistic(queryParam);
+      if (res.code !== 200) {
+      }
+      setArticles(() => res.data);
+      setDataInsight(() => res.data.summary?.articlesReadsSummaryGroupByMonthYear);
+    };
 
-        console.log(dataAge);
-      });
-      return response;
-    }
-    fetchData();
-  }, [token]);
+    getArticlesFavorite();
+  }, []);
 
-  console.log(dataInsight);
 
-  console.log(article.summary?.articleReadsSummaryGroupByMonthYear);
-  console.log(dataAge);
+  useEffect(() => {
+    const getArticlesFavorite = async () => {
+      const queryParam = `/${id}`;
+      const res = await userData.getStatistic(queryParam);
+      if (res.code !== 200) {
+      }
+      console.log(res)
+      setArticle(() => res.data?.article);
+      setDataInsightArticle(() => res.data?.article.summary?.articleReadsSummaryGroupByMonthYear);
+      setDataAge(() => res.data?.article.summary?.articleReadsByAge);
+      setDataLocation(() => res.data?.article.summary?.articleReadsByCity);
+      setDataGender(() => res.data?.article.summary?.articleReadsByGender);
+    };
+
+    getArticlesFavorite();
+  }, []);
+
 
   function getMonthName(monthNumber) {
     const date = new Date();

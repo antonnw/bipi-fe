@@ -5,6 +5,8 @@ import moment from "moment";
 import styled from "styled-components";
 import axios from "axios";
 import { BASE_URL } from "../config/config";
+import * as auth from "../utils/auth";
+import * as userData from "../data/user";
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -92,22 +94,24 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
   const replyTo = subComment === true ? comment.replyTo : comment.userId;
   const isSubComment = true;
   const date = new Date(comment.updatedAt);
-  const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
   const [userProfile, setUserProfile] = useState([]);
+
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/users/account/articles`).then((response) => setUserProfile(response.data));
-      return response;
-    }
-    fetchData();
+    const getUserProfile = async () => {
+      const queryParam = "";
+      const res = await userData.getUserProfile(queryParam);
+      if (res.code !== 200) {
+      }
+      setUserProfile(() => res);
+    };
+
+    getUserProfile();
   }, []);
 
   const [like, setLike] = useState();
   const h = comment?._count?.commentLikes;
   const likeComment = async (commentId) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     await axios
       .post(`${BASE_URL}/article/comments/${commentId}/like`, {})
       .then((comment) => {

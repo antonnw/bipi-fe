@@ -5,27 +5,31 @@ import "./style.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../config/config";
+import * as notificationsData from "../data/notification";
+import * as auth from "../utils/auth";
+
 
 export function Notification() {
   const navigate = useNavigate();
 
   const [notifications, setNotifications] = useState([]);
 
-  const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
 
   useEffect(() => {
-    async function fetchData() {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/notifications?limit=100`).then((response) => setNotifications(response.data));
-      return response;
-    }
-    fetchData();
-  }, [token]);
+    const getNotifications = async () => {
+      const queryParam = "?limit=100";
+      const res = await notificationsData.getNotifications(queryParam);
+      if (res.code !== 200) {
+      }
+      setNotifications(() => res);
+    };
+
+    getNotifications();
+  }, []);
   const [activeCategory, setActiveCategory] = useState("Show All");
 
   const readNotif = async (idNotif, idArticle) => {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+    auth.setHeaderToken();
     const updatecomment = await axios
       .patch(`${BASE_URL}/notifications/${idNotif}`, {})
       .then(() => {
@@ -39,7 +43,7 @@ export function Notification() {
   };
   const deleteNotif = async (idNotif) => {
     if (window.confirm("Are you sure that you want to remove notification?")) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      auth.setHeaderToken();
       const updatecomment = await axios
         .delete(`${BASE_URL}/notifications/${idNotif}`, {})
         .then(() => {
@@ -54,7 +58,7 @@ export function Notification() {
 
   const deleteAllNotif = async () => {
     if (window.confirm("Are you sure that you want to remove all notifications?")) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      auth.setHeaderToken();
       await axios
         .delete(`${BASE_URL}/notifications/action/removeAllReaded`, {})
         .then(() => {
@@ -68,7 +72,7 @@ export function Notification() {
 
   const readAll = async () => {
     if (window.confirm("Are you sure that you want to read all notifications?")) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      auth.setHeaderToken();
       await axios
         .patch(`${BASE_URL}/notifications/action/readAll`, {})
         .then(() => {
