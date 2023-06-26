@@ -1,0 +1,33 @@
+{
+  "files": {
+    "main.css": "/static/css/main.10f2a593.css",
+    "main.js": "/static/js/main.8777e8a5.js",
+    "static/js/787.9ac954f1.chunk.js": "/static/js/787.9ac954f1.chunk.js",
+    "static/media/5.svg": "/static/media/5.d648800d048908549f54af0aa1811071.svg",
+    "static/media/unauthorized.svg": "/static/media/unauthorized.8d529c51aa617ceee7d097a580ddec13.svg",
+    "static/media/notFound.svg": "/static/media/notFound.b7698c73a7df811ea503da243bd2e7f6.svg",
+    "static/media/fa-solid-900.ttf": "/static/media/fa-solid-900.2877d54f94f30c5d563c.ttf",
+    "static/media/comingSoon.svg": "/static/media/comingSoon.008e2fee607f6b7918c78983fb374795.svg",
+    "static/media/fa-brands-400.ttf": "/static/media/fa-brands-400.13e40630e5866f777de8.ttf",
+    "static/media/fa-solid-900.woff2": "/static/media/fa-solid-900.bdb9e23299f9d1320a8b.woff2",
+    "static/media/fa-brands-400.woff2": "/static/media/fa-brands-400.7be2266f1be21c44ecd4.woff2",
+    "static/media/fa-regular-400.ttf": "/static/media/fa-regular-400.146404900f7550a9719d.ttf",
+    "static/media/fa-regular-400.woff2": "/static/media/fa-regular-400.8bedd7cfa43a6c358cdd.woff2",
+    "static/media/defaultUser.svg": "/static/media/defaultUser.d2ebe6baa049e454557459673521c205.svg",
+    "static/media/fa-v4compatibility.ttf": "/static/media/fa-v4compatibility.6c0a7b774ffa1cf0a059.ttf",
+    "static/media/404.svg": "/static/media/404.1d7392eeec5ecd2e09581ca90ca706e7.svg",
+    "static/media/fa-v4compatibility.woff2": "/static/media/fa-v4compatibility.497d535001197a9c5b38.woff2",
+    "static/media/globe.svg": "/static/media/globe.53db1ffb160e822a9d090e184718d368.svg",
+    "static/media/BipiLogoBlack.svg": "/static/media/BipiLogoBlack.16e5fc79af97727946bafd957dd7b794.svg",
+    "static/media/map.svg": "/static/media/map.083dc6701968e9594903c43dbe3eab7e.svg",
+    "static/media/loupe.svg": "/static/media/loupe.cf5124b6ae8be237ac842d9eb73804b5.svg",
+    "index.html": "/index.html",
+    "main.10f2a593.css.map": "/static/css/main.10f2a593.css.map",
+    "main.8777e8a5.js.map": "/static/js/main.8777e8a5.js.map",
+    "787.9ac954f1.chunk.js.map": "/static/js/787.9ac954f1.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.10f2a593.css",
+    "static/js/main.8777e8a5.js"
+  ]
+}
