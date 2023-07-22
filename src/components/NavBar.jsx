@@ -91,6 +91,18 @@ export function Navbar(props) {
       });
   };
 
+  let userImage = "";
+  if (!userProfile) {
+    userImage = defaultImageUser;
+  } else if (
+    userProfile?.traveler?.image === "" ||
+    userProfile?.traveler?.image === null
+  ) {
+    userImage = defaultImageUser;
+  } else {
+    userImage = userProfile?.traveler?.image;
+  }
+
   return (
     <div className="navbar">
       <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
@@ -186,10 +198,11 @@ export function Navbar(props) {
                   <div>
                     <a className="nav-link dropdown-toggle pe-5" style={{ marginLeft:"-15px" }} href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                       <img
-                        src={userProfile?.data?.traveler?.image !== "" && userProfile?.data?.traveler !== null ? userProfile.data?.traveler?.image : defaultImageUser}
+                        src={userImage}
                         style={{ height: "35px", width: "35px", borderRadius: "25px" }}
                         width="35px"
                         height="35px"
+                        alt="user profile"
                       />
                       <p className="d-inline ms-3 d-lg-none text-decoration-none">{userProfile?.data?.traveler.name}</p>
                     </a>
