@@ -108,20 +108,19 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
   const likeComment = async (commentId) => {
     await commentsData.likeComment(commentId)
       .then((comment) => {
-        if (comment.headers["content-length"] === 51 && like === undefined) {
-          setLike(h - 1);
-        } else if (comment.headers["content-length"] === 51 && like !== undefined) {
-          setLike(like - 1);
-        } else if (comment.headers["content-length"] === 70 && like === undefined) {
-          setLike(h + 1);
-        } else if (comment.headers["content-length"] === 51 && like !== undefined) {
-          setLike(like + 1);
-        }
+        // if (comment.data?.isLike === false) {
+        //   setLike(h - 1);
+        // } else if (comment.data?.isLike === true) {
+        //   setLike(like + 1);
+        // } else {
+        //   console.log({comment})
+        // }
         //  // console.log(like);
-        setLike(comment.data.data.commentLikes);
+        setLike(comment.data.commentLikes);
       })
       .catch((error) => {
-        alert(error.response?.data);
+        console.log({error})
+        // alert(error.response?.data);
       });
   };
    // console.log(comment.replyTo !== mainCommentId)

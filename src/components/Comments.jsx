@@ -33,12 +33,13 @@ export function Comments({ currentId }) {
         replyTo: replyTo,
       })
       .then((comment) => {
-        setComments(comment?.data?.data.allComments);
+        setComments(comment?.data?.allComments);
         setActiveComment(null);
-        console.table(comment.data.data.allComments)
+        // console.table(comment.data.allComments)
       })
       .catch((error) => {
-        alert(error.response?.data);
+        console.log({error})
+        // alert(error.response?.data);
       });
   };
   const deleteComment = async (commentId) => {
@@ -56,7 +57,7 @@ export function Comments({ currentId }) {
         .then((comment) => {
           Swal.fire("Deleted!", "Your comment has been deleted.", "success").then((result) => {
             if (result.isConfirmed) {
-              setComments(comment.data.data.allComments)
+              setComments(comment.data.allComments)
             }
           });
         })
@@ -76,7 +77,7 @@ export function Comments({ currentId }) {
       })
       .then((comment) => {
         setActiveComment(false)
-        setComments(comment.data.data.allComments);
+        setComments(comment.data.allComments);
       })
       .catch((error) => {
         alert(error.response?.data);
