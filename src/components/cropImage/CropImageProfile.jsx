@@ -43,7 +43,7 @@ const Button = styled.button`
   }
 `;
 export function CropImageProfile({ encodeFileBase64, setReviewImage, reviewImage, handleUploadChange }) {
-  // console.log(imagePreview);
+  //  // console.log(imagePreview);
   const [openCrop, setOpenCrop] = useState(false);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -65,10 +65,10 @@ export function CropImageProfile({ encodeFileBase64, setReviewImage, reviewImage
       setReviewImage(url);
       handleUploadChange(file);
 
-      console.log(file);
+       // console.log(file);
       setOpenCrop(false);
     } catch (error) {
-      console.log(error);
+       // console.log(error);
     }
   };
 

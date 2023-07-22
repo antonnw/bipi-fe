@@ -125,7 +125,7 @@ export function RecommendedArticles(props) {
       setArticles(() => res.data);
     };
     getArticles();
-    // console.log({ res });
+    //  // console.log({ res });
   }, []);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);

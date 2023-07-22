@@ -304,7 +304,7 @@ export function Contributors() {
     getContributors();
   }, []);
 
-  console.log(contributor);
+   // console.log(contributor);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }

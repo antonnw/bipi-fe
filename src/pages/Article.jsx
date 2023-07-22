@@ -269,7 +269,7 @@ export function Article() {
       }
       setArticle(res.data);
 
-      // console.log({ res });
+      //  // console.log({ res });
 
       const queryParam2 = "/" + res.data?.mainArticle?.id ;
       const res2 = await articlesData.getArticles(queryParam2);
@@ -278,7 +278,7 @@ export function Article() {
       }
       setMainArticles(() => res2.data);
 
-      // console.log(res2.data);
+      //  // console.log(res2.data);
     };
     getArticles();
   }, [params]);
@@ -316,7 +316,7 @@ export function Article() {
   }
   const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
-  console.log(article.id);
+   // console.log(article.id);
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
       <Metadata page={window.location.href} article={article} />

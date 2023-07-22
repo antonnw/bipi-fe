@@ -178,7 +178,7 @@ export function Settings() {
         setSuggestionsCitiesValue(res.data?.data?.traveler?.city?.name);
         getCities(res.data?.data?.traveler?.country?.id);
         convertUrlToFeatured(res.data?.data?.traveler?.image);
-        console.log(res.data?.data?.traveler?.image)
+         // console.log(res.data?.data?.traveler?.image)
       });
       return res;
     }
@@ -248,7 +248,7 @@ export function Settings() {
 
   };
 
-  // console.log(userProfile.data?.traveler?.bio)
+  //  // console.log(userProfile.data?.traveler?.bio)
 
   async function reduce_image_file_size(base64Str, MAX_WIDTH = 150, MAX_HEIGHT = 150) {
     let resized_base64 = await new Promise((resolve) => {
@@ -292,17 +292,17 @@ export function Settings() {
         setSaveImage({ base64: Base64, filename: imageName });
       };
       reader.oneerror = (error) => {
-        console.log("error: ", error);
+         // console.log("error: ", error);
       };
     }
   };
 
   function handleUploadChange(e) {
     let uploaded = e.target.files[0];
-    console.log({ uploaded });
+     // console.log({ uploaded });
     setReviewImage(URL.createObjectURL(uploaded));
     setImageName(uploaded.name);
-    console.log(uploaded);
+     // console.log(uploaded);
     encodeFileBase64(uploaded, uploaded.name);
     var reader = new FileReader();
     if (uploaded) {
@@ -315,7 +315,7 @@ export function Settings() {
         setSaveImage({ filename: uploaded.name, base64: Base64 });
       };
       reader.oneerror = (error) => {
-        console.log("error: ", error);
+         // console.log("error: ", error);
       };
     }
   }
@@ -325,8 +325,8 @@ export function Settings() {
     setSaveImage();
   }
 
-  // console.log(saveImage);
-  // console.log(imageBase64);
+  //  // console.log(saveImage);
+  //  // console.log(imageBase64);
   const updateProfile = async (e) => {
     e.preventDefault();
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -360,9 +360,9 @@ export function Settings() {
           .then(() => {
             window.location.reload();
             setSaveImage()
-        console.log(newProfile)
+         // console.log(newProfile)
 
-            // console.log(Object.fromEntries(formData));
+            //  // console.log(Object.fromEntries(formData));
           })
           .catch((error) => {
             Swal.fire({
@@ -374,7 +374,7 @@ export function Settings() {
               cancelButtonColor: "#d33",
               confirmButtonText: "Yes",
             });
-            console.log(error.response?.data);
+             // console.log(error.response?.data);
           });
       }
     });
@@ -390,11 +390,11 @@ export function Settings() {
       })
       .then(() => {
         window.location.reload();
-        console.log(recommendedReading, newPostFromBipiStaff, allowEmailNotification);
+         // console.log(recommendedReading, newPostFromBipiStaff, allowEmailNotification);
       })
       .catch((error) => {
         // alert("Are you sure ?");
-        // console.log(recommendedReading +" "+ newPostFromBipiStaff +" "+ allowEmailNotification)
+        //  // console.log(recommendedReading +" "+ newPostFromBipiStaff +" "+ allowEmailNotification)
       });
   };
 
@@ -416,8 +416,8 @@ export function Settings() {
     setCity(suggestion.id);
     setShowSuggestionsCities(false);
   };
-  console.log(saveImage);
-  console.log(reviewImage);
+   // console.log(saveImage);
+   // console.log(reviewImage);
 
 
   return (

@@ -61,7 +61,7 @@ export function Notification() {
           window.location.reload();
         })
         .catch((error) => {
-          console.log(error.response?.data);
+           // console.log(error.response?.data);
         });
     }
   };
@@ -75,12 +75,12 @@ export function Notification() {
           window.location.reload();
         })
         .catch((error) => {
-          console.log(error.response?.data);
+           // console.log(error.response?.data);
         });
     }
   };
   const [editNotif, setEditNotif] = useState(false);
-  console.log(editNotif);
+   // console.log(editNotif);
 
 
   return (

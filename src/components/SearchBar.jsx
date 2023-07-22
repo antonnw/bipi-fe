@@ -59,7 +59,7 @@ export function SearchBar(props) {
     }
   };
 
-  // console.log(props)
+  //  // console.log(props)
   if (search === undefined && props.search) {
     setSearch(props.search);
   }

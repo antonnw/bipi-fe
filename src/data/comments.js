@@ -9,7 +9,7 @@ export async function likeComment(id) {
     });
     return comment;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -22,7 +22,7 @@ export async function postComment(articleId, data) {
     });
     return comment;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -35,7 +35,7 @@ export async function updateComment(id, data) {
     });
     return comment;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -48,7 +48,7 @@ export async function deleteComment(id) {
     });
     return comment;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }

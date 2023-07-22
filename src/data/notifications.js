@@ -9,7 +9,7 @@ export async function getNotifications(query) {
     });
     return notifications;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -22,7 +22,7 @@ export async function readNotification(id) {
     });
     return notifications;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }

@@ -37,7 +37,7 @@ export function Like(props) {
   const likePost = async () => {
     await articlesData.likeArticle(idArticle)
       .then((like) => {
-        // console.log(like.data.data.articleLikes)
+        //  // console.log(like.data.data.articleLikes)
         props.setLike(like.data.data.articleLikes)
         setClick(true)
         if (changeColor === "bg-red") {
@@ -61,7 +61,7 @@ export function Like(props) {
           setChangeColor("bg-red");
           setBg("bg-red");     
         }
-        console.log(like)
+         // console.log(like)
         
       })
       .catch((error) => {
@@ -73,7 +73,7 @@ export function Like(props) {
       bgColor = bg;
     }
   });
-  // console.log(bgColor)
+  //  // console.log(bgColor)
   const { user } = useContext(AuthContext);
   return (
     <>

@@ -106,12 +106,12 @@ export function UploadImageModal({
       reader.onload = () => {
         var Base64 = reader.result;
         // return Base64;
-        // console.log(Base64);
+        //  // console.log(Base64);
         reduce_image_file_size(Base64)
         setImageBase64(Base64);
       };
       reader.oneerror = (error) => {
-        console.log("error: ", error);
+         // console.log("error: ", error);
       };
     }
   };
@@ -133,7 +133,7 @@ export function UploadImageModal({
         base64: imageBase64,
         imageCaption: imageCaption,
       });
-      // console.log(imagePreview)
+      //  // console.log(imagePreview)
     }
     if (modeUpload === "gallery") {
       setImageGalleryPreview(imagePreview);
@@ -158,14 +158,14 @@ export function UploadImageModal({
       const updatedGallery = [...listImageGallery];
       updatedGallery[indexGallery] = updateImage;
       setListImageGallery(updatedGallery);
-      // console.log(editGalleryIndex)
+      //  // console.log(editGalleryIndex)
     }
     setImagePreview("");
     setImageName("");
     setImageBase64("");
     setImageCaption("");
   }
-  // console.log(modeUpload);
+  //  // console.log(modeUpload);
   const [reviewCrop, setReviewCrop] = useState();
   const [imgBlob, setImgBlob] = useState();
   function handleUpload(e) {
@@ -178,7 +178,7 @@ export function UploadImageModal({
     setOpenCrop(true);
 
   }
-  // console.log(imagePreview);
+  //  // console.log(imagePreview);
   const [openCrop, setOpenCrop] = useState(false);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -199,10 +199,10 @@ export function UploadImageModal({
       setImagePreview(url);
       encodeFileBase64(file, file.name);
 
-      // console.log(file);
+      //  // console.log(file);
       setOpenCrop(false);
     } catch (error) {
-      console.log(error);
+       // console.log(error);
     }
   };
   async function URLtoFile(url) {

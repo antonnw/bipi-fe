@@ -79,7 +79,7 @@ const HighlighNewsStyle = styled.div`
 
 export function HighlightNews(props) {
   const { news } = props;
-  console.log(news)
+   // console.log(news)
   return (
     <div className="">
       <div className="border-none" style={{ boxShadow: "none" }}>

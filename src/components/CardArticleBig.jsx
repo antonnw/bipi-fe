@@ -51,7 +51,7 @@ const ArticleStyle = styled.div`
 export function CardArticleBig(props) {
   const { article } = props;
   const [like, setLike] = useState()
-  console.log(article)
+   // console.log(article)
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }

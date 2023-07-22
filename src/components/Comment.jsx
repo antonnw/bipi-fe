@@ -117,14 +117,14 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
         } else if (comment.headers["content-length"] === 51 && like !== undefined) {
           setLike(like + 1);
         }
-        // console.log(like);
+        //  // console.log(like);
         setLike(comment.data.data.commentLikes);
       })
       .catch((error) => {
         alert(error.response?.data);
       });
   };
-  console.log(comment.replyTo !== mainCommentId)
+   // console.log(comment.replyTo !== mainCommentId)
 
   return (
     <Style className="comment mb-1">

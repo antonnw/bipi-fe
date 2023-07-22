@@ -251,8 +251,8 @@ export function PostForm({ mode, idArticle }) {
     if (res.code !== 200) {
     }
     setCities(() => res.data);
-    console.log(res.data);
-    console.log(queryParam);
+     // console.log(res.data);
+     // console.log(queryParam);
   };
 
   const [categories, setCategories] = useState([]);
@@ -349,7 +349,7 @@ export function PostForm({ mode, idArticle }) {
         window.onmouseleave = "";
         window.onbeforeunload = "";
         window.location.href = "/user-posts";
-        console.log(newArticle);
+         // console.log(newArticle);
         setSaved(true);
 
         // navigate("/user-posts");
@@ -373,10 +373,10 @@ export function PostForm({ mode, idArticle }) {
           });
         }
 
-        console.log(error.response.data.data.message);
+         // console.log(error.response.data.data.message);
       });
   };
-  console.log(listImageGallery);
+   // console.log(listImageGallery);
 
   const saveArticle = async () => {
     const newArticle = {
@@ -418,7 +418,7 @@ export function PostForm({ mode, idArticle }) {
           });
         }
 
-        console.log(error);
+         // console.log(error);
       });
   };
 
@@ -455,7 +455,7 @@ export function PostForm({ mode, idArticle }) {
         window.location.href = "/user-posts";
       })
       .catch((error) => {
-        console.log(error.response?.data);
+         // console.log(error.response?.data);
         if (error.response.status === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -499,7 +499,7 @@ export function PostForm({ mode, idArticle }) {
         // alert("success");
       })
       .catch((error) => {
-        console.log(error.response?.data);
+         // console.log(error.response?.data);
         if (error.response.status === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -624,7 +624,7 @@ export function PostForm({ mode, idArticle }) {
     setShowSuggestionsCities(false);
     setPlaceLatitude(suggestion.latitude);
     setPlaceLongitude(suggestion.longitude);
-    // console.log(suggestion);
+    //  // console.log(suggestion);
   };
 
   const [duplicateSlug, setDuplicateSlug] = useState(true);
@@ -632,14 +632,14 @@ export function PostForm({ mode, idArticle }) {
   const checkSlug = async (slug) => {
     await articlesData.checkSlug(slug)
       .then((res) => {
-        // console.log(slug);
+        //  // console.log(slug);
         setDuplicateSlug(res.data.data.status);
       })
       .catch((error) => {
         alert(error.response?.data);
       });
   };
-  // console.log(duplicateSlug);
+  //  // console.log(duplicateSlug);
 
   const [validated, setValidated] = useState(false);
 
@@ -702,11 +702,11 @@ export function PostForm({ mode, idArticle }) {
           ]);
         });
       }
-      // console.log({ res });
+      //  // console.log({ res });
     };
     getArticles();
   }, [idArticle]);
-  console.log(publishStatus);
+   // console.log(publishStatus);
 
   return (
     <>

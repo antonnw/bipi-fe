@@ -127,7 +127,7 @@ export function FavoriteArticles(props) {
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-  console.log(articles);
+   // console.log(articles);
   const { user } = useContext(AuthContext);
 
   return (

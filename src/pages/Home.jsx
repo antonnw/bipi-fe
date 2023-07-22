@@ -13,7 +13,7 @@ export function Home() {
 
   const [contributors, setContributors] = useState([]);
 
-  console.log(window.location.href)
+   // console.log(window.location.href)
 
   useEffect(() => {
     const getContributors = async () => {
@@ -215,7 +215,7 @@ export function Home() {
                       const index = event.target.selectedIndex;
                       const sCity = event.target[index].innerText;
                       setDataSearch([dataSearch[0], sCity]);
-                      console.log([dataSearch]);
+                       // console.log([dataSearch]);
                       setSelectCity(event.target.value);
                     }}
                     style={{

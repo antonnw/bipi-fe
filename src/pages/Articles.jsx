@@ -50,8 +50,8 @@ export function Articles() {
   const category = queryParameters.get("category");
   //   const queryParams = new URLSearchParams("?term=pizza&location=Bangalore")
   // const term = queryParams.get("term")
-  // console.log(window.location)
-  // console.log(term)
+  //  // console.log(window.location)
+  //  // console.log(term)
 
   useEffect(() => {
     const getArticles = async () => {
@@ -73,7 +73,7 @@ export function Articles() {
       }
       setArticles((data) => res.data);
 
-      // console.log({ res });
+      //  // console.log({ res });
     };
     getArticles();
   }, []);
@@ -113,7 +113,7 @@ export function Articles() {
       }
       setCategories(() => res.data);
 
-      // console.log({ res });
+      //  // console.log({ res });
     };
     getArticles();
   }, []);
@@ -142,7 +142,7 @@ export function Articles() {
       setDataSearch([dataSearch[0], dataSearch[1], category]);
     }
   }
-  console.log([dataSearch]);
+   // console.log([dataSearch]);
 
   let filer;
   if (dataSearch[0] !== undefined && dataSearch[1] !== undefined && dataSearch[2] !== undefined) {

@@ -225,11 +225,11 @@ export function UserProfile() {
       }
       setUserProfile(res.data);
 
-      console.log({ res });
+       // console.log({ res });
     };
     getArticles();
   }, []);
-  // console.log(userProfile.data);
+  //  // console.log(userProfile.data);
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -250,18 +250,18 @@ export function UserProfile() {
         queryParam = "?createdByUser=" + params.username + "&orderBy=views&order=desc&limit=100";
       }
       const res = await articlesData.getArticles(queryParam).then((res) => {
-        // console.log(res);
+        //  // console.log(res);
         setArticlesUser(() => res?.data);
       });
 
-      console.log({ res });
+       // console.log({ res });
     };
     getArticles();
   }, []);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
-  // console.log(countArticle);
+  //  // console.log(countArticle);
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
@@ -272,7 +272,7 @@ export function UserProfile() {
 
   const [readMore, setReadMore] = useState(false);
 
-  console.log(userProfile.traveler?.bio.length);
+   // console.log(userProfile.traveler?.bio.length);
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">

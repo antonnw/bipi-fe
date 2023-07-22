@@ -9,7 +9,7 @@ export async function getUsersProfile() {
     });
     return users;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -22,7 +22,7 @@ export async function getArticlesStatistics() {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -35,7 +35,7 @@ export async function getArticleStatistic(id) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }

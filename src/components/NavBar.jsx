@@ -87,7 +87,7 @@ export function Navbar(props) {
         navigate("/articles/" + idArticle);
       })
       .catch((error) => {
-        console.log(error.response?.data);
+         // console.log(error.response?.data);
       });
   };
 

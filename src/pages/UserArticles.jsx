@@ -194,7 +194,7 @@ export function UserArticles() {
       }
       setUserProfile(res.data);
 
-      console.log({ res });
+       // console.log({ res });
     };
     getArticles();
   }, []);
@@ -222,14 +222,14 @@ export function UserArticles() {
       if (res.code !== 200) {
       }
       setArticlesUser(() => res.data);
-      // console.log({ res });
+      //  // console.log({ res });
     };
     getArticles();
   }, []);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
-  // console.log(countArticle);
+  //  // console.log(countArticle);
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
@@ -238,7 +238,7 @@ export function UserArticles() {
     setPageNumber(selected);
   };
   const [readMore, setReadMore] = useState(false);
-  console.log(userProfile?.articles?.length);
+   // console.log(userProfile?.articles?.length);
   function kFormatter(num) {
     return Math.abs(num) > 999 ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K" : Math.sign(num) * Math.abs(num);
   }

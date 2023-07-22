@@ -17,7 +17,7 @@ export function ArticleList() {
       let queryParam;
       if (search !== null && byTag === null) {
         queryParam = "?search=" + search + "&limit=50";
-        console.log("coba");
+         // console.log("coba");
       }
       if (orderBy === "Newest" && byTag !== null) {
         queryParam = "?limit=50&tag=" + byTag + "&orderBy=Newest";
@@ -33,8 +33,8 @@ export function ArticleList() {
       if (res.code !== 200) {
       }
       setArticles(() => res.data);
-      console.log(byTag);
-      console.log({ res });
+       // console.log(byTag);
+       // console.log({ res });
     };
     getArticles();
   }, []);

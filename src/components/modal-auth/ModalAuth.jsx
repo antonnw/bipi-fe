@@ -88,7 +88,7 @@ export const ModalAuth = () => {
       delete errors[password];
     }
   };
-  // console.log(errors);
+  //  // console.log(errors);
 
   const handleChange = (event) => {
     event.persist();

@@ -17,7 +17,7 @@ export function Comments({ currentId }) {
       if (res.code !== 200) {
       }
       setComments(() => res?.data);
-    // console.log({ res });
+    //  // console.log({ res });
 
     };
     getArticles();
@@ -25,7 +25,7 @@ export function Comments({ currentId }) {
   const rootComments = comments?.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).filter((comment) => comment.isSubComment === false);
   
   const addComment = async (text, isSubComment, mainCommentId, replyTo) => {
-    console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
+     // console.log(text + " " + isSubComment + " " + mainCommentId + " " + replyTo);
     const comment = await commentsData.postComment(currentId, {
         comment: text,
         isSubComment: isSubComment,

@@ -117,7 +117,7 @@ export function SubArticleForm({
   const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
 
   const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
-  console.log(suggestionsArticleValue)
+   // console.log(suggestionsArticleValue)
 
   return (
     <div className="">
@@ -150,7 +150,7 @@ export function SubArticleForm({
             readOnly
             className="form-control"
             value={typeSubArticle === "new Sub Article" ? titleSubArticle : title}
-            onFocus={() => {setShowSuggestionsArticle(true); console.log("hai")}}
+            onFocus={() => {setShowSuggestionsArticle(true)}}
             onChange={(e) => {setSuggestionsArticleValue(titleSubArticle); setTitleSubArticle(e.target.value)}}
             name="title"
             id="title"
@@ -172,7 +172,7 @@ export function SubArticleForm({
               <SuggestionsArticle className="suggestions">
                 {suggestionsArticle.length
                   ? suggestionsArticle.map((article, index) => (
-                      <li key={article.id} onClick={() =>{ handleSuggestionArticle(article);console.log(article)}}>
+                      <li key={article.id} onClick={() =>{ handleSuggestionArticle(article)}}>
                         {article.title}
                       </li>
                     ))

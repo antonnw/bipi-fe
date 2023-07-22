@@ -8,7 +8,7 @@ export async function getArticles(query) {
     });
     return articles;
   } catch (error) {
-    // console.log(error.response.data);
+    //  // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -21,7 +21,7 @@ export async function readArticle(id) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -34,7 +34,7 @@ export async function storeArticle(data) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -47,7 +47,7 @@ export async function updateArticle(id, data) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -60,7 +60,7 @@ export async function deleteArticle(id) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -73,7 +73,7 @@ export async function checkSlug(slug) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -85,7 +85,7 @@ export async function getCategories(query) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -97,7 +97,7 @@ export async function getCities(query) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -109,7 +109,7 @@ export async function getTags(query) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -121,7 +121,7 @@ export async function getCountries(query) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -132,7 +132,7 @@ export async function getProvinces(query) {
     });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -149,7 +149,7 @@ export async function getContributors(query) {
       });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -162,7 +162,7 @@ export async function bookmarkArticle(id) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -175,7 +175,7 @@ export async function likeArticle(id) {
     });
     return article;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -191,7 +191,7 @@ export async function getArticlesUser(query) {
       });
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -206,7 +206,7 @@ export async function getLikedArticles(query) {
 
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }
@@ -221,7 +221,7 @@ export async function getbookmarkedArticles(query) {
 
     return articles;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }

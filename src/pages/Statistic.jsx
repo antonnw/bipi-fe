@@ -186,17 +186,17 @@ export function Statistic() {
         setDataLocation(response.data.data.article.summary?.articleReadsByCity);
         setDataGender(response.data.data.article.summary?.articleReadsByGender);
 
-        console.log(dataAge);
+         // console.log(dataAge);
       });
       return response;
     }
     fetchData();
   }, [token]);
 
-  console.log(dataInsight);
+   // console.log(dataInsight);
 
-  console.log(article.summary?.articleReadsSummaryGroupByMonthYear);
-  console.log(dataAge);
+   // console.log(article.summary?.articleReadsSummaryGroupByMonthYear);
+   // console.log(dataAge);
 
   function getMonthName(monthNumber) {
     const date = new Date();
@@ -205,7 +205,7 @@ export function Statistic() {
     return date.toLocaleString("en-US", { month: "long" });
   }
 
-  console.log(article);
+   // console.log(article);
   const year = articles.summary?.articleReadsSummary?.years;
 
   const COLORS = ["#F84343", "#3663e8"];

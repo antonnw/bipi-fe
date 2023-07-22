@@ -25,7 +25,7 @@ export function NewsList() {
       }
       setNews(() => res.data);
 
-      console.log({ res });
+       // console.log({ res });
     };
     getArticles();
   }, []);

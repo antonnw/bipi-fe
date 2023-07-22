@@ -9,7 +9,7 @@ export function AuthContextProvider({ children }) {
   const [user, setUser] = useState(() => {
     if (localStorage.getItem("tokens")) {
       let tokens = JSON.parse(localStorage.getItem("tokens"));
-      console.log(tokens)
+       // console.log(tokens)
       return jwt_decode(tokens.data.access_token);
     }
     return null;

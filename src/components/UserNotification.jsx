@@ -106,7 +106,7 @@ export function UserNotification(props) {
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-  console.log(props);
+   // console.log(props);
   return (
     <NotifStyled className="dropdown-item pb-2" onClick={() => props.readNotif(props.id, props.idArticle)} style={{ cursor: "pointer" }}>
       <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}>

@@ -8,7 +8,7 @@ export async function register(data) {
     });
     return user;
   } catch (error) {
-    console.log(error.response.data);
+     // console.log(error.response.data);
     return error.response.data;
   }
 }

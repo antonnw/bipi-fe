@@ -43,7 +43,7 @@ export function UserPosts() {
     }
     fetchData();
   }, [token]);
-  console.log(articles);
+   // console.log(articles);
   const published = articles.data?.articles.published?.length;
   const draft = articles.data?.articles.draft?.length;
   const review = articles.data?.articles.review?.length;
@@ -77,7 +77,7 @@ export function UserPosts() {
             });
           })
           .catch((error) => {
-            console.log(error.response?.data);
+             // console.log(error.response?.data);
           });
       } else {
         Swal.fire("Your article is safe!");
