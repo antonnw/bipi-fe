@@ -154,7 +154,6 @@ export function Statistic() {
   let zKey = "age";
   let yKey = "pv";
   const [activeCategory, setActiveCategory] = useState("Engagement");
-  const [view, setView] = useState("false");
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
   const [dataInsight, setDataInsight] = useState();
@@ -168,8 +167,8 @@ export function Statistic() {
   useEffect(() => {
     async function fetchData() {
       const response = await usersData.getArticlesStatistics().then((response) => {
-        setArticles(response.data.data);
-        setDataInsight(response.data.data.summary?.articlesReadsSummaryGroupByMonthYear);
+        setArticles(response.data);
+        setDataInsight(response.data.summary?.articlesReadsSummaryGroupByMonthYear);
       });
 
       return response;
@@ -179,12 +178,13 @@ export function Statistic() {
 
   useEffect(() => {
     async function fetchData() {
+      if (!id) return;
       const response = await usersData.getArticleStatistic(id).then((response) => {
-        setArticle(response.data.data.article);
-        setDataInsightArticle(response.data.data.article.summary?.articleReadsSummaryGroupByMonthYear);
-        setDataAge(response.data.data.article.summary?.articleReadsByAge);
-        setDataLocation(response.data.data.article.summary?.articleReadsByCity);
-        setDataGender(response.data.data.article.summary?.articleReadsByGender);
+        setArticle(response.data.article);
+        setDataInsightArticle(response.data.article.summary?.articleReadsSummaryGroupByMonthYear);
+        setDataAge(response.data.article.summary?.articleReadsByAge);
+        setDataLocation(response.data.article.summary?.articleReadsByCity);
+        setDataGender(response.data.article.summary?.articleReadsByGender);
 
          // console.log(dataAge);
       });
