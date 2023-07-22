@@ -44,10 +44,10 @@ export function UserPosts() {
     fetchData();
   }, [token]);
    // console.log(articles);
-  const published = articles.data?.articles.published?.length;
-  const draft = articles.data?.articles.draft?.length;
-  const review = articles.data?.articles.review?.length;
-  const comments = articles.data?.comments.length;
+  const published = articles.data?.articles.published?.length ?? 0;
+  const draft = articles.data?.articles.draft?.length ?? 0;
+  const review = articles.data?.articles.review?.length ?? 0;
+  const comments = articles.data?.comments.length ?? 0;
   const [activeCategory, setActiveCategory] = useState();
   // articles.data? setActiveCategory("coba"): setActiveCategory("males")
   // setActiveCategory("Published (" + published + ")");
