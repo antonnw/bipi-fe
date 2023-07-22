@@ -2,9 +2,8 @@ import logo from "./../assets/images/BipiLogoBlack.svg";
 import { FacebookShareButton, FacebookIcon, WhatsappShareButton, WhatsappIcon, TelegramShareButton, TelegramIcon, TwitterShareButton, TwitterIcon, LinkedinShareButton, LinkedinIcon } from "react-share";
 export function ShareModal(props) {
   const { article } = props;
-  const shareUrl = window.location.href + "/articles/" + article.slug;
-  // WA MU MEMANGGIL TOK SIL
-  // sek bentar hp matii lagi, ok2
+  const shareUrl = window.location.href;
+  
   return (
     <div className="modal modal-share fade position-absolute top-50 start-50 translate-middle" id="shareModal" tabIndex="-1" aria-labelledby="authModalLabel" aria-hidden="true" modal="show">
       <div className="modal-dialog modal-sm">
