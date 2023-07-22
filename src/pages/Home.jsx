@@ -10,10 +10,11 @@ import blankImg from "../assets/images/5.svg";
 export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
+  const [selectCountry, setSelectCountry] = useState();
 
   const [contributors, setContributors] = useState([]);
 
-   // console.log(window.location.href)
+  console.log(window.location.href)
 
   useEffect(() => {
     const getContributors = async () => {
@@ -41,17 +42,19 @@ export function Home() {
   }, []);
   const [cities, setCities] = useState([]);
   useEffect(() => {
+    const selectedCountry = selectCountry;
     const getCities = async () => {
-      const queryParam = "?country=" + "&limit=120";
+      const queryParam = "?countryId=" + selectedCountry + "&limit=120";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
       }
+
       setCities(() => res.data);
     };
 
-    getCities();
-  }, []);
+    selectedCountry && getCities();
+  }, [selectCountry]);
 
 
   useEffect(() => {
@@ -100,7 +103,6 @@ export function Home() {
   }, []);
 
   // filter
-  const [selectCountry, setSelectCountry] = useState();
   const [selectCity, setSelectCity] = useState();
   const [dataSearch, setDataSearch] = useState([]);
   const [articlesLength, setArticlesLength] = useState([]);
@@ -177,7 +179,7 @@ export function Home() {
                   <span>Country</span>
                   <select
                     className="border-none  w-100"
-                    onChange={function (event) {
+                    onChange={(event) => {
                       const index = event.target.selectedIndex;
                       setDataSearch([event.target[index].innerText]);
                       setSelectCountry(event.target.value);
@@ -215,7 +217,7 @@ export function Home() {
                       const index = event.target.selectedIndex;
                       const sCity = event.target[index].innerText;
                       setDataSearch([dataSearch[0], sCity]);
-                       // console.log([dataSearch]);
+                      // console.log([dataSearch]);
                       setSelectCity(event.target.value);
                     }}
                     style={{
@@ -226,15 +228,15 @@ export function Home() {
                     }}
                   >
                     <option className="list-option">All City</option>
-                    {cities.length
-                      ? cities
-                          .filter((cities) => cities.countryId === selectCountry && cities._count.articles > 0)
-                          .map((cities, index) => (
-                            <option className="list-option" key={cities.id} value={cities.id}>
-                              {cities.name}
-                            </option>
-                          ))
-                      : ""}
+                    {cities
+                          // .filter((cities) => cities.countryId === selectCountry && cities._count.articles > 0)
+                          .map((city, index) => 
+                             (
+                              <option className="list-option" key={city.id} value={city.id}>
+                                {city.name}
+                              </option>
+                           )
+                        )}
                   </select>
                 </div>
               </div>
