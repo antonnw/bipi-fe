@@ -56,8 +56,14 @@ const FormStyle = styled.div`
 export function CommentForm({ handleSubmit, submitLabel, initialText = "", handleCancel }) {
   const [text, setText] = useState(initialText);
   const isTextDisabled = text.length === 0;
+   // check is user logged in from local storage
+  const user = JSON.parse(localStorage.getItem("tokens"));
+
   const onSubmit = (e) => {
     e.preventDefault();
+    if (!user) {
+      return alert("Please login first");
+    }
     handleSubmit(text);
     setText("");
   };
