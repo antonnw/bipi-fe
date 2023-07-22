@@ -18,8 +18,9 @@ export function Favorite() {
     fetchData();
   }, []);
 
-  const favorite = articlesFavorite.data?.length;
-  const saved = articlesSaved.data?.length;
+  console.log({ articlesFavorite, articlesSaved });
+  const favorite = articlesFavorite.data?.length ?? 0;
+  const saved = articlesSaved.data?.length ?? 0;
   const [activeCategory, setActiveCategory] = useState();
 
   if (activeCategory === undefined) {
