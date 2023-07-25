@@ -1,6 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { CardArticleBig, Button, SearchBar, RecommendedBuddies, UserArticle } from "../components";
+import {
+  CardArticleBig,
+  Button,
+  SearchBar,
+  RecommendedBuddies,
+  UserArticle,
+} from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
@@ -225,39 +231,51 @@ export function UserProfile() {
       }
       setUserProfile(res.data);
 
-       // console.log({ res });
+      // console.log({ res });
     };
     getArticles();
-  }, []);
+  }, [params.username]);
   //  // console.log(userProfile.data);
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
       let queryParam;
       if (search !== null) {
-        queryParam = "?createdByUser=" + params.username + "&limit=200&" + "search=" + search;
+        queryParam =
+          "?createdByUser=" +
+          params.username +
+          "&limit=200&" +
+          "search=" +
+          search;
       }
       if (search === null && orderBy === null) {
         queryParam = "?createdByUser=" + params.username + "&limit=200&";
       }
       if (orderBy === "Newest") {
-        queryParam = "?createdByUser=" + params.username + "&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" + params.username + "&order=desc&limit=100";
       }
       if (orderBy === "Best") {
-        queryParam = "?createdByUser=" + params.username + "&orderBy=likes&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" +
+          params.username +
+          "&orderBy=likes&order=desc&limit=100";
       }
       if (orderBy === "Popular") {
-        queryParam = "?createdByUser=" + params.username + "&orderBy=views&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" +
+          params.username +
+          "&orderBy=views&order=desc&limit=100";
       }
       const res = await articlesData.getArticles(queryParam).then((res) => {
         //  // console.log(res);
         setArticlesUser(() => res?.data);
       });
 
-       // console.log({ res });
+      // console.log({ res });
     };
     getArticles();
-  }, []);
+  }, [orderBy, params.username, search]);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
@@ -272,41 +290,58 @@ export function UserProfile() {
 
   const [readMore, setReadMore] = useState(false);
 
-   // console.log(userProfile.traveler?.bio.length);
+  // console.log(userProfile.traveler?.bio.length);
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+    <div
+      className="articles d-flex flex-column"
+      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+    >
       <div className="container d-flex flex-column gap-5">
         <Profile className="d-flex">
           <div className="image">
-            <img src={userProfile?.traveler?.image !== "" && userProfile.traveler ? userProfile.traveler?.image : defaultImageUser} width="150px" height="150px" />
+            <img
+              src={
+                userProfile?.traveler?.image !== "" && userProfile.traveler
+                  ? userProfile.traveler?.image
+                  : defaultImageUser
+              }
+              width="150px"
+              height="150px"
+            />
           </div>
           <div className="profile">
-            <h1 className="name">
-              {userProfile.traveler?.name}
-            </h1>
+            <h1 className="name">{userProfile.traveler?.name}</h1>
             <h2 className="username pt-1">{params.username}</h2>
 
             <div>
               <div>
-              {
-                userProfile.traveler?.bio.length > 90 ?
-                <p className="text-bio" style={{ display: "inline" }}>
-                  {readMore !== true ? userProfile.traveler?.bio?.substring(0, 90) : userProfile.traveler?.bio}{" "}
-                  <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
-                    {readMore === true ? "Read less" : "Read More"}
-                  </a>
-                </p> :
-                <p className="text-bio" style={{ display: "inline" }}>
-                  {userProfile.traveler?.bio}
-
-                </p>
-              }
-                
+                {userProfile.traveler?.bio?.length > 90 ? (
+                  <p className="text-bio" style={{ display: "inline" }}>
+                    {readMore !== true
+                      ? userProfile.traveler?.bio?.substring(0, 90)
+                      : userProfile.traveler?.bio}{" "}
+                    <a
+                      className="text-bio"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setReadMore(!readMore)}
+                    >
+                      {readMore === true ? "Read less" : "Read More"}
+                    </a>
+                  </p>
+                ) : (
+                  <p className="text-bio" style={{ display: "inline" }}>
+                    {userProfile.traveler?.bio}
+                  </p>
+                )}
               </div>
             </div>
 
-            <a href="/s
-            ettings">Edit Profile</a>
+            <a
+              href="/s
+            ettings"
+            >
+              Edit Profile
+            </a>
           </div>
           <div className="d-flex engagement align-self-center">
             <div className="text-center pe-3">
@@ -314,7 +349,9 @@ export function UserProfile() {
               <p>Post</p>
             </div>
             <div>
-              <div className="number text-center pb-1">{userProfile?.statistic?.totalLikes}</div>
+              <div className="number text-center pb-1">
+                {userProfile?.statistic?.totalLikes}
+              </div>
               <p>Likes</p>
             </div>
           </div>
@@ -332,7 +369,9 @@ export function UserProfile() {
                     colorBg={order === orderBy ? "black" : "white"}
                     colorText={order === orderBy ? "white" : "black"}
                     onClick={() => {
-                      navigate("/user-profile/" + params.username + "?orderBy=" + order);
+                      navigate(
+                        "/user-profile/" + params.username + "?orderBy=" + order
+                      );
                       window.location.reload(false);
                     }}
                   />
@@ -341,7 +380,15 @@ export function UserProfile() {
 
               <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
             </div>
-            <div className="d-flex flex-column gap-4">{countArticle !== 0 ? articlesUser.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleBig key={article.id} article={article} />) : "LOADING"}</div>
+            <div className="d-flex flex-column gap-4">
+              {countArticle !== 0
+                ? articlesUser
+                    .slice(pageVisited, pageVisited + usersPerPage)
+                    .map((article, index) => (
+                      <CardArticleBig key={article.id} article={article} />
+                    ))
+                : "LOADING"}
+            </div>
             <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
