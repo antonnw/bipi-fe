@@ -27,7 +27,6 @@ const NavStyled = styled.div`
       }
       + .navbar-nav > .nav-item {
         transition: 2s;
-
       }
     }
 
@@ -36,11 +35,11 @@ const NavStyled = styled.div`
       + .navbar-nav > .nav-item > .nav-link > .navbar-link {
         display: none;
         opacity: 0;
-        transition:2s;
+        transition: 2s;
         transition-delay: 1s;
       }
       + .navbar-nav > .nav-item > .nav-link > a {
-        transition:2s;
+        transition: 2s;
       }
     }
     .navbar-nav {
@@ -55,39 +54,69 @@ export function Navbar(props) {
 
   const [notifications, setNotifications] = useState([]);
 
-
   const [userProfile, setUserProfile] = useState([]);
   useEffect(() => {
     async function fetchData() {
-      const notifications = await notificationsData.getNotifications('?limit=10').then((response) => setNotifications(response.data));
-      const response = await getUsersProfile().then((response) => setUserProfile(response.data));
-      return {response, notifications};
+      const notifications = await notificationsData
+        .getNotifications("?limit=10")
+        .then((response) => setNotifications(response.data));
+      const response = await getUsersProfile().then((response) =>
+        setUserProfile(response.data)
+      );
+      return { response, notifications };
     }
     fetchData();
   }, []);
 
   const navigation = [
-    { name: "Buddies", icon: "fa-lg fa-regular fa-user pe-2 pe-lg-0", href: "/contributors" },
-    { name: "News", icon: "fa-lg fa-regular fa-newspaper pe-2 pe-lg-0", href: "/news" },
-    { name: "Explore", icon: "fa-lg fa-regular fa-compass pe-2 pe-lg-0", href: "/articles" },
-    { name: "Favorite", icon: "fa-lg fa-regular fa-heart pe-2 pe-lg-0", href: "/favorite" },
-    { name: "Itinerary", icon: "fa-lg fa-regular fa-rectangle-list pe-2 pe-lg-0", href: "/itinenary" },
-    { name: "Notification", icon: "fa-lg fa-regular fa-bell pe-2 pe-lg-0", href: "#" },
+    {
+      name: "Buddies",
+      icon: "fa-lg fa-regular fa-user pe-2 pe-lg-0",
+      href: "/contributors",
+    },
+    {
+      name: "News",
+      icon: "fa-lg fa-regular fa-newspaper pe-2 pe-lg-0",
+      href: "/news",
+    },
+    {
+      name: "Explore",
+      icon: "fa-lg fa-regular fa-compass pe-2 pe-lg-0",
+      href: "/articles",
+    },
+    {
+      name: "Favorite",
+      icon: "fa-lg fa-regular fa-heart pe-2 pe-lg-0",
+      href: "/favorite",
+    },
+    {
+      name: "Itinerary",
+      icon: "fa-lg fa-regular fa-rectangle-list pe-2 pe-lg-0",
+      href: "/itinenary",
+    },
+    {
+      name: "Notification",
+      icon: "fa-lg fa-regular fa-bell pe-2 pe-lg-0",
+      href: "#",
+    },
   ];
   const [isNavCollapse, setIsNavCollapse] = useState(true);
   const handleNavCollapse = () => setIsNavCollapse(!isNavCollapse);
   const [focusSearchBar, setFocusSearchBar] = useState(false);
 
   const notifCount = [];
-  notifications?.data?.filter((notif) => notif.isRead === false).map((notif) => notifCount.push(notif));
+  notifications?.data
+    ?.filter((notif) => notif.isRead === false)
+    .map((notif) => notifCount.push(notif));
 
   const readNotif = async (idNotif, idArticle) => {
-    await notificationsData.readNotification(idNotif)
+    await notificationsData
+      .readNotification(idNotif)
       .then(() => {
         navigate("/articles/" + idArticle);
       })
       .catch((error) => {
-         // console.log(error.response?.data);
+        // console.log(error.response?.data);
       });
   };
 
@@ -125,58 +154,128 @@ export function Navbar(props) {
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
           </button>
-          <NavStyled className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`} id="navbarSupportedContent">
-            <div className={`me-auto ms-xl-3 mb-2 mb-lg-0 search ${focusSearchBar && "col"}`} onClick={() => setFocusSearchBar(!focusSearchBar)}>
+          <NavStyled
+            className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`}
+            id="navbarSupportedContent"
+          >
+            <div
+              className={`me-auto ms-xl-3 mb-2 mb-lg-0 search ${
+                focusSearchBar && "col"
+              }`}
+              onClick={() => setFocusSearchBar(!focusSearchBar)}
+            >
               <SearchBar placeholder="Where do you travel?" page="article" />
             </div>
 
             <ul className="ms-2 navbar-nav d-flex">
               {navigation.length
                 ? navigation?.map((item, index) => (
-                    <li className={`nav-item ${item.name === "Notification" && "dropdown d-none d-lg-block"}`} key={index}>
+                    <li
+                      className={`nav-item ${
+                        item.name === "Notification" &&
+                        "dropdown d-none d-lg-block"
+                      }`}
+                      key={index}
+                    >
                       <a
-                        className={`nav-link d-flex align-items-center active ${item.name === "Notification" && "position-relative notification dropdown-toggle"}`}
-                        aria-current={item.name === "Notification" ? "page" : ""}
+                        className={`nav-link d-flex align-items-center active ${
+                          item.name === "Notification" &&
+                          "position-relative notification dropdown-toggle"
+                        }`}
+                        aria-current={
+                          item.name === "Notification" ? "page" : ""
+                        }
                         href={item.href}
-                        id={item.name === "Notification" ? "navbarDropdown" : ""}
+                        id={
+                          item.name === "Notification" ? "navbarDropdown" : ""
+                        }
                         role={item.name === "Notification" ? "button" : ""}
-                        data-bs-toggle={item.name === "Notification" ? "dropdown" : ""}
-                        aria-expanded={item.name === "Notification" ? "false" : ""}
+                        data-bs-toggle={
+                          item.name === "Notification" ? "dropdown" : ""
+                        }
+                        aria-expanded={
+                          item.name === "Notification" ? "false" : ""
+                        }
                         onClick={() => setFocusSearchBar(false)}
                       >
-                        {item.name === "Notification" && <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">{notifCount.length < 100 ? notifCount.length : "99+"}</NotifCount>}
+                        {item.name === "Notification" && (
+                          <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">
+                            {notifCount.length < 100
+                              ? notifCount.length
+                              : "99+"}
+                          </NotifCount>
+                        )}
                         <i className={`${item.icon} `}></i>
-                        <span className={`navbar-link ${focusSearchBar ? "d-lg-none" : "px-2  "}`}>{item.name}</span>
+                        <span
+                          className={`navbar-link ${
+                            focusSearchBar ? "d-lg-none" : "px-2  "
+                          }`}
+                        >
+                          {item.name}
+                        </span>
                       </a>
                       {item.name === "Notification" && (
-                        <ul className="dropdown-menu" aria-labelledby="navbarDropdown" style={{ width: "400px", borderRadius: "5%", minHeight: "200px", maxHeight: "600px", marginLeft: "-200px" }}>
+                        <ul
+                          className="dropdown-menu"
+                          aria-labelledby="navbarDropdown"
+                          style={{
+                            width: "400px",
+                            borderRadius: "5%",
+                            minHeight: "200px",
+                            maxHeight: "600px",
+                            marginLeft: "-200px",
+                          }}
+                        >
                           <h5 className="pt-2 ps-3 ">Notification</h5>
                           <hr />
-                          <ul className="ps-0 pb-0" style={{ overflow: "scroll", maxHeight: "400px", listStyleType: "none" }}>
+                          <ul
+                            className="ps-0 pb-0"
+                            style={{
+                              overflow: "scroll",
+                              maxHeight: "400px",
+                              listStyleType: "none",
+                            }}
+                          >
                             {notifications?.data?.length ? (
-                              notifications?.data?.map((notification, index) => (
-                                <a key={index} className="dropdown-item" href="#">
-                                  <PopNotification
-                                    author="trhss"
-                                    activity={notification.subject}
-                                    content={notification.description}
-                                    time={notification.createdAt}
-                                    read={notification.isRead}
-                                    type={notification.type}
-                                    imageUser={notification?.userFrom?.traveler?.image}
-                                    imageArticle={notification?.article?.image}
-                                    readNotif={readNotif}
-                                    userFrom={notification?.userFrom.traveler.name}
-                                    notifId={notification.id}
-                                    articleId={notification?.article?.id}
-                                  />
-                                </a>
-                              ))
+                              notifications?.data?.map(
+                                (notification, index) => (
+                                  <a
+                                    key={index}
+                                    className="dropdown-item"
+                                    href="#"
+                                  >
+                                    <PopNotification
+                                      author="trhss"
+                                      activity={notification.subject}
+                                      content={notification.description}
+                                      time={notification.createdAt}
+                                      read={notification.isRead}
+                                      type={notification.type}
+                                      imageUser={
+                                        notification?.userFrom?.traveler?.image
+                                      }
+                                      imageArticle={
+                                        notification?.article?.image
+                                      }
+                                      readNotif={readNotif}
+                                      userFrom={
+                                        notification?.userFrom.traveler.name
+                                      }
+                                      notifId={notification.id}
+                                      articleId={notification?.article?.id}
+                                    />
+                                  </a>
+                                )
+                              )
                             ) : (
                               <p className="ps-4">No Notifications</p>
                             )}
                           </ul>
-                          <a className="p-3 mb-5 text-decoration-none" href="/notification" style={{ color: "blue", fontSize: "12px" }}>
+                          <a
+                            className="p-3 mb-5 text-decoration-none"
+                            href="/notification"
+                            style={{ color: "blue", fontSize: "12px" }}
+                          >
                             Show All Notification
                           </a>
                         </ul>
@@ -186,9 +285,15 @@ export function Navbar(props) {
                 : ""}
 
               <li className="nav-item d-md-block d-lg-none ">
-                <a className="nav-link position-relative active" href="/notification">
-                  <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">{notifCount.length < 100 ? notifCount.length : "99+"}</NotifCount>
-                  <i className="fa-lg fa-regular fa-bell"></i> <span className="ps-3">Notification</span>
+                <a
+                  className="nav-link position-relative active"
+                  href="/notification"
+                >
+                  <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
+                    {notifCount.length < 100 ? notifCount.length : "99+"}
+                  </NotifCount>
+                  <i className="fa-lg fa-regular fa-bell"></i>{" "}
+                  <span className="ps-3">Notification</span>
                 </a>
               </li>
 
@@ -196,21 +301,42 @@ export function Navbar(props) {
                 {!user && <ButtonModal url="#authModal" text="Sign In" />}
                 {user && (
                   <div>
-                    <a className="nav-link dropdown-toggle pe-5" style={{ marginLeft:"-15px" }} href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a
+                      className="nav-link dropdown-toggle pe-5"
+                      style={{ marginLeft: "-15px" }}
+                      href="#"
+                      id="navbarDropdown"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
                       <img
                         src={userImage}
-                        style={{ height: "35px", width: "35px", borderRadius: "25px" }}
+                        style={{
+                          height: "35px",
+                          width: "35px",
+                          borderRadius: "25px",
+                        }}
                         width="35px"
                         height="35px"
                         alt="user profile"
                       />
-                      <p className="d-inline ms-3 d-lg-none text-decoration-none">{userProfile?.data?.traveler.name}</p>
+                      <p className="d-inline ms-3 d-lg-none text-decoration-none">
+                        {userProfile?.data?.traveler.name}
+                      </p>
                     </a>
-                    <ul className="dropdown-menu" style={{ marginLeft: "-15px" }} aria-labelledby="navbarDropdown">
+                    <ul
+                      className="dropdown-menu"
+                      style={{ marginLeft: "-15px" }}
+                      aria-labelledby="navbarDropdown"
+                    >
                       <li>
                         <b>
-                          <a className="dropdown-item fw-bold" href={`/user-profile/${userProfile?.data?.username}`}>
-                            {userProfile?.data?.username}
+                          <a
+                            className="dropdown-item fw-bold"
+                            href={`/user-profile/${userProfile?.username}`}
+                          >
+                            {userProfile?.username}
                           </a>
                         </b>
                       </li>
@@ -249,7 +375,11 @@ export function Navbar(props) {
                         </a>
                       </li>
                       <li>
-                        <a className="dropdown-item" href="#" onClick={() => logout()}>
+                        <a
+                          className="dropdown-item"
+                          href="#"
+                          onClick={() => logout()}
+                        >
                           Sign Out
                         </a>
                       </li>
