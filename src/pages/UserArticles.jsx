@@ -1,6 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata, CardArticleBig, Button, SearchBar, RecommendedBuddies } from "../components";
+import {
+  Metadata,
+  CardArticleBig,
+  Button,
+  SearchBar,
+  RecommendedBuddies,
+} from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
@@ -194,29 +200,37 @@ export function UserArticles() {
       }
       setUserProfile(res.data);
 
-       // console.log({ res });
+      // console.log({ res });
     };
     getArticles();
-  }, []);
+  }, [params.username]);
 
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
       let queryParam;
       if (search !== null) {
-        queryParam = "?createdByUser=" + params.username + "&limit=200&" + "search=" + search;
+        queryParam =
+          "?createdByUser=" + params.username + "&limit=200&search=" + search;
       }
       if (search === null && orderBy === null) {
         queryParam = "?createdByUser=" + params.username + "&limit=200&";
       }
       if (orderBy === "Newest") {
-        queryParam = "?createdByUser=" + params.username + "&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" + params.username + "&order=desc&limit=100";
       }
       if (orderBy === "Best") {
-        queryParam = "?createdByUser=" + params.username + "&orderBy=likes&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" +
+          params.username +
+          "&orderBy=likes&order=desc&limit=100";
       }
       if (orderBy === "Popular") {
-        queryParam = "?createdByUser=" + params.username + "&orderBy=views&order=desc&limit=100";
+        queryParam =
+          "?createdByUser=" +
+          params.username +
+          "&orderBy=views&order=desc&limit=100";
       }
       const res = await articlesData.getArticles(queryParam);
       if (res.code !== 200) {
@@ -225,7 +239,7 @@ export function UserArticles() {
       //  // console.log({ res });
     };
     getArticles();
-  }, []);
+  }, [params.username, search, orderBy]);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
@@ -238,13 +252,18 @@ export function UserArticles() {
     setPageNumber(selected);
   };
   const [readMore, setReadMore] = useState(false);
-   // console.log(userProfile?.articles?.length);
+  // console.log(userProfile?.articles?.length);
   function kFormatter(num) {
-    return Math.abs(num) > 999 ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K" : Math.sign(num) * Math.abs(num);
+    return Math.abs(num) > 999
+      ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K"
+      : Math.sign(num) * Math.abs(num);
   }
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
-      <Metadata page={window.location.href} userProfile={userProfile}/>
+    <div
+      className="articles d-flex flex-column"
+      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+    >
+      <Metadata page={window.location.href} userProfile={userProfile} />
       <div className="container d-flex flex-column gap-5">
         <Layout>
           <div className="row g-4 justify-content-between">
@@ -256,12 +275,25 @@ export function UserArticles() {
                   colorBg={order === orderBy ? "black" : "white"}
                   colorText={order === orderBy ? "white" : "black"}
                   onClick={() => {
-                    navigate("/user-articles/" + userProfile.user.username + "?orderBy=" + order);
+                    navigate(
+                      "/user-articles/" +
+                        userProfile.username +
+                        "?orderBy=" +
+                        order
+                    );
                     window.location.reload(false);
                   }}
                 />
               ))}
-              <div className="flex flex-column mt-5 gap-4">{countArticle !== 0 ? articlesUser.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleBig key={article.id} article={article} />) : "LOADING"}</div>
+              <div className="flex flex-column mt-5 gap-4">
+                {countArticle !== 0
+                  ? articlesUser
+                      .slice(pageVisited, pageVisited + usersPerPage)
+                      .map((article, index) => (
+                        <CardArticleBig key={article.id} article={article} />
+                      ))
+                  : "LOADING"}
+              </div>
               <ReactPaginate
                 breakLabel="..."
                 nextLabel={">"}
@@ -281,15 +313,31 @@ export function UserArticles() {
             <Profile className="col-md-4 profile">
               <div className="d-flex align-items-center">
                 <div className="image">
-                  <img src={userProfile?.user?.traveler?.image ? userProfile?.user?.traveler?.image : defaultImageUser} width="150px"  height="150px" />
+                  <img
+                    src={
+                      userProfile?.traveler?.image
+                        ? userProfile?.traveler?.image
+                        : defaultImageUser
+                    }
+                    width="150px"
+                    height="150px"
+                  />
                 </div>
                 <div className="d-flex engagement ">
                   <div className="text-center ">
-                    <div className="number pb-1">{userProfile?.articles?.length > 0 ? kFormatter(userProfile?.articles?.length) : 0}</div>
+                    <div className="number pb-1">
+                      {userProfile?.articles?.length > 0
+                        ? kFormatter(userProfile?.articles?.length)
+                        : 0}
+                    </div>
                     <p>Post</p>
                   </div>
                   <div>
-                    <div className="number text-center pb-1">{userProfile?.statistic?.totalLikes > 0 ? kFormatter(userProfile?.statistic?.totalLikes) : 0}</div>
+                    <div className="number text-center pb-1">
+                      {userProfile?.statistic?.totalLikes > 0
+                        ? kFormatter(userProfile?.statistic?.totalLikes)
+                        : 0}
+                    </div>
                     <p>Likes</p>
                   </div>
                 </div>
@@ -300,19 +348,24 @@ export function UserArticles() {
                   {userProfile?.traveler?.name}
                   <div className="username pt-1">{params?.username}</div>
                 </h1>
-                {
-                userProfile.traveler?.bio?.length > 90 ?
-                <p className="text-bio" style={{ display: "inline" }}>
-                  {readMore !== true ? userProfile.traveler?.bio?.substring(0, 90) : userProfile.traveler?.bio}{" "}
-                  <a className="text-bio" style={{ cursor: "pointer" }} onClick={() => setReadMore(!readMore)}>
-                    {readMore === true ? "Read less" : "Read More"}
-                  </a>
-                </p> :
-                <p className="text-bio" style={{ display: "inline" }}>
-                  {userProfile?.traveler?.bio}
-
-                </p>
-              }
+                {userProfile.traveler?.bio?.length > 90 ? (
+                  <p className="text-bio" style={{ display: "inline" }}>
+                    {readMore !== true
+                      ? userProfile.traveler?.bio?.substring(0, 90)
+                      : userProfile.traveler?.bio}{" "}
+                    <a
+                      className="text-bio"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setReadMore(!readMore)}
+                    >
+                      {readMore === true ? "Read less" : "Read More"}
+                    </a>
+                  </p>
+                ) : (
+                  <p className="text-bio" style={{ display: "inline" }}>
+                    {userProfile?.traveler?.bio}
+                  </p>
+                )}
                 <div className="mt-4">
                   <SearchBar placeholder="Search Posts" />
                 </div>
