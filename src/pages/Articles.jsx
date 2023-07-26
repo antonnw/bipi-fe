@@ -144,23 +144,22 @@ export function Articles() {
   }
    // console.log([dataSearch]);
 
-  let filer;
+  let filter;
   if (dataSearch[0] !== undefined && dataSearch[1] !== undefined && dataSearch[2] !== undefined) {
-    filer = (articles) => articles.country.name === dataSearch[0] && articles.city.name === dataSearch[1] && articles.category.name === dataSearch[2];
+    filter = (articles) => articles?.country?.name === dataSearch[0] && articles?.city?.name === dataSearch[1] && articles?.category.name === dataSearch[2];
   }
   if (dataSearch[0] !== undefined && dataSearch[1] !== undefined && dataSearch[2] === undefined) {
-    filer = (articles) => articles.country.name === dataSearch[0] && articles.city.name === dataSearch[1];
+    filter = (articles) => articles?.country?.name === dataSearch[0] && articles?.city?.name === dataSearch[1];
   }
   if (dataSearch[0] !== undefined && dataSearch[1] === undefined && dataSearch[2] === undefined) {
-    filer = (articles) => articles.country.name === dataSearch[0];
+    filter = (articles) => articles?.country?.name === dataSearch[0];
   }
   if (dataSearch[0] === undefined && dataSearch[2] !== undefined) {
-    filer = (articles) => articles.category.name === dataSearch[2];
+    filter = (articles) => articles?.category?.name === dataSearch[2];
   }
   if (dataSearch[0] !== undefined && dataSearch[1] === undefined && dataSearch[2] !== undefined) {
-    filer = (articles) => articles.country.name === dataSearch[0] && articles.category.name === dataSearch[2];
+    filter = (articles) => articles?.country?.name === dataSearch[0] && articles?.category?.name === dataSearch[2];
   }
-  const h = filer;
 
   const countArticle = [];
   // articles.filter(h).map((index) => countArticle.push(index));
@@ -295,7 +294,7 @@ export function Articles() {
               {!dataSearch.length && !dataSearch.includes(undefined) ? (
                 <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
               ) : (
-                <div>{articles.length ? articles.filter(filer).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
+                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
               )}
             </div>
             {!dataSearch.length && (
