@@ -136,7 +136,7 @@ export function RecentlySaved(props) {
     <>
       {user && (
         <div className="col-12 mt-5">
-          <Title>Recently Saved {articles.length}</Title>
+          <Title>Recently Saved</Title>
           <div className="d-flex flex-column gap-3">
             {articles?.length
               ? articles?.map((article, index) => (

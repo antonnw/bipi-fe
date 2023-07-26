@@ -167,7 +167,7 @@ export const ModalAuth = () => {
                   onChange={handleChange}
                   required
                 />
-                <div id="passwordHelpBlock" class="form-text">
+                <div id="passwordHelpBlock" className="form-text">
                   Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
                 </div>
                 <div className="text-danger">{errors.password && errors.password}</div>
