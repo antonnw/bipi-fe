@@ -12,6 +12,8 @@ import moment from "moment";
 import Swal from "sweetalert2";
 import { BASE_URL } from "../config/config";
 
+import { useDebounce } from "../hooks";
+
 const ImageProfile = styled.label`
   width: 250px;
   height: 250px;
@@ -159,6 +161,10 @@ export function Settings() {
   const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
   const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
   const [userProfile, setUserProfile] = useState([]);
+  const debouncedCity = useDebounce(suggestionsCitiesValue, 1000);
+  const debouncedCountry = useDebounce(suggestionsCountriesValue, 1000);
+
+
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   useEffect(() => {
     async function fetchData() {
@@ -176,7 +182,7 @@ export function Settings() {
         setReviewImage(res.data?.data?.traveler?.image);
         setSuggestionsCountriesValue(res.data?.data?.traveler?.country?.name);
         setSuggestionsCitiesValue(res.data?.data?.traveler?.city?.name);
-        getCities(res.data?.data?.traveler?.country?.id);
+        // getCities(res.data?.data?.traveler?.country?.id);
         convertUrlToFeatured(res.data?.data?.traveler?.image);
          // console.log(res.data?.data?.traveler?.image)
       });
@@ -226,27 +232,50 @@ export function Settings() {
 
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=149000";
+      const queryParam = "?limit=10&search=" + debouncedCountry;
       const res = await articlesData.getCountries(queryParam);
 
       if (res.code !== 200) {
+        return setCountries(() => []);
       }
+
       setCountries(() => res.data);
     };
 
     getCountries();
-  }, []);
+  }, [debouncedCountry]);
 
   const [cities, setCities] = useState([]);
-  const getCities = async (idCountry) => {
-    const queryParam = "?limit=1000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
-    const res = await articlesData.getCities(queryParam);
 
-    if (res.code !== 200) {
-    }
-    setCities(() => res.data);
+  useEffect(() => {
+    const getCountries = async () => {
+      const queryParam = "?limit=1000&countryId=" + selectCountryId + "&search=" + debouncedCity;
+      const res = await articlesData.getCities(queryParam);
 
-  };
+      if (res.code !== 200) {
+      }
+      setCities(() => res.data);
+    };
+
+    getCountries();
+  }, [selectCountryId, debouncedCity]);
+  
+  // ! REMOVE THIS FUNCTION
+  // const getCities = async (idCountry) => {
+
+  //   const queryParam = "?limit=1000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
+
+  //   // add time out to prevent too many request
+  //   // setTimeout(async () => {
+  //     if (suggestionsCitiesValue.length > 3) {
+  //       const res = await articlesData.getCities(queryParam);
+
+  //       if (res.code !== 200) {
+  //       }
+  //       setCities(() => res.data);
+  //     }
+  //   // }, 1000);
+  // };
 
   //  // console.log(userProfile.data?.traveler?.bio)
 
@@ -346,7 +375,7 @@ export function Settings() {
           birthDate: birthDate,
           bio: bio,
           occupation: occupation,
-          countryId: country,
+          countryId: selectCountryId,
           cityId: city,
           gender: gender,
           image: saveImage,
@@ -407,7 +436,7 @@ export function Settings() {
     setShowSuggestionsCountries(false);
     setSuggestionsCitiesValue("");
     setCity("");
-    getCities(suggestion.id);
+    // getCities(suggestion.id);
   };
   const suggestionsCity = cities?.filter((cities) => cities?.name?.toLowerCase().includes(suggestionsCitiesValue?.toLowerCase()));
 
@@ -421,17 +450,35 @@ export function Settings() {
 
 
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+    <div
+      className="articles d-flex flex-column"
+      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+    >
       <div className="container d-flex flex-column gap-5">
         <h1 className="pt-3">Settings</h1>
         <h1 className="d-none">Edit Profile</h1>
         <h1 className="d-none">Edit Notification</h1>
 
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
+        <div
+          className="d-flex flex-wrap justify-content-between align-items-center gap-2 "
+          style={{ borderBottom: "1px grey solid" }}
+        >
           <div className="d-flex flex-wrap gap-4">
             {["Account", "Notification"].map((item, index) => (
-              <div key={item} className={`p-2 ${activeCategory === item && "border-bottom-blue"}`}>
-                <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue"}`} style={{ fontSize: "18px", color: "black" }}>
+              <div
+                key={item}
+                className={`p-2 ${
+                  activeCategory === item && "border-bottom-blue"
+                }`}
+              >
+                <a
+                  href="#"
+                  onClick={() => setActiveCategory(item)}
+                  className={`text-black text-decoration-none ${
+                    activeCategory === item && "text-blue"
+                  }`}
+                  style={{ fontSize: "18px", color: "black" }}
+                >
                   {item}
                 </a>
               </div>
@@ -440,27 +487,67 @@ export function Settings() {
         </div>
         <div className="row g-4 justify-content-between">
           {activeCategory !== "Notification" ? (
-            <form className="col-sm-12 col-lg-7" method="post" onSubmit={updateProfile}>
+            <form
+              className="col-sm-12 col-lg-7"
+              method="post"
+              onSubmit={updateProfile}
+            >
               <div className="form-group row mb-6 pb-3">
                 <div className="col-sm-12 col-md-3 text-center pt-1 mb-4">
                   {view ? (
                     <ImageProfile>
-                      <img src={userProfile.data?.traveler?.image ? userProfile.data?.traveler?.image : defaultImageUser} width="250px" height="250px" />
+                      <img
+                        alt="profile"
+                        src={
+                          userProfile.data?.traveler?.image
+                            ? userProfile.data?.traveler?.image
+                            : defaultImageUser
+                        }
+                        width="250px"
+                        height="250px"
+                      />
                     </ImageProfile>
                   ) : (
                     <>
-                      {reviewImage !== ""? (
+                      {reviewImage !== "" ? (
                         <ImageProfile>
-                          <img src={reviewImage !== undefined ? reviewImage : userProfile.data?.traveler?.image} className="justify-content-center" width="250px" height="250px" />
+                          <img
+                            alt="profile"
+                            src={
+                              reviewImage !== undefined
+                                ? reviewImage
+                                : userProfile.data?.traveler?.image
+                            }
+                            className="justify-content-center"
+                            width="250px"
+                            height="250px"
+                          />
                           <div className="image-upload">
                             <div className="icon-upload dropdown">
-                              <Dropdown className="dropdown" style={{ float: "left" }}>
+                              <Dropdown
+                                className="dropdown"
+                                style={{ float: "left" }}
+                              >
                                 <div className="dropbtn">
                                   <i className="fa fa-solid fa-camera"></i>
                                 </div>
-                                <ul className="dropdown-content" style={{ textDecoration: "none" }}>
+                                <ul
+                                  className="dropdown-content"
+                                  style={{ textDecoration: "none" }}
+                                >
                                   <li className="position-relative" href="#">
-                                    <input onChange={handleUploadChange} accept="image/png, image/jpeg" className="form-control mt-3 position-absolute" type="file" id="formFile" style={{ opacity: "0%", top: "0px", height: "20px" }} />
+                                    <input
+                                      onChange={handleUploadChange}
+                                      accept="image/png, image/jpeg"
+                                      className="form-control mt-3 position-absolute"
+                                      type="file"
+                                      id="formFile"
+                                      style={{
+                                        opacity: "0%",
+                                        top: "0px",
+                                        height: "20px",
+                                      }}
+                                    />
                                     <p>Upload</p>
                                   </li>
                                   {/* <li  data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -476,14 +563,33 @@ export function Settings() {
                         </ImageProfile>
                       ) : (
                         <ImageProfile>
-                          <img src={defaultImageUser} className="justify-content-center" />
+                          <img
+                            alt="profile"
+                            src={defaultImageUser}
+                            className="justify-content-center"
+                          />
                           <div className="image-upload">
                             <div className="icon-upload dropdown">
                               {reviewImage === "" && (
-                                <Dropdown className="" style={{ float: "left" }}>
+                                <Dropdown
+                                  className=""
+                                  style={{ float: "left" }}
+                                >
                                   <button className="dropbtn">
                                     <i className="fa fa-solid fa-camera">
-                                      <input onChange={handleUploadChange} accept="image/*" className="form-control mt-3 position-absolute" type="file" id="formFile" style={{ opacity: "0%", top: "-10px", left: "0px", height: "40px" }} />
+                                      <input
+                                        onChange={handleUploadChange}
+                                        accept="image/*"
+                                        className="form-control mt-3 position-absolute"
+                                        type="file"
+                                        id="formFile"
+                                        style={{
+                                          opacity: "0%",
+                                          top: "-10px",
+                                          left: "0px",
+                                          height: "40px",
+                                        }}
+                                      />
                                     </i>
                                   </button>
                                 </Dropdown>
@@ -502,7 +608,14 @@ export function Settings() {
                     Name
                   </label>
                   <div className="col-sm-8 ">
-                    <input type="text" value={name ? name : ""} onChange={(e) => setName(e.target.value)} className="form-control" id="inputName3" readOnly={view} />
+                    <input
+                      type="text"
+                      value={name ? name : ""}
+                      onChange={(e) => setName(e.target.value)}
+                      className="form-control"
+                      id="inputName3"
+                      readOnly={view}
+                    />
                   </div>
                 </div>
                 <div className="row ">
@@ -510,7 +623,15 @@ export function Settings() {
                     Email
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={email ? email : ""} onChange={(e) => setEmail(e.target.value)} className="form-control" id="inputEmail3" readOnly={view} />
+                    <input
+                      required
+                      type="text"
+                      value={email ? email : ""}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="form-control"
+                      id="inputEmail3"
+                      readOnly={view}
+                    />
                   </div>
                 </div>
                 <div className="row ">
@@ -518,7 +639,15 @@ export function Settings() {
                     Username
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={username ? username : ""} onChange={(e) => setUsername(e.target.value)} className="form-control" id="inputUsername3" readOnly={view} />
+                    <input
+                      required
+                      type="text"
+                      value={username ? username : ""}
+                      onChange={(e) => setUsername(e.target.value)}
+                      className="form-control"
+                      id="inputUsername3"
+                      readOnly={view}
+                    />
                   </div>
                 </div>
                 <div className="row">
@@ -526,7 +655,15 @@ export function Settings() {
                     Occupation
                   </label>
                   <div className="col-sm-8">
-                    <input required type="text" value={occupation ? occupation : ""} onChange={(e) => setOccupation(e.target.value)} className="form-control" id="ooccupation" readOnly={view} />
+                    <input
+                      required
+                      type="text"
+                      value={occupation ? occupation : ""}
+                      onChange={(e) => setOccupation(e.target.value)}
+                      className="form-control"
+                      id="ooccupation"
+                      readOnly={view}
+                    />
                   </div>
                 </div>
                 <div className="row ">
@@ -537,20 +674,31 @@ export function Settings() {
                     <input
                       required
                       className="form-control"
-                      value={suggestionsCountriesValue ? suggestionsCountriesValue : ""}
+                      value={
+                        suggestionsCountriesValue
+                          ? suggestionsCountriesValue
+                          : ""
+                      }
                       onFocus={() => setShowSuggestionsCountries(true)}
-                      onChange={(e) => setSuggestionsCountriesValue(e.target.value)}
+                      onChange={(e) =>
+                        setSuggestionsCountriesValue(e.target.value)
+                      }
                       readOnly={view}
                     />
                     {showSuggestionsCountries && (
                       <Suggestions className="suggestions">
                         {suggestionsCountry.length
                           ? suggestionsCountry.map((countries, index) => (
-                              <li key={countries.id} onClick={() => handleSuggestionCountry(countries)}>
+                              <li
+                                key={countries.id}
+                                onClick={() =>
+                                  handleSuggestionCountry(countries)
+                                }
+                              >
                                 {countries.name}
                               </li>
                             ))
-                          : "LOADING"}
+                          : "Type a country"}
                       </Suggestions>
                     )}
                   </div>
@@ -563,10 +711,15 @@ export function Settings() {
                     <input
                       required
                       className="form-control"
-                      value={suggestionsCitiesValue !== "" ? suggestionsCitiesValue : ""}
+                      value={
+                        suggestionsCitiesValue !== ""
+                          ? suggestionsCitiesValue
+                          : ""
+                      }
                       onFocus={() => setShowSuggestionsCities(true)}
                       onChange={(e) => {
                         setSuggestionsCitiesValue(e.target.value);
+                        // getCities(selectCountryId);
                       }}
                       readOnly={view}
                     />
@@ -574,11 +727,14 @@ export function Settings() {
                       <Suggestions className="suggestions">
                         {suggestionsCity.length
                           ? suggestionsCity.map((cities, index) => (
-                              <li key={cities.id} onClick={() => handleSuggestionCity(cities)}>
+                              <li
+                                key={cities.id}
+                                onClick={() => handleSuggestionCity(cities)}
+                              >
                                 {cities.name}
                               </li>
                             ))
-                          : "LOADING"}
+                          : "Type a City"}
                       </Suggestions>
                     )}
                   </div>
@@ -609,7 +765,15 @@ export function Settings() {
                   </label>
                   <div className="col-sm-8">
                     <div className="input-group date" id="datepicker">
-                      <input required type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="form-control" id="date" readOnly={view} />
+                      <input
+                        required
+                        type="date"
+                        value={birthDate}
+                        onChange={(e) => setBirthDate(e.target.value)}
+                        className="form-control"
+                        id="date"
+                        readOnly={view}
+                      />
                     </div>
                   </div>
                 </div>
@@ -618,7 +782,16 @@ export function Settings() {
                     Bio
                   </label>
                   <div className="col-sm-8">
-                    <textarea required maxLength="200" value={bio ? bio : ""} onChange={(e) => setBio(e.target.value)} className="form-control" id="Bio" rows="3" readOnly={view}></textarea>
+                    <textarea
+                      required
+                      maxLength="200"
+                      value={bio ? bio : ""}
+                      onChange={(e) => setBio(e.target.value)}
+                      className="form-control"
+                      id="Bio"
+                      rows="3"
+                      readOnly={view}
+                    ></textarea>
                   </div>
                 </div>
               </FontStyle>
@@ -629,38 +802,41 @@ export function Settings() {
                     <Button
                       text="Update"
                       onClick={function () {
-                        {
-                          setView(false);
-                          setName(userProfile.data?.traveler?.name);
-                          setEmail(userProfile.data?.email);
-                          setUsername(userProfile.data?.username);
-                          setCountry(userProfile.data?.traveler?.country?.id);
-                          setCity(userProfile.data?.traveler?.city?.id);
-                          setGender(userProfile.data?.traveler?.gender);
-                          setOccupation(userProfile.data?.traveler?.occupation);
-                          setBirthDate(birthDate);
-                          setBio(userProfile.data?.traveler?.bio);
-                          setSelectCountryId(userProfile.data?.traveler?.country?.id);
-                          setReviewImage(userProfile.data?.traveler?.image);
-                        }
+                        setView(false);
+                        setName(userProfile.data?.traveler?.name);
+                        setEmail(userProfile.data?.email);
+                        setUsername(userProfile.data?.username);
+                        setCountry(userProfile.data?.traveler?.country?.id);
+                        setCity(userProfile.data?.traveler?.city?.id);
+                        setGender(userProfile.data?.traveler?.gender);
+                        setOccupation(userProfile.data?.traveler?.occupation);
+                        setBirthDate(birthDate);
+                        setBio(userProfile.data?.traveler?.bio);
+                        setSelectCountryId(
+                          userProfile.data?.traveler?.country?.id
+                        );
+                        setReviewImage(userProfile.data?.traveler?.image);
                       }}
                     />
                   ) : (
                     <div>
-                      <Button text="Save" colorBg="black" colorText="white" type="submit" />
+                      <Button
+                        text="Save"
+                        colorBg="black"
+                        colorText="white"
+                        type="submit"
+                      />
                       <Button
                         text="Cancel"
                         onClick={function () {
-                          {
-                            setView(true);
-                            setName();
-                            setShowSuggestionsCountries(false);
-                            setShowSuggestionsCities(false);
-                            setCountry();
-                            setCity();
-                            setSuggestionsCitiesValue("");
-                            setSuggestionsCountriesValue("");
-                          }
+                          setView(true);
+                          setName();
+                          setShowSuggestionsCountries(false);
+                          setShowSuggestionsCities(false);
+                          setCountry();
+                          setCity();
+                          setSuggestionsCitiesValue("");
+                          setSuggestionsCountriesValue("");
                         }}
                       />
                     </div>
@@ -677,13 +853,27 @@ export function Settings() {
                     type="checkbox"
                     role="switch"
                     id="flexSwitchCheckDefault"
-                    defaultChecked={userProfile.data?.userSetting.recommendedReading}
-                    onChange={() => updateNotif(!userProfile.data?.userSetting.recommendedReading, userProfile.data?.userSetting.newPostFromBipiStaff, userProfile.data?.userSetting.allowEmailNotification)}
+                    defaultChecked={
+                      userProfile.data?.userSetting.recommendedReading
+                    }
+                    onChange={() =>
+                      updateNotif(
+                        !userProfile.data?.userSetting.recommendedReading,
+                        userProfile.data?.userSetting.newPostFromBipiStaff,
+                        userProfile.data?.userSetting.allowEmailNotification
+                      )
+                    }
                   />
-                  <h5 className="form-check-label text" htmlFor="flexSwitchCheckDefault">
+                  <h5
+                    className="form-check-label text"
+                    htmlFor="flexSwitchCheckDefault"
+                  >
                     Recommended reading
                   </h5>
-                  <label>Featured stories , columns, and collections that we think you’ll enjoy based on your reading history</label>
+                  <label>
+                    Featured stories , columns, and collections that we think
+                    you’ll enjoy based on your reading history
+                  </label>
                 </div>
                 <div className="form-check form-switch pb-3">
                   <input
@@ -691,12 +881,21 @@ export function Settings() {
                     type="checkbox"
                     role="switch"
                     id="flexSwitchCheckDefault"
-                    defaultChecked={userProfile.data?.userSetting.newPostFromBipiStaff}
+                    defaultChecked={
+                      userProfile.data?.userSetting.newPostFromBipiStaff
+                    }
                     onChange={() => {
-                      updateNotif(userProfile.data?.userSetting.recommendedReading, !userProfile.data?.userSetting.newPostFromBipiStaff, userProfile.data?.userSetting.allowEmailNotification);
+                      updateNotif(
+                        userProfile.data?.userSetting.recommendedReading,
+                        !userProfile.data?.userSetting.newPostFromBipiStaff,
+                        userProfile.data?.userSetting.allowEmailNotification
+                      );
                     }}
                   />
-                  <h5 className="form-check-label text" htmlFor="flexSwitchCheckDefault">
+                  <h5
+                    className="form-check-label text"
+                    htmlFor="flexSwitchCheckDefault"
+                  >
                     New Posts from Bipi Staff Writer
                   </h5>
                 </div>
@@ -706,22 +905,39 @@ export function Settings() {
                     type="checkbox"
                     role="switch"
                     id="flexSwitchCheckDefault"
-                    defaultChecked={userProfile.data?.userSetting.allowEmailNotification}
+                    defaultChecked={
+                      userProfile.data?.userSetting.allowEmailNotification
+                    }
                     onChange={() => {
-                      updateNotif(userProfile.data?.userSetting.recommendedReading, userProfile.data?.userSetting.newPostFromBipiStaff, !userProfile.data?.userSetting.allowEmailNotification);
+                      updateNotif(
+                        userProfile.data?.userSetting.recommendedReading,
+                        userProfile.data?.userSetting.newPostFromBipiStaff,
+                        !userProfile.data?.userSetting.allowEmailNotification
+                      );
                     }}
                   />
-                  <h5 className="form-check-label text" htmlFor="flexSwitchCheckDefault">
+                  <h5
+                    className="form-check-label text"
+                    htmlFor="flexSwitchCheckDefault"
+                  >
                     Allow email notification
                   </h5>
-                  <label>You’ll still receive administrative emails even if this setting is of</label>
+                  <label>
+                    You’ll still receive administrative emails even if this
+                    setting is of
+                  </label>
                 </div>
               </form>
             </FontStyle>
           )}
         </div>
       </div>
-      <CropImageProfile handleUploadChange={handleUploadChange} setReviewImage={setReviewImage} reviewImage={reviewImage} imageEdit={reviewImage} />
+      <CropImageProfile
+        handleUploadChange={handleUploadChange}
+        setReviewImage={setReviewImage}
+        reviewImage={reviewImage}
+        imageEdit={reviewImage}
+      />
     </div>
   );
 }
