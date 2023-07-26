@@ -120,6 +120,7 @@ export function RecentlySaved(props) {
 
   useEffect(() => {
     async function fetchData() {
+      if (!token) return;
       const response = await articlesData.getbookmarkedArticles('?limit=100').then((response) => setArticles(response?.data));
       return response;
     }
@@ -135,10 +136,10 @@ export function RecentlySaved(props) {
     <>
       {user && (
         <div className="col-12 mt-5">
-          <Title>Recently Saved</Title>
+          <Title>Recently Saved {articles.length}</Title>
           <div className="d-flex flex-column gap-3">
-            {articles?.data?.length
-              ? articles?.data?.map((article, index) => (
+            {articles?.length
+              ? articles?.map((article, index) => (
                   <Card key={index}>
                     <div className="image mt-1 d-md-none d-lg-block">
                       <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
