@@ -20,7 +20,7 @@ export const ModalAuth = () => {
     };
     await login(payload)
       .then(() => {
-        alert("success");
+        // alert("success");
         window.location.href = "/";
       })
       .catch((error) =>
