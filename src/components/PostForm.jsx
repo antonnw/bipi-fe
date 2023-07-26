@@ -633,10 +633,11 @@ export function PostForm({ mode, idArticle }) {
     await articlesData.checkSlug(slug)
       .then((res) => {
         //  // console.log(slug);
-        setDuplicateSlug(res.data.data.status);
+        setDuplicateSlug(res.data.status);
       })
       .catch((error) => {
-        alert(error.response?.data);
+        console.log({error})
+        // alert(error.response.data);
       });
   };
   //  // console.log(duplicateSlug);
