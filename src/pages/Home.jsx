@@ -31,7 +31,7 @@ export function Home() {
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=300";
+      const queryParam = "?limit=300&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
       }
@@ -44,10 +44,14 @@ export function Home() {
   useEffect(() => {
     const selectedCountry = selectCountry;
     const getCities = async () => {
-      const queryParam = "?countryId=" + selectedCountry + "&limit=120";
+      const queryParam =
+        "?countryId=" +
+        selectedCountry +
+        "&limit=120&onlyHaveActiveArticle=true";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
+        return setCities([]);
       }
 
       setCities(() => res.data);
