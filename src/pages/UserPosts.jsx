@@ -43,11 +43,11 @@ export function UserPosts() {
     }
     fetchData();
   }, [token]);
-   // console.log(articles);
-  const published = articles.data?.articles.published?.length ?? 0;
-  const draft = articles.data?.articles.draft?.length ?? 0;
-  const review = articles.data?.articles.review?.length ?? 0;
-  const comments = articles.data?.comments.length ?? 0;
+  //  console.log({articles});
+  const published = articles.articles?.published?.length ?? 0;
+  const draft = articles.articles?.draft?.length ?? 0;
+  const review = articles.articles?.review?.length ?? 0;
+  const comments = articles.comments?.length ?? 0;
   const [activeCategory, setActiveCategory] = useState();
   // articles.data? setActiveCategory("coba"): setActiveCategory("males")
   // setActiveCategory("Published (" + published + ")");
@@ -103,12 +103,12 @@ export function UserPosts() {
         <div className="row g-4 justify-content-between">
           <div className="col-sm-12 col-md-8 col-lg-7">
             <div className="flex flex-column gap-4">
-              {activeCategory === "Published (" + published + ")" && articles.data?.articles.published?.length
-                ? articles.data?.articles.published?.map((article, index) => <CardUserPosts deleteArticle={deleteArticle} key={index} article={article} type="published" />)
+              {activeCategory === "Published (" + published + ")" && articles.articles?.published?.length
+                ? articles.articles?.published?.map((article, index) => <CardUserPosts deleteArticle={deleteArticle} key={index} article={article} type="published" />)
                 : ""}
-              {activeCategory === "Review (" + review + ")" && articles.data?.articles.review?.length ? articles.data?.articles.review?.map((article, index) => <CardUserPosts key={index} article={article} type="review" />) : ""}
-              {activeCategory === "Draft (" + draft + ")" && articles.data?.articles.draft?.length ? articles.data?.articles.draft?.map((article, index) => <CardUserPosts key={index} article={article} type="draft" />) : ""}
-              {activeCategory === "Comments (" + comments + ")" && articles.data?.comments?.length ? articles.data?.comments?.map((comment, index) => <CardUserPosts key={index} comment={comment} type="comments" />) : ""}
+              {activeCategory === "Review (" + review + ")" && articles.articles?.review?.length ? articles.articles?.review?.map((article, index) => <CardUserPosts key={index} article={article} type="review" />) : ""}
+              {activeCategory === "Draft (" + draft + ")" && articles.articles?.draft?.length ? articles.articles?.draft?.map((article, index) => <CardUserPosts key={index} article={article} type="draft" />) : ""}
+              {activeCategory === "Comments (" + comments + ")" && articles.comments?.length ? articles.comments?.map((comment, index) => <CardUserPosts key={index} comment={comment} type="comments" />) : ""}
             </div>
           </div>
           <div className="col-md-4 mt-3 g-5 d-flex flex-column">
