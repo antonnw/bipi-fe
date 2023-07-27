@@ -141,7 +141,7 @@ const Suggestions = styled.ul`
 
 export function Settings() {
   const [activeCategory, setActiveCategory] = useState("Account");
-  const [view, setView] = useState("false");
+  const [view, setView] = useState(true);
   const [reviewImage, setReviewImage] = useState();
   const [saveImage, setSaveImage] = useState();
   const [name, setName] = useState("");
@@ -381,6 +381,7 @@ export function Settings() {
           image: saveImage,
           name: name,
         };
+        console.log({newProfile})
         axios({
           method: "patch",
           url: `${BASE_URL}/users/setting/profile`,
@@ -389,21 +390,38 @@ export function Settings() {
           .then(() => {
             window.location.reload();
             setSaveImage()
-         // console.log(newProfile)
-
-            //  // console.log(Object.fromEntries(formData));
           })
           .catch((error) => {
-            Swal.fire({
-              title: "Data not complete",
-              text: "You want to change your profile?",
+            console.log({error});
+            if(error.response.data.statusCode === 400) {
+              const messages = error.response.data.message;
+              return Swal.fire({
+                title: "Data not complete",
+                text: `
+                  Check your data again
+                    ${
+                      messages.map((message) => {
+                        return `${message} `;
+                      })
+                    }
+                `,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes",
+              });
+            }
+
+            return Swal.fire({
+              title: "Ups something wrong",
+              text: "Please try again later",
               icon: "warning",
               showCancelButton: true,
               confirmButtonColor: "#3085d6",
               cancelButtonColor: "#d33",
               confirmButtonText: "Yes",
             });
-             // console.log(error.response?.data);
           });
       }
     });
@@ -816,6 +834,8 @@ export function Settings() {
                           userProfile.data?.traveler?.country?.id
                         );
                         setReviewImage(userProfile.data?.traveler?.image);
+
+                        console.log({city, country, selectCountryId})
                       }}
                     />
                   ) : (
@@ -830,13 +850,27 @@ export function Settings() {
                         text="Cancel"
                         onClick={function () {
                           setView(true);
-                          setName();
                           setShowSuggestionsCountries(false);
                           setShowSuggestionsCities(false);
-                          setCountry();
-                          setCity();
-                          setSuggestionsCitiesValue("");
-                          setSuggestionsCountriesValue("");
+                          // setSuggestionsCitiesValue("");
+                          // setSuggestionsCountriesValue("");
+
+                          setName(userProfile.data?.traveler?.name);
+                          setEmail(userProfile.data?.email);
+                          setUsername(userProfile.data?.username);
+                          setCountry(userProfile.data?.traveler?.country?.id);
+                          setSelectCountryId(
+                            userProfile.data?.traveler?.country?.id
+                          );
+                          setCity(userProfile.data?.traveler?.city?.id);
+                          setGender(userProfile.data?.traveler?.gender);
+                          setOccupation(userProfile.data?.traveler?.occupation);
+                          setBirthDate(birthDate);
+                          setBio(userProfile.data?.traveler?.bio);
+                          setSelectCountryId(
+                            userProfile.data?.traveler?.country?.id
+                          );
+                          setReviewImage(userProfile.data?.traveler?.image);
                         }}
                       />
                     </div>

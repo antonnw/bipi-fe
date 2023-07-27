@@ -62,7 +62,7 @@ export function RecommendedTopics(props) {
       <div className="d-flex flex-wrap gap-3">
         {tags.length
           ? tags.map((tag, index) => (
-              <Tag href={`/article-list?byTag=${tag.name}&orderBy=Newest`} key={tag.id} className="btn btn-outline-dark py-1 px-3">
+              <Tag href={`/article-list?byTag=${tag.name}`} key={tag.id} className="btn btn-outline-dark py-1 px-3">
                 {tag.name}
               </Tag>
             ))

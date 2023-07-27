@@ -106,9 +106,9 @@ export function UserPosts() {
               {activeCategory === "Published (" + published + ")" && articles.articles?.published?.length
                 ? articles.articles?.published?.map((article, index) => <CardUserPosts deleteArticle={deleteArticle} key={index} article={article} type="published" />)
                 : ""}
-              {activeCategory === "Review (" + review + ")" && articles.articles?.review?.length ? articles.articles?.review?.map((article, index) => <CardUserPosts key={index} article={article} type="review" />) : ""}
-              {activeCategory === "Draft (" + draft + ")" && articles.articles?.draft?.length ? articles.articles?.draft?.map((article, index) => <CardUserPosts key={index} article={article} type="draft" />) : ""}
-              {activeCategory === "Comments (" + comments + ")" && articles.comments?.length ? articles.comments?.map((comment, index) => <CardUserPosts key={index} comment={comment} type="comments" />) : ""}
+              {activeCategory === "Review (" + review + ")" && articles.articles?.review?.length ? articles.articles?.review?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  article={article} type="review" />) : ""}
+              {activeCategory === "Draft (" + draft + ")" && articles.articles?.draft?.length ? articles.articles?.draft?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  article={article} type="draft" />) : ""}
+              {activeCategory === "Comments (" + comments + ")" && articles.comments?.length ? articles.comments?.map((comment, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  comment={comment} type="comments" />) : ""}
             </div>
           </div>
           <div className="col-md-4 mt-3 g-5 d-flex flex-column">

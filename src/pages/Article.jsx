@@ -376,7 +376,7 @@ export function Article() {
                   tabIndex="0"
                 />
                 <h4 className="mt-1 mt-md-2  mb-0">
-                  <Link onClick={() => (window.location.href = `/articles/${mainArticles?.id}`)} className="text-decoration-none">
+                  <Link onClick={() => (window.location.href = `/articles/${mainArticles?.slug}`)} className="text-decoration-none">
                     {mainArticles?.title}{" "}
                   </Link>
                 </h4>
@@ -395,7 +395,7 @@ export function Article() {
                 {subArticle.length
                   ? subArticle?.map((subArticle, index) => (
                       <div className="my-4" key={index}>
-                        <Link className="text-decoration-none" onClick={() => (window.location.href = `/articles/${subArticle.id}`)}>
+                        <Link className="text-decoration-none" onClick={() => (window.location.href = `/articles/${subArticle.slug}`)}>
                           <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
                         </Link>
                         <ImageSubArticle>
