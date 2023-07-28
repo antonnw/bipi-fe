@@ -48,7 +48,7 @@ export function NewsList() {
             <h2 className="d-none">List news</h2>
             <SearchBar placeholder="search" page="news" />
 
-            <div className="flex flex-column gap-4 mt-4">{news.length ? displayUser : "LOADING"}</div>
+            <div className="flex flex-column gap-4 mt-4">{news.length > 0 ? displayUser : "There is no data to display"}</div>
 
             <ReactPaginate
               breakLabel="..."
