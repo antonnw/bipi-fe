@@ -105,7 +105,7 @@ export function ArticleList() {
               </div>
             )}
 
-            <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not matchany articles"}</div>
+            <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not match any articles"}</div>
             {articles?.length && (
               <ReactPaginate
                 breakLabel="..."
