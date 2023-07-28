@@ -181,7 +181,9 @@ export function Settings() {
         setGender(res.data?.data?.traveler?.gender);
         setReviewImage(res.data?.data?.traveler?.image);
         setSuggestionsCountriesValue(res.data?.data?.traveler?.country?.name);
+        setSelectCountryId(res.data?.data?.traveler?.country?.id);
         setSuggestionsCitiesValue(res.data?.data?.traveler?.city?.name);
+        setCity(res.data?.data?.traveler?.city?.id);
         // getCities(res.data?.data?.traveler?.country?.id);
         convertUrlToFeatured(res.data?.data?.traveler?.image);
          // console.log(res.data?.data?.traveler?.image)
