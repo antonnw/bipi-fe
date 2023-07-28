@@ -210,7 +210,7 @@ export function PostForm({ mode, idArticle }) {
   const [articles, setArticles] = useState();
   useEffect(() => {
     async function fetchData() {
-      const response = await usersData.getUsersProfile().then((response) => setArticles(response.data.data.articles.published));
+      const response = await usersData.getUsersProfile().then((response) => setArticles(response.data.articles.published));
       return response;
     }
     fetchData();
