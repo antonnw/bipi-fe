@@ -1,5 +1,8 @@
 import logo from "./../assets/images/BipiLogoBlack.svg";
 import { FacebookShareButton, FacebookIcon, WhatsappShareButton, WhatsappIcon, TelegramShareButton, TelegramIcon, TwitterShareButton, TwitterIcon, LinkedinShareButton, LinkedinIcon } from "react-share";
+
+import { copyToClipboard } from "../utils/copyToClipboard";
+
 export function ShareModal(props) {
   const { article } = props;
   const shareUrl = window.location.href;
@@ -47,7 +50,7 @@ export function ShareModal(props) {
               <input type="text" className="form-control" style={{ fontSize: "14px" }} readOnly value={shareUrl} id="" />
               <button
                 onClick={() => {
-                  navigator.clipboard.writeText(shareUrl);
+                  copyToClipboard(shareUrl);
                   alert("Copied the link: " + shareUrl);
                 }}
                 className="btn btn-dark"
