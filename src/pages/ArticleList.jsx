@@ -12,9 +12,9 @@ export function ArticleList() {
   const queryParameters = new URLSearchParams(window.location.search);
 
   const [articles, setArticles] = useState([]);
-  const [orderBy, setOrderBy] = useState('Newest');
-  const [search, setSearch] = useState(queryParameters.get("search"));
-  const [byTag, setByTag] = useState(queryParameters.get("byTag"));
+  const [orderBy, setOrderBy] = useState('createdAt');
+  const search = queryParameters.get("search");
+  const byTag = queryParameters.get("byTag");
   
 
   useEffect(() => {
@@ -23,25 +23,15 @@ export function ArticleList() {
       if (search !== null && byTag === null) {
         queryParam = "?search=" + search + "&limit=50";
       }
-      if (orderBy === "Newest" && byTag !== null) {
-        queryParam = "?limit=50&tag=" + byTag + "&orderBy=Newest";
-      }
-      if (orderBy === "Best" && byTag !== null) {
-        queryParam = "?tag=" + byTag + "&orderBy=likes&order=desc&limit=10";
-      }
-      if (orderBy === "Popular" && byTag !== null) {
-        queryParam = "?tag=" + byTag + "&orderBy=views&order=desc&limit=10";
-      }
+      
+      queryParam = `?limit=50&tag=${byTag}&orderBy=${orderBy}&order=desc`;
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
         return setArticles(() => []);
       }
 
-      console.log({res})
       setArticles(() => res.data);
-       // console.log(byTag);
-       // console.log({ res });
     };
 
     getArticles();
@@ -58,6 +48,21 @@ export function ArticleList() {
   const changePage = ({ selected }) => {
     setPageNumber(selected);
   };
+
+  const sortChoices = [
+    {
+      value: "createdAt",
+      name: "Newest",
+    },
+    {
+      value: "views",
+      name: "Popular",
+    },
+    {
+      value: "likes",
+      name: "Best",
+    },
+  ];
 
   return (
     <div className="news">
@@ -90,9 +95,9 @@ export function ArticleList() {
                     }}
                     value={orderBy}
                   >
-                    {["Newest", "Popular", "Best"].map((order, index) => (
-                      <option key={index} value={order}>
-                        {order}
+                    {sortChoices.map((choice, index) => (
+                      <option key={index} value={choice.value}>
+                        {choice.name}
                       </option>
                     ))}
                   </select>
