@@ -48,6 +48,8 @@ export function Articles() {
   const country = queryParameters.get("country");
   const city = queryParameters.get("city");
   const category = queryParameters.get("category");
+  const [selectCountry, setSelectCountry] = useState();
+  const [selectCity, setSelectCity] = useState();
   //   const queryParams = new URLSearchParams("?term=pizza&location=Bangalore")
   // const term = queryParams.get("term")
   //  // console.log(window.location)
@@ -93,7 +95,7 @@ export function Articles() {
   const [cities, setCities] = useState([]);
   useEffect(() => {
     const getCities = async () => {
-      const queryParam = "?country=" + "&limit=120";
+      const queryParam = "?countryId=" + selectCountry +"&limit=120";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
@@ -102,7 +104,7 @@ export function Articles() {
     };
 
     getCities();
-  }, []);
+  }, [selectCountry]);
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -125,8 +127,6 @@ export function Articles() {
   }
 
   // filter
-  const [selectCountry, setSelectCountry] = useState();
-  const [selectCity, setSelectCity] = useState();
   const [dataSearch, setDataSearch] = useState([]);
 
   function addCategory(category) {
