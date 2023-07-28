@@ -324,6 +324,7 @@ export function PostForm({ mode, idArticle }) {
   const [error, setError] = useState("");
 
   const addArticle = async () => {
+    Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -343,9 +344,12 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
+    
     await articlesData.storeArticle(newArticle)
       .then((newArticle) => {
         // window.location.reload();
+        // show loading
+        Swal.hideLoading();
         window.onmouseleave = "";
         window.onbeforeunload = "";
         window.location.href = "/user-posts";
@@ -355,6 +359,7 @@ export function PostForm({ mode, idArticle }) {
         // navigate("/user-posts");
       })
       .catch((error) => {
+        Swal.hideLoading()
         if (error.response.data.data.message === "Slug is already used") {
           Swal.fire({
             title: "Publishing Failed",
@@ -379,6 +384,7 @@ export function PostForm({ mode, idArticle }) {
    // console.log(listImageGallery);
 
   const saveArticle = async () => {
+    Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -401,6 +407,7 @@ export function PostForm({ mode, idArticle }) {
     };
     await articlesData.storeArticle(newArticle)
       .then((newArticle) => {
+        Swal.hideLoading();
         // window.location.reload();
         setSaved(true);
         window.onmouseleave = "";
@@ -408,6 +415,7 @@ export function PostForm({ mode, idArticle }) {
         // navigate("/user-posts");
       })
       .catch((error) => {
+        Swal.hideLoading();
         if (error.response.status === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -428,6 +436,7 @@ export function PostForm({ mode, idArticle }) {
   }
   const updateArticle = async () => {
     setSaved(true);
+    Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -449,12 +458,14 @@ export function PostForm({ mode, idArticle }) {
     };
     await articlesData.updateArticle(idArticle, newArticle)
       .then((newArticle) => {
+        Swal.hideLoading();
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
         window.location.href = "/user-posts";
       })
       .catch((error) => {
+        Swal.hideLoading();
          // console.log(error.response?.data);
         if (error.response.status === 400) {
           Swal.fire({
