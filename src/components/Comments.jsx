@@ -6,7 +6,6 @@ import Swal from "sweetalert2";
 import * as commentsData from "../data/comments";
 
 export function Comments({ currentId }) {
-  console.log({currentId})
   const { user } = useContext(AuthContext);
   const [comments, setComments] = useState([]);
   const [activeComment, setActiveComment] = useState(null);
@@ -14,7 +13,7 @@ export function Comments({ currentId }) {
     const getArticles = async () => {
       const queryParam = "/" + currentId + "/comments";
       const res = await articlesData.getArticles(queryParam);
-      console.log({res})
+      // console.log({res})
 
       if (res.code !== 200) {
         return setComments([]);
