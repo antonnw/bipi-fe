@@ -337,8 +337,7 @@ export function UserProfile() {
             </div>
 
             <a
-              href="/s
-            ettings"
+              href="/settings"
             >
               Edit Profile
             </a>
