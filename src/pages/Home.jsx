@@ -14,8 +14,6 @@ export function Home() {
 
   const [contributors, setContributors] = useState([]);
 
-  console.log(window.location.href)
-
   useEffect(() => {
     const getContributors = async () => {
       const queryParam = "";
@@ -63,22 +61,25 @@ export function Home() {
 
   useEffect(() => {
     const getArticles = async () => {
-      const queryParam = "?limit=50&createdByGroup=admin";
+      const filterByCountry = selectCountry ? `&countryId=${selectCountry}` : "";
 
+      const queryParam = `?limit=50&createdByGroup=admin${filterByCountry}`;
       const res = await articlesData.getArticles(queryParam);
-
       if (res.code !== 200) {
+        setArticles(() => []);
       }
       setArticles(() => res.data);
-      const queryParamTraveler = "?limit=50&createdByGroup=traveler";
 
+      const queryParamTraveler = `?limit=50&createdByGroup=traveler${filterByCountry}`;
       const res2 = await articlesData.getArticles(queryParamTraveler);
+      if (res2.code !== 200) {
+        setArticlesTraveler(() => []);
+      }
       setArticlesTraveler(() => res2.data);
-
     };
 
     getArticles();
-  }, []);
+  }, [selectCountry]);
   const [news, setNews] = useState([]);
   useEffect(() => {
     const getNews = async () => {
@@ -221,7 +222,6 @@ export function Home() {
                       const index = event.target.selectedIndex;
                       const sCity = event.target[index].innerText;
                       setDataSearch([dataSearch[0], sCity]);
-                      // console.log([dataSearch]);
                       setSelectCity(event.target.value);
                     }}
                     style={{
