@@ -123,7 +123,7 @@ export function SubArticleForm({
     <div className="">
       <div className="mb-3  mt-4">
         <div className="d-flex">
-          <NameLabel htmlFor="title" className="form-label">
+          <NameLabel htmlFor="title" className="form-label" style={{ color: 'black' }}>
             Title
           </NameLabel>
           {typeSubArticle !== "new Sub Article" && (
@@ -182,7 +182,7 @@ export function SubArticleForm({
       </div>
 
       <div className="mb-3  mt-4">
-        <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label">
+        <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label" style={{ color: 'black' }}>
           Content
         </NameLabel>
         {typeSubArticle !== "new Sub Article" && subArticle.id !== idEdit ? (
