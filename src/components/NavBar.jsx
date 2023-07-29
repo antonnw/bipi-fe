@@ -105,7 +105,7 @@ export function Navbar(props) {
   const [focusSearchBar, setFocusSearchBar] = useState(false);
 
   const notifCount = [];
-  notifications?.data
+  notifications
     ?.filter((notif) => notif.isRead === false)
     .map((notif) => notifCount.push(notif));
 
@@ -236,8 +236,8 @@ export function Navbar(props) {
                               listStyleType: "none",
                             }}
                           >
-                            {notifications?.data?.length ? (
-                              notifications?.data?.map(
+                            {notifications?.length ? (
+                              notifications?.map(
                                 (notification, index) => (
                                   <a
                                     key={index}
