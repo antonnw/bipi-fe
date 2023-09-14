@@ -123,12 +123,12 @@ export const ModalAuth = () => {
           <div className="modal-header">
             <img src={logo} alt="Bipi" width="30px" />
             <div className="m-auto">
-              <a href="#" className={`me-4 ${mode === "Sign In" && "text-decoration-none text-dark pe-none"}`} onClick={() => setMode("Sign In")}>
+              <a href="#" className={`me-4 ${mode === "Sign In" && "text-decoration-none text-dark pe-none fw-bold"}`} onClick={() => setMode("Sign In")}>
                 Sign in
               </a>
               <a
                 href="#"
-                className={`${mode === "Sign Up" && "text-decoration-none text-dark pe-none"}`}
+                className={`${mode === "Sign Up" && "text-decoration-none text-dark pe-none fw-bold"}`}
                 onClick={() => {
                   setMode("Sign Up");
                 }}

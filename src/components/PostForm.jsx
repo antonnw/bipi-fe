@@ -150,6 +150,7 @@ export function PostForm({ mode, idArticle }) {
 
 
   function addSubArticle() {
+    if(!selectArticleId) return;
     setListSubArticle([
       ...listSubArticle,
       {
@@ -691,7 +692,6 @@ export function PostForm({ mode, idArticle }) {
         setTitle(res.data.title);
         setSlug(res.data.slug);
         setPublishStatus(res.data.publishStatus);
-        res.data?.tags.map((tag) => setListLabel([...listLabel, tag.name]));
         setSelectCountryId(res.data?.country?.id);
         setSelectCity(res.data?.city?.id);
         setSuggestionsCitiesValue(res.data?.city?.name);
@@ -705,14 +705,15 @@ export function PostForm({ mode, idArticle }) {
           convertUrlToGallery(gallery);
         });
         res.data?.subArticles.map((article, index) => {
-          setListSubArticle([
-            ...listSubArticle,
+          setListSubArticle(currentList => [
+            ...currentList,
             {
               id: article.id,
               description: article.description,
             },
           ]);
         });
+        res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
       }
       //  // console.log({ res });
     };
