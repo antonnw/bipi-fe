@@ -296,7 +296,7 @@ export function UploadImageModal({
               <button type="button" className="btn btn-outline-dark" data-bs-dismiss="modal">
                 Cancel
               </button>
-              <button type="submit" className="btn btn-dark" data-bs-dismiss="modal" onClick={addImage}>
+              <button type="submit" id="btn-upload-img" className="btn btn-dark" data-bs-dismiss={imageCaption === undefined || imageCaption === "" ? '' : 'modal'} onClick={addImage}>
                 Upload
               </button>
             </div>
