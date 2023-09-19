@@ -104,6 +104,23 @@ export function Navbar(props) {
   const handleNavCollapse = () => setIsNavCollapse(!isNavCollapse);
   const [focusSearchBar, setFocusSearchBar] = useState(false);
 
+  useEffect(() => {
+    // Fungsi untuk menangani klik di luar input
+    function handleClickOutside(event) {
+      if (focusSearchBar && !event.target.closest('input')) {
+        setFocusSearchBar(false);
+      }
+    }
+
+    // Tambahkan event listener ketika komponen di-mount
+    document.addEventListener('mousedown', handleClickOutside);
+
+    // Hapus event listener ketika komponen di-unmount
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [focusSearchBar]);
+
   const notifCount = [];
   notifications
     ?.filter((notif) => notif.isRead === false)
@@ -162,7 +179,7 @@ export function Navbar(props) {
               className={`me-auto ms-xl-3 mb-2 mb-lg-0 search ${
                 focusSearchBar && "col"
               }`}
-              onClick={() => setFocusSearchBar(!focusSearchBar)}
+              onClick={() => setFocusSearchBar(true)}
             >
               <SearchBar placeholder="Where do you travel?" page="article" />
             </div>

@@ -71,7 +71,7 @@ export const ModalAuth = () => {
     } else {
       delete errors[name];
     }
-    if (name === "email" && !new RegExp(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/).test(values.email)) {
+    if (name === "email" && !new RegExp(/^\S+@\S+\.\S+$/).test(values.email)) {
       setErrors({
         ...errors,
         email: "Enter a valid email address",

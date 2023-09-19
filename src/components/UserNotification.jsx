@@ -9,6 +9,10 @@ const NotifStyled = styled.a`
 
   .card-title {
     font-size: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 200px;
   }
   .card-text {
     font-size: 12px;
@@ -40,10 +44,17 @@ const NotifStyled = styled.a`
     font-size:1rem;
   }
 
+  @media only screen and (min-width: 559px) {
+    .card-title {
+      max-width: 350px;
+    }
+  }
+
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
     .card-title {
       font-size: 12px;
+      max-width: 150px;
     }
     .card-text {
       font-size: 12px;
@@ -74,6 +85,7 @@ const NotifStyled = styled.a`
   @media only screen and (min-width: 992px) {
     .card-title {
       font-size: 16px;
+      max-width: 250px;
     }
     .card-text {
       font-size: 14px;
@@ -96,6 +108,13 @@ const NotifStyled = styled.a`
     }
     .close {
       font-size: 16px;
+    }
+  }
+
+  @media only screen and (min-width: 1200px) {
+    .card-title {
+      font-size: 16px;
+      max-width: none;
     }
   }
 
