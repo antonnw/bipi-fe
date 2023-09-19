@@ -115,6 +115,7 @@ const NotifStyled = styled.a`
     .card-title {
       font-size: 16px;
       max-width: 450px;
+      text-wrap: wrap;
     }
   }
 
@@ -136,7 +137,7 @@ export function UserNotification(props) {
           <span className="card-text text-wrap">
             <h6 className="fw-bold">{props.userFrom}</h6> {props.activity}
           </span>
-          <p className="card-title text-wrap">{props.content}</p>
+          <p className="card-title">{props.content}</p>
           <p className="card-text">{moment(props.time).fromNow()}</p>
         </div>
         <div className="ms-auto d-flex">
