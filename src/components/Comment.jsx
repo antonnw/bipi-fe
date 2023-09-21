@@ -82,14 +82,14 @@ const Style = styled.div`
 export function Comment({ mainCommentIId, updateComment, comment, addComment, activeComment, setActiveComment, currentId, userId, deleteComment }) {
   const fiveMinutes = 100000000000;
   const timePassed = new Date() - new Date(comment.createdAt) > fiveMinutes;
-  const canReply = Boolean(userId);
-  const canEdit = userId === comment.createdBy && !timePassed;
-  const canDelete = userId === comment.createdBy;
+  const canReply = userId ? Boolean(userId) : null;
+  const canEdit = userId ? userId === comment.createdBy && !timePassed : null;
+  const canDelete = userId ? userId === comment.createdBy : null;
   const isReplying = activeComment && activeComment.type === "replying" && activeComment.id === comment.id;
   const isEditing = activeComment && activeComment.type === "editing" && activeComment.id === comment.id;
   const subComment = Boolean(comment.isSubComment === true);
   const mainCommentId = subComment === true ? comment.mainCommentId : comment.id;
-  const replyTo = subComment === true ? comment.replyTo : comment.userId;
+  const replyTo = subComment === true ? comment.replyTo : comment.userId ? comment.userId : null;
   const isSubComment = true;
   const date = new Date(comment.updatedAt);
   const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
