@@ -9,6 +9,7 @@ import * as authData from "../../data/auth";
 
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
+  const [isSubmit, setIsSubmit] = useState(false);
   const email = useRef("");
   const password = useRef("");
   const { login } = useContext(AuthContext);
@@ -41,6 +42,7 @@ export const ModalAuth = () => {
   const [errors, setErrors] = useState({});
 
   const regisSubmit = async (event) => {
+    setIsSubmit(true)
     await authData.register({
         email: values.email,
         password: values.password,
@@ -48,9 +50,11 @@ export const ModalAuth = () => {
         name: values.username,
       })
       .then(() => {
+        setIsSubmit(true)
         window.location.href = "/after-register";
       })
-      .catch((error) =>
+      .catch((error) => {
+        setIsSubmit(true)
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -58,6 +62,7 @@ export const ModalAuth = () => {
           confirmButtonColor: "#3085d6",
           confirmButtonText: "Try Again",
         })
+      }
       );
   };
 
@@ -179,8 +184,8 @@ export const ModalAuth = () => {
 
               <div className="d-grid gap-2">
                 {mode === "Sign Up" ? (
-                  <button type="submit" className="btn btn-primary" onClick={() => handleSubmit()}>
-                    Sign Up
+                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={() => handleSubmit()}>
+                    {isSubmit ? `Loading...` : `Sign Up`}
                   </button>
                 ) : (
                   <button type="submit" className="btn btn-primary" onClick={() => loginSubmit()}>
