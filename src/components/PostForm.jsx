@@ -150,6 +150,7 @@ export function PostForm({ mode, idArticle }) {
 
 
   function addSubArticle() {
+    if(!selectArticleId) return;
     setListSubArticle([
       ...listSubArticle,
       {
@@ -323,7 +324,36 @@ export function PostForm({ mode, idArticle }) {
   const [imageCaption, setImageCaption] = useState("");
   const [error, setError] = useState("");
 
+  const [isPublishSubmit, setIsPublishSubmit] = useState(false);
+  const [isSaveSubmit, setIsSaveSubmit] = useState(false);
+  
+  const [isUpdateSubmit, setIsUpdateSubmit] = useState(false);
+  const [isUpdateSaveSubmit, setIsUpdateSaveSubmit] = useState(false);
+
   const addArticle = async () => {
+    
+    if(!imageFeatured || !title || !slug || !content) {
+      Swal.fire({
+        title: "Publishing Failed",
+        text: "complete the image data and field with an asterisk(*)!",
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
+      });
+      return;
+    }
+    if(imageFeatured?.base64 === "") {
+      Swal.fire({
+        title: "Publishing Failed",
+        text: "complete the image data!",
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
+      });
+      return;
+    }
+
+    setIsPublishSubmit(true)
     Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
@@ -349,6 +379,7 @@ export function PostForm({ mode, idArticle }) {
       .then((newArticle) => {
         // window.location.reload();
         // show loading
+        setIsPublishSubmit(false)
         Swal.hideLoading();
         window.onmouseleave = "";
         window.onbeforeunload = "";
@@ -359,6 +390,8 @@ export function PostForm({ mode, idArticle }) {
         // navigate("/user-posts");
       })
       .catch((error) => {
+        console.log('masuk catch publish')
+        setIsPublishSubmit(false)
         Swal.hideLoading()
         if (error.response.data.data.message === "Slug is already used") {
           Swal.fire({
@@ -384,6 +417,28 @@ export function PostForm({ mode, idArticle }) {
    // console.log(listImageGallery);
 
   const saveArticle = async () => {
+    if(!imageFeatured || !title || !slug || !content) {
+      Swal.fire({
+        title: "Publishing Failed",
+        text: "complete the image data and field with an asterisk(*)!",
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
+      });
+      return;
+    }
+    if(imageFeatured?.base64 === "") {
+      Swal.fire({
+        title: "Publishing Failed",
+        text: "complete the image data!",
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
+      });
+      return;
+    }
+  
+    setIsSaveSubmit(true);
     Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
@@ -407,14 +462,17 @@ export function PostForm({ mode, idArticle }) {
     };
     await articlesData.storeArticle(newArticle)
       .then((newArticle) => {
+        setIsSaveSubmit(false);
         Swal.hideLoading();
         // window.location.reload();
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
         // navigate("/user-posts");
+        window.location.href = "/user-posts";
       })
       .catch((error) => {
+        setIsSaveSubmit(false);
         Swal.hideLoading();
         if (error.response.status === 400) {
           Swal.fire({
@@ -435,6 +493,19 @@ export function PostForm({ mode, idArticle }) {
     setTitle(articleEdit?.title);
   }
   const updateArticle = async () => {
+    if(!imageFeatured || !title || !slug || !content) {
+      if (error.response.status === 400) {
+        Swal.fire({
+          title: "Updating Failed",
+          text: "complete the image data and field with an asterisk(*)!",
+          icon: "warning",
+          confirmButtonColor: "#1c1c1c",
+          confirmButtonText: "Try Again",
+        });
+      }
+      return;
+    }
+    setIsUpdateSubmit(true)
     setSaved(true);
     Swal.showLoading();
     const newArticle = {
@@ -458,6 +529,7 @@ export function PostForm({ mode, idArticle }) {
     };
     await articlesData.updateArticle(idArticle, newArticle)
       .then((newArticle) => {
+        setIsUpdateSubmit(false)
         Swal.hideLoading();
         setSaved(true);
         window.onmouseleave = "";
@@ -465,6 +537,7 @@ export function PostForm({ mode, idArticle }) {
         window.location.href = "/user-posts";
       })
       .catch((error) => {
+        setIsUpdateSubmit(false)
         Swal.hideLoading();
          // console.log(error.response?.data);
         if (error.response.status === 400) {
@@ -481,6 +554,19 @@ export function PostForm({ mode, idArticle }) {
   };
 
   const updateSaveArticle = async () => {
+    if(!imageFeatured || !title || !slug || !content) {
+      if (error.response.status === 400) {
+        Swal.fire({
+          title: "Updating Failed",
+          text: "complete the image data and field with an asterisk(*)!",
+          icon: "warning",
+          confirmButtonColor: "#1c1c1c",
+          confirmButtonText: "Try Again",
+        });
+      }
+      return;
+    }
+    setIsUpdateSaveSubmit(true)
     setSaved(true);
     const newArticle = {
       countryId: selectCountryId,
@@ -503,6 +589,7 @@ export function PostForm({ mode, idArticle }) {
     };
     await articlesData.updateArticle(idArticle, newArticle)
       .then((newArticle) => {
+        setIsUpdateSaveSubmit(false)
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
@@ -510,6 +597,7 @@ export function PostForm({ mode, idArticle }) {
         // alert("success");
       })
       .catch((error) => {
+        setIsUpdateSaveSubmit(false)
          // console.log(error.response?.data);
         if (error.response.status === 400) {
           Swal.fire({
@@ -691,7 +779,6 @@ export function PostForm({ mode, idArticle }) {
         setTitle(res.data.title);
         setSlug(res.data.slug);
         setPublishStatus(res.data.publishStatus);
-        res.data?.tags.map((tag) => setListLabel([...listLabel, tag.name]));
         setSelectCountryId(res.data?.country?.id);
         setSelectCity(res.data?.city?.id);
         setSuggestionsCitiesValue(res.data?.city?.name);
@@ -705,14 +792,15 @@ export function PostForm({ mode, idArticle }) {
           convertUrlToGallery(gallery);
         });
         res.data?.subArticles.map((article, index) => {
-          setListSubArticle([
-            ...listSubArticle,
+          setListSubArticle(currentList => [
+            ...currentList,
             {
               id: article.id,
               description: article.description,
             },
           ]);
         });
+        res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
       }
       //  // console.log({ res });
     };
@@ -899,7 +987,7 @@ export function PostForm({ mode, idArticle }) {
                 className="form-check-input me-2"
                 style={{ width: "17px", height: "17px" }}
                 type="checkbox"
-                value={isArticleGallery}
+                checked={isArticleGallery}
                 onChange={() => {
                   setIsArticleGallery(!isArticleGallery);
                 }}
@@ -1139,10 +1227,10 @@ export function PostForm({ mode, idArticle }) {
         <div className="mb-3  mt-4 text-end">
           {mode === "add" ? (
             <>
-              <button type="button" className="rounded mb-2 me-3 btn btn-outline-dark btn-lg" onClick={(e) => saveArticle(e)}>
+              <button type="button" disabled={isSaveSubmit} className="rounded mb-2 me-3 btn btn-outline-dark btn-lg" onClick={(e) => saveArticle(e)}>
                 Save
               </button>
-              <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={(e) => addArticle(e)}>
+              <button type="button" disabled={isPublishSubmit} className="rounded mb-2 btn btn-outline-success btn-lg" onClick={(e) => addArticle(e)}>
                 Published
               </button>
             </>
@@ -1151,10 +1239,10 @@ export function PostForm({ mode, idArticle }) {
           )}
           {mode === "edit" && publishStatus === draft ? (
             <>
-              <button type="button" className="rounded mb-2 me-3 btn btn-outline-dark btn-lg" onClick={(e) => updateSaveArticle(e)}>
+              <button type="button" disabled={isUpdateSaveSubmit} className="rounded mb-2 me-3 btn btn-outline-dark btn-lg" onClick={(e) => updateSaveArticle(e)}>
                 Save
               </button>
-              <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={(e) => updateArticle(e)}>
+              <button type="button" disabled={isUpdateSubmit} className="rounded mb-2 btn btn-outline-success btn-lg" onClick={(e) => updateArticle(e)}>
                 Published
               </button>
             </>
@@ -1162,7 +1250,7 @@ export function PostForm({ mode, idArticle }) {
             ""
           )}
           {mode === "edit" && publishStatus === published ? (
-            <button type="button" className="rounded mb-2 btn btn-outline-success btn-lg" onClick={() => updateArticle()}>
+            <button type="button" disabled={isUpdateSubmit} className="rounded mb-2 btn btn-outline-success btn-lg" onClick={() => updateArticle()}>
               Save & Published
             </button>
           ) : (

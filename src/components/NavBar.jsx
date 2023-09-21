@@ -279,7 +279,7 @@ export function Navbar(props) {
                                         notification?.userFrom.traveler.name
                                       }
                                       notifId={notification.id}
-                                      articleId={notification?.article?.id}
+                                      articleId={notification?.article?.slug}
                                     />
                                   </a>
                                 )
