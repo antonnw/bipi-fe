@@ -10,6 +10,14 @@ const Content = styled.div`
   }
 `;
 
+const Description = styled.p`
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 300px;
+`
+
 export function PopNotification(props) {
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
@@ -30,7 +38,8 @@ export function PopNotification(props) {
           <p className="fw-normal text-wrap">
             <span className="fw-bold">{props.userFrom}</span> {props.activity}
           </p>
-          <p className="fw-bold"> {props.content.substring(0, 100)}</p>
+          {/* <p className="fw-bold"> {props.content.substring(0, 100)}</p> */}
+          <Description>{props.content.substring(0, 100)}</Description>
           <p>{date.getTime() / 1000 < 604800 ? moment(props.time).fromNow() : moment(props.time).format("MMM D, YYYY")}</p>
         </Content>
       </div>

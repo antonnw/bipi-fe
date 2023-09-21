@@ -142,6 +142,8 @@ export function Notification() {
                         content={notification.description}
                         time={notification.createdAt}
                         read={notification.isRead}
+                        imageUser={notification?.userFrom?.traveler?.image}
+                        imageArticle={notification?.article?.image}
                       />
                     ))
                 : ""}
@@ -158,6 +160,8 @@ export function Notification() {
                         content={notification.description}
                         time={notification.createdAt}
                         read={notification.isRead}
+                        imageUser={notification?.userFrom?.traveler?.image}
+                        imageArticle={notification?.article?.image}
                       />
                     ))
                 : ""}
