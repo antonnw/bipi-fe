@@ -323,7 +323,7 @@ export function Contributors() {
             <h1 className="section-title">Buddies</h1>
             <h4 className="pt-2">Popular Contributors</h4>
             <div className="flex flex-column pt-2">
-              <div className="d-flex scroll gap-4" id="accordionExample">
+              <div className="d-flex scroll gap-4">
                 {contributors.length
                   ? contributors.map((contributor, index) => (
                       <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
