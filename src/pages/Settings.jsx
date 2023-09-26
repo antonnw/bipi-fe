@@ -13,6 +13,7 @@ import Swal from "sweetalert2";
 import { BASE_URL } from "../config/config";
 
 import { useDebounce } from "../hooks";
+import { getFileName } from "../utils/getFileName";
 
 const ImageProfile = styled.label`
   width: 250px;
@@ -223,8 +224,9 @@ export function Settings() {
       setReviewImage(blob)
       let imageData = await getDataFromBlob(blob);
       // const filename = image.substring(image.lastIndexOf("/") + 1);
+      const fileName = getFileName(image)
       setSaveImage({
-        filename: "image.jpg",
+        filename: fileName,
         base64: imageData,
       });
     } catch (err) {

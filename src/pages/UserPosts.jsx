@@ -54,7 +54,7 @@ export function UserPosts() {
   if (activeCategory === undefined) {
     setTimeout(() => {
       setActiveCategory("Published (" + published + ")");
-    }, 1000);
+    }, 1500);
   }
 
   const deleteArticle = async (articleId) => {

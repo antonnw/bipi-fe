@@ -121,7 +121,8 @@ export function CardArticleHorizontal(props) {
           </Link>
 
           {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
-          {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>}
+          {/* {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>} */}
+          <div className={`card-text ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: article.content }} />
         </div>
       </div>
     </ArticleStyle>

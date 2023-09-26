@@ -357,24 +357,27 @@ export function Article() {
           {article?.isSubArticle === true ? (
             <div className="row justify-content-between">
               <div className="col-md-8 pe-md-5">
-                <div className="main-article" style={{ textIndent: "2em" }}>
+                <div dangerouslySetInnerHTML={{__html: article?.content }} />
+                {/* <div className="main-article" style={{ textIndent: "2em" }}>
                   {arrContent.map((content, index) => (
                     <p key={index}>{content}</p>
                   ))}
-                </div>
+                </div> */}
               </div>
               <div className="col-md-4">
-                <iframe
-                  title="Map"
-                  src={`https://www.google.com/maps?q=${article?.placeLatitude}, ${article?.placeLongitude}&z=15&output=embed`}
-                  // -7.215650, 112.769650
-                  width="100%"
-                  height="200"
-                  style={{ border: 0, marginBottom: "20px", borderRadius: "10px" }}
-                  allowFullScreen=""
-                  aria-hidden="false"
-                  tabIndex="0"
-                />
+                {article?.hasMap && 
+                  <iframe
+                    title="Map"
+                    src={`https://www.google.com/maps?q=${article?.placeLatitude}, ${article?.placeLongitude}&z=15&output=embed`}
+                    // -7.215650, 112.769650
+                    width="100%"
+                    height="200"
+                    style={{ border: 0, marginBottom: "20px", borderRadius: "10px" }}
+                    allowFullScreen=""
+                    aria-hidden="false"
+                    tabIndex="0"
+                  />
+                }
                 <h4 className="mt-1 mt-md-2  mb-0">
                   <Link onClick={() => (window.location.href = `/articles/${mainArticles?.slug}`)} className="text-decoration-none">
                     {mainArticles?.title}{" "}
@@ -389,9 +392,11 @@ export function Article() {
           ) : (
             <div className="row">
               <div className="col-12">
-                <div className="main-article" style={{ textIndent: "3em" }}>
+                
+                <div dangerouslySetInnerHTML={{__html: article?.content }} />
+                {/* <div className="main-article" style={{ textIndent: "3em" }}>
                   <NewLineText text={article?.content} />
-                </div>
+                </div> */}
                 {subArticle.length
                   ? subArticle?.map((subArticle, index) => (
                       <div className="my-4" key={index}>
@@ -403,7 +408,10 @@ export function Article() {
                         </ImageSubArticle>
                         <p className="cation text-center">{subArticle?.imageCaption}</p>
 
-                        <section className="main-article mt-2">{subArticle?.description}</section>
+                        {/* <section className="main-article mt-2">{subArticle?.description}</section> */}
+                        <section>
+                          <div dangerouslySetInnerHTML={{__html: subArticle?.description }} />
+                        </section>
                       </div>
                     ))
                   : ""}
