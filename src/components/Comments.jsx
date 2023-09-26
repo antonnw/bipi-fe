@@ -9,7 +9,7 @@ export function Comments({ currentId }) {
   const { user } = useContext(AuthContext);
   const [comments, setComments] = useState([]);
   const [activeComment, setActiveComment] = useState(null);
-  console.log(user)
+
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "/" + currentId + "/comments";

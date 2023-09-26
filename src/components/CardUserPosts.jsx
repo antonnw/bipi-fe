@@ -144,7 +144,7 @@ const ArticleStyle = styled.div`
 export function CardUserPosts(props) {
   const { article, deleteArticle, comment, type } = props;
   function isImage(url) {
-    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|)$/.test(url);
   }
   const date = new Date(article?.updatedAt);
   const dateComment = new Date(comment?.updatedAt);
@@ -156,7 +156,7 @@ export function CardUserPosts(props) {
     <ArticleStyle className="d-flex align-items-center border-none mb-3">
       <a href={`/articles/${article?.id}`} className="image">
         {type !== "comments" ? (
-          <img src={!isImage(article?.image) ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
+          <img src={!isImage(article?.image) || article?.image === '' ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
         ) : (
           <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
         )}
@@ -178,7 +178,8 @@ export function CardUserPosts(props) {
 
           <p className="content d-none d-md-block ">
             {type === "comments" && "Commented on " + comment.article?.title + " In response to a comment by " + comment?.replyToUser?.traveler?.name}
-            {article?.content ? parseLines(article?.content) : ""}
+            {/* {article?.content ? parseLines(article?.content) : ""} */}
+            {article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}
           </p>
         </div>
 

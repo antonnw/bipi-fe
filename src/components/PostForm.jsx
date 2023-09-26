@@ -7,6 +7,9 @@ import Swal from "sweetalert2";
 import * as articlesData from "../data/articles";
 import * as usersData from "../data/users";
 
+import { getFileName } from "../utils/getFileName";
+import blankImg from "../assets/images/404.svg";
+
 const NameLabel = styled.label`
   font-size: 1.3em;
   padding-bottom: 0.7rem;
@@ -362,7 +365,7 @@ export function PostForm({ mode, idArticle }) {
       tags: listLabel,
       title: title,
       slug: slug,
-      content: parseLines(content),
+      content: content,
       image: imageFeatured,
       hasMap: isLocation ? isLocation : false,
       placeName: placeName,
@@ -390,7 +393,6 @@ export function PostForm({ mode, idArticle }) {
         // navigate("/user-posts");
       })
       .catch((error) => {
-        console.log('masuk catch publish')
         setIsPublishSubmit(false)
         Swal.hideLoading()
         if (error.response.data.data.message === "Slug is already used") {
@@ -448,7 +450,7 @@ export function PostForm({ mode, idArticle }) {
       tags: listLabel,
       title: title,
       slug: slug,
-      content: parseLines(content),
+      content: content,
       image: imageFeatured,
       hasMap: isLocation ? isLocation : false,
       placeName: placeName,
@@ -488,7 +490,7 @@ export function PostForm({ mode, idArticle }) {
       });
   };
 
-  // edit
+  // =============start edit=============
   if (title === undefined && mode === "edit") {
     setTitle(articleEdit?.title);
   }
@@ -528,9 +530,19 @@ export function PostForm({ mode, idArticle }) {
       isSubArticle: isSubArticle,
     };
     await articlesData.updateArticle(idArticle, newArticle)
-      .then((newArticle) => {
+      .then((response) => {
         setIsUpdateSubmit(false)
         Swal.hideLoading();
+        if (response?.code === 400) {
+          Swal.fire({
+            title: "Updating Failed",
+            text: response?.data?.message,
+            icon: "warning",
+            confirmButtonColor: "#1c1c1c",
+            confirmButtonText: "Try Again",
+          });
+          return;
+        }
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
@@ -539,7 +551,6 @@ export function PostForm({ mode, idArticle }) {
       .catch((error) => {
         setIsUpdateSubmit(false)
         Swal.hideLoading();
-         // console.log(error.response?.data);
         if (error.response.status === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -568,6 +579,7 @@ export function PostForm({ mode, idArticle }) {
     }
     setIsUpdateSaveSubmit(true)
     setSaved(true);
+    Swal.showLoading();
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -588,17 +600,27 @@ export function PostForm({ mode, idArticle }) {
       isSubArticle: isSubArticle,
     };
     await articlesData.updateArticle(idArticle, newArticle)
-      .then((newArticle) => {
+      .then((response) => {
         setIsUpdateSaveSubmit(false)
+        Swal.hideLoading();
+        if (response?.code === 400) {
+          Swal.fire({
+            title: "Updating Failed",
+            text: response?.data?.message,
+            icon: "warning",
+            confirmButtonColor: "#1c1c1c",
+            confirmButtonText: "Try Again",
+          });
+          return;
+        }
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
         window.location.href = "/user-posts";
-        // alert("success");
       })
       .catch((error) => {
-        setIsUpdateSaveSubmit(false)
-         // console.log(error.response?.data);
+        setIsUpdateSaveSubmit(false);
+        Swal.hideLoading();
         if (error.response.status === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -612,7 +634,7 @@ export function PostForm({ mode, idArticle }) {
       });
   };
 
-  // edit
+  // =============end edit=============
 
   const getBlobFromUrl = (myImageUrl) => {
     return new Promise((resolve, reject) => {
@@ -675,14 +697,27 @@ export function PostForm({ mode, idArticle }) {
   const convertUrlToGallery = async (gallery) => {
     try {
       const url = gallery.image;
-      let blob = await getBlobFromUrl(url);
-      let imageData = await getDataFromBlob(blob);
-      const filename = gallery.image.substring(gallery.image.lastIndexOf("/") + 1);
-      listImageGallery.push({
-        filename: filename,
-        base64: imageData,
-        imageCaption: gallery.imageCaption,
-      });
+      if(!url || url === '') {
+        setListImageGallery(currentList => [...currentList, {
+          filename: '',
+          base64: '',
+          imageCaption: gallery.imageCaption
+        }])
+      } else {
+        let blob = await getBlobFromUrl(url);
+        let imageData = await getDataFromBlob(blob);
+        const filename = gallery.image.substring(gallery.image.lastIndexOf("/") + 1);
+        // listImageGallery.push({
+        //   filename: filename,
+        //   base64: imageData,
+        //   imageCaption: gallery.imageCaption,
+        // });
+        setListImageGallery(currentList => [...currentList, {
+          filename: filename,
+          base64: imageData,
+          imageCaption: gallery.imageCaption
+        }])
+      }
       setIsArticleGallery(true);
     } catch (err) {
       return null;
@@ -696,9 +731,10 @@ export function PostForm({ mode, idArticle }) {
       const url = image;
       let blob = await getBlobFromUrl(url);
       let imageData = await getDataFromBlob(blob);
-      const filename = image.substring(image.lastIndexOf("/") + 1);
+      // const filename = image.substring(image.lastIndexOf("/") + 1);
+      const fileName = getFileName(image);
       setImageFeatured({
-        filename: "image.jpg",
+        filename: fileName,
         base64: imageData,
         imageCaption: imageCaption,
       });
@@ -1013,13 +1049,13 @@ export function PostForm({ mode, idArticle }) {
                     }}
                     data-bs-toggle="modal"
                     data-bs-target="#uploadImage"
-                    key={imageGallery.filename}
+                    key={imageGallery.imageCaption}
                     className="pe-2 pb-2 position-relative"
                   >
                     <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={() => removeImageGallery(imageGallery.base64)}>
                       &#10005;
                     </Button>
-                    <img src={imageGallery.base64} className="img-thumbnail" alt="gallery" style={{ width: "12vmax", height: "12vmax" }} />
+                    <img src={imageGallery?.base64 || imageGallery?.base64 !== '' ? imageGallery.base64 : blankImg } className="img-thumbnail" alt="gallery" style={{ width: "12vmax", height: "12vmax" }} />
                   </div>
                 ))}
                 {listImageGallery.length < 3 && (
@@ -1220,7 +1256,7 @@ export function PostForm({ mode, idArticle }) {
                 </label>
               </Tag>
             ))}
-            {listLabel.length < 5 && <input onKeyDown={addLabel} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="default input example"></input>}
+            {listLabel.length < 6 && <input onKeyDown={addLabel} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="default input example"></input>}
           </div>
           <small>Example: tokyo, traveling, food, etc</small>
         </div>
