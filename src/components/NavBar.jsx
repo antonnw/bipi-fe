@@ -47,6 +47,17 @@ const NavStyled = styled.div`
     }
   }
 `;
+const PopAlert = styled.div`
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
+  margin: 50px 20px 0px;
+  z-index: -1;
+  // opacity: 0.9;
+  // border-radius: 8px;
+  // padding: 8px;
+`
 
 export function Navbar(props) {
   const navigate = useNavigate();
@@ -407,6 +418,17 @@ export function Navbar(props) {
             </ul>
           </NavStyled>
         </div>
+        {user && (userProfile?.email === null || userProfile?.email === '' || userProfile?.email === ' ' || !userProfile?.email?.includes('@')) 
+          ? 
+          <PopAlert>
+            <div className="alert alert-danger" role="alert">
+              <div className="text-center">
+                Anda belum mengisi email, isi email terlebih dahulu <a href="/settings">disini!</a>
+              </div>
+            </div> 
+          </PopAlert>
+          : ''
+        }
       </nav>
     </div>
   );

@@ -1,11 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/images/BipiLogoBlack.svg";
 import Swal from "sweetalert2";
 import "./style.css";
 import AuthContext from "../shared/AuthContext";
 import * as authData from "../../data/auth";
+import { BASE_URL } from "../../config/config";
+import axios from "axios";
 
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
@@ -13,6 +15,7 @@ export const ModalAuth = () => {
   const email = useRef("");
   const password = useRef("");
   const { login } = useContext(AuthContext);
+
 
   const loginSubmit = async () => {
     let payload = {
@@ -50,11 +53,11 @@ export const ModalAuth = () => {
         name: values.username,
       })
       .then(() => {
-        setIsSubmit(true)
+        setIsSubmit(false)
         window.location.href = "/after-register";
       })
       .catch((error) => {
-        setIsSubmit(true)
+        setIsSubmit(false)
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -121,8 +124,43 @@ export const ModalAuth = () => {
     }
   };
 
+  const googleLogin = () => {
+    setIsSubmit(true)
+    window.open(`${BASE_URL}/auth/google`,'_blank');
+  }
+
+  const twitterLogin = async () => {
+    setIsSubmit(true);
+    window.open(`${BASE_URL}/auth/twitter`,'_blank');
+  }
+
+  const facebookLogin = async () => {
+    setIsSubmit(true)
+    window.open(`${BASE_URL}/auth/facebook`,'_blank');
+  }
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status');
+    const token = params.get('token');
+    
+    if (status && token) {
+      // Menyimpan token pengguna di localStorage
+      localStorage.setItem("tokens", token);
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token?.data?.access_token}`;
+
+      // Menutup tab saat ini (tab callback Google)
+      // window.close();
+
+      // Mereset URL tanpa parameter
+      window.history.replaceState({}, document.title, window.location.pathname);
+      
+      window.location.reload();
+    }
+  }, [])
+
   return (
-    <div className="modal modal-login fade position-absolute top-50 start-50 translate-middle" id="authModal" tabIndex="-1" aria-labelledby="authModalLabel" aria-hidden="true" modal="show">
+    <div className="modal modal-login fade position-absolute top-50 start-50 translate-middle" id="authModal" tabIndex="-1" aria-labelledby="authModalLabel" aria-hidden="true" modal="show" data-bs-keyboard="false" data-bs-backdrop="static">
       <div className="modal-dialog modal-lg">
         <div className="modal-content p-2">
           <div className="modal-header">
@@ -141,7 +179,7 @@ export const ModalAuth = () => {
                 Sign up
               </a>
             </div>
-            <button type="button" className="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            <button type="button" className="btn-close ms-0" data-bs-dismiss="modal" onClick={() => setIsSubmit(false)} aria-label="Close"></button>
           </div>
           <div className="modal-body">
             <h6 className="mb-4">{mode === "Sign In" ? "Sign in to your account" : "Create your account"}</h6>
@@ -218,22 +256,33 @@ export const ModalAuth = () => {
             </div>
             <div className="row g-2 mt-3">
               <div className="col-sm-12 col-md-4">
-                <a href="#" className="btn btn-outline-dark w-100">
-                  <i className="fa-brands fa-facebook"></i>
-                  &ensp; <span>Sign with Facebook</span>
-                </a>
+                <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => facebookLogin()}>
+                  {isSubmit ? 'Loading..' :
+                  <>
+                    <i className="fa-brands fa-facebook"></i>
+                    &ensp; <span>Sign with Facebook</span>
+                  </>
+                  }
+                </button>
               </div>
               <div className="col-sm-12 col-md-4">
-                <a href="#" className="btn btn-outline-dark w-100">
-                  <i className="fa-brands fa-google"></i>
-                  &ensp; <span>Sign with Google</span>
-                </a>
+                <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => googleLogin()}>
+                  {isSubmit ? 'Loading..' : 
+                  <>
+                    <i className="fa-brands fa-google"></i>
+                    &ensp; <span>Sign with Google</span>
+                  </> }
+                  
+                </button>
               </div>
               <div className="col-sm-12 col-md-4">
-                <a href="#" className="btn btn-outline-dark w-100">
-                  <i className="fa-brands fa-twitter"></i>
-                  &ensp; <span>Sign with Twitter</span>
-                </a>
+                <button className="btn btn-outline-dark w-100" disabled={isSubmit} onClick={() => twitterLogin()}>
+                {isSubmit ? 'Loading..' : 
+                  <>
+                    <i className="fa-brands fa-twitter"></i>
+                    &ensp; <span>Sign with Twitter</span>
+                  </> }
+                </button>
               </div>
             </div>
           </div>
