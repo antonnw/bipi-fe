@@ -236,14 +236,13 @@ export function UserArticles() {
       if (res.code !== 200) {
       }
       setArticlesUser(() => res.data);
-      //  // console.log({ res });
     };
     getArticles();
   }, [params.username, search, orderBy]);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
-  //  // console.log(countArticle);
+
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
@@ -286,29 +285,31 @@ export function UserArticles() {
                 />
               ))}
               <div className="flex flex-column mt-5 gap-4">
-                {countArticle !== 0
+                {countArticle.length > 0
                   ? articlesUser
                       .slice(pageVisited, pageVisited + usersPerPage)
                       .map((article, index) => (
                         <CardArticleBig key={article.id} article={article} />
                       ))
-                  : "LOADING"}
+                  : (<div>No Data...</div>)}
               </div>
-              <ReactPaginate
-                breakLabel="..."
-                nextLabel={">"}
-                onPageChange={changePage}
-                pageRangeDisplayed={3}
-                pageCount={pageCount}
-                previousLabel={"<"}
-                renderOnZeroPageCount={null}
-                containerClassName={"paginationBttns"}
-                pageLinkClassName="pagee-num"
-                previousLinkClassName={"previousBttn"}
-                nextLinkClassName={"nextBttn"}
-                disabledClassName={"paginationDisabled"}
-                activeClassName={"paginationActive"}
-              />
+              {countArticle.length > 0 && 
+                <ReactPaginate
+                  breakLabel="..."
+                  nextLabel={">"}
+                  onPageChange={changePage}
+                  pageRangeDisplayed={3}
+                  pageCount={pageCount}
+                  previousLabel={"<"}
+                  renderOnZeroPageCount={null}
+                  containerClassName={"paginationBttns"}
+                  pageLinkClassName="pagee-num"
+                  previousLinkClassName={"previousBttn"}
+                  nextLinkClassName={"nextBttn"}
+                  disabledClassName={"paginationDisabled"}
+                  activeClassName={"paginationActive"}
+                />
+              }
             </div>
             <Profile className="col-md-4 profile">
               <div className="d-flex align-items-center">
@@ -321,6 +322,7 @@ export function UserArticles() {
                     }
                     width="150px"
                     height="150px"
+                    alt={userProfile?.traveler?.name}
                   />
                 </div>
                 <div className="d-flex engagement ">

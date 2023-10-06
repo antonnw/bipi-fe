@@ -22,9 +22,9 @@ export function ArticleList() {
       let queryParam;
       if (search !== null && byTag === null) {
         queryParam = "?search=" + search + "&limit=50";
+      } else {
+        queryParam = `?limit=50&tag=${byTag}&orderBy=${orderBy}&order=desc`;
       }
-      
-      queryParam = `?limit=50&tag=${byTag}&orderBy=${orderBy}&order=desc`;
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
@@ -70,7 +70,7 @@ export function ArticleList() {
       <div className="container">
         <div className="row justify-content-between mt-5 pt-5">
           <div className="col-sm-12 col-md-7 pb-4 pt-3">
-            {search !== null && <SearchBar placeholder="search" search={search} />}
+            {search !== null && <SearchBar placeholder="search" page="article" search={search} />}
             <h2 className="d-none">{search}</h2>
             {byTag !== null && (
               <div className="d-flex  " style={{ borderBottom: "1px grey solid" }}>
@@ -106,7 +106,7 @@ export function ArticleList() {
             )}
 
             <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not match any articles"}</div>
-            {articles?.length && (
+            {articles?.length > 0 && (
               <ReactPaginate
                 breakLabel="..."
                 nextLabel={">"}

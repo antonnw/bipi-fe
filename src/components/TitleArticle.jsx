@@ -56,13 +56,11 @@ export function TitleArticle(props) {
   return (
     <Card className="col-12 mt-3">
       <h4>
-        <Link onClick={() => (window.location.href = `/articles/${subArticle.id}`)} className="card-title">{subArticle.title} </Link>
+        <Link to={`/articles/${subArticle.slug}`} className="card-title">{subArticle.title} </Link>
       </h4>
-          <p
-            className="reading-time"
-          >
-            {subArticle.readingTime.text}
-          </p>
+      <p className="reading-time">
+        {subArticle.readingTime.text}
+      </p>
     </Card>
   );
 }

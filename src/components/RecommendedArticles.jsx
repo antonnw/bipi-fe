@@ -145,14 +145,14 @@ export function RecommendedArticles(props) {
                     {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                   </p>
                   <p className="card-title">
-                    <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
+                    <Link to={`/articles/${article.slug}`} className="card-title">
                       {article.title}
                     </Link>
                   </p>
                 </div>
               </Card>
             ))
-          : "LOADING"}
+          : (<div>No Data...</div>)}
       </div>
     </div>
   );

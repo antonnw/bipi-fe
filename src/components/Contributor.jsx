@@ -139,7 +139,7 @@ export const Contributor = ({ contributor, article }) => {
           <CardText key={contributor.id} className="d-flex gap-3 ">
             <img src={isImage(contributor?.traveler?.image) ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={"item.name"} width="75px" height="75px" />
             <div>
-              <Link onClick={() => (window.location.href = `/user-articles/${contributor.username}`)} className="text-decoration-none">
+              <Link to={`/user-articles/${contributor.username}`} className="text-decoration-none">
                 <h6 className="fw-bolder">{contributor.traveler?.name ?? "no name"}</h6>
               </Link>
               <div className="d-flex text">
@@ -169,7 +169,7 @@ export const Contributor = ({ contributor, article }) => {
                   <div className="card-text">
                     
                     <p className="card-title">
-                      <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
+                      <Link to={`/articles/${article.slug}`} className="card-title">
                         {article.title}
                       </Link>
                     </p>

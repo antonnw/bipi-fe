@@ -84,13 +84,13 @@ export function CardArticleDescBottom(props) {
   }
   return (
     <ArticleDescBottom className="card mb-lg-5">
-      <div className="image">
+      <div className="inner">
         <img src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
       </div>
       <div className="card-body ps-2 ps-md-3 pe-1 ">
         <div className="d-flex justify-content-between">
           <p className="card-text fw-normal">
-            <Link className="name-user" onClick={() => (window.location.href = `/user-articles/${article.user.username}`)}>
+            <Link className="name-user" to={`/user-articles/${article.user.username}`}>
               {article.user.traveler?.name ?? "not name"}
             </Link>
           </p>
@@ -98,7 +98,7 @@ export function CardArticleDescBottom(props) {
         </div>
 
         <h3 className="card-title">
-          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
+          <Link className="card-title" to={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>

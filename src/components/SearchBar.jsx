@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { useState } from "react";
 import searchIcon from "../assets/images/loupe.svg";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const StyledSearchBar = styled.form`
   width: 100%;
@@ -40,6 +41,7 @@ export function SearchBar(props) {
   const [search, setSearch] = useState();
 
   const [updated, setUpdated] = useState("");
+  const [isSubmit, setIsSubmit] = useState(true);
   const navigate = useNavigate();
 
   const handleChange = (event) => {
@@ -48,18 +50,15 @@ export function SearchBar(props) {
 
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
-      // 👇 Get input value
+      if (search.length < 3) return;
+
+      setIsSubmit(false);
       setUpdated(search);
-      {
-        props.page === "article" && navigate("/article-list?search=" + search);
-      }
-      {
-        props.page === "news" && navigate("/news-list?search=" + search);
-      }
+      const pageUrl = props.page === "article" ? "article-list" : "news-list";
+      navigate(`/${pageUrl}?search=${search}`); 
     }
   };
 
-  //  // console.log(props)
   if (search === undefined && props.search) {
     setSearch(props.search);
   }
@@ -67,8 +66,8 @@ export function SearchBar(props) {
   return (
     <div className="mt-3 mt-lg-0">
       <StyledSearchBar>
-        <input type="text" placeholder="Search Articles" id="search" name="search" value={search} onChange={handleChange} onKeyDown={handleKeyDown} />
-        <StyledButton type="submit">
+        <input type="text" placeholder={`Search ${props.page}`} id="search" name="search" value={search} onChange={handleChange} onKeyDown={handleKeyDown} />
+        <StyledButton disabled={isSubmit} type="submit">
           <img src={searchIcon} style={{ width: "20px", paddingBottom: "3px" }} alt="search" />
         </StyledButton>
       </StyledSearchBar>

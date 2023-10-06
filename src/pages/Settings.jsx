@@ -164,6 +164,9 @@ export function Settings() {
   const [userProfile, setUserProfile] = useState([]);
   const debouncedCity = useDebounce(suggestionsCitiesValue, 1000);
   const debouncedCountry = useDebounce(suggestionsCountriesValue, 1000);
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
 
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
@@ -281,8 +284,6 @@ export function Settings() {
   //   // }, 1000);
   // };
 
-  //  // console.log(userProfile.data?.traveler?.bio)
-
   async function reduce_image_file_size(base64Str, MAX_WIDTH = 150, MAX_HEIGHT = 150) {
     let resized_base64 = await new Promise((resolve) => {
       let img = new Image();
@@ -385,7 +386,7 @@ export function Settings() {
           image: saveImage,
           name: name,
         };
-        console.log({newProfile})
+
         axios({
           method: "patch",
           url: `${BASE_URL}/users/setting/profile`,
@@ -445,9 +446,51 @@ export function Settings() {
       })
       .catch((error) => {
         // alert("Are you sure ?");
-        //  // console.log(recommendedReading +" "+ newPostFromBipiStaff +" "+ allowEmailNotification)
+        // console.log(recommendedReading +" "+ newPostFromBipiStaff +" "+ allowEmailNotification)
       });
   };
+
+  const updatePassword = async (e) => {
+    e.preventDefault();
+
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You want to change your password?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then((result) => {
+      if(result.dismiss) return;
+
+      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+
+      const payload = {
+        oldPassword,
+        newPassword,
+        confirmNewPassword
+      }
+
+      axios({
+        method: 'patch',
+        url: `${BASE_URL}/users/settings/password`,
+        data: payload,
+      }).then((res) => {
+        window.location.reload();
+      }).catch((err) => {
+        console.log(err)
+        const message = err?.response?.data?.data?.message;
+        Swal.fire({
+          title: "Error Occured!",
+          text: message,
+          icon: 'error',
+          confirmButtonText: 'Close!'
+        })
+      })
+
+    })
+  }
 
   const [showSuggestionsCountries, setShowSuggestionsCountries] = useState(false);
   const [showSuggestionsCity, setShowSuggestionsCities] = useState(false);
@@ -467,9 +510,6 @@ export function Settings() {
     setCity(suggestion.id);
     setShowSuggestionsCities(false);
   };
-   // console.log(saveImage);
-   // console.log(reviewImage);
-
 
   return (
     <div
@@ -486,29 +526,29 @@ export function Settings() {
           style={{ borderBottom: "1px grey solid" }}
         >
           <div className="d-flex flex-wrap gap-4">
-            {["Account", "Notification"].map((item, index) => (
+            {["Account", "Notification", "Change Password"].map((item, index) => (
               <div
                 key={item}
                 className={`p-2 ${
                   activeCategory === item && "border-bottom-blue"
                 }`}
               >
-                <a
-                  href="#"
+                <span
                   onClick={() => setActiveCategory(item)}
                   className={`text-black text-decoration-none ${
                     activeCategory === item && "text-blue"
                   }`}
-                  style={{ fontSize: "18px", color: "black" }}
+                  style={{ fontSize: "18px", color: "black", cursor: 'pointer' }}
                 >
                   {item}
-                </a>
+                </span>
               </div>
             ))}
           </div>
         </div>
         <div className="row g-4 justify-content-between">
-          {activeCategory !== "Notification" ? (
+          {activeCategory === "Account" 
+          ? (
             <form
               className="col-sm-12 col-lg-7"
               method="post"
@@ -557,7 +597,7 @@ export function Settings() {
                                   className="dropdown-content"
                                   style={{ textDecoration: "none" }}
                                 >
-                                  <li className="position-relative" href="#">
+                                  <li className="position-relative">
                                     <input
                                       onChange={handleUploadChange}
                                       accept="image/png, image/jpeg"
@@ -838,8 +878,6 @@ export function Settings() {
                           userProfile.data?.traveler?.country?.id
                         );
                         setReviewImage(userProfile.data?.traveler?.image);
-
-                        console.log({city, country, selectCountryId})
                       }}
                     />
                   ) : (
@@ -882,7 +920,9 @@ export function Settings() {
                 </div>
               </div>
             </form>
-          ) : (
+            ) 
+          : activeCategory === "Notification" 
+          ? (
             <FontStyle className="col-sm-12 col-md-7">
               <form onSubmit={updateProfile}>
                 <div className="form-check form-switch pb-3">
@@ -967,6 +1007,69 @@ export function Settings() {
                 </div>
               </form>
             </FontStyle>
+          )
+          : (
+            <form
+              className="col-sm-12 col-lg-7"
+              method="post"
+              onSubmit={updatePassword}
+            >
+              <FontStyle>
+                <div className="row ">
+                  <label htmlFor="oldPassword" className="col-sm-3">
+                    Old Password
+                  </label>
+                  <div className="col-sm-8 ">
+                    <input
+                      type="password"
+                      onChange={(e) => setOldPassword(e.target.value)}
+                      className="form-control"
+                      id="oldPassword"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="row ">
+                  <label htmlFor="newPassword" className="col-sm-3">
+                    New Password
+                  </label>
+                  <div className="col-sm-8 ">
+                    <input
+                      type="password"
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      className="form-control"
+                      id="newPassword"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="row ">
+                  <label htmlFor="confirmationNewPassword" className="col-sm-3">
+                    Confirmation New Password
+                  </label>
+                  <div className="col-sm-8 ">
+                    <input
+                      type="password"
+                      onChange={(e) => setConfirmNewPassword(e.target.value)}
+                      className="form-control"
+                      id="confirmationNewPassword"
+                      required
+                    />
+                  </div>
+                </div>
+              </FontStyle>
+
+              <div className="row">
+                <div className="col-sm-11 pt-2 pe-1 text-end">
+                <Button
+                  text="Save"
+                  colorBg="black"
+                  colorText="white"
+                  type="submit"
+                />
+                </div>
+              </div>
+            </form>
           )}
         </div>
       </div>

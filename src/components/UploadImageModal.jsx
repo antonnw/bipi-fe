@@ -96,8 +96,7 @@ export function UploadImageModal({
     });
     setImageBase64(resized_base64)
     return resized_base64;
-}
-
+  }
 
   const encodeFileBase64 = (file) => {
     var reader = new FileReader();
@@ -105,8 +104,6 @@ export function UploadImageModal({
       reader.readAsDataURL(file);
       reader.onload = () => {
         var Base64 = reader.result;
-        // return Base64;
-        //  // console.log(Base64);
         reduce_image_file_size(Base64)
         setImageBase64(Base64);
       };
@@ -119,6 +116,7 @@ export function UploadImageModal({
   function addImage() {
     
     if (modeUpload === "featured") {
+      if (imageBase64 === undefined || imageBase64 === "" || imageCaption === undefined || imageCaption === "") return; 
       setImageFeatured({
         filename: imageName,
         base64: imageBase64,
@@ -296,7 +294,7 @@ export function UploadImageModal({
               <button type="button" className="btn btn-outline-dark" data-bs-dismiss="modal">
                 Cancel
               </button>
-              <button type="submit" id="btn-upload-img" className="btn btn-dark" data-bs-dismiss={imageCaption === undefined || imageCaption === "" ? '' : 'modal'} onClick={addImage}>
+              <button type="button" id="btn-upload-img" className="btn btn-dark" data-bs-dismiss={imageBase64 === undefined || imageBase64 === "" || imageCaption === undefined || imageCaption === "" ? '' : 'modal'} onClick={addImage}>
                 Upload
               </button>
             </div>
