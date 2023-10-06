@@ -66,7 +66,7 @@ export function RecommendedTopics(props) {
                 {tag.name}
               </Tag>
             ))
-          : "LOADING"}
+          : (<div>No Data...</div>)}
       </div>
     </div>
   );

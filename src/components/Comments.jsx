@@ -87,13 +87,10 @@ export function Comments({ currentId }) {
         alert(error.response?.data);
       });
   };
-  
-  
-
 
   return (
     <div className="comment">
-      <CommentForm submitLabel="Send" handleSubmit={(text) => addComment(text, false, null, null)} />
+      {user && <CommentForm submitLabel="Send" handleSubmit={(text) => addComment(text, false, null, null)} />}
       {comments.length
         ? comments
             .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -112,7 +109,7 @@ export function Comments({ currentId }) {
                 mainCommentId={rootComment.id}
               />
             ))
-        : ""}
+        : (<div><h6> No Comments...</h6></div>)}
     </div>
   );
 }

@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect, useContext } from "react";
 import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles } from "../components";
 import "./style.css";
@@ -83,7 +82,7 @@ export function Articles() {
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=300";
+      const queryParam = "?limit=300&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
       }
@@ -95,7 +94,7 @@ export function Articles() {
   const [cities, setCities] = useState([]);
   useEffect(() => {
     const getCities = async () => {
-      const queryParam = "?countryId=" + selectCountry +"&limit=120";
+      const queryParam = "?countryId=" + selectCountry +"&limit=120&onlyHaveActiveArticle=true";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
@@ -108,7 +107,7 @@ export function Articles() {
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
-      const queryParam = "?limit=7";
+      const queryParam = "?limit=7&onlyHaveActiveArticle=true";
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
@@ -121,8 +120,8 @@ export function Articles() {
   }, []);
 
   const categoryName = ["Show All"];
-  const categoryNameLenght = categories.length;
-  for (var i = 0; i < categoryNameLenght; i++) {
+  const categoryNameLength = categories.length;
+  for (var i = 0; i < categoryNameLength; i++) {
     categoryName.push(categories?.[i].name);
   }
 
@@ -182,7 +181,7 @@ export function Articles() {
   if (activeCategory === undefined) {
     setActiveCategory(category);
   }
-
+  console.log(dataSearch);
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "3rem" }}>
       <Metadata page={window.location.href} />
@@ -224,7 +223,7 @@ export function Articles() {
                             {countries.name}
                           </option>
                         ))
-                    : "LOADING"}
+                    : ""}
                 </select>
               </div>
             </div>
@@ -256,7 +255,7 @@ export function Articles() {
                             {cities.name}
                           </option>
                         ))
-                    : "LOADING"}
+                    : ""}
                 </select>
               </div>
             </div>
@@ -292,9 +291,9 @@ export function Articles() {
           <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
               {!dataSearch.length && !dataSearch.includes(undefined) ? (
-                <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
+                <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : (<div>No Data...</div>)}</div>
               ) : (
-                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : "LOADING"}</div>
+                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : (<div>No Data...</div>)}</div>
               )}
             </div>
             {!dataSearch.length && (

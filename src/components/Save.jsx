@@ -20,19 +20,25 @@ const ButtonStyled = styled.div`
 `;
 
 export function Save(props) {
-  const [articlesFavorite, setArticlesFavorite] = useState([]);
-  useEffect(() => {
-    async function fetchData() {
-
-      const response = await articlesData.getbookmarkedArticles('?limit=100').then((response) => setArticlesFavorite(response?.data));
-      return response;
-    }
-    fetchData();
-  }, []);
-
+  const [articlesBookmark, setArticlesBookmark] = useState([]);
+  const { user } = useContext(AuthContext);
+  const [click, setClick] = useState(false);
+  
   const [changeColor, setChangeColor] = useState("bg-dark");
   const [bg, setBg] = useState("bg-blue");
   const idArticle = props.id;
+
+  useEffect(() => {
+    async function fetchData() {
+
+      const response = await articlesData.getbookmarkedArticles('?limit=100').then((response) => setArticlesBookmark(response?.data));
+      return response;
+    }
+    if (user) {
+      fetchData();
+    }
+  }, [user]);
+
   let bgColor;
   const savePost = async (e) => {
     e.preventDefault();
@@ -56,21 +62,21 @@ export function Save(props) {
       });
   };
 
-  articlesFavorite?.data?.map((order, index) => {
-    if (order.id === idArticle) {
-      bgColor = bg;
+  useEffect(() => {
+    const article = articlesBookmark.find((article) => article.id === idArticle);
+    if (article) {
+      setChangeColor(bg);
+    } else {
+      setChangeColor("bg-dark")
     }
-  });
-  const [click, setClick] = useState(false);
-
-
-  const { user } = useContext(AuthContext);
+  }, [idArticle, articlesBookmark, bg]);
 
   return (
     <>
       {user ? (
         <ButtonStyled id="btn-save" onClick={savePost} className="btn btn-save p-0">
-         <i style={{ textDecoration:"none" }} className={`${bgColor === "bg-blue" || changeColor === "bg-blue" ? "fa-solid" : "fa-regular"} fa-bookmark text-decoration-none ${bgColor === "bg-dark" ? undefined : bgColor} ${click === true && changeColor === "bg-blue" || click === true && changeColor === "bg-dark"? changeColor : ""}`}></i>
+         <i className={`fa-bookmark text-decoration-none ${bgColor === "bg-blue" || changeColor === "bg-blue" ? `fa-solid ${changeColor}` : "fa-regular"}
+         ${(click === true && changeColor === "bg-blue") || (click === true && changeColor === "bg-dark") ? changeColor : ""}`}></i>
         </ButtonStyled>
       ) : (
         <ButtonStyled href="#authModal" data-bs-toggle="modal" className="btn btn-save p-0">

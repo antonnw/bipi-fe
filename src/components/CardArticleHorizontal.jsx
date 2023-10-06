@@ -103,9 +103,9 @@ export function CardArticleHorizontal(props) {
     <ArticleStyle className="border-none mb-4">
       <div className="d-flex justify-content-between">
         <div className="pe-3">
-          <a href="#" className={`${type === "news-home" && "news-home"} ${type === "news" || type === "article-list" || type === "article" ? "article-img" : ""}`}>
+          <span className={`${type === "news-home" && "news-home"} ${type === "news" || type === "article-list" || type === "article" ? "article-img" : ""}`}>
             <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} height="180px" width="270px" />
-          </a>
+          </span>
         </div>
         <div className="card-body">
           {type === "article" || type === "article-list" ? (
@@ -116,7 +116,7 @@ export function CardArticleHorizontal(props) {
             ""
           )}
 
-          <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="text-decoration-none">
+          <Link to={`/articles/${article.slug}`} className="text-decoration-none">
             <h3 className="card-title ">{article.title}</h3>
           </Link>
 

@@ -167,7 +167,7 @@ export function CardUserPosts(props) {
             <span>
               {type === "comments" && comment.comment}
             {article?.title ? (
-              <Link onClick={() => (window.location.href = `/articles/${article?.slug}`)} className="card-title">
+              <Link to={`/articles/${article?.slug}`} className="card-title">
                 {article?.title}
               </Link>
             ) : (

@@ -92,7 +92,7 @@ export const RecommendedBuddies = (props) => {
                 </div>
                 <div className="card-text">
                   <h6>
-                    <Link onClick={() => (window.location.href = `/user-articles/${contributor.username}`)} className="text-decoration-none">
+                    <Link to={`/user-articles/${contributor.username}`} className="text-decoration-none">
                       <span className="fw-bolde">{contributor.traveler?.name ?? "no name"}</span>
                     </Link>
                   </h6>
@@ -100,7 +100,7 @@ export const RecommendedBuddies = (props) => {
                 </div>
               </div>
             ))
-          : "LOADING"}
+          : (<div>No Data...</div>)}
       </Card>
     </div>
   );

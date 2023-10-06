@@ -20,7 +20,7 @@ export function Metadata(props) {
       <meta name="twitter:card" content="summary_large_image"></meta>
       <meta property="twitter:image" content={props?.userProfile !== undefined ? props?.userProfile?.traveler?.image : props?.article?.image}></meta>
       {metaData[0]?.noIndex === "true" &&
-        <meta name="robots”" content="noindex, follow" />
+        <meta name="robots" content="noindex, follow" />
       }
     </Helmet>
   );

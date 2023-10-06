@@ -76,8 +76,10 @@ export function Navbar(props) {
       );
       return { response, notifications };
     }
-    fetchData();
-  }, []);
+    if (user) {
+      fetchData();
+    }
+  }, [user]);
 
   const navigation = [
     {
@@ -160,6 +162,9 @@ export function Navbar(props) {
     userImage = userProfile?.traveler?.image;
   }
 
+  const filteredNavigation = navigation
+  .filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
+
   return (
     <div className="navbar">
       <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
@@ -196,11 +201,11 @@ export function Navbar(props) {
             </div>
 
             <ul className="ms-2 navbar-nav d-flex">
-              {navigation.length
-                ? navigation?.map((item, index) => (
+              {filteredNavigation.length > 0
+                ? filteredNavigation?.map((item, index) => (
                     <li
                       className={`nav-item ${
-                        item.name === "Notification" &&
+                        (item.name === "Notification" && user) &&
                         "dropdown d-none d-lg-block"
                       }`}
                       key={index}
@@ -267,10 +272,9 @@ export function Navbar(props) {
                             {notifications?.length ? (
                               notifications?.map(
                                 (notification, index) => (
-                                  <a
+                                  <span
                                     key={index}
                                     className="dropdown-item"
-                                    href="#"
                                   >
                                     <PopNotification
                                       author="trhss"
@@ -292,7 +296,7 @@ export function Navbar(props) {
                                       notifId={notification.id}
                                       articleId={notification?.article?.slug}
                                     />
-                                  </a>
+                                  </span>
                                 )
                               )
                             ) : (
@@ -312,27 +316,28 @@ export function Navbar(props) {
                   ))
                 : ""}
 
-              <li className="nav-item d-md-block d-lg-none ">
-                <a
-                  className="nav-link position-relative active"
-                  href="/notification"
-                >
-                  <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
-                    {notifCount.length < 100 ? notifCount.length : "99+"}
-                  </NotifCount>
-                  <i className="fa-lg fa-regular fa-bell"></i>{" "}
-                  <span className="ps-3">Notification</span>
-                </a>
-              </li>
+              {user && (
+                <li className="nav-item d-md-block d-lg-none ">
+                  <a
+                    className="nav-link position-relative active"
+                    href="/notification"
+                  >
+                    <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
+                      {notifCount.length < 100 ? notifCount.length : "99+"}
+                    </NotifCount>
+                    <i className="fa-lg fa-regular fa-bell"></i>{" "}
+                    <span className="ps-3">Notification</span>
+                  </a>
+                </li>
+              )}
 
               <li className="nav-item dropdown mt-0 ps-2">
                 {!user && <ButtonModal url="#authModal" text="Sign In" />}
                 {user && (
                   <div>
-                    <a
+                    <span
                       className="nav-link dropdown-toggle pe-5"
                       style={{ marginLeft: "-15px" }}
-                      href="#"
                       id="navbarDropdown"
                       role="button"
                       data-bs-toggle="dropdown"
@@ -352,7 +357,7 @@ export function Navbar(props) {
                       <p className="d-inline ms-3 d-lg-none text-decoration-none">
                         {userProfile?.data?.traveler.name}
                       </p>
-                    </a>
+                    </span>
                     <ul
                       className="dropdown-menu"
                       style={{ marginLeft: "-15px" }}
@@ -388,14 +393,14 @@ export function Navbar(props) {
                         <hr className="dropdown-divider" />
                       </li>
                       <li>
-                        <a className="dropdown-item" href="#">
+                        <span className="dropdown-item" style={{cursor: 'pointer'}}>
                           Privacy
-                        </a>
+                        </span>
                       </li>
                       <li>
-                        <a className="dropdown-item" href="#">
+                        <span className="dropdown-item" style={{cursor: 'pointer'}}>
                           Term of Service
-                        </a>
+                        </span>
                       </li>
                       <li>
                         <a className="dropdown-item" href="/help">
@@ -403,13 +408,13 @@ export function Navbar(props) {
                         </a>
                       </li>
                       <li>
-                        <a
+                        <span
                           className="dropdown-item"
-                          href="#"
                           onClick={() => logout()}
+                          style={{ cursor: 'pointer' }}
                         >
                           Sign Out
-                        </a>
+                        </span>
                       </li>
                     </ul>{" "}
                   </div>
@@ -418,17 +423,14 @@ export function Navbar(props) {
             </ul>
           </NavStyled>
         </div>
-        {user && (userProfile?.email === null || userProfile?.email === '' || userProfile?.email === ' ' || !userProfile?.email?.includes('@')) 
-          ? 
+        {user && (userProfile?.email === null || !userProfile?.email?.includes('@')) && 
           <PopAlert>
-            <div className="alert alert-danger" role="alert">
+            <div className={`alert alert-danger`} role="alert">
               <div className="text-center">
                 Anda belum mengisi email, isi email terlebih dahulu <a href="/settings">disini!</a>
               </div>
             </div> 
-          </PopAlert>
-          : ''
-        }
+          </PopAlert>}
       </nav>
     </div>
   );

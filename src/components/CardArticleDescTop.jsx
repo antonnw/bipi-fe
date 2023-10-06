@@ -85,9 +85,9 @@ export function CardArticleDescTop(props) {
   return (
     <ArticleDescTop className="card  mb-lg-5" style={{ boxShadow: "none" }}>
       <div className="card-body ps-2">
-        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} icon={article.category.image}/>
+        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} icon={article.category.image} blankImg={blankImg}/>
         <h3 className="card-title">
-          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
+          <Link className="card-title" to={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>

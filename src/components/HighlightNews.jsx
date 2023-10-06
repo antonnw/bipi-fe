@@ -91,7 +91,7 @@ export function HighlightNews(props) {
             <span className="card-text fw-normal">{news.user?.traveler?.name}</span> - <span className="card-time"> {moment(news.createdAt).format("MMM D, YYYY")} </span>
           </p>
           <h2 className="card-title">
-            <Link onClick={() => (window.location.href = `/articles/${news.id}`)} className="fw-bold card-title">
+            <Link to={`/articles/${news.id}`} className="fw-bold card-title">
               {news.title}
             </Link>
           </h2>

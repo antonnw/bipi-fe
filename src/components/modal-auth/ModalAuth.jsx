@@ -145,14 +145,10 @@ export const ModalAuth = () => {
     const token = params.get('token');
     
     if (status && token) {
-      // Menyimpan token pengguna di localStorage
+
       localStorage.setItem("tokens", token);
       axios.defaults.headers.common["Authorization"] = `Bearer ${token?.data?.access_token}`;
 
-      // Menutup tab saat ini (tab callback Google)
-      // window.close();
-
-      // Mereset URL tanpa parameter
       window.history.replaceState({}, document.title, window.location.pathname);
       
       window.location.reload();

@@ -60,7 +60,7 @@ export function CardArticleBig(props) {
       {/* big content */}
       <div className="card border-none" style={{ boxShadow: "none" }}>
         <h3 className="card-title">
-          <Link className="card-title" onClick={() => (window.location.href = `/articles/${article.slug}`)}>
+          <Link className="card-title" to={`/articles/${article.slug}`}>
             {article.title}{" "}
           </Link>
         </h3>
@@ -72,9 +72,10 @@ export function CardArticleBig(props) {
         >
           <img src={isImage(article.image) ? article.image : blankImg} className="card-img-top" alt={article.imageCaption} />
         </div>
-        <div className="card-body me-0">
+        <div className="card-body me-0 py-2 px-1">
           <div className="card-size">
-            <p className="card-text">{article.content}</p>
+            {/* <p className="card-text">{article.content}</p> */}
+            <div className="card-text" dangerouslySetInnerHTML={{__html: article.content}}/>
           </div>
           <div className="d-flex justify-content-between align-items-center">
             <div>

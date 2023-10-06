@@ -122,7 +122,9 @@ export function FavoriteArticles(props) {
       const response = await articlesData.getLikedArticles('?limit=5').then((response) => setArticles(response?.data));
       return response;
     }
-    fetchData();
+    if (token){
+      fetchData();
+    }
   }, [token]);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
@@ -147,7 +149,7 @@ export function FavoriteArticles(props) {
                         {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                       </p>
                       <p className="card-title">
-                        <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
+                        <Link to={`/articles/${article.slug}`} className="card-title">
                           {article.title}
                         </Link>
                       </p>

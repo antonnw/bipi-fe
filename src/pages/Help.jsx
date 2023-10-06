@@ -83,7 +83,7 @@ export function Help() {
               </div>
             </div>
 
-            <div className="text-center pt-5">
+            <div className="text-center pt-5 d-none">
               <h2>Still have Questions?</h2>
               <button type="button" onClick={() => setOpenForm(!openForm)} className="rounded mb-2 btn btn-outline-dark btn-md mt-3">
                 Submit a request

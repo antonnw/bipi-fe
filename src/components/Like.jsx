@@ -20,14 +20,18 @@ const ButtonStyled = styled.div`
 
 export function Like(props) {
   const [articlesFavorite, setArticlesFavorite] = useState([]);
+  const { user } = useContext(AuthContext);
+
   useEffect(() => {
     async function fetchData() {
 
       const response = await articlesData.getLikedArticles('?limit=100').then((response) => setArticlesFavorite(response?.data));
-      return response;
+      // return response;
     }
-    fetchData();
-  }, []);
+    if(user) {
+      fetchData();
+    }
+  }, [user]);
 
   const [changeColor, setChangeColor] = useState("bg-dark");
   const [click, setClick] = useState(false);
@@ -42,44 +46,46 @@ export function Like(props) {
         if (changeColor === "bg-red") {
           setChangeColor("bg-dark");
           setBg("bg-dark");
-        setClick(false)
-
+          setClick(false)
         }
+
         if (changeColor === "bg-dark") {
           setChangeColor("bg-red");
           setBg("bg-red");     
         }
+
         if (bgColor === "bg-red") {
           setChangeColor("bg-dark");
           setBg("bg-dark");
-        setClick(false)
-
-
+          setClick(false)
         }
+
         if (bgColor === "bg-dark") {
           setChangeColor("bg-red");
           setBg("bg-red");     
         }
-         // console.log(like)
-        
       })
       .catch((error) => {
         // alert(error.response?.data);
       });
   };
-  articlesFavorite?.data?.map((order, index) => {
-    if (order.id === idArticle) {
-      bgColor = bg;
+
+  useEffect(() => {
+    const article = articlesFavorite.find((article) => article.id === idArticle);
+    if (article) {
+      setChangeColor(bg);
+    } else {
+      setChangeColor("bg-dark")
     }
-  });
-  //  // console.log(bgColor)
-  const { user } = useContext(AuthContext);
+  }, [idArticle, articlesFavorite, bg]);
+
   return (
     <>
       {user ? (
         <ButtonStyled id="btn-favorite " onClick={likePost} className="btn btn-favorite p-0">
-      <i className={`${bgColor === "bg-red" || changeColor === "bg-red" ? "fa-solid" : "fa-regular"} fa-heart text-decoration-none ${bgColor === "bg-dark" ? undefined : bgColor} ${click === true && changeColor === "bg-red" || click === true && changeColor === "bg-dark"? changeColor : ""}`}></i>
-    </ButtonStyled>
+          <i className={`fa-heart text-decoration-none ${bgColor === "bg-red" || changeColor === "bg-red" ? `fa-solid ${changeColor}` : "fa-regular"}
+          ${(click === true && changeColor === "bg-red") || (click === true && changeColor === "bg-dark") ? changeColor : ""}`}></i>
+        </ButtonStyled>
       ) : (
         <ButtonStyled href="#authModal" data-bs-toggle="modal" className="btn btn-favorite p-0">
           <i className={`${bgColor === "bg-red" || changeColor === "bg-red" ? "fa-solid" : "fa-regular"} fa-heart fa-sm ${bgColor} ${changeColor}`}></i>

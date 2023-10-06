@@ -1,10 +1,13 @@
 import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom } from "../components";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { useParams, Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
+
+import moment from "moment";
+import AuthContext from "../components/shared/AuthContext";
 
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -239,6 +242,9 @@ export function Article() {
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
+
+  const { user } = useContext(AuthContext)
+
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "?limit=6&random=true";
@@ -257,8 +263,10 @@ export function Article() {
     const readArticle = async (idNotif, idArticle) => {
       await articlesData.readArticle(params.id)
     };
-    readArticle();
-  }, []);
+    if (user){
+      readArticle();
+    }
+  }, [user, params]);
 
   useEffect(() => {
     const getArticles = async () => {
@@ -271,12 +279,14 @@ export function Article() {
 
       //  // console.log({ res });
 
-      const queryParam2 = "/" + res.data?.mainArticle?.id ;
-      const res2 = await articlesData.getArticles(queryParam2);
-
-      if (res2.code !== 200) {
+      if (res.data.mainArticle) {
+        const queryParam2 = "/" + res.data?.mainArticle?.id;
+        const res2 = await articlesData.getArticles(queryParam2);
+  
+        if (res2.code !== 200) {
+        }
+        setMainArticles(() => res2.data);
       }
-      setMainArticles(() => res2.data);
 
       //  // console.log(res2.data);
     };
@@ -316,7 +326,7 @@ export function Article() {
   }
   const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
-   // console.log(article.id);
+   // console.log(like);
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
       <Metadata page={window.location.href} article={article} />
@@ -337,12 +347,12 @@ export function Article() {
                 {article?.user?.traveler?.name}{" "}
               </Link>
               {/* <h6 className="occupation">{article?.user?.traveler?.occupation === null && "Traveler"}</h6> */}
-              <p className="time">Apr 15, 2020 - 4 min read</p>
+              <p className="time">{moment(article?.createdAt).format("MMM D, YYYY") + ' - ' + article?.readingTime?.text}</p>
             </div>
           </div>
           <div className="d-flex align-items-center">
             <div className="me-4">
-              <span className="me-2">{like ? like : article?.likes}</span>
+              <span className="me-2">{user ? like ? like : article?.likes : ""}</span>
               <Like id={article.id} setLike={setLike} />
             </div>
             <div className=" me-4">
@@ -363,6 +373,7 @@ export function Article() {
                     <p key={index}>{content}</p>
                   ))}
                 </div> */}
+                asdad
               </div>
               <div className="col-md-4">
                 {article?.hasMap && 
@@ -379,11 +390,13 @@ export function Article() {
                   />
                 }
                 <h4 className="mt-1 mt-md-2  mb-0">
-                  <Link onClick={() => (window.location.href = `/articles/${mainArticles?.slug}`)} className="text-decoration-none">
+                  <Link to={`/articles/${mainArticles?.slug}`} className="text-decoration-none">
                     {mainArticles?.title}{" "}
                   </Link>
                 </h4>
-                {mSubArticle.length ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) : ""}
+                {mSubArticle.length > 0
+                ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) 
+                : ""}
                 <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
                   {galleries.length ? <Gallery /> : ""}
                 </section>
@@ -397,7 +410,7 @@ export function Article() {
                 {/* <div className="main-article" style={{ textIndent: "3em" }}>
                   <NewLineText text={article?.content} />
                 </div> */}
-                {subArticle.length
+                {subArticle.length > 0
                   ? subArticle?.map((subArticle, index) => (
                       <div className="my-4" key={index}>
                         <Link className="text-decoration-none" onClick={() => (window.location.href = `/articles/${subArticle.slug}`)}>
@@ -414,7 +427,7 @@ export function Article() {
                         </section>
                       </div>
                     ))
-                  : ""}
+                  : (<div className="my-3">No Data...</div>)}
               </div>
             </div>
           )}
@@ -462,10 +475,14 @@ export function Article() {
           <Comments currentId={params.id} />
         </div>
 
-        <section>
+        <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>
           <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
           <div className="scroll">
-            <div className="d-flex  justify-content-center gap-3 ">{articles.length ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) : "LOADING"}</div>
+            <div className="d-flex  justify-content-center gap-3 ">
+              {articles.length > 0 
+              ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) 
+              : (<div className="row text-center"><h5>No Data...</h5></div>)}
+            </div>
           </div>
         </section>
       </div>

@@ -13,6 +13,7 @@ const ContributorStyle = styled.div`
   margin-bottom: 10px;
   flex-direction: column;
   justify-content: center;
+  cursor: pointer;
   .card-text {
     overflow: hidden;
     display: -webkit-box;
@@ -335,12 +336,12 @@ export function Contributors() {
                         </div>
                       </ContributorStyle>
                     ))
-                  : ""}
+                  : (<div>No Data...</div>)}
               </div>
               <Profile>
                 <div className="d-flex align-items-center d-lg-none p-2">
                   <div className="image">
-                    <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" />
+                    <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
                   </div>
                   <div className="d-flex engagement">
                     <div className="text-center ">
@@ -357,7 +358,7 @@ export function Contributors() {
                   <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
                     <div className="d-none  d-lg-block">
                       <div className="image">
-                        <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" />
+                        <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
                       </div>
                       <div className="d-flex engagement ">
                         <div className="text-center ">
@@ -370,7 +371,7 @@ export function Contributors() {
                         </div>
                       </div>
                     </div>
-                    <Link onClick={() => (window.location.href = `/user-articles/${contributor.username}`)} className="text-decoration-none">
+                    <Link to={`/user-articles/${contributor?.username}`} className="text-decoration-none">
                       <h2 className="name text-decoration-underline ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
                     </Link>
 
@@ -379,7 +380,7 @@ export function Contributors() {
                       <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
                     </div>
                   </div>
-                  <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px" }}>
+                  <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px", width: "100%" }}>
                     <h5>Popular Article</h5>
                     {contributor?.articles.length
                       ? contributor?.articles.map((article, index) => (
@@ -389,7 +390,7 @@ export function Contributors() {
                             </div>
                             <div className="card-text">
                               <p className="card-title">
-                                <Link onClick={() => (window.location.href = `/articles/${article.slug}`)} className="card-title">
+                                <Link to={`/articles/${article.slug}`} className="card-title">
                                   {article.title}
                                 </Link>
                               </p>
@@ -397,7 +398,7 @@ export function Contributors() {
                             </div>
                           </Card>
                         ))
-                      : ""}
+                      : (<div className="my-2">No Data...</div>)}
                   </div>
                 </div>
               </Profile>
@@ -405,7 +406,9 @@ export function Contributors() {
             <h4 className="pt-2">Suggested Contributors</h4>
             <div className="flex flex-column pt-2">
               <div className="accordion " id="accordionExample">
-                {contributors.length ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) : ""}
+                {contributors.length 
+                ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) 
+                : (<div>No Data...</div>)}
               </div>
             </div>
           </div>
