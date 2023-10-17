@@ -49,7 +49,7 @@ const Button = styled.div`
 export function CircleButton(props) {
   const icons = props.icon;
   return (
-    <Button className="circle-button bgwhite">
+    <Button className="circle-button bgwhite" style={{cursor: 'pointer'}}>
       <a href={props.url} data-bs-toggle="modal">
         <i className={icons}></i>
       </a>

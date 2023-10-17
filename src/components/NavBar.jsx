@@ -65,7 +65,7 @@ export function Navbar(props) {
 
   const [notifications, setNotifications] = useState([]);
 
-  const [userProfile, setUserProfile] = useState([]);
+  const [userProfile, setUserProfile] = useState(null);
   useEffect(() => {
     async function fetchData() {
       const notifications = await notificationsData
@@ -392,17 +392,17 @@ export function Navbar(props) {
                       <li>
                         <hr className="dropdown-divider" />
                       </li>
-                      <li>
+                      <li className="d-none">
                         <span className="dropdown-item" style={{cursor: 'pointer'}}>
                           Privacy
                         </span>
                       </li>
-                      <li>
+                      <li className="d-none">
                         <span className="dropdown-item" style={{cursor: 'pointer'}}>
                           Term of Service
                         </span>
                       </li>
-                      <li>
+                      <li className="d-none">
                         <a className="dropdown-item" href="/help">
                           Help
                         </a>
@@ -423,7 +423,7 @@ export function Navbar(props) {
             </ul>
           </NavStyled>
         </div>
-        {user && (userProfile?.email === null || !userProfile?.email?.includes('@')) && 
+        {user && (userProfile && (userProfile?.email === null || !userProfile?.email?.includes('@'))) && 
           <PopAlert>
             <div className={`alert alert-danger`} role="alert">
               <div className="text-center">

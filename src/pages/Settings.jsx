@@ -239,7 +239,7 @@ export function Settings() {
 
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=10&search=" + debouncedCountry;
+      const queryParam = "?limit=240&search=" + debouncedCountry;
       const res = await articlesData.getCountries(queryParam);
 
       if (res.code !== 200) {
@@ -256,7 +256,7 @@ export function Settings() {
 
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=1000&countryId=" + selectCountryId + "&search=" + debouncedCity;
+      const queryParam = "?limit=6000&countryId=" + selectCountryId + "&search=" + debouncedCity;
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
@@ -709,6 +709,7 @@ export function Settings() {
                       className="form-control"
                       id="inputUsername3"
                       readOnly={view}
+                      maxLength={20}
                     />
                   </div>
                 </div>

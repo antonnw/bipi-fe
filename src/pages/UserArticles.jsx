@@ -6,6 +6,7 @@ import {
   Button,
   SearchBar,
   RecommendedBuddies,
+  NoData
 } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
@@ -291,7 +292,7 @@ export function UserArticles() {
                       .map((article, index) => (
                         <CardArticleBig key={article.id} article={article} />
                       ))
-                  : (<div>No Data...</div>)}
+                  : <NoData />}
               </div>
               {countArticle.length > 0 && 
                 <ReactPaginate

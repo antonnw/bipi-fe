@@ -22,6 +22,7 @@ export function Metadata(props) {
       {metaData[0]?.noIndex === "true" &&
         <meta name="robots" content="noindex, follow" />
       }
+      <meta name="referrer" content="no-referrer" />
     </Helmet>
   );
 }

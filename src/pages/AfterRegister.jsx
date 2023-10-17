@@ -54,7 +54,7 @@ export function AfterRegister() {
   return (
     <Style className="mt-5 pt-5 px-2  d-flex justify-content-center align-items-center">
       <div className="text-center">
-        <img src={robot} width="220px" height="220px"/>
+        <img src={robot} width="220px" height="220px" alt="register page"/>
         <h1>Account registered successfully</h1>
         <p>Please login here</p>
         <ButtonModal url="#authModal" text="Log In" />

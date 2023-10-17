@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata, Contributor, RecommendedArticles, RecommendedTopics } from "../components";
+import { Metadata, Contributor, RecommendedArticles, RecommendedTopics, NoData } from "../components";
 import "./style.css";
 import blankImg from "../assets/images/404.svg";
 import moment from "moment";
@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
 import * as articlesData from "../data/articles";
+
 const ContributorStyle = styled.div`
   display: flex;
   margin-bottom: 10px;
@@ -287,6 +288,7 @@ const Card = styled.div`
     }
   }
 `;
+
 export function Contributors() {
   const [contributors, setContributors] = useState([]);
   const [contributor, setContributor] = useState();
@@ -298,8 +300,14 @@ export function Contributors() {
 
       if (res.code !== 200) {
       }
-      setContributors(() => res.data);
-      setContributor(() => res.data[0]);
+
+      const filteredContributors = res.data.filter(contributor => contributor.articles.length > 0);
+
+      setContributors(filteredContributors);
+      
+      if (filteredContributors.length > 0) {
+        setContributor(filteredContributors[0]);
+      }
     };
 
     getContributors();
@@ -336,7 +344,7 @@ export function Contributors() {
                         </div>
                       </ContributorStyle>
                     ))
-                  : (<div>No Data...</div>)}
+                  : <NoData />}
               </div>
               <Profile>
                 <div className="d-flex align-items-center d-lg-none p-2">
@@ -398,7 +406,7 @@ export function Contributors() {
                             </div>
                           </Card>
                         ))
-                      : (<div className="my-2">No Data...</div>)}
+                      : <NoData IsBgGray={true} />}
                   </div>
                 </div>
               </Profile>
@@ -408,7 +416,7 @@ export function Contributors() {
               <div className="accordion " id="accordionExample">
                 {contributors.length 
                 ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) 
-                : (<div>No Data...</div>)}
+                : <NoData />}
               </div>
             </div>
           </div>

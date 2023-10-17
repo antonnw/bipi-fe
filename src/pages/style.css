@@ -111,6 +111,11 @@ ul li a.nav-link:hover {
   font-size: 2em;
 }
 
+#EmptyComponent {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* footer */
 #footer a {
   text-decoration: none;

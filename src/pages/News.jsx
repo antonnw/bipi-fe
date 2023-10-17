@@ -11,7 +11,8 @@ import {
   RecentlySaved,
   CardArticleHorizontal,
   SearchBar,
-  Metadata
+  Metadata,
+  NoData
 } from "../components";
 
 import "./style.css";
@@ -43,16 +44,17 @@ export function News() {
             <section id="popular-articles">
               <div className="section-header mb-5 me-0 pe-0"></div>
               {/* big content */}
-              {news.length ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : (<div className="my-3">No Data...</div>)}
+              {news.length ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : <NoData />}
             </section>
-            <h2 className="mb-4">Headlines</h2>
-            <div className="flex flex-column gap-4">{news.length ? news.slice(1, 6).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news" />) : (<div>No Data...</div>)}</div>
-            <hr />
-            <div className={`${news.length ? 'd-flex' : 'd-none'} justify-content-center pt-5 pb-5`}>
-              <Link onClick={() => (window.location.href = `/news-list`)}>
-                <button className="btn btn-outline-dark py-1 px-3">Show More</button>
-              </Link>
-            </div>
+
+          <h2 className="mb-4">Headlines</h2>
+          <div className="flex flex-column gap-4">{news.slice(1, 6).length ? news.slice(1, 6).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news" />) : <NoData />}</div>
+          <hr />
+          <div className={`${news.slice(1, 6).length > 5 ? 'd-flex' : 'd-none'} justify-content-center pt-5 pb-5`}>
+          <Link to={`/news-list`}>
+            <button className="btn btn-outline-dark py-1 px-3">Show More</button>
+          </Link>
+          </div>
           </div>
           <div className="col-md-3 mt-0">
             <RecommendedTopics />
