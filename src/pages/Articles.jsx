@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react";
-import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles } from "../components";
+import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData } from "../components";
 import "./style.css";
 import ReactPaginate from "react-paginate";
 import globe from "../assets/images/globe.svg";
@@ -82,7 +82,7 @@ export function Articles() {
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=300&onlyHaveActiveArticle=true";
+      const queryParam = "?limit=240&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
       }
@@ -94,7 +94,7 @@ export function Articles() {
   const [cities, setCities] = useState([]);
   useEffect(() => {
     const getCities = async () => {
-      const queryParam = "?countryId=" + selectCountry +"&limit=120&onlyHaveActiveArticle=true";
+      const queryParam = "?countryId=" + selectCountry +"&limit=6000&onlyHaveActiveArticle=true";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
@@ -181,7 +181,7 @@ export function Articles() {
   if (activeCategory === undefined) {
     setActiveCategory(category);
   }
-  console.log(dataSearch);
+
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "3rem" }}>
       <Metadata page={window.location.href} />
@@ -291,9 +291,9 @@ export function Articles() {
           <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
               {!dataSearch.length && !dataSearch.includes(undefined) ? (
-                <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : (<div>No Data...</div>)}</div>
+                <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : <NoData />}</div>
               ) : (
-                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : (<div>No Data...</div>)}</div>
+                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : <NoData />}</div>
               )}
             </div>
             {!dataSearch.length && (

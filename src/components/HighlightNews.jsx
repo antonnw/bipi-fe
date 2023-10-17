@@ -96,11 +96,12 @@ export function HighlightNews(props) {
             </Link>
           </h2>
           <p className="card-content position-relative">
-            {news.content}{" "}
-            <a href="#" className="position-absolute bottom-0 end-0 bg-white text-primary text-decoration-none">
+            <div dangerouslySetInnerHTML={{ __html: news.content }} />
+            {news.content.length > 50 && 
+            <span className="position-absolute bottom-0 end-0 bg-white text-primary text-decoration-none"style={{ cursor: 'pointer' }}>
               {" "}
               ... read more
-            </a>
+            </span>}
           </p>
           <br />
         </HighlighNewsStyle>

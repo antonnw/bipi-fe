@@ -1,6 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useContext, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import logo from "../../assets/images/BipiLogoBlack.svg";
 import Swal from "sweetalert2";
 import "./style.css";
@@ -12,6 +11,7 @@ import axios from "axios";
 export const ModalAuth = () => {
   const [mode, setMode] = useState("Sign In");
   const [isSubmit, setIsSubmit] = useState(false);
+  const username = useRef("");
   const email = useRef("");
   const password = useRef("");
   const { login } = useContext(AuthContext);
@@ -24,7 +24,6 @@ export const ModalAuth = () => {
     };
     await login(payload)
       .then(() => {
-        // alert("success");
         window.location.href = "/";
       })
       .catch((error) =>
@@ -37,7 +36,6 @@ export const ModalAuth = () => {
         })
       );
   };
-  const navigate = useNavigate();
 
   //Form values
   const [values, setValues] = useState({});
@@ -50,11 +48,31 @@ export const ModalAuth = () => {
         email: values.email,
         password: values.password,
         confirmPassword: values.password2,
-        name: values.username,
+        name: values.name,
+        username: values.username
       })
-      .then(() => {
+      .then( async (res) => {
         setIsSubmit(false)
-        window.location.href = "/after-register";
+        if (res?.code === 400) {
+          Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: res?.data?.message,
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Try Again",
+          })
+          return;
+        }
+        const newUser = {
+          email: values.email,
+          password: values.password
+        }
+        await login(newUser)
+        .then(() => {
+          window.location.href = "/";
+        }).catch(() => {
+          window.location.href = "/after-register";
+        })
       })
       .catch((error) => {
         setIsSubmit(false)
@@ -79,14 +97,26 @@ export const ModalAuth = () => {
     } else {
       delete errors[name];
     }
+
+    const regexUsername = /^[a-zA-Z0-9_]*$/;
+    if (name === "username" && !regexUsername.test(values.username)) {
+      setErrors({
+        ...errors,
+        username: "username cannot contain space and special character!",
+      });
+    } else {
+      delete errors[username];
+    }
+
     if (name === "email" && !new RegExp(/^\S+@\S+\.\S+$/).test(values.email)) {
       setErrors({
         ...errors,
-        email: "Enter a valid email address",
+        email: "enter a valid email address!",
       });
     } else {
       delete errors[email];
     }
+
     if (name === "password2" && value !== values.password) {
       setErrors({
         ...errors,
@@ -95,8 +125,8 @@ export const ModalAuth = () => {
     } else {
       delete errors[password];
     }
+
   };
-  //  // console.log(errors);
 
   const handleChange = (event) => {
     event.persist();
@@ -110,9 +140,10 @@ export const ModalAuth = () => {
     });
   };
 
-  const handleSubmit = () => {
-    if (Object.keys(errors).length === 0 && Object.keys(values).length === 4) {
-      regisSubmit();
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (Object.keys(errors).length === 0 && Object.keys(values).length === 5) {
+      regisSubmit(e);
     } else {
       Swal.fire({
         icon: "error",
@@ -181,7 +212,11 @@ export const ModalAuth = () => {
             <h6 className="mb-4">{mode === "Sign In" ? "Sign in to your account" : "Create your account"}</h6>
             <form className="row g-3" method="post" autoComplete="none">
               <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
-                <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onChange={handleChange} required />
+                <input type="text" autoComplete="none" placeholder="Name" className="form-control" name="name" onChange={handleChange} required />
+                <div className="text-danger">{errors.name && errors.name}</div>
+              </div>
+              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+                <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={20} required ref={username} />
                 <div className="text-danger">{errors.username && errors.username}</div>
               </div>
               <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
@@ -190,7 +225,7 @@ export const ModalAuth = () => {
               <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
                 <input type="password" placeholder="*******" className="form-control" ref={password} />
               </div>
-              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
+              <div className={`col-sm-12 ${mode !== "Sign Up" && "d-none"}`}>
                 <input type="email" placeholder="Email" className="form-control" name="email" onChange={handleChange} required />
                 <div className="text-danger">{errors.email && errors.email}</div>
               </div>
@@ -218,7 +253,7 @@ export const ModalAuth = () => {
 
               <div className="d-grid gap-2">
                 {mode === "Sign Up" ? (
-                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={() => handleSubmit()}>
+                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={(e) => handleSubmit(e)}>
                     {isSubmit ? `Loading...` : `Sign Up`}
                   </button>
                 ) : (

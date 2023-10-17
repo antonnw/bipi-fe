@@ -41,13 +41,19 @@ const ArticleStyle = styled.div`
   }
   .card-text.date {
     font-size: 11px;
-    font-weight:bolder;
+    font-weight: bolder;
   }
 
   .card-body {
     padding-right: 15px;
     overflow: hidden;
     max-height: 73.3px;
+  }
+
+  .content { 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -99,6 +105,13 @@ export function CardArticleHorizontal(props) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
 
+  const truncateContent = (content, maxCharCount) => {
+    if (content.length > maxCharCount) {
+      return content.slice(0, maxCharCount) + '...';
+    }
+    return content;
+  };
+
   return (
     <ArticleStyle className="border-none mb-4">
       <div className="d-flex justify-content-between">
@@ -122,7 +135,7 @@ export function CardArticleHorizontal(props) {
 
           {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
           {/* {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>} */}
-          <div className={`card-text ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: article.content }} />
+          <div className={`card-text content ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 150) }} />
         </div>
       </div>
     </ArticleStyle>

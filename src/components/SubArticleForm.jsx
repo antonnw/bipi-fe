@@ -80,14 +80,17 @@ export function SubArticleForm({
   articles,
   setSelectArticleId
 }) {
+
+  const [title, setTitle] = useState("");
+
   function editSubArticle(id) {
     if (subArticle.id === id) {
       setIdEdit(id);
+      setTitleSubArticle(title);
       setContentSubArticle(subArticle.description)
+      setSelectArticleId(subArticle.id);
     }
-    setTitleSubArticle(subArticle.title);
-    setSelectArticleId(subArticle.id);
-    setContentSubArticle(subArticle.description);
+    console.log(titleSubArticle)
   }
 
   const handleSuggestionArticle = (suggestion) => {
@@ -98,8 +101,6 @@ export function SubArticleForm({
     setContentSubArticle(suggestion.content);
   };
 
-  const [title, setTitle] = useState("");
-
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "/" + subArticle?.id;
@@ -109,10 +110,10 @@ export function SubArticleForm({
       }
       setTitle(() => res?.data?.title);
     };
-
-    getArticles();
-  }, []);
-
+    if (subArticle?.id) {
+      getArticles();
+    }
+  }, [subArticle?.id]);
 
   const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
 
@@ -150,7 +151,7 @@ export function SubArticleForm({
             readOnly
             className="form-control"
             value={typeSubArticle === "new Sub Article" ? titleSubArticle : title}
-            onFocus={() => {setShowSuggestionsArticle(true)}}
+            // onFocus={() => {setShowSuggestionsArticle(true)}}
             onChange={(e) => {setSuggestionsArticleValue(titleSubArticle); setTitleSubArticle(e.target.value)}}
             name="title"
             id="title"
@@ -158,6 +159,7 @@ export function SubArticleForm({
           />
         ) : (
           <input
+            readOnly={subArticle?.id === idEdit ? true : false}
             name="title"
             id="title"
             className="form-control"
@@ -185,7 +187,7 @@ export function SubArticleForm({
         <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label" style={{ color: 'black' }}>
           Content
         </NameLabel>
-        {typeSubArticle !== "new Sub Article" && subArticle.id !== idEdit ? (
+        {typeSubArticle !== "new Sub Article" && subArticle.id === idEdit ? (
           <textarea
             type="text"
             readOnly
@@ -194,14 +196,14 @@ export function SubArticleForm({
             onChange={(e) => setContentSubArticle(e.target.value)}
             name="content"
             id="content"
-            placeholder="Add content ..."
+            placeholder="Add content atas? ..."
             rows="3"
           ></textarea>
         ) : (
           <textarea
             type="text"
             className="form-control"
-            value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit && contentSubArticle !== undefined ? contentSubArticle : subArticle.description}
+            value={typeSubArticle === "new Sub Article" || (subArticle.id === idEdit && contentSubArticle !== undefined) ? contentSubArticle : subArticle.description}
             onChange={(e) => setContentSubArticle(e.target.value)}
             name="content"
             id="content"

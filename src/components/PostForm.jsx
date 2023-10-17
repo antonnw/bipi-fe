@@ -1,14 +1,19 @@
 import { useState, useEffect } from "react";
 import styled from "styled-components";
 import { SubArticleForm, UploadImageModal, CropImage } from "../components";
-import { useNavigate } from "react-router-dom";
 import "./../pages/style.css";
 import Swal from "sweetalert2";
 import * as articlesData from "../data/articles";
 import * as usersData from "../data/users";
+import jwt_decode from "jwt-decode";
 
 import { getFileName } from "../utils/getFileName";
 import blankImg from "../assets/images/404.svg";
+
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+// import { Code, Strikethrough, Subscript, Superscript, Underline } from '@ckeditor/ckeditor5-basic-styles';
+// import Editor from "./CkEditor/index.js";
 
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -192,8 +197,6 @@ export function PostForm({ mode, idArticle }) {
     setListSubArticle(filtered);
   }
 
-  // -----------
-
   // article gallery
   const [isArticleGallery, setIsArticleGallery] = useState();
   const [imageGalleryPreview, setImageGalleryPreview] = useState();
@@ -236,7 +239,7 @@ export function PostForm({ mode, idArticle }) {
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=254";
+      const queryParam = "?limit=240";
       const res = await articlesData.getCountries(queryParam);
 
       if (res.code !== 200) {
@@ -249,20 +252,22 @@ export function PostForm({ mode, idArticle }) {
 
   const [cities, setCities] = useState([]);
   const getCities = async (idCountry) => {
-    const queryParam = "?limit=1000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
+    const queryParam = "?limit=6000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
     const res = await articlesData.getCities(queryParam);
 
     if (res.code !== 200) {
     }
     setCities(() => res.data);
-     // console.log(res.data);
-     // console.log(queryParam);
   };
 
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getCategories = async () => {
-      const queryParam = "?limit=7";
+      const currentUser = jwt_decode(token);
+      let queryParam = "?limit=8";
+      if (currentUser.is_admin) {
+        queryParam += `&is_admin=${currentUser.is_admin}`
+      }
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
@@ -335,7 +340,7 @@ export function PostForm({ mode, idArticle }) {
     if(!imageFeatured || !title || !slug || !content || !selectCategory) {
       Swal.fire({
         title: "Publishing Failed",
-        text: "complete the image data and field with an asterisk(*)!",
+        text: "complete the field with an asterisk(*)!",
         icon: "warning",
         confirmButtonColor: "#1c1c1c",
         confirmButtonText: "Try Again",
@@ -385,18 +390,19 @@ export function PostForm({ mode, idArticle }) {
     };
     
     await articlesData.storeArticle(newArticle)
-      .then((newArticle) => {
-        // window.location.reload();
-        // show loading
+      .then((response) => {
         setIsPublishSubmit(false)
         Swal.hideLoading();
+        setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
-        window.location.href = "/user-posts";
-         // console.log(newArticle);
-        setSaved(true);
 
-        // navigate("/user-posts");
+        if (response.code === 201) {
+          Swal.fire('Article Published!', '', 'success');
+          window.location.href = "/user-posts";
+        } else {
+          Swal.fire('An error occurred while publishing the article!', '', 'error');
+        }
       })
       .catch((error) => {
         setIsPublishSubmit(false)
@@ -418,11 +424,8 @@ export function PostForm({ mode, idArticle }) {
             confirmButtonText: "Try Again",
           });
         }
-
-         // console.log(error.response.data.data.message);
       });
   };
-   // console.log(listImageGallery);
 
   const saveArticle = async () => {
     const isValidate = validateMandatoryField();
@@ -453,16 +456,22 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
+
     await articlesData.storeArticle(newArticle)
-      .then((newArticle) => {
+      .then((response) => {
         setIsSaveSubmit(false);
         Swal.hideLoading();
-        // window.location.reload();
         setSaved(true);
         window.onmouseleave = "";
         window.onbeforeunload = "";
-        // navigate("/user-posts");
-        window.location.href = "/user-posts";
+
+        if (response.code === 201) {
+          Swal.fire('Article Saved!', '', 'success');
+          window.location.href = "/user-posts";
+        } else {
+          Swal.fire('An error occurred while saving the article!', '', 'error');
+        }
+
       })
       .catch((error) => {
         setIsSaveSubmit(false);
@@ -476,8 +485,6 @@ export function PostForm({ mode, idArticle }) {
             confirmButtonText: "Try Again",
           });
         }
-
-         // console.log(error);
       });
   };
 
@@ -515,10 +522,15 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
+
     await articlesData.updateArticle(idArticle, newArticle)
       .then((response) => {
         setIsUpdateSubmit(false)
         Swal.hideLoading();
+        setSaved(true);
+        window.onmouseleave = "";
+        window.onbeforeunload = "";
+
         if (response?.code === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -529,9 +541,7 @@ export function PostForm({ mode, idArticle }) {
           });
           return;
         }
-        setSaved(true);
-        window.onmouseleave = "";
-        window.onbeforeunload = "";
+        Swal.fire('Article Updated!', '', 'success');
         window.location.href = "/user-posts";
       })
       .catch((error) => {
@@ -579,10 +589,15 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
     };
+
     await articlesData.updateArticle(idArticle, newArticle)
       .then((response) => {
         setIsUpdateSaveSubmit(false)
         Swal.hideLoading();
+        setSaved(true);
+        window.onmouseleave = "";
+        window.onbeforeunload = "";
+
         if (response?.code === 400) {
           Swal.fire({
             title: "Updating Failed",
@@ -593,9 +608,7 @@ export function PostForm({ mode, idArticle }) {
           });
           return;
         }
-        setSaved(true);
-        window.onmouseleave = "";
-        window.onbeforeunload = "";
+        Swal.fire('Article Updated!', '', 'success');
         window.location.href = "/user-posts";
       })
       .catch((error) => {
@@ -739,7 +752,6 @@ export function PostForm({ mode, idArticle }) {
     setShowSuggestionsCities(false);
     setPlaceLatitude(suggestion.latitude);
     setPlaceLongitude(suggestion.longitude);
-    //  // console.log(suggestion);
   };
 
   const [duplicateSlug, setDuplicateSlug] = useState(true);
@@ -747,15 +759,12 @@ export function PostForm({ mode, idArticle }) {
   const checkSlug = async (slug) => {
     await articlesData.checkSlug(slug)
       .then((res) => {
-        //  // console.log(slug);
         setDuplicateSlug(res.data.status);
       })
       .catch((error) => {
         console.log({error})
-        // alert(error.response.data);
       });
   };
-  //  // console.log(duplicateSlug);
 
   const [validated, setValidated] = useState(false);
 
@@ -780,8 +789,14 @@ export function PostForm({ mode, idArticle }) {
   };
   const parseSlug = (value) => {
     const text = value.toLowerCase().replace(/ /g, "-");
-    setSlug(text);
+    const res = filterSlug(text);
+    setSlug(res);
   };
+
+  const filterSlug = (value) => {
+    const text = value.toLowerCase().replace(/[^a-zA-Z0-9-]/g, "");
+    return text
+  }
 
   useEffect(() => {
     const getArticles = async () => {
@@ -797,6 +812,7 @@ export function PostForm({ mode, idArticle }) {
         setPublishStatus(res.data.publishStatus);
         setSelectCountryId(res.data?.country?.id);
         setSelectCity(res.data?.city?.id);
+        setSelectCategory(res.data?.category?.name);
         setSuggestionsCitiesValue(res.data?.city?.name);
         setIsLocation(res.data?.hasMap);
         setIsSubArticle(isSubArticle);
@@ -824,7 +840,6 @@ export function PostForm({ mode, idArticle }) {
       getArticles();
     }
   }, [idArticle]);
-   // console.log(publishStatus);
 
   return (
     <>
@@ -885,6 +900,7 @@ export function PostForm({ mode, idArticle }) {
               setTitle(e.target.value);
               parseSlug(e.target.value.toLowerCase());
               checkSlug(e.target.value);
+              filterSlug(e.target.value);
             }}
             name="title"
             placeholder="Add title ..."
@@ -900,7 +916,7 @@ export function PostForm({ mode, idArticle }) {
             className="form-control"
             value={slug}
             onChange={(e) => {
-              setSlug(e.target.value);
+              setSlug(filterSlug(e.target.value));
               checkSlug(e.target.value);
             }}
             name="slug"
@@ -914,7 +930,44 @@ export function PostForm({ mode, idArticle }) {
           <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label fw-bold required">
             Content
           </NameLabel>
-          <textarea
+
+          <CKEditor
+            editor={ ClassicEditor }
+            data={ content }
+            onReady={ editor => {
+              editor.editing.view.change((writer) => {
+                writer.setStyle(
+                    "height",
+                    "500px",
+                    editor.editing.view.document.getRoot()
+                );
+                })
+            }}
+            onChange={(event, editor) => {
+              const data = editor.getData()
+              setContent(data);
+            }}
+            onBlur={(event, editor) => {
+              // do something when CKEditor not focus
+            }}
+            onFocus={( event, editor) => {
+              // do something when CKEdtior focused
+            }}
+            config={{
+              heading: {
+                options: [
+                  { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+                  { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
+                  { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
+                  { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' },
+                  { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' },
+                  { model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5' },
+                  { model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6' },
+                ]
+              }
+            }}
+          />
+          {/* <textarea
             type="text"
             multiline="true"
             className="form-control"
@@ -926,7 +979,7 @@ export function PostForm({ mode, idArticle }) {
             placeholder="Add content ..."
             rows="5"
             required
-          ></textarea>
+          ></textarea> */}
         </div>
         {!isSubArticle && (
           <div className="mb-3  mt-4">
@@ -967,6 +1020,7 @@ export function PostForm({ mode, idArticle }) {
                     setImageName={setImageName}
                     setImagePreview={setImagePreview}
                     imagePreview={imagePreview}
+                    setSelectArticleId={setSelectArticleId}
                   />
                 </div>
               ))}
@@ -989,11 +1043,13 @@ export function PostForm({ mode, idArticle }) {
                 articles={articles}
                 setSelectArticleId={setSelectArticleId}
               />
-              <div className="mb-3 d-flex justify-content-end mt-4">
-                <ButtonSubArticle type="button" required onClick={() => addSubArticle()}>
-                  Add Article
-                </ButtonSubArticle>
-              </div>
+              {!idEdit && 
+                <div className="mb-3 d-flex justify-content-end mt-4">
+                  <ButtonSubArticle type="button" required onClick={() => addSubArticle()}>
+                    Add Article
+                  </ButtonSubArticle>
+                </div>
+              }
             </div>
 
           </div>

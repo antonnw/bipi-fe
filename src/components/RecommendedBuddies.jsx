@@ -3,6 +3,7 @@ import * as articlesData from "../data/articles";
 import { Link } from "react-router-dom";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
+import { NoData } from "../components"
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -100,7 +101,7 @@ export const RecommendedBuddies = (props) => {
                 </div>
               </div>
             ))
-          : (<div>No Data...</div>)}
+          : <NoData />}
       </Card>
     </div>
   );

@@ -3,6 +3,9 @@ import * as articlesData from "../data/articles";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
+import { NoData } from "../components"
+
+import Articles from './../data/json/Articles.json'
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -125,7 +128,6 @@ export function RecommendedArticles(props) {
       setArticles(() => res.data);
     };
     getArticles();
-    //  // console.log({ res });
   }, []);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
@@ -152,7 +154,25 @@ export function RecommendedArticles(props) {
                 </div>
               </Card>
             ))
-          : (<div>No Data...</div>)}
+          : Articles.data.length 
+            ? Articles.data.map((article, index) => (
+              <Card key={index}>
+                <div className="image mt-1 d-md-none d-lg-block">
+                  <img src={article.image} alt={article.imageCaption} width="70px" height="60px" />
+                </div>
+                <div className="card-text">
+                  <p className="username">
+                    {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
+                  </p>
+                  <p className="card-title">
+                    <Link to={`#`} className="card-title">
+                      {article.title}
+                    </Link>
+                  </p>
+                </div>
+              </Card>
+            )) 
+            : <NoData /> }
       </div>
     </div>
   );

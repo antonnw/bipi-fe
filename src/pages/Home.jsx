@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor } from "../components";
+import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import globe from "../assets/images/globe.svg";
@@ -21,7 +21,13 @@ export function Home() {
 
       if (res.code !== 200) {
       }
-      setContributors(() => res.data);
+
+      let filteredContributors = res.data;
+      if(res.data.length > 0) {
+        filteredContributors = res.data.filter(contributor => contributor.articles.length > 0);
+      }
+      setContributors(filteredContributors);
+
     };
 
     getContributors();
@@ -30,7 +36,7 @@ export function Home() {
   const [countries, setCountries] = useState([]);
   useEffect(() => {
     const getCountries = async () => {
-      const queryParam = "?limit=300&onlyHaveActiveArticle=true";
+      const queryParam = "?limit=240&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
       }
@@ -47,7 +53,7 @@ export function Home() {
       const queryParam =
         "?countryId=" +
         selectedCountry +
-        "&limit=120&onlyHaveActiveArticle=true";
+        "&limit=6000&onlyHaveActiveArticle=true";
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
@@ -209,7 +215,7 @@ export function Home() {
                     </option>
                     {countries.length
                       ? countries
-                          .filter((country) => country._count.articles > 0)
+                          // .filter((country) => country._count.articles > 0)
                           .map((countries, index) => (
                             <option className="list-option" key={countries.id} value={countries.id}>
                               {countries.name}
@@ -264,7 +270,7 @@ export function Home() {
         </div>
 
         <div className={`container section-category ${categories.length > 0 ? 'd-block' : 'd-none'}`}>
-          <div className="scroll d-flex justify-content-between">
+          <div className="scroll d-flex justify-content-start">
             {categories.length > 0
               ? categories.map((category, index) => (
                   <div
@@ -274,7 +280,7 @@ export function Home() {
                     }}
                     className="category"
                     type="button">
-                    <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="auto" style={{objectFit: 'cover'}}/>
+                    <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="auto"/>
                     <h5 className="text-center">{category.name}</h5>
                   </div>
                 ))
@@ -295,15 +301,15 @@ export function Home() {
           </div>
           <hr />
           {!dataSearch.length  > 0  ? (
-            <div className="media-scroller ">
-              <div className="d-flex gap-3">
+            <div className="media-scroller">
+              <div className={`d-flex gap-3 ${articles.filter((articles) => articles.isSubArticle === true).length > 0 ? '' : 'w-100'}`}>
                 {articles.filter((articles) => articles.isSubArticle === true).length > 0
                   ? articles
                       .filter((articles) => articles.isSubArticle === true)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescBottom key={index} article={article} />)
-                  : (<div>No Data...</div>)}
-                  {articles.filter((articles) => articles.isSubArticle === true).length > 0
+                  : <NoData />}
+                  {articles.filter((articles) => articles.isSubArticle === true).length >= 10
                   ? <span className="sub-article ms-2 me-2 show-all-btn">
                       <a href="/articles" className="text-decoration-none">
                         <div className="rounded-circle ms-2">
@@ -317,14 +323,14 @@ export function Home() {
             </div>
           ) : articlesLength.filter(filterSubArticle).length <= 10 ? (
             <div className="media-scroller">
-              <div className="d-flex gap-3">
+              <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
                 {articles.filter(filterSubArticle).length > 0
                   ? articles
                       .filter(filterSubArticle)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                  : (<div>No Data...</div>)}
-                  {articles.filter(filterSubArticle).length > 0
+                  : <NoData />}
+                  {articles.filter(filterSubArticle).length >= 10
                     ? 
                     <span className="sub-article ms-4 show-all-btn">
                       <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
@@ -340,13 +346,13 @@ export function Home() {
           ) : (
             <div>
               <div className="media-scroller">
-                <div className="d-flex gap-3">
+                <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
                   {articles.filter(filterSubArticle).length > 0
                     ? articles
                         .filter(filterSubArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                    : (<div>No Data...</div>)}
+                    : <NoData />}
                 </div>
               </div>
             </div>
@@ -359,14 +365,14 @@ export function Home() {
           </div>
           {!dataSearch.length > 0 ? (
             <div className="media-scroller">
-              <div className="d-flex gap-3">
+              <div className={`d-flex gap-3 ${articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0 ? '' : 'w-100'}`}>
                 {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
                   ? articles
                       .filter((article) => article.isSubArticle === false && article.category.name !== "News")
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : (<div>No Data...</div>)}
-                  {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
+                  : <NoData />}
+                  {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
                   ? <span className=" main-article  ms-2 me-2 show-all-btn">
                       <a href="/articles" className="text-decoration-none">
                         <div className="rounded-circle ms-3">
@@ -381,14 +387,14 @@ export function Home() {
             </div>
           ) : articles.filter(filterMainArticle).length <= 10 ? (
             <div className="media-scroller">
-              <div className="d-flex gap-3">
+              <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
                 {articles.filter(filterMainArticle).length > 0
                   ? articles
                       .filter(filterMainArticle)
                       .slice(0, 10)
                       .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : (<div>No Data...</div>)}
-                  {articles.filter(filterMainArticle).length > 0 
+                  : <NoData />}
+                  {articles.filter(filterMainArticle).length >= 10 
                     ? 
                     <span className="main-article ms-4 show-all-btn">
                       <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
@@ -404,13 +410,13 @@ export function Home() {
           ) : (
             <div className="d-flex">
               <div className="media-scroller">
-                <div className="d-flex gap-3">
+                <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
                   {articles.filter(filterMainArticle).length > 0
                     ? articles
                         .filter(filterMainArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                    : (<div>No Data...</div>)}
+                    : <NoData />}
                 </div>
               </div>
             </div>
@@ -423,11 +429,11 @@ export function Home() {
           </div>
           <div className="row justify-content-between">
             {/* big content */}
-            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length > 0 ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : ""}</div>
+            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length > 0 ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : <NoData />}</div>
 
             {/* end big content */}
             <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column">{news.length > 0 ? news.slice(1, 5).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news-home" />) 
-            : (<div>No Data...</div>)}</div>
+            : <NoData />}</div>
           </div>
         </section>
 
@@ -435,18 +441,14 @@ export function Home() {
           <div className="section-header mb-4">
             <h3 className="section-title">Top Contributors</h3>
           </div>
-          <div className="row justify-content-center g-3">
+          <div className="row justify-content-start g-3">
             {contributors.length > 0
               ? contributors.map((contributor, index) => (
                   <div key={index} className="col-sm-6 col-md-4">
                     <TopContributor rank={index + 1} contributor={contributor} />
                   </div>
                 ))
-              : (
-                <div>
-                  No Data...
-                </div>
-              )}
+              : <NoData />}
           </div>
         </section>
 
@@ -461,11 +463,7 @@ export function Home() {
                     <CardArticleHorizontal article={article} type="article" />
                   </div>
                 ))
-              : (
-                <div className="col-sm-12 col-md-6">
-                  No Data...
-                </div>
-              )}
+              : <NoData />}
           </div>
         </section>
 
@@ -480,11 +478,7 @@ export function Home() {
                     <CardArticleHorizontal article={article} type="article" />
                   </div>
                 ))
-              : (
-                <div className="col-sm-12 col-md-6">
-                  No Data...
-                </div>
-              )}
+              : <NoData />}
           </div>
         </section>
       </div>

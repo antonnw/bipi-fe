@@ -1,4 +1,4 @@
-import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom } from "../components";
+import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData } from "../components";
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { useParams, Link } from "react-router-dom";
@@ -373,7 +373,6 @@ export function Article() {
                     <p key={index}>{content}</p>
                   ))}
                 </div> */}
-                asdad
               </div>
               <div className="col-md-4">
                 {article?.hasMap && 
@@ -406,20 +405,20 @@ export function Article() {
             <div className="row">
               <div className="col-12">
                 
-                <div dangerouslySetInnerHTML={{__html: article?.content }} />
+                <div className="mb-5" dangerouslySetInnerHTML={{__html: article?.content }} />
                 {/* <div className="main-article" style={{ textIndent: "3em" }}>
                   <NewLineText text={article?.content} />
                 </div> */}
                 {subArticle.length > 0
                   ? subArticle?.map((subArticle, index) => (
-                      <div className="my-4" key={index}>
-                        <Link className="text-decoration-none" onClick={() => (window.location.href = `/articles/${subArticle.slug}`)}>
+                      <div className="mt-5" key={index}>
+                        <Link className="text-decoration-none" to={`/articles/${subArticle.slug}`}>
                           <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
                         </Link>
                         <ImageSubArticle>
                           <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt={subArticle?.imageCaption} width="917px" height="560px" />
                         </ImageSubArticle>
-                        <p className="cation text-center">{subArticle?.imageCaption}</p>
+                        <p className="cation text-center mt-3">{subArticle?.imageCaption}</p>
 
                         {/* <section className="main-article mt-2">{subArticle?.description}</section> */}
                         <section>
@@ -427,7 +426,7 @@ export function Article() {
                         </section>
                       </div>
                     ))
-                  : (<div className="my-3">No Data...</div>)}
+                  : <NoData />}
               </div>
             </div>
           )}
@@ -481,7 +480,7 @@ export function Article() {
             <div className="d-flex  justify-content-center gap-3 ">
               {articles.length > 0 
               ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) 
-              : (<div className="row text-center"><h5>No Data...</h5></div>)}
+              : <NoData />}
             </div>
           </div>
         </section>

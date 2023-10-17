@@ -30,7 +30,7 @@ export function Footer(props) {
                 </a>
               </p>
             </div>
-            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3 d-none">
               <h5 className="mb-4 font-weight-bold">Pages</h5>
               <p>
               <a href="#" style={{ color: "white", marginTop: "20px" }}>
