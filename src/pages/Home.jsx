@@ -103,7 +103,7 @@ export function Home() {
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getCategories = async () => {
-      const queryParam = "?limit=7&onlyHaveActiveArticle=true";
+      const queryParam = "?limit=7";
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
@@ -167,14 +167,6 @@ export function Home() {
     articles.filter(filterMainArticle).map((article, index) => mainArticlesLength.push(article));
   }
 
-  // if (window.matchMedia('(display-mode: standalone)').matches) {
-  //   // Aplikasi berjalan sebagai PWA
-  //   console.log('Aplikasi berjalan sebagai PWA.');
-  // } else {
-  //   // Aplikasi tidak berjalan sebagai PWA
-  //   console.log('Aplikasi tidak berjalan sebagai PWA.');
-  // }
-  
   return (
     <div className="home">
       <Metadata page={window.location.href}/>
@@ -288,7 +280,7 @@ export function Home() {
                     }}
                     className="category"
                     type="button">
-                    <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="auto"/>
+                    <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="133px"/>
                     <h5 className="text-center">{category.name}</h5>
                   </div>
                 ))
