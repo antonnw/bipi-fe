@@ -4,24 +4,67 @@ export function Metadata(props) {
   const urlPage = props.page.split('/');
   const page = urlPage[3].split('?');
   const metaData = data.websitePage.filter(data => data.page === page[0] )
+
+  const title = props?.userProfile !== undefined 
+                ? props?.userProfile?.username + " - Bipi Traveller Profile" 
+                : props?.article?.title
+                  ? props.article.title
+                  : metaData[0]?.title
+
+  const keyword = props?.userProfile !== undefined 
+                  ? props?.userProfile?.traveler?.name 
+                  : props?.article?.SEOKeyword
+                    ? props.article.SEOKeyword
+                    : metaData[0]?.keyword
+
+  const description = props?.userProfile !== undefined 
+                      ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio 
+                      : props?.article?.SEODescription
+                        ? props.article.SEODescription
+                        : metaData[0]?.description
+
+  const og_image = props?.userProfile !== undefined 
+                    ? props?.userProfile?.traveler?.image 
+                    : props?.article?.image
+                      ? props.article.image
+                      : 'https://drive.bipi.world/logo/BipiLogoBlack.png'
+
+  const og_title = ''
+  const og_description = props?.userProfile !== undefined 
+                          ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio 
+                          : metaData[0]?.description
+
+  const twitter_card = 'summary_large_image'
+  const twitter_title = props?.userProfile !== undefined 
+                        ? props?.userProfile?.username + " - Bipi Traveller Profile" 
+                        : metaData[0]?.title
+
+  const twitter_description = props?.userProfile !== undefined 
+                              ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio 
+                              : metaData[0]?.description
+
+  const twitter_image = props?.userProfile !== undefined 
+                        ? props?.userProfile?.traveler?.image 
+                        : props?.article
+                          ? props?.article?.image
+                          : 'https://drive.bipi.world/logo/BipiLogoBlack.png'
+
   return (
     <Helmet>
       <meta charSet="utf-8" />
-      <title>{props?.userProfile !== undefined ? props?.userProfile?.username + " - Bipi Traveller Profile" : metaData[0]?.title}</title>
-      {props?.article && 
-        <title>{props?.article?.title}</title>
-      }
-      <meta property="og:image" content={props?.userProfile !== undefined ? props?.userProfile?.traveler?.image : props?.article?.image} />
-      <meta name="keyword" content={props?.userProfile !== undefined ? props?.userProfile?.traveler?.name : metaData[0]?.keyword} />
-      <meta name="description" content={props?.userProfile !== undefined ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio : metaData[0]?.description} />
-      <meta property="og:description" content={props?.userProfile !== undefined ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio : metaData[0]?.description}></meta>
-      <meta property="twitter:title" content={props?.userProfile !== undefined ? props?.userProfile?.username + " - Bipi Traveller Profile" : metaData[0]?.title}></meta>
-      <meta property="twitter:description" content={props?.userProfile !== undefined ? props?.userProfile?.articles?.length + " Post " + props?.userProfile?.statistic?.totalLikes + " Likes - " + props?.userProfile?.traveler?.bio : metaData[0]?.description}></meta>
-      <meta name="twitter:card" content="summary_large_image"></meta>
-      <meta property="twitter:image" content={props?.userProfile !== undefined ? props?.userProfile?.traveler?.image : props?.article?.image}></meta>
-      {metaData[0]?.noIndex === "true" &&
-        <meta name="robots" content="noindex, follow" />
-      }
+      <title>{title}</title>
+      <meta name="keywords" content={keyword} />
+      <meta name="description" content={description} />
+      <meta property="og:title" content={title} />
+      <meta property="og:image" content={og_image} />
+      <meta property="og:description" content={description} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={og_image} />
+      <meta name="twitter:card" content={twitter_card} />
+      {/* {metaData[0]?.noIndex === "true" &&
+      } */}
+      <meta name="robots" content="index, follow" />
       <meta name="referrer" content="no-referrer" />
     </Helmet>
   );
