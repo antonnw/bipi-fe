@@ -69,4 +69,20 @@ self.addEventListener('message', (event) => {
   }
 });
 
+self.addEventListener('fetch', event => {
+  const requestUrl = new URL(event.request.url);
+
+  // Contoh: abaikan URL callback
+  if (requestUrl.pathname === '/auth/google/callback') {
+    return;
+  }
+
+  // Lanjutkan dengan menangani permintaan
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      return response || fetch(event.request);
+    })
+  );
+});
+
 // Any other custom service worker logic can go here.

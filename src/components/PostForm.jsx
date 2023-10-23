@@ -212,8 +212,6 @@ export function PostForm({ mode, idArticle }) {
     setListImageGallery(filtered);
   }
 
-  // -------------
-
   const [articles, setArticles] = useState();
   useEffect(() => {
     async function fetchData() {
@@ -281,21 +279,32 @@ export function PostForm({ mode, idArticle }) {
   // label
   const [listLabel, setListLabel] = useState([]);
 
-  function addLabel(e) {
+  const [SEODescription, setSEODescription] = useState("");
+  const [SEOKeyword, setSEOKeyword] = useState([]);
+
+  function addLabel(e, isTags = true) {
     if (e.target.value !== "") {
       if (e.key === ",") {
-        setListLabel([...listLabel, e.target.value]);
+        if(isTags) {
+          if (listLabel.includes(e.target.value)) return;
+          setListLabel([...listLabel, e.target.value]);
+        } else {
+          if (SEOKeyword.includes(e.target.value)) return;
+          setSEOKeyword([...SEOKeyword, e.target.value]);
+        }
         e.target.value = "";
       }
     }
-    if (e.target.value === ",") {
-      e.target.value = "";
-    }
   }
 
-  function removeLabel(labelName) {
-    const filtered = listLabel.filter((label) => label !== labelName);
-    setListLabel(filtered);
+  function removeLabel(labelName, isTags = true) {
+    if(isTags) {
+      const filtered = listLabel.filter((label) => label !== labelName);
+      setListLabel(filtered);
+    } else {
+      const filtered = SEOKeyword.filter((keyword) => keyword !== labelName);
+      setSEOKeyword(filtered);
+    }
   }
 
   const [saved, setSaved] = useState();
@@ -311,7 +320,6 @@ export function PostForm({ mode, idArticle }) {
     getSaved();
   }
 
-  // edit
   const [selectCountry, setSelectCountry] = useState();
   const [publishStatus, setPublishStatus] = useState();
   const [title, setTitle] = useState("");
@@ -387,6 +395,8 @@ export function PostForm({ mode, idArticle }) {
       subArticles: listSubArticle,
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
+      SEODescription: SEODescription,
+      SEOKeyword: SEOKeyword.join(',')
     };
     
     await articlesData.storeArticle(newArticle)
@@ -455,6 +465,8 @@ export function PostForm({ mode, idArticle }) {
       subArticles: listSubArticle,
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
+      SEODescription: SEODescription,
+      SEOKeyword: SEOKeyword.join(',')
     };
 
     await articlesData.storeArticle(newArticle)
@@ -521,6 +533,8 @@ export function PostForm({ mode, idArticle }) {
       subArticles: listSubArticle,
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
+      SEODescription: SEODescription,
+      SEOKeyword: SEOKeyword.join(',')
     };
 
     await articlesData.updateArticle(idArticle, newArticle)
@@ -588,6 +602,8 @@ export function PostForm({ mode, idArticle }) {
       subArticles: listSubArticle,
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
+      SEODescription: SEODescription,
+      SEOKeyword: SEOKeyword.join(',')
     };
 
     await articlesData.updateArticle(idArticle, newArticle)
@@ -833,6 +849,8 @@ export function PostForm({ mode, idArticle }) {
           ]);
         });
         res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
+        setSEODescription(res.data?.SEODescription);
+        setSEOKeyword(res.data?.SEOKeyword.split(','))
       // }
 
     };
@@ -1282,10 +1300,10 @@ export function PostForm({ mode, idArticle }) {
         </div>
         <div className="mb-3  mt-4">
           <NameLabel htmlFor="exampleInputEmail1" className="form-label">
-            Label
+            Tags
           </NameLabel>
 
-          <div className="mb-0 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
+          <div className="mb-0 p-3 d-flex flex-wrap" style={{ border: "1px solid gray", borderRadius: "8px"  }}>
             {listLabel.map((label, index) => (
               <Tag key={label}>
                 <span className="pe-3">{label}</span>
@@ -1294,9 +1312,45 @@ export function PostForm({ mode, idArticle }) {
                 </label>
               </Tag>
             ))}
-            {listLabel.length < 6 && <input onKeyDown={addLabel} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="default input example"></input>}
+            {listLabel.length < 6 && <input onKeyDown={(e) => addLabel(e)} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Topics" aria-label="Tags input input"></input>}
           </div>
           <small>Example: tokyo, traveling, food, etc</small>
+
+          <div className="strike mb-2 mt-4">
+            <span>SEO Field</span>
+          </div>
+
+          <div className="">
+            <NameLabel htmlFor="seokeyword" className="form-label">
+              Seo Keyword
+            </NameLabel>
+            <div className="mb-0 p-3 d-flex flex-wrap" style={{ border: "1px solid gray", borderRadius: "8px" }}>
+              {SEOKeyword.map((keyword, index) => (
+                <Tag key={keyword}>
+                  <span className="pe-3">{keyword}</span>
+                  <label type="button" style={{ border: "none", borderRadius: "50%" }} onClick={() => removeLabel(keyword, false)}>
+                    &#10005;
+                  </label>
+                </Tag>
+              ))}
+              <input onKeyDown={(e) => addLabel(e, false)} style={{ flexGrow: "1", border: "none", outline: "none" }} type="text" placeholder="Add Keyword ..." aria-label="seo keyword input"></input>
+            </div>
+        </div>
+          <div className="mb-2 mt-3">
+            <NameLabel htmlFor="seodescription" className="form-label">
+              Seo Description
+            </NameLabel>
+            <input
+              type="text"
+              className="form-control"
+              value={SEODescription}
+              onChange={(e) => {
+                setSEODescription(e.target.value);
+              }}
+              name="SEO Description"
+              placeholder="Add Description ..."
+            />
+        </div>
         </div>
         <div className="mb-3  mt-4 text-end">
           {mode === "add" ? (

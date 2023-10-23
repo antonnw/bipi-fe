@@ -167,6 +167,14 @@ export function Home() {
     articles.filter(filterMainArticle).map((article, index) => mainArticlesLength.push(article));
   }
 
+  // if (window.matchMedia('(display-mode: standalone)').matches) {
+  //   // Aplikasi berjalan sebagai PWA
+  //   console.log('Aplikasi berjalan sebagai PWA.');
+  // } else {
+  //   // Aplikasi tidak berjalan sebagai PWA
+  //   console.log('Aplikasi tidak berjalan sebagai PWA.');
+  // }
+  
   return (
     <div className="home">
       <Metadata page={window.location.href}/>
