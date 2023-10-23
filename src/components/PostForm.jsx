@@ -822,35 +822,36 @@ export function PostForm({ mode, idArticle }) {
       if (res.code !== 200) {
       }
       setArticleEdit(res.data);
+      const SEOKeyword = res.data?.SEOKeyword ? res.data.SEOKeyword.includes(',') ? res.data?.SEOKeyword.split(',') : [res.data?.SEOKeyword] : [];
       // if (mode === "edit") {
-        setTitle(res.data.title);
-        setSlug(res.data.slug);
-        setPublishStatus(res.data.publishStatus);
-        setSelectCountryId(res.data?.country?.id);
-        setSelectCity(res.data?.city?.id);
-        setSelectCategory(res.data?.category?.name);
-        setSuggestionsCitiesValue(res.data?.city?.name);
-        setIsLocation(res.data?.hasMap);
-        setIsSubArticle(isSubArticle);
-        setContent(parseLinesForm(res.data.content));
-        setIsSubArticle(res.data?.isSubArticle);
-        convertUrlToFeatured(res.data.image, res.data?.imageCaption);
-        convertUrlToImageData(res.data?.subArticles);
-        res.data?.articleGallery.map((gallery, index) => {
-          convertUrlToGallery(gallery);
-        });
-        res.data?.subArticles.map((article, index) => {
-          setListSubArticle(currentList => [
-            ...currentList,
-            {
-              id: article.id,
-              description: article.description,
-            },
-          ]);
-        });
-        res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
-        setSEODescription(res.data?.SEODescription);
-        setSEOKeyword(res.data?.SEOKeyword.split(','))
+      setTitle(res.data.title);
+      setSlug(res.data.slug);
+      setPublishStatus(res.data.publishStatus);
+      setSelectCountryId(res.data?.country?.id);
+      setSelectCity(res.data?.city?.id);
+      setSelectCategory(res.data?.category?.name);
+      setSuggestionsCitiesValue(res.data?.city?.name);
+      setIsLocation(res.data?.hasMap);
+      setIsSubArticle(isSubArticle);
+      setContent(parseLinesForm(res.data.content));
+      setIsSubArticle(res.data?.isSubArticle);
+      convertUrlToFeatured(res.data.image, res.data?.imageCaption);
+      convertUrlToImageData(res.data?.subArticles);
+      res.data?.articleGallery.map((gallery, index) => {
+        convertUrlToGallery(gallery);
+      });
+      res.data?.subArticles.map((article, index) => {
+        setListSubArticle(currentList => [
+          ...currentList,
+          {
+            id: article.id,
+            description: article.description,
+          },
+        ]);
+      });
+      res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
+      setSEODescription(res.data?.SEODescription);
+      setSEOKeyword(SEOKeyword)
       // }
 
     };

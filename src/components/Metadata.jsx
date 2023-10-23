@@ -64,7 +64,7 @@ export function Metadata(props) {
       <meta name="twitter:card" content={twitter_card} />
       {/* {metaData[0]?.noIndex === "true" &&
       } */}
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content="noindex, nofollow" />
       <meta name="referrer" content="no-referrer" />
     </Helmet>
   );
