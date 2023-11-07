@@ -54,7 +54,7 @@ export function Metadata(props) {
                           : 'https://drive.bipi.world/logo/BipiLogoBlack.png'
 
   const [metaDatas, setMetaDatas] = useState({
-    title: '',
+    title: 'Bipi World',
     keywords: '',
     og_image: '',
     og_description: '',
