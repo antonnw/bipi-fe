@@ -243,6 +243,11 @@ ul li a.nav-link:hover {
 .scroll::-webkit-scrollbar {
   display: none;
 }
+
+.scroll-content {
+  justify-content: center;
+}
+
 .category {
   min-width: 6em;
   height: 6em;
@@ -312,16 +317,38 @@ h2.section-title {
   overflow-y: auto;
 } */
 
+.select-option {
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  border-radius: 12px;
+  color: black;
+  padding: 5px 8px;
+  background-color: #E9E9E9;
+  cursor: pointer;
+  scroll-behavior: smooth;
+  font-size: 10px;
+
+  appearance: none;
+  background-image: url('../assets/images/bottomArrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+}
+
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {
   .info-panel .option {
     font-size: 12px;
   }
   .info-panel .list-option {
-    font-size: 7px;
+    font-size: 8px;
   }
   .media-scroller {
     grid-auto-columns: 55%;
+  }
+  .scroll-content {
+    justify-content: start;
   }
 }
 
@@ -356,6 +383,9 @@ h2.section-title {
 
 /* Medium devices (landscape tablets, 768px and up) */
 @media only screen and (min-width: 768px) {
+  .select-option {
+    padding: 5px 10px;
+  }
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
@@ -402,5 +432,4 @@ h2.section-title {
 }
 
 /* Extra large devices (large laptops and desktops, 1200px and up) */
-@media only screen and (min-width: 1200px) {
-}
+@media only screen and (min-width: 1200px) {}

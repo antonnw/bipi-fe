@@ -1,6 +1,10 @@
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import data from "../data/data.json";
+import * as articlesData from "../data/articles";
+
 export function Metadata(props) {
+  const { id } = props;
   const urlPage = props.page.split('/');
   const page = urlPage[3].split('?');
   const metaData = data.websitePage.filter(data => data.page === page[0] )
@@ -49,21 +53,49 @@ export function Metadata(props) {
                           ? props?.article?.image
                           : 'https://drive.bipi.world/logo/BipiLogoBlack.png'
 
+  const [metaDatas, setMetaDatas] = useState({
+    title: '',
+    keywords: '',
+    og_image: '',
+    og_description: '',
+  });
+
+  useEffect(() => {
+    if (id) {
+      const getArticles = async () => {
+        const queryParam = "/" + id;
+        const res = await articlesData.getArticles(queryParam);
+  
+        if (res.code !== 200) {
+        }
+
+        if (res.data) {
+          setMetaDatas({
+            title: res.data?.title,
+            keywords: res.data?.SEOKeyword,
+            og_image: res.data?.image,
+            og_description: res.data?.SEODescription
+          })
+        }
+      };
+      getArticles();
+    }
+  }, [id])
+
   return (
     <Helmet>
       <meta charSet="utf-8" />
-      <title>{title}</title>
-      <meta name="keywords" content={keyword} />
-      <meta name="description" content={description} />
-      <meta property="og:title" content={title} />
-      <meta property="og:image" content={og_image} />
-      <meta property="og:description" content={description} />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={og_image} />
-      <meta name="twitter:card" content={twitter_card} />
-      {/* {metaData[0]?.noIndex === "true" &&
-      } */}
+      <title>{metaDatas.title}</title>
+      <meta name="keywords" content={metaDatas.keywords} />
+      <meta name="description" content={metaDatas.og_description} />
+      <meta property="og:title" content={metaDatas.title} />
+      <meta property="og:image" content={metaDatas.og_image} />
+      <meta property="og:description" content={metaDatas.og_description} />
+      <meta name="twitter:title" content={metaDatas.title} />
+      <meta name="twitter:description" content={metaDatas.og_description} />
+      <meta name="twitter:image" content={metaDatas.og_image} />
+      <meta name="twitter:card" content={`summary_large_image`} />
+
       <meta name="robots" content="noindex, nofollow" />
       <meta name="referrer" content="no-referrer" />
     </Helmet>

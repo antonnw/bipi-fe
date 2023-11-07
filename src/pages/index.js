@@ -18,4 +18,5 @@ export * from "./Contributors";
 export * from "./Help";
 export * from "./AfterRegister";
 export * from "./Itinenary";
+export * from './ActivityLogs'
 

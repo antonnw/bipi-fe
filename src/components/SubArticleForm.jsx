@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import * as articlesData from "../data/articles";
 import styled from "styled-components";
 
@@ -78,19 +78,21 @@ export function SubArticleForm({
   setShowSuggestionsArticle,
   showSuggestionsTitle,
   articles,
-  setSelectArticleId
+  setSelectArticleId,
+  listSubArticle
 }) {
-
-  const [title, setTitle] = useState("");
+  
+  const [suggestionArticles, setSuggestionArticles] = useState([]);
+  const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
+  const [isInputActive, setIsInputActive] = useState(false)
 
   function editSubArticle(id) {
     if (subArticle.id === id) {
       setIdEdit(id);
-      setTitleSubArticle(title);
+      setTitleSubArticle(subArticle.title);
       setContentSubArticle(subArticle.description)
       setSelectArticleId(subArticle.id);
     }
-    console.log(titleSubArticle)
   }
 
   const handleSuggestionArticle = (suggestion) => {
@@ -102,23 +104,16 @@ export function SubArticleForm({
   };
 
   useEffect(() => {
-    const getArticles = async () => {
-      const queryParam = "/" + subArticle?.id;
-      const res = await articlesData.getArticles(queryParam);
+    let filteredDuplicateArticle = articles?.filter(article => {
+      return !listSubArticle.some(subArticle => subArticle.id === article.id) && article.isSubArticle;
+    });
+    
+    // Filter the filtered articles based on suggestionsArticleValue
+    let suggestionArticles = filteredDuplicateArticle?.filter(article => article.title.toLowerCase().includes(suggestionsArticleValue));
 
-      if (res.code !== 200) {
-      }
-      setTitle(() => res?.data?.title);
-    };
-    if (subArticle?.id) {
-      getArticles();
-    }
-  }, [subArticle?.id]);
+    setSuggestionArticles(suggestionArticles)
 
-  const [suggestionsArticleValue, setSuggestionsArticleValue] = useState("");
-
-  const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
-   // console.log(suggestionsArticleValue)
+  }, [articles, listSubArticle, suggestionsArticleValue]);
 
   return (
     <div className="">
@@ -135,7 +130,8 @@ export function SubArticleForm({
                 </Button>
               )}
               {subArticle.id === idEdit && (
-                <Button type="button" onClick={() => saveSubArticle(subArticle.id)}>
+                <Button type="button" onClick={() => {saveSubArticle(subArticle.id); 
+                  setIsInputActive(!isInputActive)}}>
                   <i className="fa-regular fa-save"></i> Save
                 </Button>
               )}
@@ -146,57 +142,54 @@ export function SubArticleForm({
             </div>
           )}
         </div>
-        {typeSubArticle !== "new Sub Article"  ? (
+        {typeSubArticle !== "new Sub Article" ? (
           <input
             readOnly
             className="form-control"
-            value={typeSubArticle === "new Sub Article" ? titleSubArticle : title}
+            value={typeSubArticle === "new Sub Article" ? titleSubArticle : subArticle.title}
             // onFocus={() => {setShowSuggestionsArticle(true)}}
             onChange={(e) => {setSuggestionsArticleValue(titleSubArticle); setTitleSubArticle(e.target.value)}}
             name="title"
             id="title"
-            placeholder="Add title ..."
-          />
+            placeholder="Add title ..." />
         ) : (
           <input
-            readOnly={subArticle?.id === idEdit ? true : false}
-            name="title"
             id="title"
+            name="title"
             className="form-control"
             placeholder="Choose article"
-            style={{ flexGrow: "1",  outline: "none" }}
             value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit ? titleSubArticle : subArticle.title}
-            onFocus={() => {setShowSuggestionsArticle(true);}}
-            onChange={(e) => {setSuggestionsArticleValue(e.target.value); setTitleSubArticle(e.target.value)}}
-          />
+            onFocus={() => {setShowSuggestionsArticle(true)}}
+            onChange={(e) => {setSuggestionsArticleValue(e.target.value); setTitleSubArticle(e.target.value)}} 
+            readOnly={typeof subArticle?.id !== 'undefined' && typeof idEdit !== 'undefined' && idEdit === subArticle?.id} />
         )}
         {showSuggestionsTitle && (
-              <SuggestionsArticle className="suggestions">
-                {suggestionsArticle.length
-                  ? suggestionsArticle.map((article, index) => (
-                      <li key={article.id} onClick={() =>{ handleSuggestionArticle(article)}}>
-                        {article.title}
-                      </li>
-                    ))
-                  : ""}
-              </SuggestionsArticle>
-            )}
+          <SuggestionsArticle className="suggestions">
+            {suggestionArticles.length > 0
+              ? suggestionArticles.map((article) => (
+                  <li key={article.id} onClick={() =>{ handleSuggestionArticle(article)}}>
+                    {article.title}
+                  </li>
+                ))
+              : ""}
+          </SuggestionsArticle>
+        )}
       </div>
 
       <div className="mb-3  mt-4">
         <NameLabel htmlFor="exampleFormControlTextarea1" className="form-label" style={{ color: 'black' }}>
           Content
         </NameLabel>
-        {typeSubArticle !== "new Sub Article" && subArticle.id === idEdit ? (
+        {typeSubArticle !== "new Sub Article" ? (
           <textarea
-            type="text"
             readOnly
+            type="text"
             className="form-control"
             value={typeSubArticle === "new Sub Article" || subArticle.id === idEdit ? contentSubArticle : subArticle.description}
             onChange={(e) => setContentSubArticle(e.target.value)}
             name="content"
             id="content"
-            placeholder="Add content atas? ..."
+            placeholder="Add content ..."
             rows="3"
           ></textarea>
         ) : (

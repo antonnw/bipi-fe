@@ -158,14 +158,16 @@ export function PostForm({ mode, idArticle }) {
 
 
   function addSubArticle() {
-    if(!selectArticleId) return;
-    setListSubArticle([
-      ...listSubArticle,
+    if(!selectArticleId || titleSubArticle === "" || contentSubArticle === "") return;
+    setListSubArticle(currentList => [
+      ...currentList,
       {
         id: selectArticleId,
+        title: titleSubArticle,
         description: contentSubArticle,
       },
     ]);
+    setShowSuggestionsArticle(false);
     setSelectArticleId("");
     setSuggestionsArticleValue("");
     setContentSubArticle("");
@@ -174,8 +176,11 @@ export function PostForm({ mode, idArticle }) {
   }
 
   function saveSubArticle(id) {
+    if (!selectArticleId || titleSubArticle === "" || contentSubArticle === "") return;
+
     const updateSubArticle = {
       id: selectArticleId,
+      title: titleSubArticle,
       description: contentSubArticle,
     };
 
@@ -185,6 +190,8 @@ export function PostForm({ mode, idArticle }) {
     const updateSubArticles = [...listSubArticle];
     updateSubArticles[editIndex] = updateSubArticle;
     setListSubArticle(updateSubArticles);
+
+    setShowSuggestionsArticle(false);
     setTitleSubArticle("");
     setSelectArticleId("");
     setContentSubArticle("");
@@ -220,8 +227,6 @@ export function PostForm({ mode, idArticle }) {
     }
     fetchData();
   }, [token]);
-
-  const suggestionsArticle = articles?.filter((article) => article.title.toLowerCase().includes(suggestionsArticleValue.toLowerCase()));
 
   // Location
   const [isLocation, setIsLocation] = useState();
@@ -690,11 +695,11 @@ export function PostForm({ mode, idArticle }) {
     }
   };
 
-  if (mode === "edit" && listSubArticle.length === 0) {
-    articleEdit?.subArticles.map((subArticle, index) => {
-      convertUrlToImageData(subArticle);
-    });
-  }
+  // if (mode === "edit" && listSubArticle.length === 0) {
+  //   articleEdit?.subArticles.map((subArticle, index) => {
+  //     convertUrlToImageData(subArticle);
+  //   });
+  // }
   const [imageBase64, setImageBase64] = useState("");
   const [imageName, setImageName] = useState("");
   const [imagePreview, setImagePreview] = useState();
@@ -845,6 +850,7 @@ export function PostForm({ mode, idArticle }) {
           ...currentList,
           {
             id: article.id,
+            title: article.title,
             description: article.description,
           },
         ]);
@@ -1007,8 +1013,9 @@ export function PostForm({ mode, idArticle }) {
             </NameLabel>
 
             <div className="mb-3 px-3 py-2" style={{ borderRadius: "8px", border: "1px solid gray", backgroundColor: "#b5b5b5" }}>
-              {listSubArticle.map((subArticle, index) => (
-                <div key={index} className="p-3 shadow-sm rounded bg-body mb-2 text-dark">
+              {listSubArticle.length > 0 
+                ? listSubArticle.map((subArticle, index) => (
+                <div key={listSubArticle.idArticle} className="p-3 shadow-sm rounded bg-body mb-2 text-dark">
                   <SubArticleForm
                     key={listSubArticle.idArticle}
                     subArticleImage={subArticleImage}
@@ -1040,9 +1047,10 @@ export function PostForm({ mode, idArticle }) {
                     setImagePreview={setImagePreview}
                     imagePreview={imagePreview}
                     setSelectArticleId={setSelectArticleId}
+                    listSubArticle={listSubArticle}
                   />
                 </div>
-              ))}
+              )) : ''}
               <h5 style={{ color: "white" }} className="pt-3">
                 New Article
               </h5>
@@ -1058,9 +1066,10 @@ export function PostForm({ mode, idArticle }) {
                 setShowSuggestionsArticle={setShowSuggestionsArticle}
                 setSuggestionsArticleValue={setSuggestionsCitiesValue}
                 showSuggestionsTitle={showSuggestionsTitle}
-                suggestionsArticle={suggestionsArticle}
                 articles={articles}
                 setSelectArticleId={setSelectArticleId}
+                selectArticleId={selectArticleId}
+                listSubArticle={listSubArticle}
               />
               {!idEdit && 
                 <div className="mb-3 d-flex justify-content-end mt-4">
@@ -1288,7 +1297,7 @@ export function PostForm({ mode, idArticle }) {
               }}
               required
             >
-              <option value=""></option>
+              <option value="">Choose</option>
               {categories.length
                 ? categories.map((category, index) => (
                     <option key={category.id} value={category.name}>

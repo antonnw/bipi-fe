@@ -197,7 +197,7 @@ export function Navbar(props) {
               }`}
               onClick={() => setFocusSearchBar(true)}
             >
-              <SearchBar placeholder="Where do you travel?" page="article" />
+              <SearchBar placeholder="Where do you travel?" page={window.location.pathname.includes('/news') ? 'news' : 'article'} />
             </div>
 
             <ul className="ms-2 navbar-nav d-flex">
@@ -332,7 +332,7 @@ export function Navbar(props) {
               )}
 
               <li className="nav-item dropdown mt-0 ps-2">
-                {!user && <ButtonModal url="#authModal" text="Sign In" />}
+                {!user && <ButtonModal url="#authModal" text="Sign In" styles={'mb-2'} />}
                 {user && (
                   <div>
                     <span
@@ -387,6 +387,11 @@ export function Navbar(props) {
                       <li>
                         <a className="dropdown-item" href="/settings">
                           Settings
+                        </a>
+                      </li>
+                      <li>
+                        <a className="dropdown-item" href={`/activity/logs/interaction/liked`}>
+                          Activity Log
                         </a>
                       </li>
                       <li>

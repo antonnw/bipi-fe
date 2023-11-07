@@ -277,8 +277,6 @@ export function Article() {
       }
       setArticle(res.data);
 
-      //  // console.log({ res });
-
       if (res.data.mainArticle) {
         const queryParam2 = "/" + res.data?.mainArticle?.id;
         const res2 = await articlesData.getArticles(queryParam2);
@@ -287,8 +285,6 @@ export function Article() {
         }
         setMainArticles(() => res2.data);
       }
-
-      //  // console.log(res2.data);
     };
     getArticles();
   }, [params]);
@@ -326,10 +322,10 @@ export function Article() {
   }
   const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
-   // console.log(like);
+  
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
-      <Metadata page={window.location.href} article={article} />
+      <Metadata page={window.location.href} article={article} id={params.id} />
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 

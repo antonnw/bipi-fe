@@ -1,41 +1,21 @@
 
+import { useState, useEffect, useMemo } from "react";
 import { Metadata, RecommendedArticles, RecommendedBuddies, RecommendedTopics,  CardArticleHorizontal,  SearchBar } from "../components";
 import * as articlesData from "../data/articles";
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 import "./style.css";
 import ReactPaginate from "react-paginate";
+import { useNavigate, useLocation  } from "react-router-dom";
 
 export function ArticleList() {
-  const navigate = useNavigate();
-  const queryParameters = new URLSearchParams(window.location.search);
+  const location = useLocation().search;
+  const queryParameters = new URLSearchParams(location);
 
   const [articles, setArticles] = useState([]);
   const [orderBy, setOrderBy] = useState('createdAt');
-  const search = queryParameters.get("search");
-  const byTag = queryParameters.get("byTag");
-  
 
-  useEffect(() => {
-    const getArticles = async () => {
-      let queryParam;
-      if (search !== null && byTag === null) {
-        queryParam = "?search=" + search + "&limit=50";
-      } else {
-        queryParam = `?limit=50&tag=${byTag}&orderBy=${orderBy}&order=desc`;
-      }
-      const res = await articlesData.getArticles(queryParam);
-
-      if (res.code !== 200) {
-        return setArticles(() => []);
-      }
-
-      setArticles(() => res.data);
-    };
-
-    getArticles();
-  }, [orderBy, byTag, search]);
+  const [search, setSearch] = useState(queryParameters.get("search"));
+  const [byTag, setByTag] = useState(queryParameters.get("byTag"));
 
   const [pageNumber, setPageNumber] = useState(0);
   const [tagName, setTagName] = useState(byTag);
@@ -63,6 +43,26 @@ export function ArticleList() {
       name: "Best",
     },
   ];
+  
+  useEffect(() => {
+    const getArticles = async () => {
+      let queryParam;
+      if (search !== null && byTag === null) {
+        queryParam = "?search=" + search + "&limit=50";
+      } else {
+        queryParam = `?limit=50&tag=${byTag}&orderBy=${orderBy}&order=desc`;
+      }
+      const res = await articlesData.getArticles(queryParam);
+
+      if (res.code !== 200) {
+        return setArticles(() => []);
+      }
+
+      setArticles(() => res.data);
+    };
+
+    getArticles();
+  }, [search, byTag, orderBy]);
 
   return (
     <div className="news">
@@ -71,7 +71,7 @@ export function ArticleList() {
         <div className="row justify-content-between mt-5 pt-5">
           <div className="col-sm-12 col-md-7 pb-4 pt-3">
             {search !== null && <SearchBar placeholder="search" page="article" search={search} />}
-            <h2 className="d-none">{search}</h2>
+            {/* <h3 className="d-flex">Searching by : {search}</h3> */}
             {byTag !== null && (
               <div className="d-flex  " style={{ borderBottom: "1px grey solid" }}>
                 {byTag !== null ? <h1 className="text-capitalize">{byTag !== null ? byTag : ""}</h1> : <h1 className="pb-4">Search</h1>}

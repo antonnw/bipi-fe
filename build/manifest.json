@@ -1,31 +1,38 @@
 {
-  "name": "Bipi World",
-  "short_name": "Bipi World",
+  "name": "Bipi",
+  "short_name": "Bipi",
+  "description": "Bipi merupakan teman virtual yang akan menemani perjalanan kalian dan memberikan berbagai inspirasi dan informasi seputar dunia traveling. Bipi juga merupakan media portal untuk para komunitas traveler dan backpacker bisa saling bertukar pengalaman lewat artikel.",
   "theme_color": "#f6faf9",
-  "background_color": "#373f41",
+  "background_color": "#000000",
   "display": "standalone",
   "orientation": "portrait",
   "scope": "/",
   "start_url": "/",
   "icons": [
     {
-      "src": "maskable_icon_black_x192.png",
+      "src": "bipi192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "logo256.png",
+      "src": "bipi192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "bipi256.png",
       "type": "image/png",
       "sizes": "256x256"
     },
     {
-      "src": "logo384.png",
+      "src": "bipi384.png",
       "type": "image/png",
       "sizes": "384x384"
     },
     {
-      "src": "logo512.png",
+      "src": "bipi512.png",
       "type": "image/png",
       "sizes": "512x512"
     }

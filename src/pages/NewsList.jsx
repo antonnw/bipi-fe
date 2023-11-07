@@ -8,8 +8,19 @@ import "./style.css";
 
 export function NewsList() {
   const [news, setNews] = useState([]);
+  
   const queryParameters = new URLSearchParams(window.location.search);
-  const search = queryParameters.get("search");
+  const [search, setSearch] = useState(queryParameters.get("search"));
+
+  const [pageNumber, setPageNumber] = useState(0);
+  const usersPerPage = 10;
+  const pageVisited = pageNumber * usersPerPage;
+  const displayUser = news.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="news" />);
+  const pageCount = Math.ceil(news.length / usersPerPage);
+  const changePage = ({ selected }) => {
+    setPageNumber(selected);
+  };
+
   useEffect(() => {
     const getArticles = async () => {
       let queryParam;
@@ -28,16 +39,8 @@ export function NewsList() {
        // console.log({ res });
     };
     getArticles();
-  }, []);
+  }, [search]);
 
-  const [pageNumber, setPageNumber] = useState(0);
-  const usersPerPage = 10;
-  const pageVisited = pageNumber * usersPerPage;
-  const displayUser = news.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="news" />);
-  const pageCount = Math.ceil(news.length / usersPerPage);
-  const changePage = ({ selected }) => {
-    setPageNumber(selected);
-  };
   return (
     <div className="news pt-4">
       <Metadata page={window.location.href}/>
@@ -46,7 +49,7 @@ export function NewsList() {
           <div className="col-sm-12 col-md-7">
             <h1 className="mt-5 pt-2 pb-4">News</h1>
             <h2 className="d-none">List news</h2>
-            <SearchBar placeholder="search" page="news" />
+            <SearchBar placeholder="search" page="news" search={search} />
 
             <div className="flex flex-column gap-4 mt-4">{news.length > 0 ? displayUser : "There is no data to display"}</div>
 

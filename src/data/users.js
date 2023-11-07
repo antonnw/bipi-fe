@@ -40,4 +40,16 @@ export async function getArticleStatistic(id) {
   }
 }
 
+export async function getActivityLogs(activity) {
+  try {
+    setHeaderToken()
+    const activityLogs = await axios.get(`users/activity/logs/${activity}`).then((res) => {
+      return res.data;
+    })
+    return activityLogs;
+  } catch (error) {
+    return error.response.data;
+  }
+}
+
 
