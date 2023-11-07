@@ -16,8 +16,6 @@ export const ModalAuth = () => {
   const password = useRef("");
   const { login } = useContext(AuthContext);
 
-  const [externalPopup, setExternalPopup] = useState(null);
-
   const loginSubmit = async () => {
     let payload = {
       email: email.current.value,
@@ -54,7 +52,7 @@ export const ModalAuth = () => {
       })
       .then( async (res) => {
         setIsSubmit(false)
-        if (res?.code === 400) {
+        if (res?.code !== 201) {
           Swal.fire({
             icon: "error",
             title: "Oops...",
@@ -156,32 +154,19 @@ export const ModalAuth = () => {
     }
   };
 
-  const OAuth = (url, title) => {
-    const width = 500;
-    const height = 400;
-    const left = window.screenX + (window.outerWidth - width) / 2;
-    const top = window.screenY + (window.outerHeight - height) / 2.5;
-    const popup = window.self.open(url, title, `width=${width},height=${height},left=${left},top=${top},popup=true`);
-    
-    setExternalPopup(popup);
-  }
-
   const googleLogin = () => {
     setIsSubmit(true)
     window.open(`${BASE_URL}/auth/google`,'_blank');
-    // OAuth(`${BASE_URL}/auth/google`, `Login with Google`)
   }
 
   const twitterLogin = async () => {
     setIsSubmit(true);
     window.open(`${BASE_URL}/auth/twitter`,'_blank');
-    // OAuth(`${BASE_URL}/auth/twitter`, `Login with Twitter`)
   }
 
   const facebookLogin = async () => {
     setIsSubmit(true)
     window.open(`${BASE_URL}/auth/facebook`);
-    // OAuth(`${BASE_URL}/auth/facebook`, `Login with Facebook`)
   }
   
 
@@ -199,83 +184,6 @@ export const ModalAuth = () => {
       
       window.location.reload();
     }
-
-
-    // store session if using popup method
-    // if (!externalPopup) {
-    //   return;
-    // }
-
-    // const checkURL = () => {
-    //   const currentUrl = externalPopup?.location?.href;
-    //   if (currentUrl) {
-    //     const params = new URL(currentUrl).searchParams;
-    //     const status = params.get('status');
-    //     const token = params.get('token');
-    //     if (status && token) {
-    //       externalPopup.close();
-
-    //       try {
-    //         localStorage.setItem("tokens", token);
-    //         axios.defaults.headers.common["Authorization"] = `Bearer ${token?.data?.access_token}`;
-    //         window.location.reload();
-    //       } catch (error) {
-    //         Swal.fire({
-    //           title: 'Error Occured',
-    //           text: error,
-    //           icon: 'error',
-    //         });
-    //       } finally {
-    //         setExternalPopup(null);
-    //         clearInterval(timer);
-    //       }
-    //     }
-    //   }
-    // }
-
-    // const timer = setInterval(checkURL, 1000);
-
-    // return () => {
-    //   clearInterval(timer);
-    // };
-    
-    // const timer = setInterval(() => {
-    // if (!externalPopup) {
-    //   timer && clearInterval(timer);
-    //   return;
-    // }
-    // externalPopup.focus()
-
-    // const currentUrl = externalPopup?.location?.href
-
-    //  if (!currentUrl) return;
-
-    //  const params = new URL(currentUrl).searchParams;
-    //  const status = params.get('status');
-    //  const token = params.get('token');
-    //  if (status && token) {
-    //    externalPopup.close();
-    //    console.log(`The popup URL has URL code param = ${token}`);
-        
-    //    try {
-    //      localStorage.setItem("tokens", token);
-    //      axios.defaults.headers.common["Authorization"] = `Bearer ${token?.data?.access_token}`;
-
-    //      window.location.reload();
-    //    } catch (error) {
-    //      Swal.fire({
-    //        title: 'Error Occured',
-    //        text: error,
-    //        icon: 'error'
-    //      })
-    //    } finally {
-    //      setExternalPopup(null)
-    //      timer && clearInterval(timer);
-    //    }
-    //  }
-
-    // }, 100)
-
   }, [])
 
   return (

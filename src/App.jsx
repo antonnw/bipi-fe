@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import React, { useReducer, createContext } from "react";
 import { redirect } from "@remix-run/router";
@@ -130,6 +130,27 @@ function App() {
               }
             />
             <Route path="/help" element={<Help />} />
+            <Route 
+              path="/activity/logs/interaction/:activity" 
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <ActivityLogs />
+                </ProtectedRoute>
+              } />
+            <Route 
+              path="/activity/logs/post/:activity" 
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <ActivityLogs />
+                </ProtectedRoute>
+              } />
+            <Route 
+              path="/activity/logs/profile/:activity" 
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <ActivityLogs />
+                </ProtectedRoute>
+              } />
           </Route>
         </Routes>
       </AuthContextProvider>

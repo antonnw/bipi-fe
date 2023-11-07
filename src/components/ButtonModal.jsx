@@ -33,9 +33,10 @@ const StyledButton = styled.button`
 
 export function ButtonModal(props) {
   const location = useLocation();
+  const { styles } = props
 
   return (
-    <StyledButton type="button" className="btn btn-dark" href={props.url} data-bs-toggle="modal">
+    <StyledButton type="button" className={`btn btn-dark ${styles ? styles : ''}`} href={props.url} data-bs-toggle="modal">
       {" "}
       {props.text}{" "}
     </StyledButton>

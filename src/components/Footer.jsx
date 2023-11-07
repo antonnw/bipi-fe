@@ -15,17 +15,17 @@ export function Footer(props) {
             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
               <h5 className="mb-4 font-weight-bold">Explore</h5>
               <p>
-                <a href="#" style={{ color: "white" }}>
+                <a href="/articles" style={{ color: "white" }}>
                   Articles
                 </a>
               </p>
               <p>
-                <a href="#" style={{ color: "white" }}>
+                <a href="/news" style={{ color: "white" }}>
                   News
                 </a>
               </p>
               <p>
-                <a href="#" style={{ color: "white" }}>
+                <a href="/contributors" style={{ color: "white" }}>
                   Contributors
                 </a>
               </p>
@@ -47,8 +47,8 @@ export function Footer(props) {
             <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3 mb-4">
               <h5 className="mb-4 font-weight-bold">Social</h5>
               <div className="d-flex">
-                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-instagram" />
-                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-tiktok" />
+                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-instagram" url={`https://www.instagram.com/bipi.id?igshid=MzRlODBiNWFlZA%3D%3D`} />
+                <CircleButton style={{ color: "#fffff" }} icon="fa-brands fa-tiktok" url={`https://www.tiktok.com/@bipi.id?ug_source=op.auth&ug_term=Linktr.ee&utm_source=awyc6vc625ejxp86&utm_campaign=tt4d_profile_link&_r=1`} />
               </div>
               
             </div>

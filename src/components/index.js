@@ -41,3 +41,4 @@ export * from "./cropImage/CropImageProfile";
 export * from "./Metadata";
 export * from "./Loading";
 export * from "./NoData.jsx";
+export * from "./Image/index.js"

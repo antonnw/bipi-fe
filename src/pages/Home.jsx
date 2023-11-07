@@ -103,7 +103,7 @@ export function Home() {
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getCategories = async () => {
-      const queryParam = "?limit=7";
+      const queryParam = "?limit=7&onlyHaveActiveArticle=true";
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
@@ -191,7 +191,7 @@ export function Home() {
                 <div className="w-100">
                   <span>Country</span>
                   <select
-                    className="border-none  w-100"
+                    className="select-option"
                     onChange={(event) => {
                       const index = event.target.selectedIndex;
                       if (event.target[index].innerText === "All Country") {
@@ -203,12 +203,6 @@ export function Home() {
                         setSelectCountry(event.target.value);
                       }
                     }}
-                    style={{
-                      border: "none",
-                      boxShadow: "none",
-                      outline: "none",
-                      scrollBehavior: "smooth",
-                    }}
                   >
                     <option className="list-option" value="">
                       All Country
@@ -216,7 +210,7 @@ export function Home() {
                     {countries.length
                       ? countries
                           // .filter((country) => country._count.articles > 0)
-                          .map((countries, index) => (
+                          .map((countries) => (
                             <option className="list-option" key={countries.id} value={countries.id}>
                               {countries.name}
                             </option>
@@ -231,7 +225,7 @@ export function Home() {
                 <div className="w-100">
                   <span>City</span>
                   <select
-                    className="border-none w-100"
+                    className="select-option"
                     onChange={function (event) {
                       if (dataSearch[0] === undefined) return;
                       
@@ -247,15 +241,9 @@ export function Home() {
                         setSelectCity(event.target.value);
                       }
                     }}
-                    style={{
-                      border: "none",
-                      boxShadow: "none",
-                      outline: "none",
-                      scrollBehavior: "smooth",
-                    }}
                   >
                     <option className="list-option" value="">All City</option>
-                    {cities.map((city, index) => (
+                    {cities.map((city) => (
                         <option className="list-option" key={city.id} value={city.id}>
                           {city.name}
                         </option>
@@ -270,7 +258,7 @@ export function Home() {
         </div>
 
         <div className={`container section-category ${categories.length > 0 ? 'd-block' : 'd-none'}`}>
-          <div className="scroll d-flex justify-content-start">
+          <div className="scroll scroll-content">
             {categories.length > 0
               ? categories.map((category, index) => (
                   <div
@@ -291,7 +279,7 @@ export function Home() {
         <section id="article-card ">
           <div className="section-header d-flex flex-sm-column flex-md-row justify-content-between align-items-center ">
             <h3 className="section-title pe-3">Articles </h3>
-            <div className=" scroll ">
+            <div className="scroll">
               <div className="d-flex">
                 {dataSearch.map((data) => (
                   <Button key={data} className="btn btn-outline-dark" text={data}></Button>
