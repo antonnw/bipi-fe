@@ -10,10 +10,11 @@ import { ImageComponent } from "../components";
 
 const ActivityDropDown = styled.div`
   display: block;
-  margin: 2rem 1rem 1rem;
+  margin: 2rem 1rem 0px;
   text-align: start;
 
   .dropdown {
+    display: none;
     width: 50%;
     border: 1px solid rgba(0, 0, 0, 0.3);
     box-shadow: none;
@@ -29,11 +30,30 @@ const ActivityDropDown = styled.div`
     background-position: right 0.5rem center;
   }
 
+  .menu-card {
+    width: 100%;
+    display: inline-flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    gap: 5px;
+  }
+
   
   @media only screen and (min-width: 768px) {
     display: none;
   }
 `
+const InlineListMenu = styled.li`
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  background: ${(props) => (props.currentCategory === props.categoryValue ? 'rgba(0, 0, 0, 0.8)' : 'white')};
+  color: ${(props) => (props.currentCategory === props.categoryValue ? 'white' : 'black')};
+  border: ${(props) => (props.currentCategory === props.categoryValue ? '0px' : '1px solid rgba(0, 0, 0, 0.8)')};
+`
+
 const ActivityTitle = styled.div`
   display: block;
   font-weight: 600;
@@ -709,19 +729,25 @@ export function ActivityLogs(){
               <option key={index} value={menu.value}>{menu.name}</option>
             )) : <option value={''}>No Activity</option>}
           </select>
+
+          <ul className="menu-card">
+            {menus.length > 0 ? menus.map((menu, index) => (
+              <InlineListMenu key={index} onClick={() => changeCategory(menu.value)} currentCategory={currentCategory} categoryValue={menu.value}>{menu.name}</InlineListMenu>
+            )) : ''}
+          </ul>
         </ActivityDropDown>
         <OuterBox>
           <BoxMenu>
             <div className="titleSection">
               Activity Menu
             </div>
-              <ul className="menus">
-                {menus.length > 0 ? menus.map((menu, index) => (
-                  <MenuItem key={index} onClick={() => changeCategory(menu.value)} currentCategory={currentCategory} categoryValue={menu.value}>
-                    {menu.name}
-                  </MenuItem>
-                )) : ''}
-              </ul>
+            <ul className="menus">
+              {menus.length > 0 ? menus.map((menu, index) => (
+                <MenuItem key={index} onClick={() => changeCategory(menu.value)} currentCategory={currentCategory} categoryValue={menu.value}>
+                  {menu.name}
+                </MenuItem>
+              )) : ''}
+            </ul>
           </BoxMenu>
 
           <BoxContent>
