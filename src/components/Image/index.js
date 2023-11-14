@@ -16,7 +16,7 @@ export const ImageComponent = (props) => {
   }
 
   return (
-    <div>
+    <>
       {imageLoadError ? (
         <img src={blankImage} alt={alt} />
       ) : (
@@ -27,6 +27,6 @@ export const ImageComponent = (props) => {
           onError={handleImageError}
         />
       )}
-    </div>
+    </>
   );
 };

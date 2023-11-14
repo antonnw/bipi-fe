@@ -100,8 +100,10 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
       const response = await usersData.getUsersProfile().then((response) => setUserProfile(response.data));
       return response;
     }
-    fetchData();
-  }, []);
+    if (userId) {
+      fetchData();
+    }
+  }, [userId]);
 
   const [like, setLike] = useState();
   const h = comment?._count?.commentLikes;

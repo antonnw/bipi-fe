@@ -19,10 +19,10 @@ export function AuthContextProvider({ children }) {
   const login = async (payload) => {
     const res = await axios.post(`${BASE_URL}/auth/login`, payload);
     localStorage.setItem("tokens", JSON.stringify(res.data));
-    axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.access_token}`;
+    axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.data.access_token}`;
     if (res.code !== 200) {
     }
-    setUser(() => jwt_decode(res.data.access_token));
+    setUser(() => jwt_decode(res.data.data.access_token));
 
     // navigate("/");
   };

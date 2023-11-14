@@ -777,7 +777,7 @@ export function ActivityLogs(){
                       {isFetching ? 'Loading...' : likedPost.length > 0 
                       ? likedPost.map((post) => (
                         <Card key={post.id}>
-                          <img src={post?.relationPost?.image !== "" ? post?.relationPost?.image : blankImg} alt={post?.relationPost?.slug} />
+                          <ImageComponent src={post?.relationPost?.image !== "" ? post?.relationPost?.image : blankImg} alt={post?.relationPost?.slug} />
                         </Card>
                       )) 
                       : 'No Data..' }
@@ -789,7 +789,7 @@ export function ActivityLogs(){
                       {isFetching ? 'Loading...' : savedPost.length > 0 
                       ? savedPost.map((post) => (
                         <Card key={post.id}>
-                          <img src={post?.relationPost?.image} alt={post?.relationPost?.slug} />
+                          <ImageComponent src={post?.relationPost?.image} alt={post?.relationPost?.slug} />
                         </Card>
                       )) 
                       : 'No Data..' }

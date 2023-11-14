@@ -34,6 +34,8 @@ export function UserPosts() {
   const navigate = useNavigate();
 
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  
+  const [deleteBeforeDate, setDeleteBeforeDate] = useState();
 
   useEffect(() => {
     async function fetchData() {
@@ -43,15 +45,15 @@ export function UserPosts() {
     }
     fetchData();
   }, [token]);
-  //  console.log({articles});
+
   const published = articles.articles?.published?.length ?? 0;
   const draft = articles.articles?.draft?.length ?? 0;
   const review = articles.articles?.review?.length ?? 0;
   const comments = articles.comments?.length ?? 0;
-  const [activeCategory, setActiveCategory] = useState();
-  // articles.data? setActiveCategory("coba"): setActiveCategory("males")
-  // setActiveCategory("Published (" + published + ")");
-  if (activeCategory === undefined) {
+  const deleted = articles.articles?.deleted?.length ?? 0;
+  const [activeCategory, setActiveCategory] = useState("");
+
+  if (activeCategory === undefined || activeCategory === "") {
     setTimeout(() => {
       setActiveCategory("Published (" + published + ")");
     }, 1500);
@@ -76,15 +78,41 @@ export function UserPosts() {
               }
             });
           })
-          .catch((error) => {
-             // console.log(error.response?.data);
-          });
+          .catch((error) => {});
       } else {
         Swal.fire("Your article is safe!");
       }
     });
   };
 
+  const restoreArticle = async (articleId) =>  {
+    Swal.fire({
+      title: "Restore this article?",
+      icon: "info",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, restore it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        await articlesData.restoreArticle(articleId)
+          .then((res) => {
+            Swal.fire("Restored!", "This article has been Restore, check on published / draft tab", "success").then((result) => {
+              if (result.isConfirmed) {
+                window.location.reload();
+              }
+            });
+          })
+          .catch((error) => {
+            Swal.fire(`something happened ${error}`)
+          });
+      } else {
+        Swal.fire(`You can restore this article before ${deleteBeforeDate}!`);
+      }
+    });
+  }
+
+  const tabs = ["Published (" + published + ")", "Review (" + review + ")", "Draft (" + draft + ")", "Comments (" + comments + ")", "Deleted (" + deleted + ")"]
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
@@ -95,7 +123,7 @@ export function UserPosts() {
         </div>
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex scroll ">
-            {["Published (" + published + ")", "Review (" + review + ")", "Draft (" + draft + ")", "Comments (" + comments + ")"].map((item, index) => (
+            {tabs.map((item, index) => (
               <LinkCategory key={index} item={item} activeCategory={activeCategory} setActiveCategory={setActiveCategory} onClick={() => setActiveCategory(item)} />
             ))}
           </div>
@@ -106,9 +134,22 @@ export function UserPosts() {
               {activeCategory === "Published (" + published + ")" && articles.articles?.published?.length
                 ? articles.articles?.published?.map((article, index) => <CardUserPosts deleteArticle={deleteArticle} key={index} article={article} type="published" />)
                 : ""}
-              {activeCategory === "Review (" + review + ")" && articles.articles?.review?.length ? articles.articles?.review?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  article={article} type="review" />) : ""}
-              {activeCategory === "Draft (" + draft + ")" && articles.articles?.draft?.length ? articles.articles?.draft?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  article={article} type="draft" />) : ""}
-              {activeCategory === "Comments (" + comments + ")" && articles.comments?.length ? articles.comments?.map((comment, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  comment={comment} type="comments" />) : ""}
+
+              {activeCategory === "Review (" + review + ")" && articles.articles?.review?.length 
+                ? articles.articles?.review?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  article={article} type="review" />) 
+                : ""}
+
+              {activeCategory === "Draft (" + draft + ")" && articles.articles?.draft?.length 
+                ? articles.articles?.draft?.map((article, index) => <CardUserPosts key={index} deleteArticle={deleteArticle} article={article} type="draft" />) 
+                : ""}
+
+              {activeCategory === "Comments (" + comments + ")" && articles.comments?.length 
+                ? articles.comments?.map((comment, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  comment={comment} type="comments" />) 
+                : ""}
+
+              {activeCategory === "Deleted (" + deleted + ")" && articles.articles?.deleted?.length 
+                ? articles.articles?.deleted?.map((deletedArticle, index) => <CardUserPosts key={index} deleteArticle={deleteArticle} restoreArticle={restoreArticle}  article={deletedArticle} type="deleted" setDeleteBeforeDate={setDeleteBeforeDate} />) 
+                : ""}
             </div>
           </div>
           <div className="col-md-4 mt-3 g-5 d-flex flex-column">

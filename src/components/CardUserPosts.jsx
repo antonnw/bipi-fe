@@ -1,7 +1,9 @@
+import { useEffect } from "react"
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import moment from "moment";
+import { ImageComponent } from '../components'
 
 const DeleteButton = styled.i`
   cursor: pointer;
@@ -34,6 +36,48 @@ const EditButton = styled.i`
   &:hover {
     color: #c4701b;
   }
+  @media only screen and (min-width: 992px) {
+    font-size: 14px;
+  }
+`;
+
+const RestoreButton = styled.button`
+  // cursor: pointer;
+  color: black;
+  // font-size: 12px;
+  border: 0;
+  background: red;
+  padding: 0;
+  height: 0;
+  
+  position: relative;
+  display: inline-block;
+
+  .tooltip-text {
+    visibility: hidden;
+    width: fit-content;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0.5rem;
+    position: absolute;
+    z-index: 1;
+    // bottom: 125%;
+    left: 50%;
+    // margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  
+  @media only screen and (min-width: 768px) {
+    &:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
   @media only screen and (min-width: 992px) {
     font-size: 14px;
   }
@@ -83,6 +127,12 @@ const ArticleStyle = styled.div`
   }
   .button-action {
     margin-top: -9px;
+  }
+
+  .btn-style {
+    height: fit-content;
+    background-color: transparent;
+    padding: 0;
   }
 
   /* Extra small devices (phones, 600px and down) */
@@ -142,7 +192,7 @@ const ArticleStyle = styled.div`
 `;
 
 export function CardUserPosts(props) {
-  const { article, deleteArticle, comment, type } = props;
+  const { article, deleteArticle, comment, type, restoreArticle, setDeleteBeforeDate } = props;
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|)$/.test(url);
   }
@@ -152,11 +202,19 @@ export function CardUserPosts(props) {
   const parseLines = (value) => {
     return value.replace("<br/>", ' ');
   };
+
+  useEffect(() => {
+    if (setDeleteBeforeDate && type !== 'comments') {
+      setDeleteBeforeDate(moment(article?.deletedAt).add(30, 'days').format('MMM, Do YYYY'))
+    }
+  }, [setDeleteBeforeDate, article?.deletedAt, type])
+
   return (
     <ArticleStyle className="d-flex align-items-center border-none mb-3">
-      <a href={`/articles/${article?.id}`} className="image">
+      <a href={type !== "deleted" ? `/articles/${article?.id}` : '#'} className="image">
         {type !== "comments" ? (
-          <img src={!isImage(article?.image) || article?.image === '' ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
+          // <img src={!isImage(article?.image) || article?.image === '' ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
+          <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
         ) : (
           <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
         )}
@@ -166,21 +224,21 @@ export function CardUserPosts(props) {
           <h3 className="card-title ">
             <span>
               {type === "comments" && comment.comment}
-            {article?.title ? (
-              <Link to={`/articles/${article?.slug}`} className="card-title">
-                {article?.title}
-              </Link>
-            ) : (
-              ""
-            )}
+              {type !== "comments" && article?.title ? (
+                <Link to={type !== "deleted" ? `/articles/${article?.slug}` : '#'} className="card-title">
+                  {article?.title}
+                </Link>
+              ) : (
+                ""
+              )}
             </span>
           </h3>
 
-          <p className="content d-none d-md-block ">
+          <div className="content d-none d-md-block ">
             {type === "comments" && "Commented on " + comment.article?.title + " In response to a comment by " + comment?.replyToUser?.traveler?.name}
             {/* {article?.content ? parseLines(article?.content) : ""} */}
-            {article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}
-          </p>
+            {type !== "deleted" && article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}
+          </div>
         </div>
 
         <div className="card-action">
@@ -197,16 +255,28 @@ export function CardUserPosts(props) {
             {article?.readingTime?.text ? article?.readingTime.text : ""}
           </h6>
           <div className="d-flex justify-content-end button-action">
-            <a href={`/post/${article?.id}?mode=edit`} className="me-3">
-              <EditButton className="fa-solid fa-pen-to-square"></EditButton>
-            </a>
-            <a onClick={() => deleteArticle(article?.id)} className="me-3">
-              <DeleteButton className="fa-solid fa-trash "></DeleteButton>
-            </a>
+            {type !== "deleted" && (
+              <>
+                <a href={`/post/${article?.id}?mode=edit`} className="me-3">
+                  <EditButton className="fa-solid fa-pen-to-square"></EditButton>
+                </a>
+                <button type="button" onClick={() => deleteArticle(article?.id)} className="me-3 border-0 btn-style">
+                  <DeleteButton className="fa-solid fa-trash "></DeleteButton>
+                </button>
+              </>
+            )}
             {type === "published" && (
               <a href={`/statistic?id=${article?.id}`}>
                 <ChartButton className="fa-solid fa-chart-column"></ChartButton>
               </a>
+            )}
+            {type === "deleted" && (
+              <RestoreButton onClick={() => {
+                if (restoreArticle !== undefined) restoreArticle(article?.id)
+              }}>
+                <i className="fa-regular fa-window-restore"></i>
+                <div className="tooltip-text">Restore</div>
+              </RestoreButton>
             )}
           </div>
         </div>
