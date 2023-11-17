@@ -9,6 +9,21 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
 import * as articlesData from "../data/articles";
 
+const Container = styled.div`
+  margin-top: 6.5rem;
+  gap: 3.5rem;
+  margin-bottom: 6.5rem;
+
+  margin-left: 0;
+  margin-right: 0;
+
+  
+  @media only screen and (min-width: 500px) {
+    margin-left: auto;
+    margin-right: auto;
+  }
+`
+
 const ContributorStyle = styled.div`
   display: flex;
   margin-bottom: 10px;
@@ -323,109 +338,107 @@ export function Contributors() {
   const [readMore, setReadMore] = useState(false);
 
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "3.5rem" }}>
+    <Container className="articles d-flex flex-column container">
       <Metadata page={window.location.href} />
 
-      <div className="container">
-        <div className="row justify-content-between">
-          <div className="col-sm-12 col-md-7">
-            <h1 className="section-title">Buddies</h1>
-            <h4 className="pt-2">Popular Contributors</h4>
-            <div className="flex flex-column pt-2">
-              <div className="d-flex scroll gap-4">
-                {contributors.length
-                  ? contributors.map((contributor, index) => (
-                      <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
-                        <div className="image mt-1">
-                          <img src={!isImage(contributor?.traveler?.image) ? defaultImageUser : contributor?.traveler?.image} alt={contributor.imageCaption} width="70px" height="60px" />
-                        </div>
-                        <div className="card-text mt-1">
-                          <p className="card-title">{contributor.traveler.name}</p>
-                        </div>
-                      </ContributorStyle>
-                    ))
-                  : <NoData />}
-              </div>
-              <Profile>
-                <div className="d-flex align-items-center d-lg-none p-2">
-                  <div className="image">
-                    <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
-                  </div>
-                  <div className="d-flex engagement">
-                    <div className="text-center ">
-                      <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
-                      <p>Post</p>
-                    </div>
-                    <div>
-                      <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
-                      <p>Likes</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="d-lg-flex pt-md-4">
-                  <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
-                    <div className="d-none  d-lg-block">
-                      <div className="image">
-                        <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
+      <div className="row justify-content-center">
+        <div className="col-sm-12 col-md-7">
+          <h1 className="section-title">Buddies</h1>
+          <h4 className="pt-2">Popular Contributors</h4>
+          <div className="flex flex-column pt-2">
+            <div className="d-flex scroll gap-4">
+              {contributors.length
+                ? contributors.map((contributor, index) => (
+                    <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
+                      <div className="image mt-1">
+                        <img src={!isImage(contributor?.traveler?.image) ? defaultImageUser : contributor?.traveler?.image} alt={contributor.imageCaption} width="70px" height="60px" />
                       </div>
-                      <div className="d-flex engagement ">
-                        <div className="text-center ">
-                          <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
-                          <p>Post</p>
-                        </div>
-                        <div>
-                          <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
-                          <p>Likes</p>
-                        </div>
+                      <div className="card-text mt-1">
+                        <p className="card-title">{contributor.traveler.name}</p>
                       </div>
-                    </div>
-                    <Link to={`/user-articles/${contributor?.username}`} className="text-decoration-none">
-                      <h2 className="name text-decoration-underline ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
-                    </Link>
-
-                    {/* <span className="pb-1 text-occupation">{contributor?.traveler?.occupation === null ? "traveler" : contributor?.traveler?.occupation} </span> */}
-                    <div>
-                      <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
-                    </div>
-                  </div>
-                  <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px", width: "100%" }}>
-                    <h5>Popular Article</h5>
-                    {contributor?.articles.length
-                      ? contributor?.articles.map((article, index) => (
-                          <Card key={index}>
-                            <div className="image mt-3">
-                              <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
-                            </div>
-                            <div className="card-text">
-                              <p className="card-title">
-                                <Link to={`/articles/${article.slug}`} className="card-title">
-                                  {article.title}
-                                </Link>
-                              </p>
-                              <p className="time">{moment(article.updatedAt).format("MMM D, YYYY")}</p>
-                            </div>
-                          </Card>
-                        ))
-                      : <NoData IsBgGray={true} />}
-                  </div>
-                </div>
-              </Profile>
-            </div>
-            <h4 className="pt-2">Suggested Contributors</h4>
-            <div className="flex flex-column pt-2">
-              <div className="accordion " id="accordionExample">
-                {contributors.length 
-                ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) 
+                    </ContributorStyle>
+                  ))
                 : <NoData />}
-              </div>
             </div>
+            <Profile>
+              <div className="d-flex align-items-center d-lg-none p-2">
+                <div className="image">
+                  <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
+                </div>
+                <div className="d-flex engagement">
+                  <div className="text-center ">
+                    <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
+                    <p>Post</p>
+                  </div>
+                  <div>
+                    <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
+                    <p>Likes</p>
+                  </div>
+                </div>
+              </div>
+              <div className="d-lg-flex pt-md-4">
+                <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
+                  <div className="d-none  d-lg-block">
+                    <div className="image">
+                      <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
+                    </div>
+                    <div className="d-flex engagement ">
+                      <div className="text-center ">
+                        <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
+                        <p>Post</p>
+                      </div>
+                      <div>
+                        <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
+                        <p>Likes</p>
+                      </div>
+                    </div>
+                  </div>
+                  <Link to={`/user-articles/${contributor?.username}`} className="text-decoration-none">
+                    <h2 className="name text-decoration-underline ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
+                  </Link>
+
+                  {/* <span className="pb-1 text-occupation">{contributor?.traveler?.occupation === null ? "traveler" : contributor?.traveler?.occupation} </span> */}
+                  <div>
+                    <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
+                  </div>
+                </div>
+                <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px", width: "100%" }}>
+                  <h5>Popular Article</h5>
+                  {contributor?.articles.length
+                    ? contributor?.articles.map((article, index) => (
+                        <Card key={index}>
+                          <div className="image mt-3">
+                            <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
+                          </div>
+                          <div className="card-text">
+                            <p className="card-title">
+                              <Link to={`/articles/${article.slug}`} className="card-title">
+                                {article.title}
+                              </Link>
+                            </p>
+                            <p className="time">{moment(article.updatedAt).format("MMM D, YYYY")}</p>
+                          </div>
+                        </Card>
+                      ))
+                    : <NoData IsBgGray={true} />}
+                </div>
+              </div>
+            </Profile>
           </div>
-          <div className="col-md-4 mt-0 ">
-            <RecommendedTopics />
-            <RecommendedArticles />
+          <h4 className="pt-2">Suggested Contributors</h4>
+          <div className="flex flex-column pt-2">
+            <div className="accordion " id="accordionExample">
+              {contributors.length 
+              ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) 
+              : <NoData />}
+            </div>
           </div>
         </div>
+        <div className="col-md-4 mt-0 ">
+          <RecommendedTopics />
+          <RecommendedArticles />
+        </div>
       </div>
-    </div>
+    </Container>
   );
 }

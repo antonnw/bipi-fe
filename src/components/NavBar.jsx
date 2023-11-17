@@ -64,16 +64,23 @@ export function Navbar(props) {
   const { user, logout } = useContext(AuthContext);
 
   const [notifications, setNotifications] = useState([]);
+  const [notificationsCount, setNotificationsCount] = useState([])
 
   const [userProfile, setUserProfile] = useState(null);
   useEffect(() => {
     async function fetchData() {
       const notifications = await notificationsData
-        .getNotifications("?limit=10")
-        .then((response) => setNotifications(response.data));
+        .getNotifications("?limit=20")
+
       const response = await getUsersProfile().then((response) =>
         setUserProfile(response.data)
       );
+
+      if (notifications.code === 200) {
+        setNotifications(notifications.data)
+        setNotificationsCount(notifications.data.filter((item) => !item.isRead))
+      }
+
       return { response, notifications };
     }
     if (user) {
@@ -134,11 +141,6 @@ export function Navbar(props) {
     };
   }, [focusSearchBar]);
 
-  const notifCount = [];
-  notifications
-    ?.filter((notif) => notif.isRead === false)
-    .map((notif) => notifCount.push(notif));
-
   const readNotif = async (idNotif, idArticle) => {
     await notificationsData
       .readNotification(idNotif)
@@ -162,8 +164,7 @@ export function Navbar(props) {
     userImage = userProfile?.traveler?.image;
   }
 
-  const filteredNavigation = navigation
-  .filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
+  const filteredNavigation = navigation.filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
 
   return (
     <div className="navbar">
@@ -233,8 +234,8 @@ export function Navbar(props) {
                       >
                         {item.name === "Notification" && (
                           <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">
-                            {notifCount.length < 100
-                              ? notifCount.length
+                            {notificationsCount.length < 100
+                              ? notificationsCount.length
                               : "99+"}
                           </NotifCount>
                         )}
@@ -323,7 +324,7 @@ export function Navbar(props) {
                     href="/notification"
                   >
                     <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
-                      {notifCount.length < 100 ? notifCount.length : "99+"}
+                      {notificationsCount.length < 100 ? notificationsCount.length : "99+"}
                     </NotifCount>
                     <i className="fa-lg fa-regular fa-bell"></i>{" "}
                     <span className="ps-3">Notification</span>
