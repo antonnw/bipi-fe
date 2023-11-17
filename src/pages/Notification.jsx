@@ -37,6 +37,7 @@ export function Notification() {
         alert(error.response?.data);
       });
   };
+
   const deleteNotif = async (idNotif) => {
     if (window.confirm("Are you sure that you want to remove notification?")) {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -80,15 +81,14 @@ export function Notification() {
     }
   };
   const [editNotif, setEditNotif] = useState(false);
-   // console.log(editNotif);
 
 
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
-      <div className="container d-flex flex-column gap-5">
+      <div className="container d-flex flex-column gap-3">
         <h1 className="section-title">Notification</h1>
         <h2 className="d-none">Notification</h2>
-        <div className="d-flex pb-2  justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px solid grey", paddingBottom: "15px" }}>
+        <div className="d-flex justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px solid grey", paddingBottom: "0px" }}>
           <div className="d-flex scroll  gap-4">
             {["Show All", "Comments", "Like"].map((item, index) => (
               <LinkCategory item={item} key={index} activeCategory={activeCategory} setActiveCategory={setActiveCategory} onClick={() => setActiveCategory(item)} />
@@ -107,9 +107,10 @@ export function Notification() {
             
           </div>
         </div>
+
         <div className="row g-4 pt-0 justify-content-between">
           <div className="col-sm-12 col-md-7">
-            <div className="flex flex-column gap-4">
+            <div className="d-flex flex-column gap-2">
               {activeCategory === "Show All" && notifications.data?.length
                 ? notifications.data?.map((notification, index) => (
                     <UserNotification

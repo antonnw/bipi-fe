@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 
 const ArticleDescBottom = styled.div`
-  width: 150px;
+  width: 210px;
   line-height: 1px;
   overflow: hidden;
   padding: 0;

@@ -1,20 +1,22 @@
-import styled from "styled-components";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import styled from "styled-components";
 import searchIcon from "../assets/images/loupe.svg";
-import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
 const StyledSearchBar = styled.form`
   width: 100%;
-  background-color: rgba(255, 254, 254, 0.2);
+  background-color: ${(props) => (props.currentLocation === '/articles') ? '#E9E9E9' : 'rgba(255, 254, 254, 0.2)'};
   display: flex;
   align-items: center;
   border-radius: 10px;
   padding: 5px 10px;
-  border: 1.5px solid black;
+  border: ${(props) => (props.currentLocation === '/articles' ? '1.5px solid transparent' : '1.5px solid black')};
   height: 35px;
   backdrop-filter: blur(4px) saturate(180%);
   position: relative;
+
+  margin: 1rem 0;
 
   > input {
     background: transparent;
@@ -38,6 +40,8 @@ const StyledButton = styled.button`
 `;
 
 export function SearchBar(props) {
+  const location = useLocation()
+
   const navigate = useNavigate();
   const [search, setSearch] = useState();
 
@@ -76,8 +80,8 @@ export function SearchBar(props) {
   }
 
   return (
-    <div className="mt-3 mt-lg-0">
-      <StyledSearchBar onSubmit={(e) => onSubmit(e)}>
+    <div className="mt-lg-0">
+      <StyledSearchBar onSubmit={(e) => onSubmit(e)} currentLocation={location.pathname}>
         <input type="text" placeholder={`Search ${props.page}`} id="search" name="search" value={search} onChange={handleChange} onKeyDown={handleKeyDown} />
         <StyledButton disabled={isSubmit} type="submit">
           <img src={searchIcon} style={{ width: "20px", paddingBottom: "3px" }} alt="search" />

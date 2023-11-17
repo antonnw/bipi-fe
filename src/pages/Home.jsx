@@ -7,6 +7,9 @@ import globe from "../assets/images/globe.svg";
 import map from "../assets/images/map.svg";
 import blankImg from "../assets/images/5.svg";
 
+import { useMediaQuery } from "react-responsive";
+import { motion } from "framer-motion";
+
 export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
@@ -167,172 +170,177 @@ export function Home() {
     articles.filter(filterMainArticle).map((article, index) => mainArticlesLength.push(article));
   }
 
+  const isMobile = useMediaQuery({maxWidth: 767})
+  const [animationVal, setAnimationVal] = useState({
+    opacity: 1,
+    x_initial: 0,
+    x_animate: 0,
+    x_exit: 0,
+    duration: 0,
+  })
+
+  useEffect(() => {
+    // activate animation on mobile view...
+    if(isMobile) {
+      setAnimationVal({
+        opacity: 1,
+        x_initial: 100,
+        x_animate: 0,
+        x_exit: -100,
+        x_duration: 0.1
+      })
+    }
+  }, [isMobile])
+
   return (
-    <div className="home">
-      <Metadata page={window.location.href}/>
-      {/* banner start */}
-      <section id="intro">
-        <div className="jumbotron jumbotron-fluid">
-          <div className="container">
-            <h1 className="display-4">Kadin Siphron</h1>
-            <h2 className="d-none">Bipi Articles</h2>
+    <motion.main 
+    initial={{ opacity: animationVal.opacity, x: animationVal.x_initia }} // Mulai dari luar layar sebelah kiri
+    animate={{ opacity: animationVal.opacity, x: animationVal.x_animate }} // Animasi masuk ke posisi normal
+    exit={{ opacity: animationVal.opacity, x: animationVal.x_exit }} // Animasi keluar ke luar layar sebelah kanan
+    transition={{ duration: animationVal.duration }} // Durasi animasi
+    >
+      <div className="home">
+        <Metadata page={window.location.href}/>
+        {/* banner start */}
+        <section id="intro">
+          <div className="jumbotron jumbotron-fluid">
+            <div className="container">
+              <h1 className="display-4">Kadin Siphron</h1>
+              <h2 className="d-none">Bipi Articles</h2>
+            </div>
           </div>
-        </div>
-      </section>
-      {/* banner ends */}
-      <div className="container d-flex flex-column" style={{ gap: "2rem" }}>
-        {/* link panel */}
-        <div className="row justify-content-center">
-          <div className="col-lg-6 col-11 info-panel">
-            {/* <form onSubmit={addSearch} className="row d-flex flexx-row"> */}
-            <div className="row option">
-              <div className="col p-3 d-flex align-items-center gap-3 w-100 border-end">
-                <img src={globe} alt="globe" />
-                <div className="w-100">
-                  <span>Country</span>
-                  <select
-                    className="select-option"
-                    onChange={(event) => {
-                      const index = event.target.selectedIndex;
-                      if (event.target[index].innerText === "All Country") {
-                        setDataSearch([]);
-                        setSelectCountry();
-                        setCities([]);
-                      } else {
-                        setDataSearch([event.target[index].innerText]);
-                        setSelectCountry(event.target.value);
-                      }
-                    }}
-                  >
-                    <option className="list-option" value="">
-                      All Country
-                    </option>
-                    {countries.length
-                      ? countries
-                          // .filter((country) => country._count.articles > 0)
-                          .map((countries) => (
-                            <option className="list-option" key={countries.id} value={countries.id}>
-                              {countries.name}
-                            </option>
-                          ))
-                      : ""}
-                  </select>
-                </div>
-              </div>
-
-              <div className="col p-3 d-flex align-items-center gap-3 w-100">
-                <img src={map} alt="map" />
-                <div className="w-100">
-                  <span>City</span>
-                  <select
-                    className="select-option"
-                    onChange={function (event) {
-                      if (dataSearch[0] === undefined) return;
-                      
-                      const index = event.target.selectedIndex;
-                      if (event.target[index].innerText === "All City") {
-                        setSelectCity();
-                        if(dataSearch[0]) {
-                          setDataSearch([dataSearch[0]])
+        </section>
+        {/* banner ends */}
+        <div className="container d-flex flex-column" style={{ gap: "2rem", marginBottom: "3rem" }}>
+          {/* link panel */}
+          <div className="row justify-content-center">
+            <div className="col-lg-6 col-11 info-panel">
+              {/* <form onSubmit={addSearch} className="row d-flex flexx-row"> */}
+              <div className="row option">
+                <div className="col p-3 d-flex align-items-center gap-3 w-100 border-end">
+                  <img src={globe} alt="globe" />
+                  <div className="w-100">
+                    <span>Country</span>
+                    <select
+                      className="select-option"
+                      onChange={(event) => {
+                        const index = event.target.selectedIndex;
+                        if (event.target[index].innerText === "All Country") {
+                          setDataSearch([]);
+                          setSelectCountry();
+                          setCities([]);
+                        } else {
+                          setDataSearch([event.target[index].innerText]);
+                          setSelectCountry(event.target.value);
                         }
-                      } else {
-                        const sCity = event.target[index].innerText;
-                        setDataSearch([dataSearch[0], sCity]);
-                        setSelectCity(event.target.value);
-                      }
-                    }}
-                  >
-                    <option className="list-option" value="">All City</option>
-                    {cities.map((city) => (
-                        <option className="list-option" key={city.id} value={city.id}>
-                          {city.name}
-                        </option>
-                      )
-                    )}
-                  </select>
+                      }}
+                    >
+                      <option className="list-option" value="">
+                        All Country
+                      </option>
+                      {countries.length
+                        ? countries
+                            // .filter((country) => country._count.articles > 0)
+                            .map((countries) => (
+                              <option className="list-option" key={countries.id} value={countries.id}>
+                                {countries.name}
+                              </option>
+                            ))
+                        : ""}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="col p-3 d-flex align-items-center gap-3 w-100">
+                  <img src={map} alt="map" />
+                  <div className="w-100">
+                    <span>City</span>
+                    <select
+                      className="select-option"
+                      onChange={function (event) {
+                        if (dataSearch[0] === undefined) return;
+                        
+                        const index = event.target.selectedIndex;
+                        if (event.target[index].innerText === "All City") {
+                          setSelectCity();
+                          if(dataSearch[0]) {
+                            setDataSearch([dataSearch[0]])
+                          }
+                        } else {
+                          const sCity = event.target[index].innerText;
+                          setDataSearch([dataSearch[0], sCity]);
+                          setSelectCity(event.target.value);
+                        }
+                      }}
+                    >
+                      <option className="list-option" value="">All City</option>
+                      {cities.map((city) => (
+                          <option className="list-option" key={city.id} value={city.id}>
+                            {city.name}
+                          </option>
+                        )
+                      )}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div className={`container section-category ${categories.length > 0 ? 'd-block' : 'd-none'}`}>
+            <div className="scroll scroll-content">
+              {categories.length > 0
+                ? categories.map((category, index) => (
+                    <div
+                      key={index}
+                      onClick={() => {
+                        addCategory(category.name);
+                      }}
+                      className="category"
+                      type="button">
+                      <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="133px"/>
+                      <h5 className="text-center">{category.name}</h5>
+                    </div>
+                  ))
+                : (<div>No Categories Available...</div>)}
+            </div>
+          </div>
+
+          <section id="article-card ">
+            <div className="section-header d-flex flex-sm-column flex-md-row justify-content-between align-items-center ">
+              <h3 className="section-title pe-3">Articles </h3>
+              <div className="scroll">
+                <div className="d-flex">
+                  {dataSearch.map((data) => (
+                    <Button key={data} className="btn btn-outline-dark" text={data}></Button>
+                  ))}
                 </div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-        <div className={`container section-category ${categories.length > 0 ? 'd-block' : 'd-none'}`}>
-          <div className="scroll scroll-content">
-            {categories.length > 0
-              ? categories.map((category, index) => (
-                  <div
-                    key={index}
-                    onClick={() => {
-                      addCategory(category.name);
-                    }}
-                    className="category"
-                    type="button">
-                    <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="133px"/>
-                    <h5 className="text-center">{category.name}</h5>
-                  </div>
-                ))
-              : (<div>No Categories Available...</div>)}
-          </div>
-        </div>
-
-        <section id="article-card ">
-          <div className="section-header d-flex flex-sm-column flex-md-row justify-content-between align-items-center ">
-            <h3 className="section-title pe-3">Articles </h3>
-            <div className="scroll">
-              <div className="d-flex">
-                {dataSearch.map((data) => (
-                  <Button key={data} className="btn btn-outline-dark" text={data}></Button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <hr />
-          {!dataSearch.length  > 0  ? (
-            <div className="media-scroller">
-              <div className={`d-flex gap-3 ${articles.filter((articles) => articles.isSubArticle === true).length > 0 ? '' : 'w-100'}`}>
-                {articles.filter((articles) => articles.isSubArticle === true).length > 0
-                  ? articles
-                      .filter((articles) => articles.isSubArticle === true)
-                      .slice(0, 10)
-                      .map((article, index) => <CardArticleDescBottom key={index} article={article} />)
-                  : <NoData />}
-                  {articles.filter((articles) => articles.isSubArticle === true).length >= 10
-                  ? <span className="sub-article ms-2 me-2 show-all-btn">
-                      <a href="/articles" className="text-decoration-none">
-                        <div className="rounded-circle ms-2">
-                          <i className="fa-md-xl fa-solid fa-arrow-right"></i>
-                        </div>
-                        <p className="fw-normal text-nowrap d-none d-md-block mt-2">Show All</p>
-                      </a>
-                    </span>
-                  : ""}
-              </div>
-            </div>
-          ) : articlesLength.filter(filterSubArticle).length <= 10 ? (
-            <div className="media-scroller">
-              <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
-                {articles.filter(filterSubArticle).length > 0
-                  ? articles
-                      .filter(filterSubArticle)
-                      .slice(0, 10)
-                      .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                  : <NoData />}
-                  {articles.filter(filterSubArticle).length >= 10
-                    ? 
-                    <span className="sub-article ms-4 show-all-btn">
-                      <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
-                        <div className="rounded-circle ms-2">
-                          <i className="fa-md-xl fa-solid fa-arrow-right"></i>
-                        </div>
-                        <p className="fw-normal text-nowrap  mt-2">Show All</p>
-                      </a>
-                    </span>
+            <hr />
+            {!dataSearch.length  > 0  ? (
+              <div className="media-scroller">
+                <div className={`d-flex gap-3 ${articles.filter((articles) => articles.isSubArticle === true).length > 0 ? '' : 'w-100'}`}>
+                  {articles.filter((articles) => articles.isSubArticle === true).length > 0
+                    ? articles
+                        .filter((articles) => articles.isSubArticle === true)
+                        .slice(0, 10)
+                        .map((article, index) => <CardArticleDescBottom key={index} article={article} />)
+                    : <NoData />}
+                    {articles.filter((articles) => articles.isSubArticle === true).length >= 10
+                    ? <span className="sub-article ms-2 me-2 show-all-btn">
+                        <a href="/articles" className="text-decoration-none">
+                          <div className="rounded-circle ms-2">
+                            <i className="fa-md-xl fa-solid fa-arrow-right"></i>
+                          </div>
+                          <p className="fw-normal text-nowrap d-none d-md-block mt-2">Show All</p>
+                        </a>
+                      </span>
                     : ""}
+                </div>
               </div>
-            </div>
-          ) : (
-            <div>
+            ) : articlesLength.filter(filterSubArticle).length <= 10 ? (
               <div className="media-scroller">
                 <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
                   {articles.filter(filterSubArticle).length > 0
@@ -341,62 +349,62 @@ export function Home() {
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
                     : <NoData />}
+                    {articles.filter(filterSubArticle).length >= 10
+                      ? 
+                      <span className="sub-article ms-4 show-all-btn">
+                        <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
+                          <div className="rounded-circle ms-2">
+                            <i className="fa-md-xl fa-solid fa-arrow-right"></i>
+                          </div>
+                          <p className="fw-normal text-nowrap  mt-2">Show All</p>
+                        </a>
+                      </span>
+                      : ""}
                 </div>
               </div>
-            </div>
-          )}
-        </section>
+            ) : (
+              <div>
+                <div className="media-scroller">
+                  <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
+                    {articles.filter(filterSubArticle).length > 0
+                      ? articles
+                          .filter(filterSubArticle)
+                          .slice(0, 10)
+                          .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
+                      : <NoData />}
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
 
-        <section id="article-card">
-          <div className="section-header">
-            <h3 className="section-title pb-3">More To Explore</h3>
-          </div>
-          {!dataSearch.length > 0 ? (
-            <div className="media-scroller">
-              <div className={`d-flex gap-3 ${articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0 ? '' : 'w-100'}`}>
-                {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
-                  ? articles
-                      .filter((article) => article.isSubArticle === false && article.category.name !== "News")
-                      .slice(0, 10)
-                      .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : <NoData />}
-                  {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
-                  ? <span className=" main-article  ms-2 me-2 show-all-btn">
-                      <a href="/articles" className="text-decoration-none">
-                        <div className="rounded-circle ms-3">
-                          <i className="fa-md-xl fa-solid fa-arrow-right"></i>
-                        </div>
-                        <p className="fw-normal d-none d-md-block text-nowrap  mt-2">Show All</p>
-                      </a>
-                    </span>
-                  : ""}
-                
-              </div>
+          <section id="article-card">
+            <div className="section-header">
+              <h3 className="section-title pb-3">More To Explore</h3>
             </div>
-          ) : articles.filter(filterMainArticle).length <= 10 ? (
-            <div className="media-scroller">
-              <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
-                {articles.filter(filterMainArticle).length > 0
-                  ? articles
-                      .filter(filterMainArticle)
-                      .slice(0, 10)
-                      .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                  : <NoData />}
-                  {articles.filter(filterMainArticle).length >= 10 
-                    ? 
-                    <span className="main-article ms-4 show-all-btn">
-                      <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
-                        <div className="rounded-circle ms-2">
-                          <i className="fa-md-xl fa-solid fa-arrow-right"></i>
-                        </div>
-                        <p className="fw-normal text-nowrap  mt-2">Show All</p>
-                      </a>
-                    </span>
+            {!dataSearch.length > 0 ? (
+              <div className="media-scroller">
+                <div className={`d-flex gap-3 ${articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0 ? '' : 'w-100'}`}>
+                  {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
+                    ? articles
+                        .filter((article) => article.isSubArticle === false && article.category.name !== "News")
+                        .slice(0, 10)
+                        .map((article, index) => <CardArticleDescTop key={index} article={article} />)
+                    : <NoData />}
+                    {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
+                    ? <span className=" main-article  ms-2 me-2 show-all-btn">
+                        <a href="/articles" className="text-decoration-none">
+                          <div className="rounded-circle ms-3">
+                            <i className="fa-md-xl fa-solid fa-arrow-right"></i>
+                          </div>
+                          <p className="fw-normal d-none d-md-block text-nowrap  mt-2">Show All</p>
+                        </a>
+                      </span>
                     : ""}
+                  
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="d-flex">
+            ) : articles.filter(filterMainArticle).length <= 10 ? (
               <div className="media-scroller">
                 <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
                   {articles.filter(filterMainArticle).length > 0
@@ -405,71 +413,95 @@ export function Home() {
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescTop key={index} article={article} />)
                     : <NoData />}
+                    {articles.filter(filterMainArticle).length >= 10 
+                      ? 
+                      <span className="main-article ms-4 show-all-btn">
+                        <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
+                          <div className="rounded-circle ms-2">
+                            <i className="fa-md-xl fa-solid fa-arrow-right"></i>
+                          </div>
+                          <p className="fw-normal text-nowrap  mt-2">Show All</p>
+                        </a>
+                      </span>
+                      : ""}
                 </div>
               </div>
+            ) : (
+              <div className="d-flex">
+                <div className="media-scroller">
+                  <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
+                    {articles.filter(filterMainArticle).length > 0
+                      ? articles
+                          .filter(filterMainArticle)
+                          .slice(0, 10)
+                          .map((article, index) => <CardArticleDescTop key={index} article={article} />)
+                      : <NoData />}
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <section id="popular-articles" className={news.length > 0 ? 'd-block' : 'd-none'}>
+            <div className="section-header mb-4">
+              <h3 className="section-title">News</h3>
             </div>
-          )}
-        </section>
+            <div className="row justify-content-between">
+              {/* big content */}
+              <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length > 0 ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : <NoData />}</div>
 
-        <section id="popular-articles" className={news.length > 0 ? 'd-block' : 'd-none'}>
-          <div className="section-header mb-4">
-            <h3 className="section-title">News</h3>
-          </div>
-          <div className="row justify-content-between">
-            {/* big content */}
-            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column gap-2">{news.length > 0 ? news.slice(0, 1).map((news, index) => <HighlightNews news={news} key={index} />) : <NoData />}</div>
+              {/* end big content */}
+              <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column">{news.length > 0 ? news.slice(1, 5).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news-home" />) 
+              : <NoData />}</div>
+            </div>
+          </section>
 
-            {/* end big content */}
-            <div className="col-sm-12 col-lg-6 col-md-6 d-flex flex-column">{news.length > 0 ? news.slice(1, 5).map((article, index) => <CardArticleHorizontal key={index} article={article} type="news-home" />) 
-            : <NoData />}</div>
-          </div>
-        </section>
+          <section id="top-contributors" className={isMobile ? 'd-none' : contributors.length > 0 ? 'd-block' : 'd-none'}>
+            <div className="section-header mb-4">
+              <h3 className="section-title">Top Contributors</h3>
+            </div>
+            <div className="row justify-content-start g-3">
+              {contributors.length > 0
+                ? contributors.map((contributor, index) => (
+                    <div key={index} className="col-sm-6 col-md-4">
+                      <TopContributor rank={index + 1} contributor={contributor} />
+                    </div>
+                  ))
+                : <NoData />}
+            </div>
+          </section>
 
-        <section id="top-contributors" className={contributors.length > 0 ? 'd-block' : 'd-none'}>
-          <div className="section-header mb-4">
-            <h3 className="section-title">Top Contributors</h3>
-          </div>
-          <div className="row justify-content-start g-3">
-            {contributors.length > 0
-              ? contributors.map((contributor, index) => (
-                  <div key={index} className="col-sm-6 col-md-4">
-                    <TopContributor rank={index + 1} contributor={contributor} />
-                  </div>
-                ))
-              : <NoData />}
-          </div>
-        </section>
+          <section id="popular-articles" className={articles.length > 0 ? 'd-block' : 'd-none'}>
+            <div className="section-header mb-4">
+              <h3 className="section-title">Popular Articles from Bipi</h3>
+            </div>
+            <div className="row justify-content-between g-3">
+              {articles.length > 0
+                ? articles.slice(0, 6).map((article, index) => (
+                    <div key={index} className="col-sm-12 col-md-6">
+                      <CardArticleHorizontal article={article} type="article" />
+                    </div>
+                  ))
+                : <NoData />}
+            </div>
+          </section>
 
-        <section id="popular-articles" className={articles.length > 0 ? 'd-block' : 'd-none'}>
-          <div className="section-header mb-4">
-            <h3 className="section-title">Popular Articles from Bipi</h3>
-          </div>
-          <div className="row justify-content-between g-3">
-            {articles.length > 0
-              ? articles.slice(0, 6).map((article, index) => (
-                  <div key={index} className="col-sm-12 col-md-6">
-                    <CardArticleHorizontal article={article} type="article" />
-                  </div>
-                ))
-              : <NoData />}
-          </div>
-        </section>
-
-        <section id="popular-articles" className={articlesTraveler.length > 0 ? 'd-block' : 'd-none'}>
-          <div className="section-header mb-4">
-            <h3 className="section-title">Popular Articles from Users</h3>
-          </div>
-          <div className="row justify-content-between g-3">
-            {articlesTraveler.length > 0
-              ? articlesTraveler.slice(0, 6).map((article, index) => (
-                  <div className="col-sm-12 col-md-6" key={index}>
-                    <CardArticleHorizontal article={article} type="article" />
-                  </div>
-                ))
-              : <NoData />}
-          </div>
-        </section>
+          <section id="popular-articles" className={articlesTraveler.length > 0 ? 'd-block' : 'd-none'}>
+            <div className="section-header mb-4">
+              <h3 className="section-title">Popular Articles from Users</h3>
+            </div>
+            <div className="row justify-content-between g-3">
+              {articlesTraveler.length > 0
+                ? articlesTraveler.slice(0, 6).map((article, index) => (
+                    <div className="col-sm-12 col-md-6" key={index}>
+                      <CardArticleHorizontal article={article} type="article" />
+                    </div>
+                  ))
+                : <NoData />}
+            </div>
+          </section>
+        </div>
       </div>
-    </div>
+    </motion.main>
   );
 }

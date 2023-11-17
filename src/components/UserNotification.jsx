@@ -3,7 +3,7 @@ import moment from "moment";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 
-const NotifStyled = styled.a`
+const NotifStyled = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
 
@@ -12,11 +12,18 @@ const NotifStyled = styled.a`
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    max-width: 200px;
+    max-width: 120px;
   }
   .card-text {
     font-size: 12px;
   }
+
+  .text-user {
+    font-size: 12px;
+    margin: 0;
+    padding: 0;
+  }
+
   .profile > img {
     width: 40px;
     height: 40px;
@@ -39,14 +46,34 @@ const NotifStyled = styled.a`
     text-decoration: none;
     color: black;
     margin-left: 10px;
+    border: 0;
+    background: transparent;
   }
   h6{
     font-size:1rem;
   }
 
+
+  @media only screen and (min-width: 360px) {
+    .card-title {
+      max-width: 150px;
+    }
+  }
+
+  
+  @media only screen and (min-width: 400px) {
+    .card-title {
+      max-width: 200px;
+    }
+
+    .text-user {
+      font-size: 16px;
+    }
+  }
+
   @media only screen and (min-width: 559px) {
     .card-title {
-      max-width: 350px;
+      max-width: 320px;
     }
   }
 
@@ -90,6 +117,9 @@ const NotifStyled = styled.a`
     .card-text {
       font-size: 14px;
     }
+    .text-user {
+      margin-bottom: 0.3rem;
+    }
     .profile > img {
       width: 80px;
       height: 80px;
@@ -122,20 +152,20 @@ const NotifStyled = styled.a`
 `;
 
 export function UserNotification(props) {
-  //   const { article } = props;
+  
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-   // console.log(props);
+
   return (
-    <NotifStyled className="dropdown-item pb-2" onClick={() => props.readNotif(props.id, props.idArticle)} style={{ cursor: "pointer" }}>
-      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}>
+    <NotifStyled className="dropdown-item pb-2" style={{ cursor: "pointer" }}>
+      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }} onClick={() => props.readNotif(props.id, props.idArticle)}>
         <div className="profile">
           <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ? props.title : "article"}  width="80px" height="80px"/>
         </div>
         <div className="text-right">
           <span className="card-text text-wrap">
-            <h6 className="fw-bold">{props.userFrom}</h6> {props.activity}
+            <h6 className="fw-bold text-user">{props.userFrom}</h6> {props.activity}
           </span>
           <p className="card-title">{props.content}</p>
           <p className="card-text">{moment(props.time).fromNow()}</p>
@@ -145,9 +175,9 @@ export function UserNotification(props) {
             <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.title} width="120px" height="80px" />
           </div>
           <div className="ms-auto ">
-            <a className="close" onClick={() => props.deleteNotif(props.id)}>
+            <button className="close" onClick={(e) => {e.stopPropagation(); props.deleteNotif(props.id)}}>
               &#10005;
-            </a>
+            </button>
           </div>
         </div>
       </div>

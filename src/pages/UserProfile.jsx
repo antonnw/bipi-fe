@@ -87,6 +87,25 @@ const Profile = styled.div`
     font-size: 28px;
   }
 
+  .btn-edit {
+    width: 100%;
+    color: black;
+    font-weight: 500;
+    background: white;
+
+    padding: 0.3rem 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 1);
+    border-radius: 4px;
+
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-edit:hover {
+    background: black;
+    color: white;
+  }
+
   /* Extra small devices (phones, 600px and down) */
   @media only screen and (max-width: 600px) {
     padding: 0 10px;
@@ -114,7 +133,6 @@ const Profile = styled.div`
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    justify-content: space-between;
     .image {
       width: 120px;
       height: 120px;
@@ -147,6 +165,8 @@ const Profile = styled.div`
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
+    justify-content: space-between;
+
     .image {
       width: 150px;
       height: 150px;
@@ -178,6 +198,17 @@ const Profile = styled.div`
     }
     .engagement {
       margin-right: 70px;
+    }
+
+    .btn-edit {
+      width: 50%;
+    }
+  }
+
+  
+  @media only screen and (min-width: 1200px) {
+    .btn-edit {
+      width: 25%;
     }
   }
 `;
@@ -230,12 +261,10 @@ export function UserProfile() {
       if (res.code !== 200) {
       }
       setUserProfile(res.data);
-
-      // console.log({ res });
     };
     getArticles();
   }, [params.username]);
-  //  // console.log(userProfile.data);
+
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -268,18 +297,14 @@ export function UserProfile() {
           "&orderBy=views&order=desc&limit=100";
       }
       const res = await articlesData.getArticles(queryParam).then((res) => {
-        //  // console.log(res);
         setArticlesUser(() => res?.data);
       });
-
-      // console.log({ res });
     };
     getArticles();
   }, [orderBy, params.username, search]);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
-  //  // console.log(countArticle);
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
@@ -290,11 +315,10 @@ export function UserProfile() {
 
   const [readMore, setReadMore] = useState(false);
 
-  // console.log(userProfile.traveler?.bio.length);
   return (
     <div
       className="articles d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+      style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "5rem" }}
     >
       <div className="container d-flex flex-column gap-5">
         <Profile className="d-flex">
@@ -307,6 +331,7 @@ export function UserProfile() {
               }
               width="150px"
               height="150px"
+              alt={userProfile?.username}
             />
           </div>
           <div className="profile">
@@ -338,6 +363,7 @@ export function UserProfile() {
 
             <a
               href="/settings"
+              className="btn-edit"
             >
               Edit Profile
             </a>
@@ -375,9 +401,9 @@ export function UserProfile() {
                     }}
                   />
                 ))}
+                <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
               </div>
 
-              <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
             </div>
             <div className="d-flex flex-column gap-4">
               {countArticle !== 0
@@ -405,7 +431,7 @@ export function UserProfile() {
             />
           </div>
           <div className="col-lg-3 col-md-4 d-md-block search">
-            <SearchBar placeholder="Search Posts" />
+            <SearchBar placeholder="Search Posts" page={`article`} />
             <div className="d-none d-lg-block d-md-block">
               <RecommendedBuddies context="Blogs Like this One" />
             </div>
