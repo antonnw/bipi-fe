@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Navbar, Footer, ModalAuth, TopNavigation, BottomNavigation, BottomMenu } from "./";
+import { Navbar, Footer, ModalAuth } from "./";
 
 export function Layout(props) {
   const [isBottomMenuVisible, setBottomMenuVisibility] = useState(false);
