@@ -194,7 +194,7 @@ export function Home() {
 
   return (
     <motion.main 
-    initial={{ opacity: animationVal.opacity, x: animationVal.x_initia }} // Mulai dari luar layar sebelah kiri
+    initial={{ opacity: animationVal.opacity, x: animationVal.x_initial }} // Mulai dari luar layar sebelah kiri
     animate={{ opacity: animationVal.opacity, x: animationVal.x_animate }} // Animasi masuk ke posisi normal
     exit={{ opacity: animationVal.opacity, x: animationVal.x_exit }} // Animasi keluar ke luar layar sebelah kanan
     transition={{ duration: animationVal.duration }} // Durasi animasi
