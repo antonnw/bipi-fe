@@ -7,7 +7,7 @@ import {
   RecommendedBuddies,
   UserArticle,
 } from "../components";
-import "./style.css";
+// import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
@@ -17,7 +17,6 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 const ButtonPlus = styled.a`
   border-radius: 8px;
   border: 1px solid black;
-  ${"" /* color: palevioletred; */}
   font-size: 25px;
   text-decoration: none;
   color: black;
@@ -26,13 +25,15 @@ const ButtonPlus = styled.a`
   text-align: center;
   line-height: 30px;
 
+  display: none;
+
   &:hover {
     background-color: black;
     color: white;
   }
-
-  @media (max-width: 768px) {
-    font-size: 25px;
+  
+  @media only screen and (min-width: 768px) {
+    display: block;
   }
 `;
 
@@ -221,8 +222,8 @@ const Layout = styled.div`
   /* Extra small devices (phones, 600px and down) */
   @media only screen and (max-width: 600px) {
     flex-direction: column;
+
     .search {
-      ${"" /* display: flex; */}
       order: 1;
       margin-bottom: 15px;
     }
@@ -334,6 +335,7 @@ export function UserProfile() {
               alt={userProfile?.username}
             />
           </div>
+
           <div className="profile">
             <h1 className="name">{userProfile.traveler?.name}</h1>
             <h2 className="username pt-1">{params.username}</h2>
@@ -368,6 +370,7 @@ export function UserProfile() {
               Edit Profile
             </a>
           </div>
+
           <div className="d-flex engagement align-self-center">
             <div className="text-center pe-3">
               <div className="number pb-1">{userProfile?.articles?.length}</div>
@@ -381,6 +384,7 @@ export function UserProfile() {
             </div>
           </div>
         </Profile>
+
         <hr style={{ marginTop: "-20px", marginBottom: "-20px" }} />
 
         <Layout className="row d-flex justify-content-between">
@@ -403,8 +407,8 @@ export function UserProfile() {
                 ))}
                 <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
               </div>
-
             </div>
+
             <div className="d-flex flex-column gap-4">
               {countArticle !== 0
                 ? articlesUser
@@ -414,6 +418,7 @@ export function UserProfile() {
                     ))
                 : "LOADING"}
             </div>
+
             <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
@@ -430,6 +435,7 @@ export function UserProfile() {
               activeClassName={"paginationActive"}
             />
           </div>
+
           <div className="col-lg-3 col-md-4 d-md-block search">
             <SearchBar placeholder="Search Posts" page={`article`} />
             <div className="d-none d-lg-block d-md-block">

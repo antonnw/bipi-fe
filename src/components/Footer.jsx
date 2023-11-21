@@ -1,9 +1,14 @@
 import { CircleButton } from "./button/CircleButton";
 
+import { BottomNavigation, BottomMenu } from "./";
+import { useMediaQuery } from "react-responsive";
+
 export function Footer(props) {
+  const { isVisible, onClose } = props;
+
   return (
     <div className="footer mb-0 pb-0">
-      <footer id="footer" className="bg-dark text-light pt-5">
+      <footer id="footer" className="bg-dark text-light pt-5 d-none d-md-block">
         <div className="container text-md-left">
           <div className="row text-md-left d-flex ">
             <div className="col-md-4 col-lg-4 col-xl-4 mt-3 me-5">
@@ -58,6 +63,9 @@ export function Footer(props) {
               </div>
         </div>
       </footer>
+      
+      <BottomNavigation />
+      <BottomMenu isVisible={isVisible} onClose={onClose} />
     </div>
   );
 }

@@ -162,7 +162,6 @@ const Layout = styled.div`
   @media only screen and (max-width: 600px) {
     flex-direction: column;
     .search {
-      ${"" /* display: flex; */}
       order: 1;
       margin-bottom: 15px;
     }

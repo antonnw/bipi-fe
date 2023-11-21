@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import searchIcon from "../assets/images/loupe.svg";
-import Swal from "sweetalert2";
+
 
 const StyledSearchBar = styled.form`
   width: 100%;
-  background-color: ${(props) => (props.currentLocation === '/articles') ? '#E9E9E9' : 'rgba(255, 254, 254, 0.2)'};
+  background-color: #E9E9E9;
   display: flex;
   align-items: center;
   border-radius: 10px;
   padding: 5px 10px;
-  border: ${(props) => (props.currentLocation === '/articles' ? '1.5px solid transparent' : '1.5px solid black')};
+  border: 1.5px solid transparent;
   height: 35px;
   backdrop-filter: blur(4px) saturate(180%);
   position: relative;
 
   margin: 1rem 0;
 
-  > input {
+  .input {
     background: transparent;
     flex: 1;
     border: 0;
@@ -30,6 +30,12 @@ const StyledSearchBar = styled.form`
   ::placeholder {
     color: rgb(132, 148, 143);
   }
+
+  
+  @media only screen and (min-width: 768px) {
+    background-color: rgba(255, 254, 254, 0.2);
+    border: 1.5px solid black;
+  }
 `;
 
 const StyledButton = styled.button`
@@ -40,7 +46,6 @@ const StyledButton = styled.button`
 `;
 
 export function SearchBar(props) {
-  const location = useLocation()
 
   const navigate = useNavigate();
   const [search, setSearch] = useState();
@@ -81,8 +86,8 @@ export function SearchBar(props) {
 
   return (
     <div className="mt-lg-0">
-      <StyledSearchBar onSubmit={(e) => onSubmit(e)} currentLocation={location.pathname}>
-        <input type="text" placeholder={`Search ${props.page}`} id="search" name="search" value={search} onChange={handleChange} onKeyDown={handleKeyDown} />
+      <StyledSearchBar onSubmit={(e) => onSubmit(e)}>
+        <input type="text" className="input" placeholder={`Search ${props.page}`} id="search" name="search" value={search} onChange={handleChange} onKeyDown={handleKeyDown} />
         <StyledButton disabled={isSubmit} type="submit">
           <img src={searchIcon} style={{ width: "20px", paddingBottom: "3px" }} alt="search" />
         </StyledButton>

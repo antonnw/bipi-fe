@@ -11,7 +11,6 @@ import * as articlesData from "../data/articles";
 const ButtonPlus = styled.a`
   border-radius: 8px;
   border: 1px solid black;
-  ${"" /* color: palevioletred; */}
   font-size: 25px;
   text-decoration: none;
   color: black;

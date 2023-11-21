@@ -208,9 +208,7 @@ const Content = styled.div`
   .main-article {
     font-size: 15px;
     font-family: "DM Sans", sans-serif;
-    ${"" /* text-indent: 3em; */}
     line-height: 1.5em;
-    ${"" /* text-align: justify; */}
   }
   .caption {
     font-size: 12px;
