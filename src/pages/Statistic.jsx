@@ -8,7 +8,6 @@ import { Link } from "react-router-dom";
 import * as usersData from "../data/users";
 
 const ButtonStats = styled.div`
-  ${"" /* padding: 0.5vmax 1vmax; */}
   color: black;
   border-radius: 7px;
   box-sizing: border-box;
@@ -31,7 +30,6 @@ const ButtonStats = styled.div`
   }
 `;
 const ButtonEngagement = styled.div`
-  ${"" /* padding: 0.5vmax 1vmax; */}
   height: 150px
   color: black;
   border: 1px solid grey;

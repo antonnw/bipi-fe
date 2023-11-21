@@ -15,7 +15,6 @@ const LabelGallery = styled.label`
   height: 300px;
   border: 1px dashed grey;
   text-align: center;
-  ${"" /* padding-top: 5vmax; */}
   line-height: 2em;
   font-size: 1rem;
   background-color: #aaaaaa;
@@ -29,8 +28,6 @@ const LabelGallery = styled.label`
 const Button = styled.button`
   background: transparent;
   border-radius: 4px;
-  ${"" /* border: 2px solid palevioletred; */}
-  ${"" /* color: palevioletred; */}
   margin: 0 0.5em;
   padding: 0.25em 0.75em;
   font-size: 0.9rem;

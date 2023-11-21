@@ -1,12 +1,14 @@
-import styled from "styled-components";
 import { useState } from "react";
+import styled from "styled-components";
 import moment from "moment";
 import { Link } from "react-router-dom";
 import { Like, Save, Share, ShareModal } from "../components";
 import blankImg from "../assets/images/404.svg";
+
 const ArticleStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
-  p .card-title .cart-text {
+  
+  .card-title .cart-text {
     font-family: "DM Sans", sans-serif;
   }
 
@@ -50,11 +52,12 @@ const ArticleStyle = styled.div`
 
 export function CardArticleBig(props) {
   const { article } = props;
-  const [like, setLike] = useState()
-   // console.log(article)
+  const [like, setLike] = useState();
+
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
+
   return (
     <ArticleStyle id="popular-articles">
       {/* big content */}
@@ -74,15 +77,16 @@ export function CardArticleBig(props) {
         </div>
         <div className="card-body me-0 py-2 px-1">
           <div className="card-size">
-            {/* <p className="card-text">{article.content}</p> */}
             <div className="card-text" dangerouslySetInnerHTML={{__html: article.content}}/>
           </div>
+
           <div className="d-flex justify-content-between align-items-center">
             <div>
               <p className="card-text">
               {moment(article.updatedAt).format("MMM D, YYYY")} - <span className="fw-light">{article.readingTime.text}</span>
               </p>
             </div>
+
             <div className="d-flex">
               <div className="px-2 px-lg-3">
                 <Like id={article.id} setLike={setLike}/>

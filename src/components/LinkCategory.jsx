@@ -13,6 +13,13 @@ const LinkStyle = styled.div`
     color: blue;
   }
 
+  button {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+  }
+
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
   font-size: 16px;

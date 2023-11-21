@@ -48,7 +48,6 @@ const Button = styled.button`
   background: transparent;
   border-radius: 4px;
   border: 1px solid grey;
-  ${"" /* color: palevioletred; */}
   margin: 0 0.5em;
   padding: 0.25em 0.75em;
   font-size: 0.9rem;
@@ -67,7 +66,6 @@ const ButtonSubArticle = styled.button`
   background: transparent;
   border-radius: 5px;
   border: 1px solid grey;
-  ${"" /* color: palevioletred; */}
   margin: 0;
   padding: 0.25em 0.75em;
   font-size: 1.3rem;

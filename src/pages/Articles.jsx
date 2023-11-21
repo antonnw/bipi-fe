@@ -49,10 +49,6 @@ export function Articles() {
   const category = queryParameters.get("category");
   const [selectCountry, setSelectCountry] = useState();
   const [selectCity, setSelectCity] = useState();
-  //   const queryParams = new URLSearchParams("?term=pizza&location=Bangalore")
-  // const term = queryParams.get("term")
-  //  // console.log(window.location)
-  //  // console.log(term)
 
   useEffect(() => {
     const getArticles = async () => {
@@ -183,7 +179,7 @@ export function Articles() {
   }
 
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "3rem" }}>
+    <div className="articles d-flex flex-column container" style={{ marginTop: "6.5rem", gap: "3rem" }}>
       <Metadata page={window.location.href} />
       <div className="row justify-content-center mt-4">
         <h1 className="d-none">List Article Bipi</h1>

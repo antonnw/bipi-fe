@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useContext } from "react";
-import { ButtonModal, SearchBar, PopNotification } from "./";
+import { ButtonModal, SearchBar, PopNotification, TopNavigation } from "./";
 import logo from "../assets/images/BipiLogoBlack.svg";
 import AuthContext from "./shared/AuthContext";
 import { useState, useEffect } from "react";
@@ -57,23 +57,32 @@ const PopAlert = styled.div`
   // opacity: 0.9;
   // border-radius: 8px;
   // padding: 8px;
-`
+`;
 
 export function Navbar(props) {
+  const { toggleBottomMenuVisibility } = props;
+
   const navigate = useNavigate();
   const { user, logout } = useContext(AuthContext);
 
   const [notifications, setNotifications] = useState([]);
+  const [notificationsCount, setNotificationsCount] = useState([])
 
   const [userProfile, setUserProfile] = useState(null);
   useEffect(() => {
     async function fetchData() {
       const notifications = await notificationsData
-        .getNotifications("?limit=10")
-        .then((response) => setNotifications(response.data));
+        .getNotifications("?limit=20")
+
       const response = await getUsersProfile().then((response) =>
         setUserProfile(response.data)
       );
+
+      if (notifications.code === 200) {
+        setNotifications(notifications.data)
+        setNotificationsCount(notifications.data.filter((item) => !item.isRead))
+      }
+
       return { response, notifications };
     }
     if (user) {
@@ -134,11 +143,6 @@ export function Navbar(props) {
     };
   }, [focusSearchBar]);
 
-  const notifCount = [];
-  notifications
-    ?.filter((notif) => notif.isRead === false)
-    .map((notif) => notifCount.push(notif));
-
   const readNotif = async (idNotif, idArticle) => {
     await notificationsData
       .readNotification(idNotif)
@@ -162,12 +166,13 @@ export function Navbar(props) {
     userImage = userProfile?.traveler?.image;
   }
 
-  const filteredNavigation = navigation
-  .filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
+  const filteredNavigation = navigation.filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
 
   return (
     <div className="navbar">
-      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
+      <TopNavigation toggleBottomMenuVisibility={toggleBottomMenuVisibility} />
+
+      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow d-none d-md-block">
         <div className="container-fluid ps-lg-5 pe-lg-5">
           <a className="navbar-brand ps-3" href="/">
             <img src={logo} alt="Bipi Logo" width="50px" height="50px" />
@@ -187,6 +192,7 @@ export function Navbar(props) {
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
           </button>
+
           <NavStyled
             className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`}
             id="navbarSupportedContent"
@@ -233,8 +239,8 @@ export function Navbar(props) {
                       >
                         {item.name === "Notification" && (
                           <NotifCount className="position-absolute top-3 start-0 p-1 translate-middle badge rounded-pill bg-danger">
-                            {notifCount.length < 100
-                              ? notifCount.length
+                            {notificationsCount.length < 100
+                              ? notificationsCount.length
                               : "99+"}
                           </NotifCount>
                         )}
@@ -323,7 +329,7 @@ export function Navbar(props) {
                     href="/notification"
                   >
                     <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
-                      {notifCount.length < 100 ? notifCount.length : "99+"}
+                      {notificationsCount.length < 100 ? notificationsCount.length : "99+"}
                     </NotifCount>
                     <i className="fa-lg fa-regular fa-bell"></i>{" "}
                     <span className="ps-3">Notification</span>
@@ -428,6 +434,7 @@ export function Navbar(props) {
             </ul>
           </NavStyled>
         </div>
+
         {user && (userProfile && (userProfile?.email === null || !userProfile?.email?.includes('@'))) && 
           <PopAlert>
             <div className={`alert alert-danger`} role="alert">

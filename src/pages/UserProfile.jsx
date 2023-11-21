@@ -7,7 +7,7 @@ import {
   RecommendedBuddies,
   UserArticle,
 } from "../components";
-import "./style.css";
+// import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
@@ -17,7 +17,6 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 const ButtonPlus = styled.a`
   border-radius: 8px;
   border: 1px solid black;
-  ${"" /* color: palevioletred; */}
   font-size: 25px;
   text-decoration: none;
   color: black;
@@ -26,13 +25,15 @@ const ButtonPlus = styled.a`
   text-align: center;
   line-height: 30px;
 
+  display: none;
+
   &:hover {
     background-color: black;
     color: white;
   }
-
-  @media (max-width: 768px) {
-    font-size: 25px;
+  
+  @media only screen and (min-width: 768px) {
+    display: block;
   }
 `;
 
@@ -87,6 +88,25 @@ const Profile = styled.div`
     font-size: 28px;
   }
 
+  .btn-edit {
+    width: 100%;
+    color: black;
+    font-weight: 500;
+    background: white;
+
+    padding: 0.3rem 0.5rem;
+    border: 1px solid rgba(0, 0, 0, 1);
+    border-radius: 4px;
+
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-edit:hover {
+    background: black;
+    color: white;
+  }
+
   /* Extra small devices (phones, 600px and down) */
   @media only screen and (max-width: 600px) {
     padding: 0 10px;
@@ -114,7 +134,6 @@ const Profile = styled.div`
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    justify-content: space-between;
     .image {
       width: 120px;
       height: 120px;
@@ -147,6 +166,8 @@ const Profile = styled.div`
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
+    justify-content: space-between;
+
     .image {
       width: 150px;
       height: 150px;
@@ -179,6 +200,17 @@ const Profile = styled.div`
     .engagement {
       margin-right: 70px;
     }
+
+    .btn-edit {
+      width: 50%;
+    }
+  }
+
+  
+  @media only screen and (min-width: 1200px) {
+    .btn-edit {
+      width: 25%;
+    }
   }
 `;
 
@@ -190,8 +222,8 @@ const Layout = styled.div`
   /* Extra small devices (phones, 600px and down) */
   @media only screen and (max-width: 600px) {
     flex-direction: column;
+
     .search {
-      ${"" /* display: flex; */}
       order: 1;
       margin-bottom: 15px;
     }
@@ -230,12 +262,10 @@ export function UserProfile() {
       if (res.code !== 200) {
       }
       setUserProfile(res.data);
-
-      // console.log({ res });
     };
     getArticles();
   }, [params.username]);
-  //  // console.log(userProfile.data);
+
   const [articlesUser, setArticlesUser] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -268,18 +298,14 @@ export function UserProfile() {
           "&orderBy=views&order=desc&limit=100";
       }
       const res = await articlesData.getArticles(queryParam).then((res) => {
-        //  // console.log(res);
         setArticlesUser(() => res?.data);
       });
-
-      // console.log({ res });
     };
     getArticles();
   }, [orderBy, params.username, search]);
 
   const countArticle = [];
   articlesUser.map((index) => countArticle.push(index));
-  //  // console.log(countArticle);
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
@@ -290,36 +316,37 @@ export function UserProfile() {
 
   const [readMore, setReadMore] = useState(false);
 
-  // console.log(userProfile.traveler?.bio.length);
   return (
     <div
       className="articles d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+      style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "5rem" }}
     >
       <div className="container d-flex flex-column gap-5">
         <Profile className="d-flex">
           <div className="image">
             <img
               src={
-                userProfile?.traveler?.image !== "" && userProfile.traveler
-                  ? userProfile.traveler?.image
+                userProfile?.traveler?.image !== "" && userProfile?.traveler
+                  ? userProfile?.traveler?.image
                   : defaultImageUser
               }
               width="150px"
               height="150px"
+              alt={userProfile?.username}
             />
           </div>
+
           <div className="profile">
-            <h1 className="name">{userProfile.traveler?.name}</h1>
+            <h1 className="name">{userProfile?.traveler?.name}</h1>
             <h2 className="username pt-1">{params.username}</h2>
 
             <div>
               <div>
-                {userProfile.traveler?.bio?.length > 90 ? (
+                {userProfile?.traveler?.bio?.length > 90 ? (
                   <p className="text-bio" style={{ display: "inline" }}>
                     {readMore !== true
-                      ? userProfile.traveler?.bio?.substring(0, 90)
-                      : userProfile.traveler?.bio}{" "}
+                      ? userProfile?.traveler?.bio?.substring(0, 90)
+                      : userProfile?.traveler?.bio}{" "}
                     <a
                       className="text-bio"
                       style={{ cursor: "pointer" }}
@@ -330,7 +357,7 @@ export function UserProfile() {
                   </p>
                 ) : (
                   <p className="text-bio" style={{ display: "inline" }}>
-                    {userProfile.traveler?.bio}
+                    {userProfile?.traveler?.bio}
                   </p>
                 )}
               </div>
@@ -338,10 +365,12 @@ export function UserProfile() {
 
             <a
               href="/settings"
+              className="btn-edit"
             >
               Edit Profile
             </a>
           </div>
+
           <div className="d-flex engagement align-self-center">
             <div className="text-center pe-3">
               <div className="number pb-1">{userProfile?.articles?.length}</div>
@@ -355,6 +384,7 @@ export function UserProfile() {
             </div>
           </div>
         </Profile>
+
         <hr style={{ marginTop: "-20px", marginBottom: "-20px" }} />
 
         <Layout className="row d-flex justify-content-between">
@@ -375,10 +405,10 @@ export function UserProfile() {
                     }}
                   />
                 ))}
+                <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
               </div>
-
-              <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
             </div>
+
             <div className="d-flex flex-column gap-4">
               {countArticle !== 0
                 ? articlesUser
@@ -388,6 +418,7 @@ export function UserProfile() {
                     ))
                 : "LOADING"}
             </div>
+
             <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
@@ -404,8 +435,9 @@ export function UserProfile() {
               activeClassName={"paginationActive"}
             />
           </div>
+
           <div className="col-lg-3 col-md-4 d-md-block search">
-            <SearchBar placeholder="Search Posts" />
+            <SearchBar placeholder="Search Posts" page={`article`} />
             <div className="d-none d-lg-block d-md-block">
               <RecommendedBuddies context="Blogs Like this One" />
             </div>

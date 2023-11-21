@@ -208,9 +208,7 @@ const Content = styled.div`
   .main-article {
     font-size: 15px;
     font-family: "DM Sans", sans-serif;
-    ${"" /* text-indent: 3em; */}
     line-height: 1.5em;
-    ${"" /* text-align: justify; */}
   }
   .caption {
     font-size: 12px;
@@ -324,7 +322,7 @@ export function Article() {
   const [like, setLike] = useState();
   
   return (
-    <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem" }}>
+    <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
       <Metadata page={window.location.href} article={article} id={params.id} />
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
