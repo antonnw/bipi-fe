@@ -7,7 +7,7 @@ import { SearchBar } from "./SearchBar"
 
 import * as notificationsData from "../data/notifications";
 
-import { FaRegNewspaper, FaRegBell, FaBell, FaChevronDown } from "react-icons/fa6";
+import { FaRegNewspaper, FaBell, FaChevronDown } from "react-icons/fa6";
 import { HiOutlineCog8Tooth } from "react-icons/hi2";
 
 import icNotification from '../assets/images/ic_notification.svg'
@@ -47,28 +47,33 @@ const TopNav = styled.div`
   .notification {
     position: relative;
   }
-`
+
+  
+  @media only screen and (min-width: 768px) {
+    display: none;
+  }
+`;
 
 const MenuContainer = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 1rem;
-`
+`;
 const MenuItems = styled.div`
   font-size: 1rem;
   font-weight: 600;
 
   border-bottom: ${(props) => (props.currentLocation === props.href ? '3px solid #212529' : '3px solid transparent')};
   padding: 1rem 0;
-`
+`;
 
 const NotifCount = styled.span`
   height: 18px;
   line-height: 11px;
   min-width: 18px;
   font-size: 10px;
-`
+`;
 
 const UsernameContainer = styled.div`
   display: flex;
@@ -89,11 +94,11 @@ const UsernameContainer = styled.div`
     margin: 0;
     height: fit-content;
   }
-`
+`;
 
 const NullContainer = styled.div`
   padding: 1rem 0;
-`
+`;
 
 export function TopNavigation(props) {
   const { toggleBottomMenuVisibility } = props;
@@ -142,33 +147,33 @@ export function TopNavigation(props) {
     <TopNav currentLocation={location.pathname} currentUser={user?.username}>
       <div className="m-0">
         {location.pathname === '/articles' ? <SearchBar placeholder="Where do you travel?" page={window.location.pathname.includes('/news') ? 'news' : 'article'} /> : 
-          location.pathname === '/' || location.pathname === '/top-buddies' 
-          ? 
-            <MenuContainer>
-              {rightMenus.length > 0 
-              ? rightMenus.slice(0, 2).map((menu, index) => 
-                <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
-                  <Link to={menu.href}>{menu.name}</Link>
-                </MenuItems>) 
-              : ''}
-            </MenuContainer>
-          : location.pathname === '/news' 
-          ? <MenuContainer>
-              {rightMenus.length > 0 
-              ? rightMenus.slice(2, 4).map((menu, index) => 
-                <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
-                  <Link to={menu.href}>{menu.name}</Link>
-                </MenuItems>) 
-              : ''}
-            </MenuContainer>
-          : location.pathname === `/user-profile/${user?.username}`
-          ? <UsernameContainer>
-              <h3>{user?.username}</h3>
-              <button type="button" onClick={toggleBottomMenuVisibility}>
-                <FaChevronDown style={{width: 12, height: 12, marginTop: "0px"}} />
-              </button>
-            </UsernameContainer>
-          : <NullContainer>&nbsp;</NullContainer>
+        location.pathname === '/' || location.pathname === '/top-buddies' 
+        ? 
+          <MenuContainer>
+            {rightMenus.length > 0 
+            ? rightMenus.slice(0, 2).map((menu, index) => 
+              <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
+                <Link to={menu.href}>{menu.name}</Link>
+              </MenuItems>) 
+            : ''}
+          </MenuContainer>
+        : location.pathname === '/news' 
+        ? <MenuContainer>
+            {rightMenus.length > 0 
+            ? rightMenus.slice(2, 4).map((menu, index) => 
+              <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
+                <Link to={menu.href}>{menu.name}</Link>
+              </MenuItems>) 
+            : ''}
+          </MenuContainer>
+        : location.pathname === '/user-profile/' + user?.username
+        ? <UsernameContainer>
+            <h3>{user?.username}</h3>
+            <button type="button" onClick={toggleBottomMenuVisibility}>
+              <FaChevronDown style={{width: 12, height: 12, marginTop: "0px"}} />
+            </button>
+          </UsernameContainer>
+        : <NullContainer>&nbsp;</NullContainer>
         }
       </div>
 

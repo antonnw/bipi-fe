@@ -13,7 +13,7 @@ const Container = styled.div`
 
   background: rgba(0, 0, 0, 0.5);
   visibility: ${(props) => (props.isVisible ? 'visible' : 'hidden')};
-`
+`;
 
 export function BottomMenu(props) {
   const {isVisible, onClose} = props

@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useContext } from "react";
-import { ButtonModal, SearchBar, PopNotification } from "./";
+import { ButtonModal, SearchBar, PopNotification, TopNavigation } from "./";
 import logo from "../assets/images/BipiLogoBlack.svg";
 import AuthContext from "./shared/AuthContext";
 import { useState, useEffect } from "react";
@@ -57,9 +57,11 @@ const PopAlert = styled.div`
   // opacity: 0.9;
   // border-radius: 8px;
   // padding: 8px;
-`
+`;
 
 export function Navbar(props) {
+  const { toggleBottomMenuVisibility } = props;
+
   const navigate = useNavigate();
   const { user, logout } = useContext(AuthContext);
 
@@ -168,7 +170,9 @@ export function Navbar(props) {
 
   return (
     <div className="navbar">
-      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow">
+      <TopNavigation toggleBottomMenuVisibility={toggleBottomMenuVisibility} />
+
+      <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow d-none d-md-block">
         <div className="container-fluid ps-lg-5 pe-lg-5">
           <a className="navbar-brand ps-3" href="/">
             <img src={logo} alt="Bipi Logo" width="50px" height="50px" />
@@ -188,6 +192,7 @@ export function Navbar(props) {
             <span className="navbar-toggler-icon"></span>
             <span className="navbar-toggler-icon"></span>
           </button>
+
           <NavStyled
             className={`${isNavCollapse ? "collapse" : ""} navbar-collapse`}
             id="navbarSupportedContent"
@@ -429,6 +434,7 @@ export function Navbar(props) {
             </ul>
           </NavStyled>
         </div>
+
         {user && (userProfile && (userProfile?.email === null || !userProfile?.email?.includes('@'))) && 
           <PopAlert>
             <div className={`alert alert-danger`} role="alert">

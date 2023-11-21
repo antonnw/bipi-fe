@@ -1,12 +1,8 @@
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Navbar, Footer, ModalAuth, TopNavigation, BottomNavigation, BottomMenu } from "./";
-import { useMediaQuery } from "react-responsive";
-
+import { Navbar, Footer, ModalAuth } from "./";
 
 export function Layout(props) {
-  const isMobile = useMediaQuery({maxWidth: 767});
-
   const [isBottomMenuVisible, setBottomMenuVisibility] = useState(false);
 
   const toggleBottomMenuVisibility = () => {
@@ -19,11 +15,10 @@ export function Layout(props) {
 
   return (
     <div className="layout pb-0 mb-0">
-      {isMobile ? <TopNavigation toggleBottomMenuVisibility={toggleBottomMenuVisibility} /> : <Navbar /> }
+      <Navbar toggleBottomMenuVisibility={toggleBottomMenuVisibility} />
       <ModalAuth />
       <Outlet />
-      {isMobile ? <BottomNavigation /> : <Footer />}
-      {isMobile && <BottomMenu isVisible={isBottomMenuVisible} onClose={closeBottomMenu} />}
+      <Footer isVisible={isBottomMenuVisible} onClose={closeBottomMenu} />
     </div>
   );
 }

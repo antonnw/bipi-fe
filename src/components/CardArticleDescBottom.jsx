@@ -34,9 +34,7 @@ const ArticleDescBottom = styled.div`
   }
 
   /* Extra small devices (phones, 600px and down) */
-  @media only screen and (max-width: 600px) {
-    ${"" /* width: 210px; */}
-  }
+  @media only screen and (max-width: 600px) {}
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
@@ -57,6 +55,7 @@ const ArticleDescBottom = styled.div`
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     width: 230px;
+
     p.card-text {
       font-size: 16px;
     }
@@ -71,6 +70,7 @@ const ArticleDescBottom = styled.div`
   /* Extra large devices (large laptops and desktops, 1200px and up) */
   @media only screen and (min-width: 1200px) {
     width: 270px;
+
     p.card-body {
       font-size: 12px;
     }
@@ -79,19 +79,22 @@ const ArticleDescBottom = styled.div`
 
 export function CardArticleDescBottom(props) {
   const { article } = props;
+
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
+
   return (
     <ArticleDescBottom className="card mb-lg-5">
       <div className="inner">
         <img src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
       </div>
-      <div className="card-body ps-2 ps-md-3 pe-1 ">
+
+      <div className="card-body ps-2 ps-md-3 pe-1">
         <div className="d-flex justify-content-between">
           <p className="card-text fw-normal">
             <Link className="name-user" to={`/user-articles/${article.user.username}`}>
-              {article.user.traveler?.name ?? "not name"}
+              {article.user.traveler?.name || "not name"}
             </Link>
           </p>
           <span className="reading-time d-none d-lg-block">{article.readingTime.text}</span>
@@ -102,6 +105,7 @@ export function CardArticleDescBottom(props) {
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>
+
         <span className="reading-time d-md-block d-lg-none">{article.readingTime.text}</span>
       </div>
     </ArticleDescBottom>

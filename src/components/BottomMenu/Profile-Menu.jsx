@@ -36,7 +36,7 @@ const Container = styled.div`
   h4 {
     text-align: center;
   }
-`
+`;
 
 const MenuItem = styled.span`
   padding: 0.5rem 1rem;
@@ -45,7 +45,7 @@ const MenuItem = styled.span`
   a {
     color: white;
   }
-`
+`;
 
 export function ProfileMenu(props) {
   const { logout } = useContext(AuthContext)

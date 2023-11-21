@@ -9,7 +9,7 @@ import { ImageComponent } from './Image';
 
 import { FaCompass, FaRegCompass, FaRegUser, FaUser } from "react-icons/fa6"
 import { GoHome, GoHomeFill  } from "react-icons/go";
-import { FiPlusCircle, FiHome } from "react-icons/fi";
+import { FiPlusCircle } from "react-icons/fi";
 
 const BottomNav = styled.div`
   width: 100%;
@@ -29,7 +29,12 @@ const BottomNav = styled.div`
   padding: 0.3rem 1rem;
   margin: 0;
   border-top: 1px solid rgba(0, 0, 0, 0.3);
-`
+
+  
+  @media only screen and (min-width: 768px) {
+    display: none;
+  }
+`;
 
 const ItemNav = styled.a`
   font-size: 20px;
@@ -42,9 +47,9 @@ const ItemNav = styled.a`
     width: 30px;
     height: 30px;
     border-radius: 25px;
-    border: ${(props) => (props.currentLocation === props.hrefMenu ? `2px solid rgba(0, 0, 0, 0.7)` : `2px solid transparent`)};
+    border: ${(props) => (props.currentLocation === props.hrefMenu ? '2px solid rgba(0, 0, 0, 0.7)' : '2px solid transparent')};
   }
-`
+`;
 
 export function BottomNavigation() {
   const location = useLocation();
@@ -73,7 +78,7 @@ export function BottomNavigation() {
     },
     {
       name: 'Post',
-      href: '/user-posts',
+      href: '/post?mode=add',
       icon: FiPlusCircle,
       iconActive: FiPlusCircle,
       width: 25,
