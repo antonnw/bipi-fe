@@ -326,8 +326,8 @@ export function UserProfile() {
           <div className="image">
             <img
               src={
-                userProfile?.traveler?.image !== "" && userProfile.traveler
-                  ? userProfile.traveler?.image
+                userProfile?.traveler?.image !== "" && userProfile?.traveler
+                  ? userProfile?.traveler?.image
                   : defaultImageUser
               }
               width="150px"
@@ -337,16 +337,16 @@ export function UserProfile() {
           </div>
 
           <div className="profile">
-            <h1 className="name">{userProfile.traveler?.name}</h1>
+            <h1 className="name">{userProfile?.traveler?.name}</h1>
             <h2 className="username pt-1">{params.username}</h2>
 
             <div>
               <div>
-                {userProfile.traveler?.bio?.length > 90 ? (
+                {userProfile?.traveler?.bio?.length > 90 ? (
                   <p className="text-bio" style={{ display: "inline" }}>
                     {readMore !== true
-                      ? userProfile.traveler?.bio?.substring(0, 90)
-                      : userProfile.traveler?.bio}{" "}
+                      ? userProfile?.traveler?.bio?.substring(0, 90)
+                      : userProfile?.traveler?.bio}{" "}
                     <a
                       className="text-bio"
                       style={{ cursor: "pointer" }}
@@ -357,7 +357,7 @@ export function UserProfile() {
                   </p>
                 ) : (
                   <p className="text-bio" style={{ display: "inline" }}>
-                    {userProfile.traveler?.bio}
+                    {userProfile?.traveler?.bio}
                   </p>
                 )}
               </div>
