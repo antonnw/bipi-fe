@@ -30,14 +30,19 @@ const LinkStyle = styled.div`
   font-size: 18px;
   }
 
+  .button-tabs {
+    background: transparent;
+    border: 0;
+  }
+
 `;
 
 export function LinkCategory({ item, activeCategory, onClick }) {
   return (
     <LinkStyle key={item} className={`p-2 ${activeCategory === item && "border-bottom-blue"}`}>
-      <a href="#" onClick={onClick} className={`text-black text-decoration-none text-nowrap p-1 ${activeCategory === item && "text-blue"}`} >
+      <button type="button" onClick={onClick} className={`text-black text-decoration-none text-nowrap p-1 ${activeCategory === item && "text-blue"} button-tabs`} >
         {item}
-      </a>
+      </button>
     </LinkStyle>
   );
 }

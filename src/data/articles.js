@@ -65,6 +65,18 @@ export async function deleteArticle(id) {
   }
 }
 
+export async function restoreArticle(id) {
+  try {
+    setHeaderToken()
+    const article = await axios.patch(`articles/restore/${id}`).then((response) => {
+      return response.data;
+    });
+    return article;
+  } catch (error) {
+    return error.response.data;
+  }
+}
+
 export async function checkSlug(slug) {
   try {
     setHeaderToken()
