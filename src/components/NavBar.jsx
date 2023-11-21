@@ -10,8 +10,6 @@ import { useNavigate } from "react-router-dom";
 import * as notificationsData from "../data/notifications";
 import { getUsersProfile } from "../data/users";
 
-import { useMediaQuery } from "react-responsive";
-
 const NotifCount = styled.span`
   height: 18px;
   line-height: 11px;

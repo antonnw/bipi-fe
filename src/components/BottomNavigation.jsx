@@ -9,7 +9,7 @@ import { ImageComponent } from './Image';
 
 import { FaCompass, FaRegCompass, FaRegUser, FaUser } from "react-icons/fa6"
 import { GoHome, GoHomeFill  } from "react-icons/go";
-import { FiPlusCircle, FiHome } from "react-icons/fi";
+import { FiPlusCircle } from "react-icons/fi";
 
 const BottomNav = styled.div`
   width: 100%;

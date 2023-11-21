@@ -1,7 +1,5 @@
 import { CircleButton } from "./button/CircleButton";
-
 import { BottomNavigation, BottomMenu } from "./";
-import { useMediaQuery } from "react-responsive";
 
 export function Footer(props) {
   const { isVisible, onClose } = props;
