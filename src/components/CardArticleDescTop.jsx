@@ -24,8 +24,10 @@ const ArticleDescTop = styled.div`
     overflow: hidden;
 
     > img {
+      aspect-ratio: 1 / 1;
       width: 100%;
       height: 100%;
+      object-fit: cover;
     }
   }
 
@@ -71,6 +73,8 @@ const ArticleDescTop = styled.div`
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
   @media only screen and (min-width: 1200px) {
+    width: 270px;
+
     .inner {
       width: 100%;
     }
@@ -83,7 +87,7 @@ export function CardArticleDescTop(props) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
   return (
-    <ArticleDescTop className="card  mb-lg-5" style={{ boxShadow: "none" }}>
+    <ArticleDescTop className="card mb-lg-5">
       <div className="card-body ps-2">
         <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} icon={article.category.image} blankImg={blankImg}/>
         <h3 className="card-title">

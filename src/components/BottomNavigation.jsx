@@ -26,9 +26,9 @@ const BottomNav = styled.div`
   background: white;
   z-index: 100;
 
-  padding: 0.3rem 1rem;
+  padding: 0.5rem 1.2rem;
   margin: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 
   
   @media only screen and (min-width: 768px) {

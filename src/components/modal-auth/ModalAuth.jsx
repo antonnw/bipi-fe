@@ -220,10 +220,10 @@ export const ModalAuth = () => {
                 <div className="text-danger">{errors.username && errors.username}</div>
               </div>
               <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
-                <input type="email" placeholder="Email" className="form-control" ref={email} />
+                <input type="email" placeholder="Email" className="form-control" ref={email} disabled={isSubmit} />
               </div>
               <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
-                <input type="password" placeholder="*******" className="form-control" ref={password} />
+                <input type="password" placeholder="*******" className="form-control" ref={password} disabled={isSubmit} />
               </div>
               <div className={`col-sm-12 ${mode !== "Sign Up" && "d-none"}`}>
                 <input type="email" placeholder="Email" className="form-control" name="email" onChange={handleChange} required />
@@ -257,7 +257,7 @@ export const ModalAuth = () => {
                     {isSubmit ? `Loading...` : `Sign Up`}
                   </button>
                 ) : (
-                  <button type="submit" className="btn btn-primary" onClick={() => loginSubmit()}>
+                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={() => loginSubmit()}>
                     Sign In
                   </button>
                 )}
@@ -288,31 +288,20 @@ export const ModalAuth = () => {
             <div className="row g-2 mt-3">
               <div className="col-sm-12 col-md-4">
                 <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => facebookLogin()}>
-                  {isSubmit ? 'Loading..' :
-                  <>
-                    <i className="fa-brands fa-facebook"></i>
-                    &ensp; <span>Sign with Facebook</span>
-                  </>
-                  }
+                  <i className="fa-brands fa-facebook"></i>
+                  &ensp; <span>Sign with Facebook</span>
                 </button>
               </div>
               <div className="col-sm-12 col-md-4">
                 <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => googleLogin()}>
-                  {isSubmit ? 'Loading..' : 
-                  <>
-                    <i className="fa-brands fa-google"></i>
-                    &ensp; <span>Sign with Google</span>
-                  </> }
-                  
+                  <i className="fa-brands fa-google"></i>
+                  &ensp; <span>Sign with Google</span>
                 </button>
               </div>
               <div className="col-sm-12 col-md-4">
                 <button className="btn btn-outline-dark w-100" disabled={isSubmit} onClick={() => twitterLogin()}>
-                {isSubmit ? 'Loading..' : 
-                  <>
-                    <i className="fa-brands fa-twitter"></i>
-                    &ensp; <span>Sign with Twitter</span>
-                  </> }
+                  <i className="fa-brands fa-twitter"></i>
+                  &ensp; <span>Sign with Twitter</span>
                 </button>
               </div>
             </div>

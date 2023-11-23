@@ -2,30 +2,45 @@ import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
 import moment from "moment";
 import styled from "styled-components";
+import { ImageComponent } from "./Image/index";
+
+import { truncateContent } from "../utils/truncateString";
 
 const ArticleStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+
+  // max-height: 135px;
+  overflow: hidden;
+  padding-right: 1rem;
+
+  .innerContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .image-section {
+    width: 30%;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    position: relative;
+  }
+
+  .card-body {
+    width: 70%;
+  }
+
   p .card-title .cart-text {
     font-family: "DM Sans", sans-serif;
   }
   img {
-    height: 100%;
+    aspect-ratio: 1/1;
     width: 100%;
+    height: 100%;
     object-fit: cover;
-  }
-  .news-home {
-    width: 110px;
-    aspect-ratio: 3/2;
-    border-radius: 10px;
-    overflow: hidden;
-    display: block;
-  }
-  .article-img {
-    width: 110px;
-    aspect-ratio: 3/2;
-    border-radius: 10px;
-    overflow: hidden;
-    display: block;
   }
 
   .card-title {
@@ -45,15 +60,23 @@ const ArticleStyle = styled.div`
   }
 
   .card-body {
-    padding-right: 15px;
     overflow: hidden;
-    max-height: 73.3px;
   }
 
   .content { 
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  
+  @media only screen and (min-width: 450px) {
+    .image-section {
+      width: 28%;
+    }
+    .card-body {
+      width: 72%;
+    }
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -63,14 +86,6 @@ const ArticleStyle = styled.div`
     }
     .card-text {
       font-size: 12px;
-    }
-    .news-home {
-      width: 110px;
-      height: 80.3px;
-    }
-    .article {
-      width: 110px;
-      height: 76.3px;
     }
   }
 
@@ -83,17 +98,13 @@ const ArticleStyle = styled.div`
     .card-text {
       font-size: 14px;
     }
-    .news-home {
-      width: 130px;
-      height: 110px;
-      margin-left: 20px;
+    
+    .image-section {
+      width: 25%;
     }
-    .article-img {
-      width: 185px;
-      height: 120px;
-    }
+
     .card-body {
-      max-height: 113.3px;
+      width: 75%;
     }
   }
 
@@ -105,21 +116,14 @@ export function CardArticleHorizontal(props) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
 
-  const truncateContent = (content, maxCharCount) => {
-    if (content.length > maxCharCount) {
-      return content.slice(0, maxCharCount) + '...';
-    }
-    return content;
-  };
 
   return (
-    <ArticleStyle className="border-none mb-4">
-      <div className="d-flex justify-content-between">
-        <div className="pe-3">
-          <span className={`${type === "news-home" && "news-home"} ${type === "news" || type === "article-list" || type === "article" ? "article-img" : ""}`}>
-            <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} height="180px" width="270px" />
-          </span>
+    <ArticleStyle className="mb-4">
+      <div className="innerContainer">
+        <div className="image-section">
+          <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
         </div>
+
         <div className="card-body">
           {type === "article" || type === "article-list" ? (
             <span className="card-text">
@@ -134,8 +138,7 @@ export function CardArticleHorizontal(props) {
           </Link>
 
           {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
-          {/* {<p className={`card-text ${type === "news-home" && ""} `}>{article.content}...</p>} */}
-          <div className={`card-text content ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 150) }} />
+          <div className={`card-text content ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 120) }} />
         </div>
       </div>
     </ArticleStyle>
