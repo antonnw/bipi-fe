@@ -37,7 +37,7 @@ const Button = styled.button`
     font-size: 0.5rem;
   }
 `;
-export function CropImage({}) {
+export function CropImage() {
   return (
     <div className="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2" tabIndex="0">
       <div className="modal-dialog modal-dialog-centered">

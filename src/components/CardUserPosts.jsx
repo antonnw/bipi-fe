@@ -85,6 +85,12 @@ const RestoreButton = styled.button`
 
 const ArticleStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  margin-bottom: 10px;
+
   p .card-title .cart-text {
     font-family: "DM Sans", sans-serif;
   }
@@ -96,17 +102,22 @@ const ArticleStyle = styled.div`
     
   }
   .image {
-    width: 110px;
-    min-width:110px;
-    height: 73.3px;
-    border-radius: 10px;
+    width: 45%;
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
     overflow: hidden;
-    margin-right: 10px;
+    border-radius: 10px;
   }
-  .image > img {
+
+  .image > a > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    aspect-ratio: 1 / 1;
+  }
+
+  .card-body {
+    width: 55%;
+    padding: 1rem 0.5rem;
   }
 
   .card-title {
@@ -135,27 +146,37 @@ const ArticleStyle = styled.div`
     padding: 0;
   }
 
-  /* Extra small devices (phones, 600px and down) */
-  @media only screen and (max-width: 600px) {
+  @media only screen and (min-width: 400px) {
+    .image {
+      width: 40%;
+    }
+  
+    .card-body {
+      width: 60%;
+    }
   }
 
-  /* Small devices (portrait tablets and large phones, 600px and up) */
-  @media only screen and (min-width: 768px) {
-    .button-action {
-      margin-top: 0;
-    }
-    .card-title {
-      font-size: 13px;
-      
-    }
-    .card-text {
-      font-size: 9px;
-      margin-top: 0;
-    }
+  
+  @media only screen and (min-width: 400px) {
     .image {
-      width: 130px;
-    min-width: 130px;
-      height: 100.3px;
+      width: 40%;
+    }
+  
+    .card-body {
+      width: 60%;
+    }
+  }
+
+  
+  @media only screen and (min-width: 450px) {
+
+    .card-title {
+      font-size: 14px;
+    }
+
+    .card-text {
+      font-size: 10px;
+      margin-top: 0;
     }
 
     .content {
@@ -163,32 +184,72 @@ const ArticleStyle = styled.div`
     }
   }
 
+  @media only screen and (min-width: 550px) {
+
+    .image {
+      width: 35%;
+    }
+  
+    .card-body {
+      width: 65%;
+    }
+
+    .card-title {
+      font-size: 16px;
+    }
+
+    .card-text {
+      font-size: 12px;
+      margin-top: 0;
+    }
+
+    .content {
+      line-height: 12px;
+    }
+  }
+
+  /* Small devices (portrait tablets and large phones, 600px and up) */
+  @media only screen and (min-width: 768px) {
+
+    .button-action {
+      margin-top: 0;
+    }
+
+  }
+
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
+
+    margin-bottom: 15px;
+
+    .image {
+      width: 25%;
+    }
+
+    .card-body {
+      width: 75%;
+      padding: 0.3rem 0.5rem;
+    }
+
     .card-title {
       font-size: 20px;
     }
+
     .card-text {
       font-size: 14px;
     }
+
     .content {
       font-size: 16px;
       line-height: 18px;
     }
-    .image {
-      width: 160px;
-      min-width: 160px;
-      height: 113.3px;
-      overflow: hidden;
-      margin-right: 20px;
-    }
+
     .card-action {
       display: flex;
       justify-content: space-between;
       margin-top: 6px;
     }
   }
-
 `;
 
 export function CardUserPosts(props) {
@@ -210,15 +271,17 @@ export function CardUserPosts(props) {
   }, [setDeleteBeforeDate, article?.deletedAt, type])
 
   return (
-    <ArticleStyle className="d-flex align-items-center border-none mb-3">
-      <a href={type !== "deleted" ? `/articles/${article?.id}` : '#'} className="image">
-        {type !== "comments" ? (
-          // <img src={!isImage(article?.image) || article?.image === '' ? blankImg : article?.image} className="me-3" alt={article?.imageCaption} width="160px"  height="113px"/>
-          <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
-        ) : (
-          <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
-        )}
-      </a>
+    <ArticleStyle>
+      <div className="image">
+        <a href={type !== "deleted" ? `/articles/${article?.id}` : '#'}>
+          {type !== "comments" ? (
+            <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
+          ) : (
+            <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
+          )}
+        </a>
+      </div>
+
       <div className="card-body">
         <div className="card-content">
           <h3 className="card-title ">
@@ -234,7 +297,7 @@ export function CardUserPosts(props) {
             </span>
           </h3>
 
-          <div className="content d-none d-md-block ">
+          <div className="content d-block ">
             {type === "comments" && "Commented on " + comment.article?.title + " In response to a comment by " + comment?.replyToUser?.traveler?.name}
             {/* {article?.content ? parseLines(article?.content) : ""} */}
             {type !== "deleted" && article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}

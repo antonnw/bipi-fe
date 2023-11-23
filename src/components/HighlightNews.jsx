@@ -7,6 +7,7 @@ const StyledInner = styled.div`
   overflow: hidden;
   border-radius: 15px;
   position: relative;
+  aspect-ratio: 1x1;
 
   > img {
     transition: all 1s ease;

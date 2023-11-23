@@ -470,7 +470,7 @@ export function Article() {
 
         <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>
           <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
-          <div className="scroll">
+          <div className="media-scroller">
             <div className="d-flex  justify-content-center gap-3 ">
               {articles.length > 0 
               ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) 

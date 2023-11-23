@@ -1,11 +1,15 @@
-import { useState, useEffect, useMemo } from "react";
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
 import { Line, LineChart } from "recharts";
 import styled from "styled-components";
 import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
 import * as usersData from "../data/users";
+
+import { ImageComponent } from "../components";
+import { truncateContent } from "../utils/truncateString";
+import { useOutletContext } from "react-router-dom";
+
 
 const ButtonStats = styled.div`
   color: black;
@@ -83,23 +87,29 @@ const Banner = styled.div`
 
 const Table = styled.div`
   .image {
-    width: 80px;
-    min-width: 80px;
-    height: 60px;
+    width: 50%;
     margin-right: 10px;
     overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
   }
   .image img {
+    width: 100%;
     height: 100%;
-    position: center;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
   }
+
+  .title-container {
+    width: 50%;
+  }
+
   .title {
     text-decoration: none;
   }
 
   /* Extra small devices (phones, 600px and down) */
-  @media only screen and (max-width: 600px) {
+  @media only screen and (max-width: 767px) {
     .table {
       width: 700px;
     }
@@ -118,6 +128,14 @@ const Table = styled.div`
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
+    .image {
+      width: 45%;
+    }
+  
+    .title-container {
+      width: 65%;
+    }
+
     .title {
       font-size: 14px;
     }
@@ -130,6 +148,13 @@ const Table = styled.div`
   }
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
+    .image {
+      width: 30%;
+    }
+  
+    .title-container {
+      width: 70%;
+    }
   }
 `;
 const Title = styled.h2`
@@ -191,11 +216,6 @@ export function Statistic() {
     fetchData();
   }, [token]);
 
-   // console.log(dataInsight);
-
-   // console.log(article.summary?.articleReadsSummaryGroupByMonthYear);
-   // console.log(dataAge);
-
   function getMonthName(monthNumber) {
     const date = new Date();
     date.setMonth(monthNumber - 1);
@@ -203,7 +223,6 @@ export function Statistic() {
     return date.toLocaleString("en-US", { month: "long" });
   }
 
-   // console.log(article);
   const year = articles.summary?.articleReadsSummary?.years;
 
   const COLORS = ["#F84343", "#3663e8"];
@@ -285,8 +304,18 @@ export function Statistic() {
     return like + view + comment + save;
   };
 
+  const [windowSize] = useOutletContext()
+  const [printLimitedContent, setPrintLimitedContent] = useState(0);
+  useEffect(() => {
+    if (windowSize.innerWidth > 991) {
+      setPrintLimitedContent(150)
+    } else {
+      setPrintLimitedContent(40)
+    }
+  }, [windowSize])
+
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "3rem" }}>
       <div className="container d-flex flex-column ">
         <h1 className="section-title">Insight</h1>
 
@@ -479,7 +508,7 @@ export function Statistic() {
         {!id && (
           <Table className="scroll mt-3 row g-4 justify-content-between">
             <div className="col-sm-12 col-md-12 table">
-              <table className="table">
+              <table className="table table-responsive">
                 <thead>
                   <tr>
                     <th scope="col" style={{ width: "40%" }}></th>
@@ -506,11 +535,11 @@ export function Statistic() {
                         <tr key={index} className="align-middle">
                           <th className="text-start d-flex" scope="row">
                             <div className="image">
-                              <img src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} width="80px" height="60px" />
+                              <ImageComponent src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} />
                             </div>
-                            <div>
+                            <div className="title-container">
                               <a className="title" href={`/statistic?id=${article.id}`}>
-                                {article.title}
+                                {truncateContent(article.title, printLimitedContent)}
                               </a>
                               <br /> <small className="time fw-normal">Published on Nov 18 </small>
                             </div>

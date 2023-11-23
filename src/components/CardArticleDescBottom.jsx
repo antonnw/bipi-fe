@@ -2,6 +2,8 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 
+import { ImageComponent } from "./Image/index";
+
 const ArticleDescBottom = styled.div`
   width: 210px;
   line-height: 1px;
@@ -23,12 +25,17 @@ const ArticleDescBottom = styled.div`
     -webkit-box-orient: vertical;
     color: black;
   }
-  .image {
+  .inner {
+    position: relative;
     overflow: hidden;
     border-radius: 10px;
     background-color: grey;
+    width: 100%;
 
     > img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
     }
   }
@@ -87,7 +94,7 @@ export function CardArticleDescBottom(props) {
   return (
     <ArticleDescBottom className="card mb-lg-5">
       <div className="inner">
-        <img src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
+        <ImageComponent src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
       </div>
 
       <div className="card-body ps-2 ps-md-3 pe-1">
