@@ -1,10 +1,11 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
 import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
+
 import "./style.css";
 import Swal from "sweetalert2";
-import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
+
 import * as usersData from "../data/users";
 import * as articlesData from "../data/articles";
 
@@ -30,7 +31,6 @@ const ButtonPlus = styled.a`
 `;
 export function UserPosts() {
   const [articles, setArticles] = useState([]);
-  const navigate = useNavigate();
 
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   
@@ -143,7 +143,7 @@ export function UserPosts() {
                 : ""}
 
               {activeCategory === "Comments (" + comments + ")" && articles.comments?.length 
-                ? articles.comments?.map((comment, index) => <CardUserPosts key={index} deleteArticle={deleteArticle}  comment={comment} type="comments" />) 
+                ? articles.comments?.map((comment, index) => <CardUserPosts key={index} deleteArticle={deleteArticle} comment={comment} type="comments" />) 
                 : ""}
 
               {activeCategory === "Deleted (" + deleted + ")" && articles.articles?.deleted?.length 

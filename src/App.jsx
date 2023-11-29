@@ -1,17 +1,12 @@
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
 import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
-import React, { useReducer, createContext } from "react";
-import { redirect } from "@remix-run/router";
+import React, { useReducer } from "react";
 import Unauthorized from "./pages/Unauthorized";
-import { AuthProvider, RequireAuth } from "./context/Auth";
 import { AuthContextProvider } from "./components/shared/AuthContext";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
 
-import { motion, AnimatePresence } from "framer-motion";
-
-// context
-export const AuthContext = createContext();
+import { AnimatePresence } from "framer-motion";
 
 // initial state
 // before login
