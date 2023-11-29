@@ -11,7 +11,7 @@ export function Footer(props) {
           <div className="row text-md-left d-flex ">
             <div className="col-md-4 col-lg-4 col-xl-4 mt-3 me-5">
               <h1 className="mb-4 font-weight-bold">Bipi</h1>
-              <p style={{ fontSize: "12px" }}>Bipi merupakan teman virtual yang akan menemani perjalanan kalian dan memberikan berbagai inspirasi dan informasi seputar dunia traveling. Bipi juga merupakan media portal untuk para komunitas traveler dan backpacker bisa saling bertukar pengalaman lewat artikel.</p>
+              <p style={{ fontSize: "12px", textAlign: 'justify' }}>Bipi merupakan teman virtual yang akan menemani perjalanan kalian dan memberikan berbagai inspirasi dan informasi seputar dunia traveling. Bipi juga merupakan media portal untuk para komunitas traveler dan backpacker bisa saling bertukar pengalaman lewat artikel.</p>
               
               
             </div>

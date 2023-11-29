@@ -348,20 +348,21 @@ export function PostForm({ mode, idArticle }) {
   const [isUpdateSaveSubmit, setIsUpdateSaveSubmit] = useState(false);
 
   const validateMandatoryField = () => {
-    if(!imageFeatured || !title || !slug || !content || !selectCategory) {
+    if(!imageFeatured || imageFeatured?.base64 === "" || imageFeatured?.imageCaption === undefined) {
       Swal.fire({
-        title: "Publishing Failed",
-        text: "complete the field with an asterisk(*)!",
+        title: "Image Empty..",
+        text: "Complete the image data!",
         icon: "warning",
         confirmButtonColor: "#1c1c1c",
         confirmButtonText: "Try Again",
       });
       return false;
     }
-    if(imageFeatured?.base64 === "" || imageFeatured?.imageCaption === undefined) {
+
+    if(!title || !slug || !content || !selectCategory) {
       Swal.fire({
-        title: "Publishing Failed",
-        text: "complete the image data!",
+        title: "Form is not valid..",
+        text: "Complete the field with an asterisk(*)!",
         icon: "warning",
         confirmButtonColor: "#1c1c1c",
         confirmButtonText: "Try Again",

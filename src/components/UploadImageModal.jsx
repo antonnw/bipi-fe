@@ -66,7 +66,8 @@ export function UploadImageModal({
   indexGallery,
   imageEdit,
 }) {
-
+  const [errorImage, setErrorImage] = useState(false)
+  const [errorCaption, setErrorCaption] = useState(false)
   async function reduce_image_file_size(base64Str, MAX_WIDTH = 1275, MAX_HEIGHT = 850) {
     let resized_base64 = await new Promise((resolve) => {
         let img = new Image()
@@ -95,6 +96,7 @@ export function UploadImageModal({
         }
     });
     setImageBase64(resized_base64)
+    setErrorImage(false)
     return resized_base64;
   }
 
@@ -106,6 +108,7 @@ export function UploadImageModal({
         var Base64 = reader.result;
         reduce_image_file_size(Base64)
         setImageBase64(Base64);
+        setErrorImage(false)
       };
       reader.oneerror = (error) => {
          // console.log("error: ", error);
@@ -116,7 +119,15 @@ export function UploadImageModal({
   function addImage() {
     
     if (modeUpload === "featured") {
-      if (imageBase64 === undefined || imageBase64 === "" || imageCaption === undefined || imageCaption === "") return; 
+      if (imageBase64 === undefined || imageBase64 === "") {
+        setErrorImage(true)
+        return;
+      }
+      if (imageCaption === undefined || imageCaption === "") {
+        setErrorCaption(true)
+        return
+      };
+
       setImageFeatured({
         filename: imageName,
         base64: imageBase64,
@@ -131,11 +142,10 @@ export function UploadImageModal({
         base64: imageBase64,
         imageCaption: imageCaption,
       });
-      //  // console.log(imagePreview)
+
     }
     if (modeUpload === "gallery") {
       setImageGalleryPreview(imagePreview);
-      // setNewImageGallery()
       setListImageGallery([
         ...listImageGallery,
         {
@@ -156,14 +166,13 @@ export function UploadImageModal({
       const updatedGallery = [...listImageGallery];
       updatedGallery[indexGallery] = updateImage;
       setListImageGallery(updatedGallery);
-      //  // console.log(editGalleryIndex)
     }
     setImagePreview("");
     setImageName("");
     setImageBase64("");
     setImageCaption("");
   }
-  //  // console.log(modeUpload);
+
   const [reviewCrop, setReviewCrop] = useState();
   const [imgBlob, setImgBlob] = useState();
   function handleUpload(e) {
@@ -176,7 +185,7 @@ export function UploadImageModal({
     setOpenCrop(true);
 
   }
-  //  // console.log(imagePreview);
+
   const [openCrop, setOpenCrop] = useState(false);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -196,11 +205,9 @@ export function UploadImageModal({
       const { file, url } = await getCroppedImg(reviewCrop, croppedAreaPixels, rotation);
       setImagePreview(url);
       encodeFileBase64(file, file.name);
-
-      //  // console.log(file);
       setOpenCrop(false);
     } catch (error) {
-       // console.log(error);
+      throw error;
     }
   };
   async function URLtoFile(url) {
@@ -255,6 +262,7 @@ export function UploadImageModal({
                         <i className="fa-solid fa-crop-simple pe-2"> </i>Crop
                       </button>
                     )}
+                    {errorImage && <span className="text-danger ml-3">Upload some image caption please...</span>}
                   </div>
                 )}
                 {modeUploadImage === false && (
@@ -269,10 +277,11 @@ export function UploadImageModal({
                     Caption Image
                   </NameLabel>
                   {modeUploadImage === true ? (
-                    <input type="text"  required className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
+                    <input type="text" required className="form-control" value={imageCaption} onChange={(e) => {setImageCaption(e.target.value); setErrorCaption(false)}} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
                   ) : (
-                    <input type="text" required readOnly className="form-control" value={imageCaption} onChange={(e) => setImageCaption(e.target.value)} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
+                    <input type="text" required readOnly className="form-control" value={imageCaption} onChange={(e) => {setImageCaption(e.target.value); setErrorCaption(false)}} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
                   )}
+                  {errorCaption && <span className="text-danger ml-3">Fill the image caption please...</span>}
                 </div>
               </>
             ) : (

@@ -7,6 +7,8 @@ const NotifStyled = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
 
+  cursor: ${(props) => (props.type < 1 ? 'pointer' : 'auto')};
+
   .card-title {
     font-size: 13px;
     overflow: hidden;
@@ -158,8 +160,9 @@ export function UserNotification(props) {
   }
 
   return (
-    <NotifStyled className="dropdown-item pb-2" style={{ cursor: "pointer" }}>
-      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }} onClick={() => props.readNotif(props.id, props.idArticle)}>
+    <NotifStyled className="dropdown-item pb-2" type={props.type}>
+      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}
+      onClick={() => props.type < 1 ? props.readNotif(props.id, props.idArticle) : ''}>
         <div className="profile">
           <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ? props.title : "article"}  width="80px" height="80px"/>
         </div>

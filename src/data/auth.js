@@ -12,3 +12,21 @@ export async function register(data) {
     return error.response.data;
   }
 }
+
+export async function forgetPassword(data) {
+  try {
+    const reset = await axios.post('auth/forget-password', data);
+    return reset;
+  } catch (error) {
+    return error.response.data
+  }
+}
+
+export async function resetPassword(data, token) {
+  try {
+    const response = await axios.post('auth/reset-password/' + token, data);
+    return response;
+  } catch (error) {
+    return error.response.data
+  }
+}

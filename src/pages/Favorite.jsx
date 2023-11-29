@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { CardArticleHorizontal } from "../components";
 import "./style.css";
 import ReactPaginate from "react-paginate";
@@ -10,46 +11,53 @@ import {
 import * as articlesData from "../data/articles";
 
 export function Favorite() {
+  const params = useParams();
+  const navigate = useNavigate();
+
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   const [articlesSaved, setArticlesSaved] = useState([]);
+  const [activeCategory, setActiveCategory] = useState();
 
   useEffect(() => {
     const getArticles = async () => {
       const likedArticles = await articlesData.getLikedArticles(`?limit=100`);
-      const bookmarkedArticles = await articlesData.getbookmarkedArticles(
-        `?limit=100`
-      );
+      const bookmarkedArticles = await articlesData.getbookmarkedArticles(`?limit=100`);
 
       setArticlesFavorite(() => likedArticles.data);
       setArticlesSaved(() => bookmarkedArticles.data);
     };
-
     getArticles();
+    setActiveCategory(params?.category)
   }, []);
 
   const favorite = articlesFavorite.length ?? 0;
   const saved = articlesSaved.length ?? 0;
-  const [activeCategory, setActiveCategory] = useState();
-
-  if (activeCategory === undefined) {
-    setTimeout(() => {
-      setActiveCategory("Likes (" + favorite + ")");
-    }, 1000);
-  }
 
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
-  let pageCount;
-  if (activeCategory === "Likes (" + favorite + ")") {
+  let pageCount = 0;
+
+  if (activeCategory === "liked") {
     pageCount = Math.ceil(articlesFavorite.length / usersPerPage);
   }
-  if (activeCategory === "Recently Saved (" + saved + ")") {
+  if (activeCategory === "saved") {
     pageCount = Math.ceil(articlesSaved.length / usersPerPage);
   }
   const changePage = ({ selected }) => {
     setPageNumber(selected);
   };
+  
+  const categories = [
+    {
+      name: "Likes (" + favorite + ")",
+      value: 'liked'
+    },
+    {
+      name: "Recently Saved (" + saved + ")",
+      value: 'saved'
+    }
+  ]
 
   return (
     <div
@@ -57,10 +65,10 @@ export function Favorite() {
       style={{ marginTop: "6.5rem", gap: "4.5rem" }}
     >
       <div className="container d-flex flex-column gap-5">
-        {activeCategory === "Likes (" + favorite + ")" && (
+        {activeCategory === "liked" && (
           <h1>Favorite Articles</h1>
         )}
-        {activeCategory === "Recently Saved (" + saved + ")" && (
+        {activeCategory === "saved" && (
           <h1>Saved Articles</h1>
         )}
         <h2 className="d-none">Article Favorite</h2>
@@ -69,56 +77,59 @@ export function Favorite() {
           style={{ borderBottom: "1px grey solid" }}
         >
           <div className="d-flex flex-wrap gap-4">
-            {["Likes (" + favorite + ")", "Recently Saved (" + saved + ")"].map(
-              (item, index) => (
+            {categories.map(
+              (item) => (
                 <div
-                  key={item}
+                  key={item.value}
                   className={`p-2 ${
                     activeCategory === item && "border-bottom-blue"
                   }`}
                 >
-                  <a
-                    href="#"
-                    onClick={() => setActiveCategory(item)}
+                  <Link
+                    to={`/favorite/${item.value}`}
                     className={`text-black text-decoration-none ${
-                      activeCategory === item && "text-blue"
+                      activeCategory === item.value && "text-blue"
                     }`}
                     style={{ fontSize: "18px", color: "black" }}
+                    role="button"
                   >
-                    {item}
-                  </a>
+                    {item.name}
+                  </Link>
                 </div>
               )
             )}
           </div>
         </div>
+
         <div className="row g-4 justify-content-center">
           <div className="col-sm-12 col-md-8">
             <div className="flex flex-column gap-4">
-              {activeCategory === "Likes (" + favorite + ")" &&
-              articlesFavorite.length
-                ? articlesFavorite
-                    ?.slice(pageVisited, pageVisited + usersPerPage)
-                    .map((article, index) => (
-                      <CardArticleHorizontal
-                        key={article.id}
-                        article={article}
-                        type="article-list"
-                      />
-                    ))
-                : ""}
-              {activeCategory === "Recently Saved (" + saved + ")" &&
-              articlesSaved.length
-                ? articlesSaved
-                    ?.slice(pageVisited, pageVisited + usersPerPage)
-                    .map((article, index) => (
-                      <CardArticleHorizontal
-                        key={article.id}
-                        article={article}
-                        type="article-list"
-                      />
-                    ))
-                : ""}
+              {activeCategory === 'liked' &&
+                articlesFavorite.length
+                  ? articlesFavorite
+                      ?.slice(pageVisited, pageVisited + usersPerPage)
+                      .map((article) => (
+                        <CardArticleHorizontal
+                          key={article.id}
+                          article={article}
+                          type="article-list"
+                        />
+                      ))
+                  : ""
+              }
+              {activeCategory === 'saved' &&
+                articlesSaved.length
+                  ? articlesSaved
+                      ?.slice(pageVisited, pageVisited + usersPerPage)
+                      .map((article) => (
+                        <CardArticleHorizontal
+                          key={article.id}
+                          article={article}
+                          type="article-list"
+                        />
+                      ))
+                  : ""
+              }
             </div>
             <ReactPaginate
               breakLabel="..."

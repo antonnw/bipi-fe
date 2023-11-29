@@ -158,7 +158,7 @@ export function RecentlySaved(props) {
                 ))
               : " "}
 
-            <SeeAll href="/favorite">See All</SeeAll>
+            <SeeAll href="/favorite/saved">See All</SeeAll>
           </div>
         </div>
       )}

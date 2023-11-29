@@ -109,7 +109,7 @@ export function Navbar(props) {
     {
       name: "Favorite",
       icon: "fa-lg fa-regular fa-heart pe-2 pe-lg-0",
-      href: "/favorite",
+      href: "/favorite/liked",
     },
     {
       name: "Itinerary",

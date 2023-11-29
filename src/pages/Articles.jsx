@@ -62,15 +62,12 @@ export function Articles() {
       if (orderBy === "Popular") {
         queryParam = "?orderBy=views&order=desc&limit=10";
       }
-      // const  queryParam = "?limit=50";
 
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
       }
       setArticles((data) => res.data);
-
-      //  // console.log({ res });
     };
     getArticles();
   }, []);
@@ -137,7 +134,6 @@ export function Articles() {
       setDataSearch([dataSearch[0], dataSearch[1], category]);
     }
   }
-   // console.log([dataSearch]);
 
   let filter;
   if (dataSearch[0] !== undefined && dataSearch[1] !== undefined && dataSearch[2] !== undefined) {
@@ -191,13 +187,16 @@ export function Articles() {
               <div className="w-100">
                 <span>Country</span>
                 <select
-                  className="border-none w-100"
+                  className="select-option"
                   onChange={function (event) {
                     const index = event.target.selectedIndex;
                     if (event.target[index].innerText === "All Country") {
                       setDataSearch([]);
+                      setSelectCountry();
+                      setCities([]);
                     } else {
                       setDataSearch([event.target[index].innerText]);
+                      setSelectCountry(event.target.value);
                     }
                     setSelectCountry(event.target.value);
                     setActiveCategory("Show All");
@@ -228,11 +227,21 @@ export function Articles() {
               <div className="w-100">
                 <span>City</span>
                 <select
-                  className="border-none w-100"
+                  className="select-option"
                   onChange={function (event) {
+                    if (dataSearch[0] === undefined) return;
+                        
                     const index = event.target.selectedIndex;
-                    const sCity = event.target[index].innerText;
-                    setDataSearch([dataSearch[0], sCity]);
+                    if (event.target[index].innerText === "All City") {
+                      setSelectCity();
+                      if(dataSearch[0]) {
+                        setDataSearch([dataSearch[0]])
+                      }
+                    } else {
+                      const sCity = event.target[index].innerText;
+                      setDataSearch([dataSearch[0], sCity]);
+                      setSelectCity(event.target.value);
+                    }
                   }}
                   style={{
                     border: "none",
@@ -242,7 +251,7 @@ export function Articles() {
                   }}
                   value={selectCity === undefined ? city : selectCity}
                 >
-                  <option>All City</option>
+                  <option value="">All City</option>
                   {cities.length
                     ? cities
                         .filter((cities) => cities.countryId === selectCountry && cities._count.articles > 0)

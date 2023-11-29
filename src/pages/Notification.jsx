@@ -6,6 +6,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../config/config";
 
+import Swal from 'sweetalert2';
+
 export function Notification() {
   const navigate = useNavigate();
 
@@ -16,9 +18,8 @@ export function Notification() {
   useEffect(() => {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      // You can await here
-      const response = await axios.get(`${BASE_URL}/notifications?limit=100`).then((response) => setNotifications(response.data));
-      return response;
+      const response = await axios.get(`${BASE_URL}/notifications?limit=100`);
+      setNotifications(response.data)
     }
     fetchData();
   }, [token]);
@@ -26,15 +27,18 @@ export function Notification() {
 
   const readNotif = async (idNotif, idArticle) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const updatecomment = await axios
-      .patch(`${BASE_URL}/notifications/${idNotif}`, {})
+    await axios
+      .patch(`${BASE_URL}/notifications/${idNotif}`)
       .then(() => {
-        // setComments([...comments])
-        // window.location.reload();
-        navigate("/articles/" + idArticle);
+        window.location.href = "/articles/" + idArticle;
       })
       .catch((error) => {
-        alert(error.response?.data);
+        console.log(error)
+        Swal.fire({
+          title: "Something went wrong..",
+          text: 'Try again later',
+          confirmButtonText: 'Okay'
+        })
       });
   };
 
@@ -53,8 +57,18 @@ export function Notification() {
     }
   };
 
-  const deleteAllNotif = async () => {
-    if (window.confirm("Are you sure that you want to remove all notifications?")) {
+  const deleteAllNotif = () => {
+    Swal.fire({
+      title: "Warning",
+      text: "Are you sure that you want to remove all notifications?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then( async(result) => {
+      if(result.dismiss) return;
+
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       await axios
         .delete(`${BASE_URL}/notifications/action/removeAllReaded`, {})
@@ -62,9 +76,9 @@ export function Notification() {
           window.location.reload();
         })
         .catch((error) => {
-           // console.log(error.response?.data);
+           console.log(error.response?.data);
         });
-    }
+    })
   };
 
   const readAll = async () => {
@@ -98,7 +112,7 @@ export function Notification() {
             {editNotif === true ?
             <>
               <Button onClick={() => readAll()} text="Read All" />
-            <Button onClick={() => () => deleteAllNotif()} text="Delete All Readed" />
+              <Button onClick={() => deleteAllNotif()} text="Delete All Readed" />
             </>
             :
             ""
@@ -114,11 +128,11 @@ export function Notification() {
               {activeCategory === "Show All" && notifications.data?.length
                 ? notifications.data?.map((notification, index) => (
                     <UserNotification
-                    key={index}
+                      key={index}
                       deleteNotif={deleteNotif}
                       readNotif={readNotif}
                       id={notification.id}
-                      idArticle={notification.relationId}
+                      idArticle={notification?.article?.slug || notification.relationId}
                       author={notification.userFrom.username}
                       activity={notification.subject}
                       content={notification.description}
@@ -127,6 +141,7 @@ export function Notification() {
                       imageUser={notification?.userFrom?.traveler?.image}
                       imageArticle={notification?.article?.image}
                       userFrom={notification?.userFrom.traveler.name}
+                      type={0}
                     />
                   ))
                 : ""}
@@ -135,7 +150,7 @@ export function Notification() {
                     ?.filter((notification) => notification.type === 2)
                     .map((notification, index) => (
                       <UserNotification
-                      key={index}
+                        key={index}
                         deleteNotif={deleteNotif}
                         readNotif={readNotif}
                         author={notification.userFrom.username}
@@ -145,6 +160,7 @@ export function Notification() {
                         read={notification.isRead}
                         imageUser={notification?.userFrom?.traveler?.image}
                         imageArticle={notification?.article?.image}
+                        type={2}
                       />
                     ))
                 : ""}
@@ -153,7 +169,7 @@ export function Notification() {
                     ?.filter((notification) => notification.type === 1)
                     .map((notification, index) => (
                       <UserNotification
-                      key={index}
+                        key={index}
                         deleteNotif={deleteNotif}
                         readNotif={readNotif}
                         author={notification.userFrom.username}
@@ -163,6 +179,7 @@ export function Notification() {
                         read={notification.isRead}
                         imageUser={notification?.userFrom?.traveler?.image}
                         imageArticle={notification?.article?.image}
+                        type={1}
                       />
                     ))
                 : ""}
