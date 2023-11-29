@@ -190,7 +190,6 @@ export function Settings() {
         setCity(res.data?.data?.traveler?.city?.id);
         // getCities(res.data?.data?.traveler?.country?.id);
         convertUrlToFeatured(res.data?.data?.traveler?.image);
-         // console.log(res.data?.data?.traveler?.image)
       });
       return res;
     }
@@ -333,10 +332,8 @@ export function Settings() {
 
   function handleUploadChange(e) {
     let uploaded = e.target.files[0];
-     // console.log({ uploaded });
     setReviewImage(URL.createObjectURL(uploaded));
     setImageName(uploaded.name);
-     // console.log(uploaded);
     encodeFileBase64(uploaded, uploaded.name);
     var reader = new FileReader();
     if (uploaded) {
@@ -359,8 +356,6 @@ export function Settings() {
     setSaveImage();
   }
 
-  //  // console.log(saveImage);
-  //  // console.log(imageBase64);
   const updateProfile = async (e) => {
     e.preventDefault();
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -397,7 +392,6 @@ export function Settings() {
             setSaveImage()
           })
           .catch((error) => {
-            console.log({error});
             if(error.response.data.statusCode === 400) {
               const messages = error.response.data.message;
               return Swal.fire({
@@ -420,12 +414,10 @@ export function Settings() {
 
             return Swal.fire({
               title: "Ups something wrong",
-              text: "Please try again later",
+              text: error?.response?.data?.data?.message || "Please try again later",
               icon: "warning",
-              showCancelButton: true,
               confirmButtonColor: "#3085d6",
-              cancelButtonColor: "#d33",
-              confirmButtonText: "Yes",
+              confirmButtonText: "Okay",
             });
           });
       }
@@ -434,7 +426,7 @@ export function Settings() {
 
   const updateNotif = async (recommendedReading, newPostFromBipiStaff, allowEmailNotification) => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    const updateNotif = await axios
+    await axios
       .patch(`${BASE_URL}/users/settings`, {
         recommendedReading: recommendedReading,
         newPostFromBipiStaff: newPostFromBipiStaff,
@@ -442,12 +434,8 @@ export function Settings() {
       })
       .then(() => {
         window.location.reload();
-         // console.log(recommendedReading, newPostFromBipiStaff, allowEmailNotification);
       })
-      .catch((error) => {
-        // alert("Are you sure ?");
-        // console.log(recommendedReading +" "+ newPostFromBipiStaff +" "+ allowEmailNotification)
-      });
+      .catch((error) => {});
   };
 
   const updatePassword = async (e) => {
@@ -479,7 +467,6 @@ export function Settings() {
       }).then((res) => {
         window.location.reload();
       }).catch((err) => {
-        console.log(err)
         const message = err?.response?.data?.data?.message;
         Swal.fire({
           title: "Error Occured!",

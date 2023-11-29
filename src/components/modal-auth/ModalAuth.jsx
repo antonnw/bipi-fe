@@ -16,16 +16,25 @@ export const ModalAuth = () => {
   const password = useRef("");
   const { login } = useContext(AuthContext);
 
-  const loginSubmit = async () => {
+  const [values, setValues] = useState({});
+  const [errors, setErrors] = useState({});
+
+  const loginSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmit(true)
+    
     let payload = {
       email: email.current.value,
       password: password.current.value,
     };
+
     await login(payload)
       .then(() => {
+        setIsSubmit(false)
         window.location.href = "/";
       })
-      .catch((error) =>
+      .catch((error) => {
+        setIsSubmit(false)
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -33,13 +42,9 @@ export const ModalAuth = () => {
           confirmButtonColor: "#3085d6",
           confirmButtonText: "Try Again",
         })
+      }
       );
   };
-
-  //Form values
-  const [values, setValues] = useState({});
-  //Errors
-  const [errors, setErrors] = useState({});
 
   const regisSubmit = async (event) => {
     setIsSubmit(true)
@@ -124,7 +129,6 @@ export const ModalAuth = () => {
     } else {
       delete errors[password];
     }
-
   };
 
   const handleChange = (event) => {
@@ -193,95 +197,110 @@ export const ModalAuth = () => {
           <div className="modal-header">
             <img src={logo} alt="Bipi" width="30px" />
             <div className="m-auto">
-              <a href="#" className={`me-4 ${mode === "Sign In" && "text-decoration-none text-dark pe-none fw-bold"}`} onClick={() => setMode("Sign In")}>
+              <span className={`me-4 ${mode === "Sign In" && "text-decoration-none text-dark pe-none fw-bold"}`} onClick={() => setMode("Sign In")} 
+                role="button">
                 Sign in
-              </a>
-              <a
-                href="#"
+              </span>
+              <span
                 className={`${mode === "Sign Up" && "text-decoration-none text-dark pe-none fw-bold"}`}
                 onClick={() => {
                   setMode("Sign Up");
                 }}
+                role="button"
               >
                 Sign up
-              </a>
+              </span>
             </div>
             <button type="button" className="btn-close ms-0" data-bs-dismiss="modal" onClick={() => setIsSubmit(false)} aria-label="Close"></button>
           </div>
+
           <div className="modal-body">
             <h6 className="mb-4">{mode === "Sign In" ? "Sign in to your account" : "Create your account"}</h6>
-            <form className="row g-3" method="post" autoComplete="none">
-              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
-                <input type="text" autoComplete="none" placeholder="Name" className="form-control" name="name" onChange={handleChange} required />
-                <div className="text-danger">{errors.name && errors.name}</div>
-              </div>
-              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
-                <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={20} required ref={username} />
-                <div className="text-danger">{errors.username && errors.username}</div>
-              </div>
-              <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
-                <input type="email" placeholder="Email" className="form-control" ref={email} disabled={isSubmit} />
-              </div>
-              <div className={`col-sm-12 col-md-6 ${mode === "Sign Up" && "d-none"}`}>
-                <input type="password" placeholder="*******" className="form-control" ref={password} disabled={isSubmit} />
-              </div>
-              <div className={`col-sm-12 ${mode !== "Sign Up" && "d-none"}`}>
-                <input type="email" placeholder="Email" className="form-control" name="email" onChange={handleChange} required />
-                <div className="text-danger">{errors.email && errors.email}</div>
-              </div>
-              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
-                <input
-                  type="password"
-                  id="password"
-                  pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                  title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
-                  placeholder="*******"
-                  className="form-control"
-                  name="password"
-                  onChange={handleChange}
-                  required
-                />
-                <div id="passwordHelpBlock" className="form-text">
-                  Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
-                </div>
-                <div className="text-danger">{errors.password && errors.password}</div>
-              </div>
-              <div className={`col-sm-12 col-md-6 ${mode !== "Sign Up" && "d-none"}`}>
-                <input type="password" placeholder="Confirm Password" className="form-control" name="password2" onChange={handleChange} required />
-                <div className="text-danger">{errors.password2 && errors.password2}</div>
-              </div>
-
-              <div className="d-grid gap-2">
-                {mode === "Sign Up" ? (
-                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={(e) => handleSubmit(e)}>
-                    {isSubmit ? `Loading...` : `Sign Up`}
-                  </button>
-                ) : (
-                  <button type="submit" disabled={isSubmit} className="btn btn-primary" onClick={() => loginSubmit()}>
-                    Sign In
-                  </button>
-                )}
-              </div>
-              <div className="form-check">
-                {mode === "Sign In" ? (
-                  <div className="d-flex justify-content-between">
-                    <div className="">
-                      <input type="checkbox" className="form-check-input" id="exampleCheck1" />
-                      <label className="form-check-label" htmlFor="exampleCheck1">
-                        Remember me
-                      </label>
-                    </div>
-                    <div className="">
-                      <a className="text-black" href="#">
-                        Forget Password?
-                      </a>
-                    </div>
+            {mode === "Sign In" ?
+              <>
+                {/* form login */}
+                <form className="row g-3" method="POST" autoComplete="none" onSubmit={loginSubmit}>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input type="email" placeholder="Email" className="form-control" ref={email} disabled={isSubmit} required />
                   </div>
-                ) : (
-                  ""
-                )}
-              </div>
-            </form>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input type="password" placeholder="*******" className="form-control" ref={password} disabled={isSubmit} required />
+                  </div>
+
+                  <div className="d-grid gap-2">
+                    <button type="submit" disabled={isSubmit} className="btn btn-primary">
+                      Sign In
+                    </button>
+                  </div>
+                  <div className="form-check">
+                    {mode === "Sign In" ? (
+                      <div className="d-flex justify-content-between">
+                        <div className="">
+                          <input type="checkbox" className="form-check-input" id="exampleCheck1" />
+                          <label className="form-check-label" htmlFor="exampleCheck1">
+                            Remember me
+                          </label>
+                        </div>
+                        <div className="">
+                          <a className="text-black" href="/forget-password">
+                            Forget Password?
+                          </a>
+                        </div>
+                      </div>
+                    ) : (
+                      ""
+                    )}
+                  </div>
+                </form>
+              </>
+            : 
+              <>
+                {/* form register */}
+                <form className="row g-3" method="POST" autoComplete="none" onSubmit={handleSubmit}>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input type="text" autoComplete="none" placeholder="Name" className="form-control" name="name" onChange={handleChange} disabled={isSubmit} required />
+                    <div className="text-danger">{errors.name && errors.name}</div>
+                  </div>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={20} required ref={username} disabled={isSubmit} />
+                    <div className="text-danger">{errors.username && errors.username}</div>
+                  </div>
+                  <div className={`col-sm-12`}>
+                    <input type="email" placeholder="Email" className="form-control" name="email" onChange={handleChange} onKeyUp={handleChange} disabled={isSubmit} required />
+                    <div className="text-danger">{errors.email && errors.email}</div>
+                  </div>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input
+                      type="password"
+                      id="password"
+                      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                      title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                      placeholder="*******"
+                      className="form-control"
+                      name="password"
+                      onChange={handleChange}
+                      required
+                      disabled={isSubmit}
+                    />
+                    <div id="passwordHelpBlock" className="form-text">
+                      Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
+                    </div>
+                    <div className="text-danger">{errors.password && errors.password}</div>
+                  </div>
+                  <div className={`col-sm-12 col-md-6`}>
+                    <input type="password" placeholder="Confirm Password" className="form-control" name="password2" onChange={handleChange} disabled={isSubmit} required />
+                    <div className="text-danger">{errors.password2 && errors.password2}</div>
+                  </div>
+
+                  <div className="d-grid gap-2">
+                    <button type="submit" disabled={isSubmit} className="btn btn-primary">
+                      Sign Up
+                    </button>
+                  </div>
+                </form>
+              </>
+            }
+
             <div className="strike">
               <span>or sign in with me</span>
             </div>

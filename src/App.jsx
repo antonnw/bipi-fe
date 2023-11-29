@@ -1,5 +1,5 @@
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import React, { useReducer, createContext } from "react";
 import { redirect } from "@remix-run/router";
@@ -63,7 +63,7 @@ function App() {
               <Route path="/articles/:slug" element={<Article />} />
               <Route path="/news" element={<News />} />
               <Route
-                path="/favorite"
+                path="/favorite/:category"
                 element={
                   <ProtectedRoute accessBy="authenticated">
                     <Favorite />
@@ -159,6 +159,15 @@ function App() {
               <Route 
                 path={"/top-buddies"}
                 element={<TopContributors />} 
+                />
+
+              <Route 
+                path={"/forget-password"}
+                element={<ForgotPassword />} 
+                />
+              <Route 
+                path={"/reset-password/:resetToken"}
+                element={<ResetPassword />} 
                 />
             </Route>
           </Routes>

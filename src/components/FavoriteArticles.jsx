@@ -119,8 +119,8 @@ export function FavoriteArticles(props) {
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
   useEffect(() => {
     async function fetchData() {
-      const response = await articlesData.getLikedArticles('?limit=5').then((response) => setArticles(response?.data));
-      return response;
+      const response = await articlesData.getLikedArticles('?limit=5');
+      setArticles(response?.data)
     }
     if (token){
       fetchData();
@@ -129,7 +129,6 @@ export function FavoriteArticles(props) {
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-   // console.log(articles);
   const { user } = useContext(AuthContext);
 
   return (
@@ -138,8 +137,8 @@ export function FavoriteArticles(props) {
         <div className="col-12 mt-5">
           <Title>Favorite Articles</Title>
           <div className="d-flex flex-column gap-3">
-            {articles?.data?.length
-              ? articles?.data?.map((article, index) => (
+            {articles?.length
+              ? articles?.map((article, index) => (
                   <Card key={index}>
                     <div className="image mt-1 d-md-none d-lg-block">
                       <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
@@ -158,7 +157,7 @@ export function FavoriteArticles(props) {
                 ))
               : ""}
 
-            <SeeAll href="/favorite">See All</SeeAll>
+            <SeeAll href="/favorite/liked">See All</SeeAll>
           </div>
         </div>
       )}
