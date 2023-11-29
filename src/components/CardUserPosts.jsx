@@ -273,7 +273,7 @@ export function CardUserPosts(props) {
   return (
     <ArticleStyle>
       <div className="image">
-        <a href={type !== "deleted" ? `/articles/${article?.id}` : '#'}>
+        <a href={type !== "deleted" && type !== 'comments' ? `/articles/${article?.id}` : '#'}>
           {type !== "comments" ? (
             <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
           ) : (
@@ -298,8 +298,7 @@ export function CardUserPosts(props) {
           </h3>
 
           <div className="content d-block ">
-            {type === "comments" && "Commented on " + comment.article?.title + " In response to a comment by " + comment?.replyToUser?.traveler?.name}
-            {/* {article?.content ? parseLines(article?.content) : ""} */}
+            {type === "comments" && "Commented on " + comment.article?.title} {comment?.isSubComment ? " In response to a comment by " + comment?.replyToUser?.traveler?.name : ''}
             {type !== "deleted" && article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}
           </div>
         </div>
@@ -320,12 +319,16 @@ export function CardUserPosts(props) {
           <div className="d-flex justify-content-end button-action">
             {type !== "deleted" && (
               <>
-                <a href={`/post/${article?.id}?mode=edit`} className="me-3">
-                  <EditButton className="fa-solid fa-pen-to-square"></EditButton>
-                </a>
-                <button type="button" onClick={() => deleteArticle(article?.id)} className="me-3 border-0 btn-style">
-                  <DeleteButton className="fa-solid fa-trash "></DeleteButton>
-                </button>
+                {type !== 'comments' && (
+                  <>
+                    <a href={`/post/${article?.id}?mode=edit`} className="me-3">
+                      <EditButton className="fa-solid fa-pen-to-square"></EditButton>
+                    </a>
+                    <button type="button" onClick={() => deleteArticle(article?.id)} className="me-3 border-0 btn-style">
+                      <DeleteButton className="fa-solid fa-trash "></DeleteButton>
+                    </button>
+                  </>
+                )}
               </>
             )}
             {type === "published" && (

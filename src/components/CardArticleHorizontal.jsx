@@ -9,7 +9,6 @@ import { truncateContent } from "../utils/truncateString";
 const ArticleStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
 
-  // max-height: 135px;
   overflow: hidden;
   padding-right: 1rem;
 
@@ -62,13 +61,6 @@ const ArticleStyle = styled.div`
   .card-body {
     overflow: hidden;
   }
-
-  .content { 
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   
   @media only screen and (min-width: 450px) {
     .image-section {
@@ -138,7 +130,7 @@ export function CardArticleHorizontal(props) {
           </Link>
 
           {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
-          <div className={`card-text content ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 120) }} />
+          <div className={`card-text ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 100) }} />
         </div>
       </div>
     </ArticleStyle>

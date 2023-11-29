@@ -14,6 +14,7 @@ export const ModalAuth = () => {
   const username = useRef("");
   const email = useRef("");
   const password = useRef("");
+  const rememberMe = useRef(null);
   const { login } = useContext(AuthContext);
 
   const [values, setValues] = useState({});
@@ -26,6 +27,7 @@ export const ModalAuth = () => {
     let payload = {
       email: email.current.value,
       password: password.current.value,
+      rememberMe: rememberMe.current.checked
     };
 
     await login(payload)
@@ -233,23 +235,20 @@ export const ModalAuth = () => {
                     </button>
                   </div>
                   <div className="form-check">
-                    {mode === "Sign In" ? (
-                      <div className="d-flex justify-content-between">
-                        <div className="">
-                          <input type="checkbox" className="form-check-input" id="exampleCheck1" />
-                          <label className="form-check-label" htmlFor="exampleCheck1">
-                            Remember me
-                          </label>
-                        </div>
-                        <div className="">
-                          <a className="text-black" href="/forget-password">
-                            Forget Password?
-                          </a>
-                        </div>
+                    <div className="d-flex justify-content-between">
+                      <div className="">
+                        <input type="checkbox" className="form-check-input" ref={rememberMe} />
+                        <label className="form-check-label" htmlFor="exampleCheck1">
+                          Remember me
+                        </label>
                       </div>
-                    ) : (
-                      ""
-                    )}
+
+                      <div className="">
+                        <a className="text-black" href="/forget-password">
+                          Forget Password?
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </form>
               </>
