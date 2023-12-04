@@ -9,8 +9,10 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
 import * as articlesData from "../data/articles";
 
+import { Accordion } from 'react-bootstrap'
+
 const Container = styled.div`
-  margin-top: 6.5rem;
+  margin-top: 2.5rem;
   gap: 3.5rem;
   margin-bottom: 6.5rem;
 
@@ -21,6 +23,10 @@ const Container = styled.div`
   @media only screen and (min-width: 500px) {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  @media only screen and (min-width: 768px) {
+    margin-top: 6.5rem;
   }
 `
 
@@ -328,7 +334,6 @@ export function Contributors() {
     getContributors();
   }, []);
 
-   // console.log(contributor);
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -427,11 +432,13 @@ export function Contributors() {
           </div>
           <h4 className="pt-2">Suggested Contributors</h4>
           <div className="flex flex-column pt-2">
-            <div className="accordion " id="accordionExample">
+            <Accordion>
               {contributors.length 
-              ? contributors.map((contributor, index) => <Contributor key={index} contributor={contributor} article={contributor.articles} />) 
-              : <NoData />}
-            </div>
+              ? contributors.map((contributor, index) => <Contributor key={index} index={index} contributor={contributor} article={contributor.articles} />) 
+              : <NoData />
+              }
+            </Accordion>
+
           </div>
         </div>
         <div className="col-md-4 mt-0 ">

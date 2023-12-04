@@ -71,12 +71,13 @@ export const ModalAuth = () => {
         }
         const newUser = {
           email: values.email,
-          password: values.password
+          password: values.password,
+          rememberMe: false
         }
         await login(newUser)
-        .then(() => {
+        .then((response) => {
           window.location.href = "/";
-        }).catch(() => {
+        }).catch((error) => {
           window.location.href = "/after-register";
         })
       })
@@ -85,7 +86,7 @@ export const ModalAuth = () => {
         Swal.fire({
           icon: "error",
           title: "Oops...",
-          text: "The data you entered is invalid",
+          text: "Something happening, try again..",
           confirmButtonColor: "#3085d6",
           confirmButtonText: "Try Again",
         })
@@ -126,7 +127,7 @@ export const ModalAuth = () => {
     if (name === "password2" && value !== values.password) {
       setErrors({
         ...errors,
-        password2: "Enter a valid password",
+        password2: "Password does not match!",
       });
     } else {
       delete errors[password];
@@ -150,6 +151,16 @@ export const ModalAuth = () => {
     if (Object.keys(errors).length === 0 && Object.keys(values).length === 5) {
       regisSubmit(e);
     } else {
+      if (values.password2 !== values.password) {
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Password does not match!",
+          confirmButtonColor: "#3085d6",
+          confirmButtonText: "Try Again",
+        });
+        return;
+      }
       Swal.fire({
         icon: "error",
         title: "Oops...",

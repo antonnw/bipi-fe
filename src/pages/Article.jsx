@@ -420,7 +420,7 @@ export function Article() {
                         </section>
                       </div>
                     ))
-                  : <NoData />}
+                  : <div className="my-4">No Sub Article Available...</div>}
               </div>
             </div>
           )}

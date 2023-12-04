@@ -290,10 +290,10 @@ export function PostForm({ mode, idArticle }) {
       if (e.key === ",") {
         if(isTags) {
           if (listLabel.includes(e.target.value)) return;
-          setListLabel([...listLabel, e.target.value]);
+          setListLabel([...listLabel, e.target.value.trim()]);
         } else {
           if (SEOKeyword.includes(e.target.value)) return;
-          setSEOKeyword([...SEOKeyword, e.target.value]);
+          setSEOKeyword([...SEOKeyword, e.target.value.trim()]);
         }
         e.target.value = "";
       }
@@ -348,10 +348,20 @@ export function PostForm({ mode, idArticle }) {
   const [isUpdateSaveSubmit, setIsUpdateSaveSubmit] = useState(false);
 
   const validateMandatoryField = () => {
-    if(!imageFeatured || imageFeatured?.base64 === "" || imageFeatured?.imageCaption === undefined) {
+    if(!imageFeatured || imageFeatured?.base64 === "") {
       Swal.fire({
         title: "Image Empty..",
         text: "Complete the image data!",
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
+      });
+      return false;
+    }
+    if(!imageFeatured || imageFeatured?.imageCaption ===  '' || imageFeatured?.imageCaption === undefined) {
+      Swal.fire({
+        title: "Image caption is empty..",
+        text: "Fill the image caption!",
         icon: "warning",
         confirmButtonColor: "#1c1c1c",
         confirmButtonText: "Try Again",
@@ -370,6 +380,14 @@ export function PostForm({ mode, idArticle }) {
       return false;
     }
     return true
+  }
+
+  const typeArticle = () => {
+    if (selectCategory === "News") {
+      return "News "
+    } else {
+      return "Article "
+    }
   }
 
   const addArticle = async () => {
@@ -412,7 +430,7 @@ export function PostForm({ mode, idArticle }) {
         window.onbeforeunload = "";
 
         if (response.code === 201) {
-          Swal.fire('Article Published!', '', 'success');
+          Swal.fire( typeArticle() + 'Published!', '', 'success');
           window.location.href = "/user-posts";
         } else {
           Swal.fire('An error occurred while publishing the article!', '', 'error');
@@ -482,7 +500,7 @@ export function PostForm({ mode, idArticle }) {
         window.onbeforeunload = "";
 
         if (response.code === 201) {
-          Swal.fire('Article Saved!', '', 'success');
+          Swal.fire( typeArticle() + 'Saved!', '', 'success');
           window.location.href = "/user-posts";
         } else {
           Swal.fire('An error occurred while saving the article!', '', 'error');
@@ -559,7 +577,7 @@ export function PostForm({ mode, idArticle }) {
           });
           return;
         }
-        Swal.fire('Article Updated!', '', 'success');
+        Swal.fire( typeArticle() + 'Updated!', '', 'success');
         window.location.href = "/user-posts";
       })
       .catch((error) => {
@@ -628,7 +646,7 @@ export function PostForm({ mode, idArticle }) {
           });
           return;
         }
-        Swal.fire('Article Updated!', '', 'success');
+        Swal.fire(typeArticle() + 'Updated!', '', 'success');
         window.location.href = "/user-posts";
       })
       .catch((error) => {
@@ -1312,7 +1330,7 @@ export function PostForm({ mode, idArticle }) {
             Tags
           </NameLabel>
 
-          <div className="mb-0 p-3 d-flex flex-wrap" style={{ border: "1px solid gray", borderRadius: "8px"  }}>
+          <div className="mb-0 p-3 d-flex flex-wrap gap-2" style={{ border: "1px solid gray", borderRadius: "8px"  }}>
             {listLabel.map((label, index) => (
               <Tag key={label}>
                 <span className="pe-3">{label}</span>

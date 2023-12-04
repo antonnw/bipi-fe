@@ -1,11 +1,10 @@
 
 import { useState, useEffect, useMemo } from "react";
-import { Metadata, RecommendedArticles, RecommendedBuddies, RecommendedTopics,  CardArticleHorizontal,  SearchBar } from "../components";
+import { Metadata, RecommendedArticles, RecommendedBuddies, RecommendedTopics,  CardArticleHorizontal,  SearchBar, Paginate } from "../components";
 import * as articlesData from "../data/articles";
 
 import "./style.css";
-import ReactPaginate from "react-paginate";
-import { useNavigate, useLocation  } from "react-router-dom";
+import { useLocation  } from "react-router-dom";
 
 export function ArticleList() {
   const location = useLocation().search;
@@ -106,7 +105,7 @@ export function ArticleList() {
             )}
 
             <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not match any articles"}</div>
-            {articles?.length > 0 && (
+            {/* {articles?.length > 0 && (
               <ReactPaginate
                 breakLabel="..."
                 nextLabel={">"}
@@ -122,6 +121,9 @@ export function ArticleList() {
                 disabledClassName={"paginationDisabled"}
                 activeClassName={"paginationActive"}
               />
+            )} */}
+            {articles.length && (
+              <Paginate changePage={changePage} pageCount={pageCount} />
             )}
           </div>
           <div className="d-sm-none d-md-block col-md-4 ">

@@ -1,8 +1,7 @@
 
-import { Metadata, RecommendedArticles,RecentlySaved, FavoriteArticles, RecommendedBuddies, RecommendedTopics, CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar } from "../components";
+import { Metadata, RecommendedArticles,RecentlySaved, FavoriteArticles, RecommendedBuddies, RecommendedTopics, CardCategory, CardArticleDescBottom, CardArticleDescTop, CardArticleHorizontal, TopContributor, SearchBar, Paginate } from "../components";
 import * as articlesData from "../data/articles";
 import { useState, useEffect } from "react";
-import ReactPaginate from "react-paginate";
 
 import "./style.css";
 
@@ -53,7 +52,7 @@ export function NewsList() {
 
             <div className="flex flex-column gap-4 mt-4">{news.length > 0 ? displayUser : "There is no data to display"}</div>
 
-            <ReactPaginate
+            {/* <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
               onPageChange={changePage}
@@ -67,7 +66,9 @@ export function NewsList() {
               nextLinkClassName={"nextBttn"}
               disabledClassName={"paginationDisabled"}
               activeClassName={"paginationActive"}
-            />
+            /> */}
+            
+            <Paginate changePage={changePage} pageCount={pageCount} />
             <hr />
           </div>
           <div className="d-sm-none d-md-block col-md-4 g-5">

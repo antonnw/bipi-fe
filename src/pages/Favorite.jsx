@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { CardArticleHorizontal } from "../components";
 import "./style.css";
-import ReactPaginate from "react-paginate";
 import {
   RecommendedArticles,
   RecommendedTopics,
   RecommendedBuddies,
+  Paginate
 } from "../components";
 import * as articlesData from "../data/articles";
 
@@ -131,7 +131,7 @@ export function Favorite() {
                   : ""
               }
             </div>
-            <ReactPaginate
+            {/* <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
               onPageChange={changePage}
@@ -145,7 +145,8 @@ export function Favorite() {
               nextLinkClassName={"nextBttn"}
               disabledClassName={"paginationDisabled"}
               activeClassName={"paginationActive"}
-            />
+            /> */}
+            <Paginate changePage={changePage} pageCount={pageCount} />
           </div>
           <div className="col-md-4 row mt-0 g-5">
             <RecommendedTopics />

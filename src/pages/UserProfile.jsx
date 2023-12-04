@@ -5,12 +5,11 @@ import {
   Button,
   SearchBar,
   RecommendedBuddies,
-  UserArticle,
+  Paginate,
 } from "../components";
 // import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
-import ReactPaginate from "react-paginate";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 
@@ -419,7 +418,7 @@ export function UserProfile() {
                 : "LOADING"}
             </div>
 
-            <ReactPaginate
+            {/* <ReactPaginate
               breakLabel="..."
               nextLabel={">"}
               onPageChange={changePage}
@@ -433,7 +432,8 @@ export function UserProfile() {
               nextLinkClassName={"nextBttn"}
               disabledClassName={"paginationDisabled"}
               activeClassName={"paginationActive"}
-            />
+            /> */}
+            <Paginate changePage={changePage} pageCount={pageCount} />
           </div>
 
           <div className="col-lg-3 col-md-4 d-md-block search">

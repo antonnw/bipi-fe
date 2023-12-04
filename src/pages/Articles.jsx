@@ -1,7 +1,6 @@
 import { useState, useEffect, useContext } from "react";
-import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData } from "../components";
+import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData, Paginate } from "../components";
 import "./style.css";
-import ReactPaginate from "react-paginate";
 import globe from "../assets/images/globe.svg";
 import map from "../assets/images/map.svg";
 import * as articlesData from "../data/articles";
@@ -175,7 +174,7 @@ export function Articles() {
   }
 
   return (
-    <div className="articles d-flex flex-column container" style={{ marginTop: "6.5rem", gap: "3rem" }}>
+    <div className="articles d-flex flex-column container" style={{ marginTop: "6.5rem", gap: "3rem", marginBottom: '5rem' }}>
       <Metadata page={window.location.href} />
       <div className="row justify-content-center mt-4">
         <h1 className="d-none">List Article Bipi</h1>
@@ -301,7 +300,7 @@ export function Articles() {
                 <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : <NoData />}</div>
               )}
             </div>
-            {!dataSearch.length && (
+            {/* {!dataSearch.length && (
               <ReactPaginate
                 breakLabel="..."
                 nextLabel={">"}
@@ -317,6 +316,9 @@ export function Articles() {
                 disabledClassName={"paginationDisabled"}
                 activeClassName={"paginationActive"}
               />
+            )} */}
+            {!dataSearch.length && (
+              <Paginate changePage={changePage} pageCount={pageCount} />
             )}
           </div>
           <div className="col-md-4 mt-0">

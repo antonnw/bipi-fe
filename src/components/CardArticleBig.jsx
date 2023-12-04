@@ -4,6 +4,7 @@ import moment from "moment";
 import { Link } from "react-router-dom";
 import { Like, Save, Share, ShareModal } from "../components";
 import blankImg from "../assets/images/404.svg";
+import { truncateContent } from "../utils/truncateString.js";
 
 const ArticleStyle = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -77,7 +78,7 @@ export function CardArticleBig(props) {
         </div>
         <div className="card-body me-0 py-2 px-1">
           <div className="card-size">
-            <div className="card-text" dangerouslySetInnerHTML={{__html: article.content}}/>
+            <div className="card-text" dangerouslySetInnerHTML={{ __html: article?.content }}/>
           </div>
 
           <div className="d-flex justify-content-between align-items-center">
