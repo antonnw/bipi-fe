@@ -6,12 +6,12 @@ import {
   Button,
   SearchBar,
   RecommendedBuddies,
-  NoData
+  NoData,
+  Paginate
 } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
-import ReactPaginate from "react-paginate";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 
@@ -251,7 +251,7 @@ export function UserArticles() {
     setPageNumber(selected);
   };
   const [readMore, setReadMore] = useState(false);
-  // console.log(userProfile?.articles?.length);
+
   function kFormatter(num) {
     return Math.abs(num) > 999
       ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K"
@@ -293,7 +293,7 @@ export function UserArticles() {
                       ))
                   : <NoData />}
               </div>
-              {countArticle.length > 0 && 
+              {/* `{countArticle.length > 0 && 
                 <ReactPaginate
                   breakLabel="..."
                   nextLabel={">"}
@@ -309,6 +309,9 @@ export function UserArticles() {
                   disabledClassName={"paginationDisabled"}
                   activeClassName={"paginationActive"}
                 />
+              }` */}
+              {countArticle.length > 0 && 
+                <Paginate changePage={changePage} pageCount={pageCount} />
               }
             </div>
             <Profile className="col-md-4 profile">
@@ -369,7 +372,7 @@ export function UserArticles() {
                   </p>
                 )}
                 <div className="mt-4">
-                  <SearchBar placeholder="Search Posts" />
+                  <SearchBar placeholder="Search Posts" page={`article`} />
                 </div>
               </div>
 

@@ -91,18 +91,21 @@ export function HighlightNews(props) {
           <p>
             <span className="card-text fw-normal">{news.user?.traveler?.name}</span> - <span className="card-time"> {moment(news.createdAt).format("MMM D, YYYY")} </span>
           </p>
-          <h2 className="card-title">
-            <Link to={`/articles/${news.id}`} className="fw-bold card-title">
-              {news.title}
-            </Link>
+          <h2 className="card-title fw-bold">
+            {/* <Link to={`/articles/${news.id}`} className="fw-bold card-title">
+            </Link> */}
+            {news.title}
           </h2>
           <p className="card-content position-relative">
             <div dangerouslySetInnerHTML={{ __html: news.content }} />
             {news.content.length > 50 && 
-            <span className="position-absolute bottom-0 end-0 bg-white text-primary text-decoration-none"style={{ cursor: 'pointer' }}>
-              {" "}
-              ... read more
-            </span>}
+              <Link to={`/articles/${news.id}`}>
+                <span className="position-absolute bottom-0 end-0 bg-white text-primary text-decoration-none"style={{ cursor: 'pointer' }}>
+                  {" "}
+                  ... read more
+                </span>
+              </Link>
+            }
           </p>
           <br />
         </HighlighNewsStyle>

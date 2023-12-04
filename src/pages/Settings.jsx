@@ -397,7 +397,7 @@ export function Settings() {
               return Swal.fire({
                 title: "Data not complete",
                 text: `
-                  Check your data again
+                  Check your data again, 
                     ${
                       messages.map((message) => {
                         return `${message} `;

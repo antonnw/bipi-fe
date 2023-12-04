@@ -2,7 +2,7 @@ import { useState } from 'react';
 import blankImage from '../../assets/images/404.svg'
 
 export const ImageComponent = (props) => {
-  const { src, alt } = props
+  const { src, className, alt } = props
   const [imageLoadError, setImageLoadError] = useState(false);
 
   const handleImageLoad = () => {
@@ -23,6 +23,7 @@ export const ImageComponent = (props) => {
         <img
           src={src}
           alt={alt}
+          className={`${className ? className : ''}`}
           onLoad={handleImageLoad}
           onError={handleImageError}
         />
