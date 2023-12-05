@@ -248,14 +248,14 @@ export const ModalAuth = () => {
                   <div className="form-check">
                     <div className="d-flex justify-content-between">
                       <div className="">
-                        <input type="checkbox" className="form-check-input" ref={rememberMe} />
+                        <input type="checkbox" disabled={isSubmit} className="form-check-input" ref={rememberMe} />
                         <label className="form-check-label" htmlFor="exampleCheck1">
                           Remember me
                         </label>
                       </div>
 
                       <div className="">
-                        <a className="text-black" href="/forget-password">
+                        <a className={isSubmit ? 'text-secondary pe-none' : 'text-black pe-auto'} href="/forget-password">
                           Forget Password?
                         </a>
                       </div>

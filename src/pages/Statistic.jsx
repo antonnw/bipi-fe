@@ -9,6 +9,7 @@ import * as usersData from "../data/users";
 import { ImageComponent } from "../components";
 import { truncateContent } from "../utils/truncateString";
 import { useOutletContext } from "react-router-dom";
+import moment from 'moment';
 
 
 const ButtonStats = styled.div`
@@ -331,17 +332,18 @@ export function Statistic() {
             </Banner>
           </div>
         )}
+
         <div className="row">
           <div className="col-sm-12 col-lg-7 mb-3" style={{ marginLeft: "-24px" }}>
             <ResponsiveContainer width="100%" aspect={1.7}>
               <LineChart data={id ? dataInsightArticle : dataInsight}>
                 {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="views" stroke="#F84343" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Reads") && <Line type="monotone" dataKey="bookmarks" stroke="#3663e8" strokeWidth={1.25} />}
+                {(activeCategory === "Engagement" || activeCategory === "Save") && <Line type="monotone" dataKey="bookmarks" stroke="#3663e8" strokeWidth={1.25} />}
                 {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="likes" stroke="#44d187" strokeWidth={1.25} />}
                 {(activeCategory === "Engagement" || activeCategory === "Comments") && <Line type="monotone" dataKey="comments" stroke="#f9cb08" strokeWidth={1.25} />}
                 <CartesianGrid stroke="#cccccc" />
-                <XAxis dataKey="monthYear" />
-                <YAxis />
+                <XAxis dataKey="monthYear" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
                 <Tooltip />
                 {/* <Legend iconType="circle" align="center" iconSize={8} /> */}
               </LineChart>
@@ -351,17 +353,17 @@ export function Statistic() {
           <div className="col-sm-12 col-lg-5 d-flex flex-wrap  pt-0 justify-content-center align-items-center " style={{ marginTop: "-28px" }}>
             <div className="justify-content-center row" style={{ marginLeft: "0.5vw", marginRight: "0.5vw" }}>
               <ButtonEngagement className={`mb-2 col-12 ${activeCategory === "Engagement" && "border-bottom-blue"}`}>
-                <a href="#" onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`}>
+                <span onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`} style={{ cursor: 'pointer' }}>
                   <div className="d-flex justify-content-center align-items-center">
                     <div className="total-text me-3">{!id ? articles?.summary?.totalEngagement : article.engagement}</div>
                     <div>Engagement</div>
                   </div>
-                </a>
+                </span>
               </ButtonEngagement>
               {["Views", "Save", "Likes", "Comments"].map((item, index) => (
                 <ButtonStats key={index} className={`p-2 justify-content-between  col-6  ${activeCategory === item && "border-bottom-blue"}`}>
                   <div className="p-3 " style={{ border: "1px solid grey", borderRadius: "10px" }}>
-                    <a href="#" onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue "}`}>
+                    <span onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue "}`} style={{ cursor: 'pointer'}}>
                       {item !== "image" && (
                         <>
                           <div className="d-flex justify-content-between">
@@ -381,13 +383,14 @@ export function Statistic() {
                           <div>{item}</div>
                         </>
                       )}
-                    </a>
+                    </span>
                   </div>
                 </ButtonStats>
               ))}
             </div>
           </div>
         </div>
+
         {id && (
           <div className="row mt-5 d-flex justify-content-center">
             <div className="col-md-12 col-lg-8">
@@ -541,12 +544,12 @@ export function Statistic() {
                               <a className="title" href={`/statistic?id=${article.id}`}>
                                 {truncateContent(article.title, printLimitedContent)}
                               </a>
-                              <br /> <small className="time fw-normal">Published on Nov 18 </small>
+                              <br /> <small className="time fw-normal">Published on { moment(article?.updatedAt !== null ? article?.updatedAt : article?.createdAt).format("MMM D, YYYY") } </small>
                             </div>
                           </th>
                           <td className="text-center">{article.views}</td>
                           <td className="text-center">{article.bookmarks}</td>
-                          <td className="text-center">{article.bookmarks}</td>
+                          <td className="text-center">{article.likes}</td>
                           <td className="text-center">{article.comments}</td>
                           <td className="text-center">{totalEngagemen(article.views, article.bookmarks, article.bookmarks, article.comments)}</td>
                         </tr>

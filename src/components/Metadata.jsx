@@ -96,7 +96,7 @@ export function Metadata(props) {
       <meta name="twitter:image" content={metaDatas.og_image} />
       <meta name="twitter:card" content={`summary_large_image`} />
 
-      <meta name="robots" content="noindex, nofollow" />
+      <meta name="robots" content="index, follow" />
       <meta name="referrer" content="no-referrer" />
     </Helmet>
   );
