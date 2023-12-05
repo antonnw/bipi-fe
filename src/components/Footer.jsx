@@ -57,7 +57,7 @@ export function Footer(props) {
             </div>
           </div>
           <div style={{ fontSize: "12px" }} className="copyright mt-5  pb-5">
-                &copy; Copyright <strong>Bipi</strong>. 2022
+                &copy; Copyright <strong>Bipi</strong>. 2023
               </div>
         </div>
       </footer>

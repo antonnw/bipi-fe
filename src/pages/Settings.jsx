@@ -162,8 +162,10 @@ export function Settings() {
   const [suggestionsCountriesValue, setSuggestionsCountriesValue] = useState("");
   const [suggestionsCitiesValue, setSuggestionsCitiesValue] = useState("");
   const [userProfile, setUserProfile] = useState([]);
+
   const debouncedCity = useDebounce(suggestionsCitiesValue, 1000);
   const debouncedCountry = useDebounce(suggestionsCountriesValue, 1000);
+
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -265,23 +267,6 @@ export function Settings() {
 
     getCountries();
   }, [selectCountryId, debouncedCity]);
-  
-  // ! REMOVE THIS FUNCTION
-  // const getCities = async (idCountry) => {
-
-  //   const queryParam = "?limit=1000&countryId=" + idCountry + "&search=" + suggestionsCitiesValue;
-
-  //   // add time out to prevent too many request
-  //   // setTimeout(async () => {
-  //     if (suggestionsCitiesValue.length > 3) {
-  //       const res = await articlesData.getCities(queryParam);
-
-  //       if (res.code !== 200) {
-  //       }
-  //       setCities(() => res.data);
-  //     }
-  //   // }, 1000);
-  // };
 
   async function reduce_image_file_size(base64Str, MAX_WIDTH = 150, MAX_HEIGHT = 150) {
     let resized_base64 = await new Promise((resolve) => {
@@ -369,6 +354,7 @@ export function Settings() {
       confirmButtonText: "Yes",
     }).then((result) => {
       if (result.isConfirmed) {
+
         const newProfile = {
           email: email,
           username: username,

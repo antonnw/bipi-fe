@@ -372,7 +372,7 @@ export function Contributors() {
                 </div>
                 <div className="d-flex engagement">
                   <div className="text-center ">
-                    <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
+                    <div className="number pb-1">{contributor?.articleTotal > 0 ? kFormatter(contributor?.articleTotal) : 0}</div>
                     <p>Post</p>
                   </div>
                   <div>
@@ -389,7 +389,7 @@ export function Contributors() {
                     </div>
                     <div className="d-flex engagement ">
                       <div className="text-center ">
-                        <div className="number pb-1">{contributor?._count.articles > 0 ? kFormatter(contributor?._count.articles) : 0}</div>
+                        <div className="number pb-1">{contributor?.articleTotal > 0 ? kFormatter(contributor?.articleTotal) : 0}</div>
                         <p>Post</p>
                       </div>
                       <div>

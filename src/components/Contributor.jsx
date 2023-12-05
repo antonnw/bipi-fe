@@ -159,7 +159,7 @@ export const Contributor = (props) => {
             <div className="d-flex text">
               <div className="d-flex gap-1 me-2">
                 <i className="fa-regular fa-file"></i>
-                <p> {contributor._count?.articles} Post</p>
+                <p> {contributor?.articleTotal} Post</p>
               </div>
               <div className="d-flex gap-1">
                 <i className="fa-regular fa-thumbs-up"></i>
