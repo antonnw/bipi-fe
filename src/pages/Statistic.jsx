@@ -368,10 +368,10 @@ export function Statistic() {
                         <>
                           <div className="d-flex justify-content-between">
                             <div className="total-text">
-                              {item === "Views" && (!id ? articles.summary?.totalViews : article.views)}
-                              {item === "Save" && (!id ? articles.summary?.totalBookmarks : article.bookmarks)}
-                              {item === "Likes" && (!id ? articles.summary?.totalLikes : article.likes)}
-                              {item === "Comments" && (!id ? articles.summary?.totalComments : article.comments)}
+                              {item === "Views" && (!id ? articles.summary?.totalViews : article?.totalViews)}
+                              {item === "Save" && (!id ? articles.summary?.totalBookmarks : article?.totalBookmarks)}
+                              {item === "Likes" && (!id ? articles.summary?.totalLikes : article?.totalLikes)}
+                              {item === "Comments" && (!id ? articles.summary?.totalComments : article?.totalComments)}
                             </div>
                             <p>
                               {item === "Views" && <i className="fa-regular fa-eye fa-xl pt-4 pe-2"></i>}
@@ -544,14 +544,14 @@ export function Statistic() {
                               <a className="title" href={`/statistic?id=${article.id}`}>
                                 {truncateContent(article.title, printLimitedContent)}
                               </a>
-                              <br /> <small className="time fw-normal">Published on { moment(article?.updatedAt !== null ? article?.updatedAt : article?.createdAt).format("MMM D, YYYY") } </small>
+                              <br /> <small className="time fw-normal">Published on { moment(article?.createdAt).format("MMM D, YYYY") } </small>
                             </div>
                           </th>
-                          <td className="text-center">{article.views}</td>
-                          <td className="text-center">{article.bookmarks}</td>
-                          <td className="text-center">{article.likes}</td>
-                          <td className="text-center">{article.comments}</td>
-                          <td className="text-center">{totalEngagemen(article.views, article.bookmarks, article.bookmarks, article.comments)}</td>
+                          <td className="text-center">{article?.totalViews}</td>
+                          <td className="text-center">{article?.totalBookmarks}</td>
+                          <td className="text-center">{article?.totalLikes}</td>
+                          <td className="text-center">{article?.totalComments}</td>
+                          <td className="text-center">{totalEngagemen(article?.totalViews, article?.totalBookmarks, article?.totalLikes, article?.totalComments)}</td>
                         </tr>
                       ))
                     : "No data"}
