@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { useOutletContext } from "react-router-dom";
 import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
 import { Line, LineChart } from "recharts";
 import styled from "styled-components";
@@ -8,7 +9,6 @@ import * as usersData from "../data/users";
 
 import { ImageComponent } from "../components";
 import { truncateContent } from "../utils/truncateString";
-import { useOutletContext } from "react-router-dom";
 import moment from 'moment';
 
 

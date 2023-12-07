@@ -885,7 +885,7 @@ export function PostForm({ mode, idArticle }) {
 
   return (
     <>
-      <form className="row g-3">
+      <form className="row g-3" style={{ marginBottom: '6rem' }}>
         <div className="mt-5 pt-5 justify-content-between d-flex">
           <div>
             <h1>{mode === "add" && "New Post"}</h1>
