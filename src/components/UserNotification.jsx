@@ -2,6 +2,7 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 import moment from "moment";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
+import { ImageComponent } from "./Image/";
 
 const NotifStyled = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -161,11 +162,12 @@ export function UserNotification(props) {
 
   return (
     <NotifStyled className="dropdown-item pb-2" type={props.type}>
-      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px" }}
+      <div className="justify-content-between p-3 d-flex" style={{ backgroundColor: `${!props.read && "#eeeeee"}`, borderRadius: "10px" }}
       onClick={() => props.type < 1 ? props.readNotif(props.id, props.idArticle) : ''}>
         <div className="profile">
           <img src={props.imageUser ? props.imageUser : defaultImageUser} alt={props.title ? props.title : "article"}  width="80px" height="80px"/>
         </div>
+
         <div className="text-right">
           <span className="card-text text-wrap">
             <h6 className="fw-bold text-user">{props.userFrom}</h6> {props.activity}
@@ -173,9 +175,10 @@ export function UserNotification(props) {
           <p className="card-title">{props.content}</p>
           <p className="card-text">{moment(props.time).fromNow()}</p>
         </div>
+
         <div className="ms-auto d-flex">
           <div className="img-article ms-auto">
-            <img src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.title} width="120px" height="80px" />
+            <ImageComponent src={!isImage(props.imageArticle) ? blankImg : props.imageArticle} alt={props.title} />
           </div>
           <div className="ms-auto ">
             <button className="close" onClick={(e) => {e.stopPropagation(); props.deleteNotif(props.id)}}>
