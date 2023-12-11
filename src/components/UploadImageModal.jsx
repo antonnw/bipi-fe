@@ -211,7 +211,7 @@ export function UploadImageModal({
     }
   };
   async function URLtoFile(url) {
-    const res = await fetch(url);
+    const res = await fetch(url, { mode: 'no-cors' });
     const blob = await res.blob();
     // Gets URL data and read to blob
 
