@@ -42,6 +42,14 @@ const reduceer = (state, action) => {
 
 function App() {
   const location = useLocation();
+  
+window.dataLayer.push({
+  event: 'pageview',
+  page: {
+    url: location,
+    title: location.pathname
+  }
+});
 
   // panggil reducer
   const [state, dispatch] = useReducer(reduceer, initialState);

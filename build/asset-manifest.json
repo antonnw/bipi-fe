@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.4373a827.css",
-    "main.js": "/static/js/main.179fe984.js",
+    "main.js": "/static/js/main.09f1c295.js",
     "static/js/787.9ac954f1.chunk.js": "/static/js/787.9ac954f1.chunk.js",
     "static/media/5.svg": "/static/media/5.d648800d048908549f54af0aa1811071.svg",
     "static/media/unauthorized.svg": "/static/media/unauthorized.8d529c51aa617ceee7d097a580ddec13.svg",
@@ -24,15 +24,15 @@
     "static/media/BipiLogoBlack.svg": "/static/media/BipiLogoBlack.16e5fc79af97727946bafd957dd7b794.svg",
     "static/media/ic_notification.svg": "/static/media/ic_notification.425a6681262724fa4b8d1421d981cb1b.svg",
     "static/media/map.svg": "/static/media/map.083dc6701968e9594903c43dbe3eab7e.svg",
-    "static/media/loupe.svg": "/static/media/loupe.cf5124b6ae8be237ac842d9eb73804b5.svg",
     "index.html": "/index.html",
+    "static/media/loupe.svg": "/static/media/loupe.cf5124b6ae8be237ac842d9eb73804b5.svg",
     "static/media/bottomArrow.svg": "/static/media/bottomArrow.17a1443c36dd6d3d486579a053b15ce7.svg",
     "main.4373a827.css.map": "/static/css/main.4373a827.css.map",
-    "main.179fe984.js.map": "/static/js/main.179fe984.js.map",
+    "main.09f1c295.js.map": "/static/js/main.09f1c295.js.map",
     "787.9ac954f1.chunk.js.map": "/static/js/787.9ac954f1.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4373a827.css",
-    "static/js/main.179fe984.js"
+    "static/js/main.09f1c295.js"
   ]
 }
