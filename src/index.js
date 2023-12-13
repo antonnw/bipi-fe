@@ -10,6 +10,14 @@ import reportWebVitals from "./reportWebVitals";
 
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 
+import TagManager from 'react-gtm-module'
+
+const tagManagerArgs = {
+  gtmId: 'G-DK1T5E157E'
+}
+
+TagManager.initialize(tagManagerArgs)
+
 const rootElement = document.getElementById('root');
 const root = createRoot(rootElement);
 

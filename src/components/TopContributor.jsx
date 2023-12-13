@@ -86,7 +86,7 @@ export const TopContributor = (props) => {
             {contributor.traveler?.name ?? "no name"}
           </Link>
         </h3>
-        <p className="count-post">{contributor._count?.articles} Posts</p>
+        <p className="count-post">{contributor?.articleTotal} Posts</p>
       </div>
     </ContributorStyle>
   );
