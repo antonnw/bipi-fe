@@ -357,7 +357,7 @@ export function Article() {
 
     if (isFetchingArticle && isFetchingComment) goToComment()
 
-  }, [searchParams, isFetchingComment])
+  }, [searchParams, isFetchingArticle, isFetchingComment])
 
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
