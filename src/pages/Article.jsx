@@ -1,7 +1,7 @@
 import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData } from "../components";
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useSearchParams } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
 import styled from "styled-components";
 import defaultImageUser from "../assets/images/defaultUser.svg";
@@ -237,6 +237,9 @@ const Content = styled.div`
 
 export function Article() {
   const params = useParams();
+  let [searchParams, setSearchParams] = useSearchParams();
+
+
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
@@ -320,7 +323,39 @@ export function Article() {
   }
   const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
+
+  const [isFetchingComment, setFetchingComment] = useState(false);
+  useEffect(() => {
+    function goToComment() {
+      const commentId = searchParams.get('comment');
+      if (commentId && commentId !== '') {
+        const commentElement = document.getElementById(commentId);
+        if (commentElement) {
+          commentElement.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+          
+          commentElement.classList.add('fade-in');
   
+          const fadeTimeout = setTimeout(() => {
+            commentElement.classList.add('fade-out');
+            commentElement.classList.remove('fade-in');
+          }, 500);
+  
+          commentElement.addEventListener('animationend', () => {
+            commentElement.classList.remove('fade-out');
+          });
+  
+          return () => {
+            clearTimeout(fadeTimeout);
+            commentElement.removeEventListener('animationend', () => {});
+          }
+        }
+      }
+    }
+
+    if(isFetchingComment) goToComment()
+
+  }, [searchParams, isFetchingComment])
+
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
       <Metadata page={window.location.href} article={article} id={params.id} />
@@ -332,6 +367,7 @@ export function Article() {
           <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} width="1280px" height="853px" />
         </Banner>
       </div>
+
       <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
         <Profile className=" align-items-center  justify-content-between gap-3 mb-3">
           <div className="d-flex gap-3 align-items-center">
@@ -461,11 +497,12 @@ export function Article() {
             </div>
           </div>
         </Profile>
+
         <div id="commentsHeader" className="d-flex justify-content-between align-items-center pt-3">
-          <CommentText> Comments</CommentText>
+          <CommentText>Comments</CommentText>
         </div>
         <div className="mx-2 pt-0 mt-0" id="comments">
-          <Comments currentId={params.id} />
+          <Comments currentId={params.id} setFetchingComment={setFetchingComment} />
         </div>
 
         <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>

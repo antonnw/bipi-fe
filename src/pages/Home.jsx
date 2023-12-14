@@ -205,7 +205,7 @@ export function Home() {
         <section id="intro">
           <div className="jumbotron jumbotron-fluid">
             <div className="container">
-              <h1 className="display-4">Kadin Siphron</h1>
+              <h1 className="display-4">Your Virtual Travel Buddy</h1>
               <h2 className="d-none">Bipi Articles</h2>
             </div>
           </div>
