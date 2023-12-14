@@ -104,10 +104,10 @@ const ArticleStyle = styled.div`
 `;
 export function CardArticleHorizontal(props) {
   const { article, type } = props;
+
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-
 
   return (
     <ArticleStyle className="mb-4">
@@ -126,11 +126,11 @@ export function CardArticleHorizontal(props) {
           )}
 
           <Link to={`/articles/${article.slug}`} className="text-decoration-none">
-            <h3 className="card-title ">{article.title}</h3>
+            <h3 className="card-title mt-1">{article.title}</h3>
           </Link>
 
-          {type === "news" || type === "news-home" ? <span className="card-text date"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
-          <div className={`card-text ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 100) }} />
+          {type === "news" || type === "news-home" ? <span className="card-text date mt-2"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
+          <div className={`card-text mt-2 ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 100) }} />
         </div>
       </div>
     </ArticleStyle>

@@ -143,11 +143,15 @@ export function Navbar(props) {
     };
   }, [focusSearchBar]);
 
-  const readNotif = async (idNotif, idArticle) => {
+  const readNotif = async (idNotif, idArticle, isComment = false, commentId = '') => {
     await notificationsData
       .readNotification(idNotif)
       .then(() => {
-        navigate("/articles/" + idArticle);
+        if (isComment) {
+          navigate(commentId !== '' ? "/articles/" + idArticle + "?comment=" + commentId : "/articles/" + idArticle);
+        } else {
+          navigate("/articles/" + idArticle);
+        }
       })
       .catch((error) => {
         // console.log(error.response?.data);
@@ -301,6 +305,7 @@ export function Navbar(props) {
                                       }
                                       notifId={notification.id}
                                       articleId={notification?.article?.slug}
+                                      commentId={notification?.commentId}
                                     />
                                   </span>
                                 )

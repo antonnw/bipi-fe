@@ -5,7 +5,7 @@ import AuthContext from "./shared/AuthContext";
 import Swal from "sweetalert2";
 import * as commentsData from "../data/comments";
 
-export function Comments({ currentId }) {
+export function Comments({ currentId, setFetchingComment }) {
   const { user } = useContext(AuthContext);
   const [comments, setComments] = useState([]);
   const [activeComment, setActiveComment] = useState(null);
@@ -20,8 +20,7 @@ export function Comments({ currentId }) {
         return setComments([]);
       }
       setComments(() => res?.data);
-    //  // console.log({ res });
-
+      setFetchingComment(true);
     };
     getArticles();
   }, [currentId]);

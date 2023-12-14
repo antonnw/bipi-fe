@@ -8,6 +8,9 @@ import * as commentsData from "../data/comments";
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
+  
+  padding: 0.5rem;
+
   .text-action {
     text-decoration: none;
     font-family: "DM Sans", sans-serif;
@@ -94,9 +97,9 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
   const date = new Date(comment.updatedAt);
   const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
   const [userProfile, setUserProfile] = useState([]);
+
   useEffect(() => {
     async function fetchData() {
-      // You can await here
       const response = await usersData.getUsersProfile().then((response) => setUserProfile(response.data));
       return response;
     }
@@ -107,6 +110,7 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
 
   const [like, setLike] = useState();
   const h = comment?._count?.commentLikes;
+
   const likeComment = async (commentId) => {
     await commentsData.likeComment(commentId)
       .then((comment) => {
@@ -125,10 +129,9 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
         // alert(error.response?.data);
       });
   };
-   // console.log(comment.replyTo !== mainCommentId)
 
   return (
-    <Style className="comment mb-1">
+    <Style className="comment mb-1" id={comment.id}>
       <div>
         <div className="d-flex gap-2 gap-md-3">
           {comment?.user?.traveler?.image === undefined ? (
@@ -189,6 +192,7 @@ export function Comment({ mainCommentIId, updateComment, comment, addComment, ac
 
         <div className="row reply-form">{isReplying && <CommentForm submitLabel="Reply" handleCancel={() => setActiveComment(null)} handleSubmit={(text) => addComment(text, isSubComment, mainCommentId, replyTo)} />}</div>
       </div>
+
       {comment?.subComments?.length
         ? comment?.subComments
             ?.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())

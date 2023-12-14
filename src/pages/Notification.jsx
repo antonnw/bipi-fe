@@ -22,12 +22,16 @@ export function Notification() {
   }, [token]);
   const [activeCategory, setActiveCategory] = useState("Show All");
 
-  const readNotif = async (idNotif, idArticle) => {
+  const readNotif = async (idNotif, idArticle, isComment = false, commentId = '') => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     await axios
       .patch(`${BASE_URL}/notifications/${idNotif}`)
       .then(() => {
-        window.location.href = "/articles/" + idArticle;
+        if (isComment) {
+          window.location.href = commentId !== '' ? "/articles/" + idArticle + "?comment=" + commentId : "/articles/" + idArticle
+        } else {
+          window.location.href = "/articles/" + idArticle;
+        }
       })
       .catch((error) => {
         Swal.fire({
@@ -159,6 +163,7 @@ export function Notification() {
                       readNotif={readNotif}
                       id={notification.id}
                       idArticle={notification?.article?.slug || notification.relationId}
+                      commentId={notification?.commentId}
                       author={notification.userFrom.username}
                       activity={notification.subject}
                       content={notification.description}
@@ -180,6 +185,8 @@ export function Notification() {
                         deleteNotif={deleteNotif}
                         readNotif={readNotif}
                         id={notification.id}
+                        idArticle={notification?.article?.slug || notification.relationId}
+                        commentId={notification?.commentId}
                         author={notification.userFrom.username}
                         activity={notification.subject}
                         content={notification.description}

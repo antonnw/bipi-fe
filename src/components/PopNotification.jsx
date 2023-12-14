@@ -27,7 +27,13 @@ export function PopNotification(props) {
     <div
       className="row pt-2 pe-4 align-items-center d-flex"
       type="button"
-      onClick={()=>  props.readNotif(props.notifId, props.articleId)}
+      onClick={() => props.type !== 1 
+        ? props.type < 2 
+          ? props.commentId !== ''
+            ? props.readNotif(props.notifId, props.articleId, true, props?.commentId || '') 
+            : props.readNotif(props.notifId, props.articleId)
+          : props.readNotif(props.notifId, props.articleId, true, props?.commentId || '') 
+        : props.readNotif(props.notifId, props.articleId)}
       style={{ backgroundColor: `${props.read === false && "#eeeeee"}`, borderRadius: "10px", overflow: "hidden", cursor: "pointer" }}
       >
       <div className="col-2">
