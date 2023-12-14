@@ -244,6 +244,9 @@ export function Article() {
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
 
+  const [isFetchingArticle, setFetchingArticle] = useState(false);
+  const [isFetchingComment, setFetchingComment] = useState(false);
+
   const { user } = useContext(AuthContext)
 
   useEffect(() => {
@@ -277,6 +280,7 @@ export function Article() {
       if (res.code !== 200) {
       }
       setArticle(res.data);
+      setFetchingArticle(true);
 
       if (res.data.mainArticle) {
         const queryParam2 = "/" + res.data?.mainArticle?.id;
@@ -324,7 +328,6 @@ export function Article() {
   const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
 
-  const [isFetchingComment, setFetchingComment] = useState(false);
   useEffect(() => {
     function goToComment() {
       const commentId = searchParams.get('comment');
@@ -352,7 +355,7 @@ export function Article() {
       }
     }
 
-    if(isFetchingComment) goToComment()
+    if (isFetchingArticle && isFetchingComment) goToComment()
 
   }, [searchParams, isFetchingComment])
 
@@ -393,6 +396,7 @@ export function Article() {
             </div>
           </div>
         </Profile>
+
         <Content>
           {article?.isSubArticle === true ? (
             <div className="row justify-content-between">
@@ -476,6 +480,7 @@ export function Article() {
             </div>
           </div>
         </Content>
+
         <Profile
           className="author-desc py-4 px-1"
           style={{
