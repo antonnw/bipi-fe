@@ -200,7 +200,7 @@ export function Home() {
     transition={{ duration: animationVal.duration }} // Durasi animasi
     >
       <div className="home">
-        <Metadata page={window.location.href}/>
+        <Metadata page={window.location.href} isPublic={true} />
         {/* banner start */}
         <section id="intro">
           <div className="jumbotron jumbotron-fluid">

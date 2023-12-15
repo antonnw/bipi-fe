@@ -113,7 +113,7 @@ export function UserPosts() {
 
   const tabs = ["Published (" + published + ")", "Review (" + review + ")", "Draft (" + draft + ")", "Comments (" + comments + ")", "Deleted (" + deleted + ")"]
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: '4rem' }}>
       <div className="container d-flex flex-column gap-5">
         <div className="d-flex justify-content-between">
           <h1 className="section-title">Your Articles</h1>

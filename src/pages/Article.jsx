@@ -320,12 +320,6 @@ export function Article() {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
 
-  function NewLineText(props) {
-    const text = props.text;
-    const newText = text?.split("\n").map((str) => <p>{str}</p>);
-    return newText;
-  }
-  const arrContent = article.content?.split("<br/>");
   const [like, setLike] = useState();
 
   useEffect(() => {
@@ -361,7 +355,9 @@ export function Article() {
 
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
-      <Metadata page={window.location.href} article={article} id={params.id} />
+
+      <Metadata page={window.location.href} article={article} id={params.id} isPublic={!params?.mode ? true : false} />
+
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 
@@ -383,7 +379,8 @@ export function Article() {
               <p className="time">{moment(article?.createdAt).format("MMM D, YYYY") + ' - ' + article?.readingTime?.text}</p>
             </div>
           </div>
-          <div className="d-flex align-items-center">
+
+          <div className={`${params?.mode ? 'd-none' : 'd-flex align-items-center'}`}>
             <div className="me-4">
               <span className="me-2">{user ? like ? like : article?.likes : ""}</span>
               <Like id={article.id} setLike={setLike} />
@@ -402,11 +399,6 @@ export function Article() {
             <div className="row justify-content-between">
               <div className="col-md-8 pe-md-5">
                 <div dangerouslySetInnerHTML={{__html: article?.content }} />
-                {/* <div className="main-article" style={{ textIndent: "2em" }}>
-                  {arrContent.map((content, index) => (
-                    <p key={index}>{content}</p>
-                  ))}
-                </div> */}
               </div>
               <div className="col-md-4">
                 {article?.hasMap && 
@@ -440,9 +432,6 @@ export function Article() {
               <div className="col-12">
                 
                 <div className="mb-5" dangerouslySetInnerHTML={{__html: article?.content }} />
-                {/* <div className="main-article" style={{ textIndent: "3em" }}>
-                  <NewLineText text={article?.content} />
-                </div> */}
                 {subArticle.length > 0
                   ? subArticle?.map((subArticle, index) => (
                       <div className="mt-5" key={index}>
@@ -454,7 +443,6 @@ export function Article() {
                         </ImageSubArticle>
                         <p className="cation text-center mt-3">{subArticle?.imageCaption}</p>
 
-                        {/* <section className="main-article mt-2">{subArticle?.description}</section> */}
                         <section>
                           <div dangerouslySetInnerHTML={{__html: subArticle?.description }} />
                         </section>
@@ -503,23 +491,28 @@ export function Article() {
           </div>
         </Profile>
 
-        <div id="commentsHeader" className="d-flex justify-content-between align-items-center pt-3">
-          <CommentText>Comments</CommentText>
-        </div>
-        <div className="mx-2 pt-0 mt-0" id="comments">
-          <Comments currentId={params.id} setFetchingComment={setFetchingComment} />
-        </div>
-
-        <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>
-          <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
-          <div className="media-scroller">
-            <div className="d-flex  justify-content-center gap-3 ">
-              {articles.length > 0 
-              ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) 
-              : <NoData />}
+        {!params?.mode && (
+          <>
+            <div id="commentsHeader" className="d-flex justify-content-between align-items-center pt-3">
+              <CommentText>Comments</CommentText>
             </div>
-          </div>
-        </section>
+            <div className="mx-2 pt-0 mt-0" id="comments">
+              <Comments currentId={params.id} setFetchingComment={setFetchingComment} />
+            </div>
+            
+            <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>
+              <Title className="m-4 mb-4 text-center font-bolder mb-3">What to read next</Title>
+              <div className="media-scroller">
+                <div className="d-flex  justify-content-center gap-3 ">
+                  {articles.length > 0 
+                  ? articles.slice(0, 6).map((article, index) => <CardArticleDescBottom key={index} article={article} />) 
+                  : <NoData />}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
       </div>
       <ShareModal article={article} />
     </article>

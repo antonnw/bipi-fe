@@ -273,11 +273,11 @@ export function CardUserPosts(props) {
   return (
     <ArticleStyle>
       <div className="image">
-        <a href={type !== "deleted" && type !== 'comments' ? `/articles/${article?.id}` : '#'}>
+        <a href={type !== "deleted" && type !== 'comments' ? `/articles/${article?.id}` : `/articles/${comment?.article?.slug}?comment=${comment?.id || ''}`}>
           {type !== "comments" ? (
             <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
           ) : (
-            <img src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} width="160px"  height="113px" />
+            <ImageComponent src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} />
           )}
         </a>
       </div>
@@ -286,9 +286,9 @@ export function CardUserPosts(props) {
         <div className="card-content">
           <h3 className="card-title ">
             <span>
-              {type === "comments" && comment.comment}
+              {type === "comments" && <Link to={`/articles/${comment?.article?.slug}?comment=${comment?.id}`} className="card-title">{comment.comment}</Link> }
               {type !== "comments" && article?.title ? (
-                <Link to={type !== "deleted" ? `/articles/${article?.slug}` : '#'} className="card-title">
+                <Link to={type !== "deleted" ? type !== 'draft' ? `/articles/${article?.slug}` : `/articles/preview/${article?.slug}` : ''} className="card-title">
                   {article?.title}
                 </Link>
               ) : (
@@ -297,7 +297,7 @@ export function CardUserPosts(props) {
             </span>
           </h3>
 
-          <div className="content d-block ">
+          <div className="content d-block mt-2">
             {type === "comments" && "Commented on " + comment.article?.title} {comment?.isSubComment ? " In response to a comment by " + comment?.replyToUser?.traveler?.name : ''}
             {type !== "deleted" && article?.content ? <div dangerouslySetInnerHTML={{__html: article?.content }} /> : ''}
           </div>
@@ -316,6 +316,7 @@ export function CardUserPosts(props) {
 
             {article?.readingTime?.text ? article?.readingTime.text : ""}
           </h6>
+
           <div className="d-flex justify-content-end button-action">
             {type !== "deleted" && (
               <>
