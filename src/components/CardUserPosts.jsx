@@ -275,7 +275,7 @@ export function CardUserPosts(props) {
   return (
     <ArticleStyle>
       <div className="image">
-        <a href={type !== "deleted" && type !== 'comments' ? `/articles/${article?.id}` : `/articles/${comment?.article?.slug}?comment=${comment?.id || ''}`}>
+        <a href={type !== "deleted" && type !== 'comments' ? type !== 'draft' ? `/articles/${article?.slug}` : `/articles/preview/${article?.slug}` : `/articles/${comment?.article?.slug}?comment=${comment?.id || ''}`}>
           {type !== "comments" ? (
             <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
           ) : (
