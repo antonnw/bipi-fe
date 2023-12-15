@@ -3,7 +3,7 @@ import * as articlesData from "../data/articles";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
-import { NoData } from "../components"
+import { NoData, ImageComponent } from "../components"
 
 import Articles from './../data/json/Articles.json'
 
@@ -63,12 +63,12 @@ const Card = styled.div`
   .image {
     width: 70px;
     min-width: 70px;
-    height: 60.3px;
     overflow: hidden;
     border-radius: 5px;
     margin-right: 10px;
   }
   .image > img {
+    aspect-ratio: 1 /1;
     height: 100%;
     width: 100%;
     object-fit: cover;
@@ -140,7 +140,7 @@ export function RecommendedArticles(props) {
           ? articles.map((article, index) => (
               <Card key={index}>
                 <div className="image mt-1 d-md-none d-lg-block">
-                  <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
+                  <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
                 </div>
                 <div className="card-text">
                   <p className="username">

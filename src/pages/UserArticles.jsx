@@ -262,7 +262,7 @@ export function UserArticles() {
       className="articles d-flex flex-column"
       style={{ marginTop: "6.5rem", gap: "4.5rem" }}
     >
-      <Metadata page={window.location.href} userProfile={userProfile} />
+      <Metadata page={window.location.href} userProfile={userProfile} isPublic={true} />
       <div className="container d-flex flex-column gap-5">
         <Layout>
           <div className="row g-4 justify-content-between">

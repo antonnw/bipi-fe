@@ -172,6 +172,13 @@ window.dataLayer.push({
                 path={"/reset-password/:resetToken"}
                 element={<ResetPassword />} 
                 />
+
+              <Route path="/articles/:mode/:id" 
+              element={
+                <ProtectedRoute accessBy="authenticated">
+                  <Article />
+                </ProtectedRoute>
+              } />
             </Route>
           </Routes>
         </AnimatePresence>

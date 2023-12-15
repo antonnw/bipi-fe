@@ -42,7 +42,7 @@ export function NewsList() {
 
   return (
     <div className="news pt-4">
-      <Metadata page={window.location.href}/>
+      <Metadata page={window.location.href} isPublic={true} />
       <div className="container">
         <div className="row justify-content-between">
           <div className="col-sm-12 col-md-7">

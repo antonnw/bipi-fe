@@ -65,7 +65,7 @@ export function ArticleList() {
 
   return (
     <div className="news">
-      <Metadata page={window.location.href} />
+      <Metadata page={window.location.href} isPublic={true} />
       <div className="container">
         <div className="row justify-content-between mt-5 pt-5">
           <div className="col-sm-12 col-md-7 pb-4 pt-3">
