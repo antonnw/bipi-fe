@@ -1,8 +1,10 @@
 import { useEffect } from "react"
-import blankImg from "../assets/images/404.svg";
-import styled from "styled-components";
 import { Link } from "react-router-dom";
+
+import styled from "styled-components";
 import moment from "moment";
+
+import blankImg from "../assets/images/404.svg";
 import { ImageComponent } from '../components'
 
 const DeleteButton = styled.i`
@@ -335,6 +337,11 @@ export function CardUserPosts(props) {
             {type === "published" && (
               <a href={`/statistic?id=${article?.id}`}>
                 <ChartButton className="fa-solid fa-chart-column"></ChartButton>
+              </a>
+            )}
+            {type === "draft" && (
+              <a href={`/articles/preview/${article?.slug}`}>
+                <ChartButton className="fa fa-eye"></ChartButton>
               </a>
             )}
             {type === "deleted" && (
