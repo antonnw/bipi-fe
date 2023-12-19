@@ -211,8 +211,9 @@ const Content = styled.div`
     line-height: 1.5em;
   }
   .caption {
-    font-size: 12px;
+    font-size: 10px;
     font-family: "DM Sans", sans-serif;
+    color: #AAAAAA;
   }
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -221,13 +222,13 @@ const Content = styled.div`
       font-size: 14px;
     }
     .caption {
-      font-size: 14px;
+      font-size: 12px;
     }
   }
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     .caption {
-      font-size: 16px;
+      font-size: 14px;
     }
     p {
       font-size: 16px;
@@ -441,7 +442,7 @@ export function Article() {
                         <ImageSubArticle>
                           <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt={subArticle?.imageCaption} width="917px" height="560px" />
                         </ImageSubArticle>
-                        <p className="cation text-center mt-3">{subArticle?.imageCaption}</p>
+                        <p className="caption text-center mt-2">{subArticle?.imageCaption}</p>
 
                         <section>
                           <div dangerouslySetInnerHTML={{__html: subArticle?.description }} />
