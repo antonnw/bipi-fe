@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics } from "../components";
+import { CardUserPosts, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Metadata } from "../components";
 
 import "./style.css";
 import Swal from "sweetalert2";
@@ -115,6 +115,8 @@ export function UserPosts() {
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: '4rem' }}>
       <div className="container d-flex flex-column gap-5">
+        <Metadata page={window.location.href} titlePage={`Post • Bipi World`} />
+
         <div className="d-flex justify-content-between">
           <h1 className="section-title">Your Articles</h1>
           <h2 className="d-none">article Published</h2>

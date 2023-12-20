@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Button } from "../components";
+import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Button, Metadata } from "../components";
 import "./style.css";
 import { BASE_URL } from "../config/config";
 
@@ -130,6 +130,8 @@ export function Notification() {
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-3">
+        <Metadata page={window.location.href} titlePage={`Notifications • Bipi World`} />
+
         <h1 className="section-title">Notification</h1>
         <h2 className="d-none">Notification</h2>
         <div className="d-flex justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px solid grey", paddingBottom: "0px" }}>

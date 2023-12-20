@@ -1,18 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { CardArticleHorizontal } from "../components";
-import "./style.css";
-import {
+import { 
+  CardArticleHorizontal,
   RecommendedArticles,
   RecommendedTopics,
   RecommendedBuddies,
-  Paginate
+  Paginate,
+  Metadata 
 } from "../components";
+import "./style.css";
 import * as articlesData from "../data/articles";
+
+import AuthContext from "../components/shared/AuthContext";
 
 export function Favorite() {
   const params = useParams();
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext)
 
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   const [articlesSaved, setArticlesSaved] = useState([]);
@@ -64,6 +68,8 @@ export function Favorite() {
       className="articles d-flex flex-column"
       style={{ marginTop: "6.5rem", gap: "4.5rem" }}
     >
+      <Metadata page={window.location.href} titlePage={`${activeCategory === 'liked' ? 'Articles Liked • Bipi World' : 'Articles Saved • Bipi World'} `} />
+
       <div className="container d-flex flex-column gap-5">
         {activeCategory === "liked" && (
           <h1>Favorite Articles</h1>

@@ -6,6 +6,7 @@ import {
   SearchBar,
   RecommendedBuddies,
   Paginate,
+  Metadata
 } from "../components";
 // import "./style.css";
 import * as articlesData from "../data/articles";
@@ -253,6 +254,7 @@ export function UserProfile() {
   const orderBy = queryParameters.get("orderBy");
 
   const [userProfile, setUserProfile] = useState([]);
+  const [isFetchingUser, setIsFetchingUser] = useState(true);
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "/" + params.username;
@@ -261,6 +263,7 @@ export function UserProfile() {
       if (res.code !== 200) {
       }
       setUserProfile(res.data);
+      setIsFetchingUser(false);
     };
     getArticles();
   }, [params.username]);
@@ -320,6 +323,8 @@ export function UserProfile() {
       className="articles d-flex flex-column"
       style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "5rem" }}
     >
+      <Metadata page={window.location.href} titlePage={`${!isFetchingUser ? userProfile?.traveler?.name + ' (@' + userProfile?.username + ') • User Profile' : '' }`} />
+
       <div className="container d-flex flex-column gap-5">
         <Profile className="d-flex">
           <div className="image">
