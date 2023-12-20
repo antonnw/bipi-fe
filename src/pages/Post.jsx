@@ -1,4 +1,4 @@
-import { PostForm } from "../components";
+import { Metadata, PostForm } from "../components";
 import { useParams} from "react-router-dom";
 
 
@@ -11,9 +11,8 @@ export function Post() {
   return (
     <div className="newPost mt-3">
       <div className="container">
-      <h2 className="d-none">Posting Article</h2>
-      <h3 className="d-none">article form</h3>
-      <p className="d-none">new Article</p>
+        <Metadata page={window.location.href} titlePage={`${mode === 'add' ? 'New Post' : 'Update Post'} • Bipi World`} />
+
         <PostForm mode={mode} idArticle={params.id}/>
       </div>
     </div>

@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { CropImageProfile } from "../components";
+import { CropImageProfile, Metadata } from "../components";
 import { Button } from "../components/Button";
 import "./style.css";
 import axios from "axios";
@@ -490,6 +490,8 @@ export function Settings() {
       style={{ marginTop: "6.5rem", gap: "4.5rem" }}
     >
       <div className="container d-flex flex-column gap-5">
+        <Metadata page={window.location.href} titlePage={`Account Settings • Bipi World`} />
+
         <h1 className="pt-3">Settings</h1>
         <h1 className="d-none">Edit Profile</h1>
         <h1 className="d-none">Edit Notification</h1>

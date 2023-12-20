@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import * as users from '../data/users.js'
 import moment from "moment";
+
+import { ImageComponent, Metadata } from "../components";
+import * as users from '../data/users.js'
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import blankImg from "../assets/images/404.svg";
 import bottomArrow from "../assets/images/bottomArrow.svg"
-import { ImageComponent } from "../components";
 
 const ActivityDropDown = styled.div`
   display: block;
@@ -722,6 +723,8 @@ export function ActivityLogs(){
   return(
     <div style={{ marginTop: "6.5rem" }}>
       <div className="d-flex flex-column text-center">
+        <Metadata page={window.location.href} titlePage={`Activity Logs • Bipi World`} />
+
         <h1>Your Activity</h1>
         <ActivityDropDown>
           <select className="dropdown" defaultValue={selectedValue.toUpperCase()} onChange={(e) => changeCategory(e.target.value)}>

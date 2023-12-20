@@ -4,7 +4,7 @@ import data from "../data/data.json";
 import * as articlesData from "../data/articles";
 
 export function Metadata(props) {
-  const { id } = props;
+  const { id, titlePage } = props;
   const urlPage = props.page.split('/');
   const page = urlPage[3].split('?');
   const metaData = data.websitePage.filter(data => data.page === page[0] )
@@ -80,7 +80,13 @@ export function Metadata(props) {
       };
       getArticles();
     }
-  }, [id])
+
+    if (titlePage && titlePage !== '') {
+      setMetaDatas({
+        title: titlePage
+      })
+    }
+  }, [id, titlePage])
 
   return (
     <Helmet>

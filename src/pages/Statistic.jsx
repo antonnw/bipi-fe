@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { useOutletContext } from "react-router-dom";
+import { useOutletContext, Link } from "react-router-dom";
+
 import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Text } from "recharts";
 import { Line, LineChart } from "recharts";
+import moment from 'moment';
 import styled from "styled-components";
+import { ImageComponent, Metadata } from "../components";
+
 import blankImg from "../assets/images/404.svg";
-import { Link } from "react-router-dom";
 import * as usersData from "../data/users";
 
-import { ImageComponent } from "../components";
 import { truncateContent } from "../utils/truncateString";
-import moment from 'moment';
 
 
 const ButtonStats = styled.div`
@@ -188,6 +189,7 @@ export function Statistic() {
   const queryParameters = new URLSearchParams(window.location.search);
   const id = queryParameters.get("id");
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+
   useEffect(() => {
     async function fetchData() {
       const response = await usersData.getArticlesStatistics().then((response) => {
@@ -318,6 +320,8 @@ export function Statistic() {
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "3rem" }}>
       <div className="container d-flex flex-column ">
+        <Metadata page={window.location.href} titlePage={`Statistics • Bipi World`} />
+
         <h1 className="section-title">Insight</h1>
 
         {id && (
