@@ -1141,7 +1141,7 @@ export function PostForm({ mode, idArticle }) {
                     <img src={imageGallery?.base64 || imageGallery?.base64 !== '' ? imageGallery.base64 : blankImg } className="img-thumbnail" alt="gallery" style={{ width: "12vmax", height: "12vmax" }} />
                   </div>
                 ))}
-                {listImageGallery.length < 3 && (
+                {listImageGallery.length < 16 && (
                   <div>
                     <input type="file" id="file" style={{ display: "none" }} />
                     <ButtonImage
