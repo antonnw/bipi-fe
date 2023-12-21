@@ -77,6 +77,7 @@ const Title = styled.h1`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
+  font-weight: 600;
   margin-top: -15px;
   margin-bottom: 15px;
   margin-right: 10px;
@@ -94,7 +95,7 @@ const Title = styled.h1`
 const TitleSubArticle = styled.h3`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
-  font-size: 20px;
+  // font-size: 18px;
   margin-top: -15px;
   margin-bottom: 15px;
   margin-right: 10px;
@@ -102,11 +103,11 @@ const TitleSubArticle = styled.h3`
 
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    font-size: 24px;
+    // font-size: 18px;
   }
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
-    font-size: 28px;
+    font-size: 20px;
   }
 `;
 const CommentText = styled.h2`
@@ -362,7 +363,7 @@ export function Article() {
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 
-        <Title className="text-center font-bolder">{article?.title}</Title>
+        <Title className="text-center">{article?.title}</Title>
         <Banner>
           <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} width="1280px" height="853px" />
         </Banner>
