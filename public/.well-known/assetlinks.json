@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "world.bipi.twa",
+    "sha256_cert_fingerprints": ["01:A2:63:3E:B2:50:67:52:98:A9:A4:84:10:F1:60:DC:40:7B:05:D2:65:1B:71:64:2B:FC:FF:94:3D:10:2E:30", "D8:26:69:05:61:50:D7:95:81:05:66:B6:77:9F:E7:48:68:20:3C:02:51:8F:71:6A:8A:9A:39:13:81:B2:39:2E"]
+  }
+}]
