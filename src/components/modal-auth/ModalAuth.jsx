@@ -205,7 +205,7 @@ export const ModalAuth = () => {
 
   return (
     <div className="modal modal-login fade position-absolute top-50 start-50 translate-middle" id="authModal" tabIndex="-1" aria-labelledby="authModalLabel" aria-hidden="true" modal="show" data-bs-keyboard="false" data-bs-backdrop="static">
-      <div className="modal-dialog modal-lg">
+      <div className="modal-dialog modal-dialog-centered modal-lg">
         <div className="modal-content p-2">
           <div className="modal-header">
             <img src={logo} alt="Bipi" width="30px" />

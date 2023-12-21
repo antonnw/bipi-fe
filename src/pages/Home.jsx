@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useState, useEffect } from "react";
-import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData } from "../components";
+import { useState, useEffect, useContext } from "react";
+import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData, PopupCampaign } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import globe from "../assets/images/globe.svg";
@@ -10,12 +10,15 @@ import blankImg from "../assets/images/5.svg";
 import { useMediaQuery } from "react-responsive";
 import { motion } from "framer-motion";
 
+import AuthContext from "../components/shared/AuthContext";
+
 export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
   const [selectCountry, setSelectCountry] = useState();
 
   const [contributors, setContributors] = useState([]);
+  const { user } = useContext(AuthContext)
 
   useEffect(() => {
     const getContributors = async () => {
@@ -90,6 +93,7 @@ export function Home() {
 
     getArticles();
   }, [selectCountry]);
+
   const [news, setNews] = useState([]);
   useEffect(() => {
     const getNews = async () => {
@@ -103,6 +107,7 @@ export function Home() {
 
     getNews();
   }, []);
+
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getCategories = async () => {
@@ -170,7 +175,9 @@ export function Home() {
     articles.filter(filterMainArticle).map((article, index) => mainArticlesLength.push(article));
   }
 
-  const isMobile = useMediaQuery({maxWidth: 767})
+  const [isPopupOpen, setPopupOpen] = useState(false);
+  const isMobile = useMediaQuery({ maxWidth: 767 })
+
   const [animationVal, setAnimationVal] = useState({
     opacity: 1,
     x_initial: 0,
@@ -178,6 +185,20 @@ export function Home() {
     x_exit: 0,
     duration: 0,
   })
+
+  function currentDayDiff(comparedDate, isMinute = false) {
+    const lastShownDate = new Date(comparedDate);
+    const currentDate = new Date();
+    const timeDiff = currentDate.getTime() - lastShownDate.getTime();
+
+    let daysDiff;
+    if (isMinute) {
+      daysDiff = Math.floor(timeDiff / (60 * 1000)); // 1 minute
+    } else {
+      daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24)); // 1 week
+    }
+    return daysDiff;
+  }
 
   useEffect(() => {
     // activate animation on mobile view...
@@ -190,7 +211,34 @@ export function Home() {
         x_duration: 0.1
       })
     }
-  }, [isMobile])
+
+    let shouldShowPopup = false;
+    const isFirstPopupShow = localStorage.getItem("popupLastShown");
+
+    // first condition (first time visit/open homepage)
+    if (!user && !isFirstPopupShow) {
+      shouldShowPopup = true;
+      localStorage.setItem('popupLastShown', new Date().toISOString());
+    }
+
+    // second condition (when no user logged but user have been visit the homepage before)
+    if (!user && isFirstPopupShow) {
+      const dayDiff = currentDayDiff(isFirstPopupShow);
+      if(dayDiff >= 7) {
+        shouldShowPopup = true;
+        localStorage.setItem('popupLastShown', new Date().toISOString());
+      }
+    }
+
+    if (shouldShowPopup) {
+      setPopupOpen(true);
+    }
+
+  }, [isMobile, user])
+
+  const handleClosePopup = () => {
+    setPopupOpen(false);
+  };
 
   return (
     <motion.main 
@@ -501,6 +549,8 @@ export function Home() {
             </div>
           </section>
         </div>
+
+        <PopupCampaign show={isPopupOpen} handleClose={handleClosePopup} />
       </div>
     </motion.main>
   );

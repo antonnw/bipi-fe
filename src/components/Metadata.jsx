@@ -86,6 +86,14 @@ export function Metadata(props) {
         title: titlePage
       })
     }
+
+    if (metaData.length > 0) {
+      setMetaDatas({
+        title: metaData[0].title,
+        og_description: metaData[0].description,
+        og_image: 'https://drive.bipi.world/logo/BipiLogoBlack.png'
+      })
+    }
   }, [id, titlePage])
 
   return (
