@@ -1,6 +1,6 @@
 import robot from "../assets/images/unauthorized.svg";
 import styled from "styled-components";
-import { ButtonModal } from "../components";
+import { ButtonModal, Metadata } from "../components";
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -53,6 +53,8 @@ const Style = styled.div`
 export function AfterRegister() {
   return (
     <Style className="mt-5 pt-5 px-2  d-flex justify-content-center align-items-center">
+      <Metadata page={window.location.href} titlePage={`Welcome to Bipi World`} />
+      
       <div className="text-center">
         <img src={robot} width="220px" height="220px" alt="register page"/>
         <h1>Account registered successfully</h1>

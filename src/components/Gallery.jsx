@@ -31,9 +31,9 @@ export function Gallery(props) {
           </div>
         </div>
         {galleries.length
-          ? galleries.slice(1, 6).map((gallery, index) => (
+          ? galleries.slice(1, galleries.length).map((gallery, index) => (
               <div className="carousel-item" key={index}>
-                <img src={gallery.image} className="d-block w-100" alt={gallery.imageCaption} />
+                <img src={gallery.image} className="d-block w-100" alt={gallery.imageCaption} style={{ borderRadius: "10px" }} />
                 <div className="carousel-caption d-none d-md-block">
                   <h5>{gallery.imageCaption}</h5>
                 </div>

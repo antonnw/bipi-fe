@@ -347,7 +347,7 @@ export function Home() {
                       }}
                       className="category"
                       type="button">
-                      <img src={category?.image ? category.image : blankImg} alt={category.name} width="133px" height="133px"/>
+                      <img src={category?.image ? category.image : blankImg} alt={category.name} />
                       <h5 className="text-center">{category.name}</h5>
                     </div>
                   ))

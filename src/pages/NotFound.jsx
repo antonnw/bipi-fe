@@ -1,6 +1,6 @@
 import robot from "../assets/images/notFound.svg";
 import styled from "styled-components";
-import { Button } from "../components";
+import { Button, Metadata } from "../components";
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -53,6 +53,8 @@ const Style = styled.div`
 export function NotFound() {
   return (
     <Style className="mt-5 pt-5 px-2  d-flex justify-content-center align-items-center">
+      <Metadata page={window.location.href} titlePage={`Bipi World`} />
+      
       <div className="text-center">
         <img src={robot} width="220px" height="220px" />
         <h1>Not Found page</h1>

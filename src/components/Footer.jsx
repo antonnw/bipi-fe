@@ -22,26 +22,29 @@ export function Footer(props) {
                   Articles
                 </a>
               </p>
+
               <p>
                 <a href="/news" style={{ color: "white" }}>
                   News
                 </a>
               </p>
+
               <p>
                 <a href="/contributors" style={{ color: "white" }}>
                   Contributors
                 </a>
               </p>
             </div>
-            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3 d-none">
+            <div className="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
               <h5 className="mb-4 font-weight-bold">Pages</h5>
               <p>
-              <a href="#" style={{ color: "white", marginTop: "20px" }}>
+                <a href="/privacy-policy" style={{ color: "white"}}>
                   Privacy policy
                 </a>
               </p>
-              <p>
-              <a href="#" style={{ color: "white" }}>
+
+              <p className="d-none">
+                <a href="#" style={{ color: "white" }}>
                   Terms of service
                 </a>
               </p>
