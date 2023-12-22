@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { Metadata } from '../components'
 
 const Container = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -24,6 +25,8 @@ export function PrivacyPolicy() {
 
   return(
     <div className="container">
+      <Metadata page={window.location.href} titlePage={`Privacy Policy • Bipi World`} isPublic={true} />
+
       <Container>
         <h1>Bipi Privacy Policy</h1>
         <div dangerouslySetInnerHTML={renderContent()} />

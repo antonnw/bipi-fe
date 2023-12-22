@@ -20,7 +20,7 @@ const ArticleStyle = styled.div`
   }
 
   .image-section {
-    width: 30%;
+    width: 42%;
     flex-shrink: 0;
     overflow: hidden;
     border: 1px solid rgba(0, 0, 0, 0.3);
@@ -60,6 +60,12 @@ const ArticleStyle = styled.div`
 
   .card-body {
     overflow: hidden;
+  }
+  
+  @media only screen and (min-width: 400px) {
+    .image-section {
+      width: 37%;
+    }
   }
   
   @media only screen and (min-width: 450px) {
@@ -110,7 +116,7 @@ export function CardArticleHorizontal(props) {
   }
 
   return (
-    <ArticleStyle className="mb-4">
+    <ArticleStyle className="mb-3">
       <div className="innerContainer">
         <div className="image-section">
           <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />

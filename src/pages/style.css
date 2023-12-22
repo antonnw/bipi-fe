@@ -72,7 +72,7 @@ ul li a.nav-link:hover {
 
 /* jumbotron */
 .jumbotron {
-  background-image: url(https://source.unsplash.com/400x300?sea);
+  background-image: url(https://source.unsplash.com/400x300?landscape);
   background-size: cover;
   height: 300px;
 }
@@ -85,7 +85,7 @@ ul li a.nav-link:hover {
   font-family: "DM Sans", sans-serif;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
 
-  font-size: calc(1.175rem + 2.7vw);
+  font-size: calc(0.8rem + 2.7vw);
 }
 
 .jumbotron .lead {
@@ -254,7 +254,7 @@ ul li a.nav-link:hover {
   min-width: 6em;
   height: 6em;
   margin-right: 15px;
-  border: 1px solid rgb(161, 161, 161);
+  border: 0px;
   border-radius: 10px;
   position: relative;
   display: flex;

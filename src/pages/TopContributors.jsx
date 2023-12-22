@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 
-import { TopContributor, NoData } from "../components";
+import { TopContributor, NoData, Metadata } from "../components";
 import * as articlesData from "../data/articles";
 
 import { motion } from "framer-motion";
@@ -36,6 +36,8 @@ export function TopContributors() {
     transition={{ duration: 0.1 }} // Durasi animasi
     >
       <div className="container d-flex flex-column" style={{margin: "5rem 0px"}}>
+      <Metadata page={window.location.href} titlePage={`Top Contributors • Bipi World`} isPublic={true} />
+
         <section id="top-contributors">
           <div className="section-header mb-4">
             <h3 className="section-title">Top Contributors</h3>

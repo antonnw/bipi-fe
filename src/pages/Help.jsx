@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState } from "react";
-import { Button } from "../components";
+import { Button, Metadata } from "../components";
 import styled from "styled-components";
 const NameLabel = styled.label`
   font-size: 1.3em;
@@ -18,9 +18,12 @@ export function Help() {
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
+        <Metadata page={window.location.href} titlePage={`Help • Bipi World`} isPublic={false} />
+
         <h6 className="text-center" style={{ marginBottom: "-30px" }}>
           FAQ
         </h6>
+
         <h1 className=" text-center">Frequenty Asked Question</h1>
         <div className="row d-flex justify-content-center">
           <div className="col-lg-8">

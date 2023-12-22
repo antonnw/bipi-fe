@@ -4,6 +4,7 @@ import styled from 'styled-components'
 
 import * as auth from './../data/auth'
 import Swal from 'sweetalert2';
+import {Metadata} from './../components'
 
 const Container = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -100,6 +101,8 @@ export function ResetPassword() {
 
   return(
     <div className="container">
+      <Metadata page={window.location.href} titlePage={`Reset Password • Bipi World`} />
+
       <Container>
         <Form action="POST" onSubmit={resetPassword}>
           <div className='row d-flex gap-3 justify-content-center'>

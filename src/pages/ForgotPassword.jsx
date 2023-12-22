@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styled from 'styled-components'
 import { Link } from 'react-router-dom'
-import { ImageComponent } from '../components/';
+import { ImageComponent, Metadata } from '../components/';
 
 import Swal from 'sweetalert2'
 import * as auth from './../data/auth'
@@ -94,7 +94,9 @@ export function ForgotPassword() {
   }
 
   return (
-    <div className='container'>  
+    <div className='container'>
+    <Metadata page={window.location.href} titlePage={`Forget Password • Bipi World`} />
+      
       <Container>
         <ForgetPasswordForm>
             <ImageComponent src={`https://drive.bipi.world/logo/BipiLogoBlack.png`} alt={'logo bipi'} />
