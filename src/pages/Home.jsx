@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 
 import AuthContext from "../components/shared/AuthContext";
 import Jumbotron from '../assets/images/jumbotron.webp'
+import Jumbotron2 from '../assets/images/jumbotron2.webp'
 
 export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
@@ -252,7 +253,7 @@ export function Home() {
         <Metadata page={window.location.href} isPublic={true} />
         {/* banner start */}
         <section id="intro">
-          <div className="jumbotron jumbotron-fluid" style={{ backgroundImage: `url(${Jumbotron})`}}>
+          <div className="jumbotron jumbotron-fluid" style={{ backgroundImage: `url(${isMobile ? Jumbotron : Jumbotron2})`}}>
             <div className="container">
               <h1 className="display-4">Your Virtual Travel Buddy</h1>
               <h2 className="d-none">Bipi Articles</h2>
