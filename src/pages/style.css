@@ -72,7 +72,7 @@ ul li a.nav-link:hover {
 
 /* jumbotron */
 .jumbotron {
-  background-image: url(https://source.unsplash.com/400x300?landscape);
+  /* background-image: url(https://source.unsplash.com/400x300?landscape); */
   background-size: cover;
   height: 300px;
 }
