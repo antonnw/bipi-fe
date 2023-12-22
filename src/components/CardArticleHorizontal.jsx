@@ -23,7 +23,7 @@ const ArticleStyle = styled.div`
     width: 42%;
     flex-shrink: 0;
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.3);
+    border: 0px;
     border-radius: 8px;
     position: relative;
   }
