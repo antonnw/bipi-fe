@@ -99,7 +99,7 @@ export function Articles() {
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
-      const queryParam = "?limit=7&onlyHaveActiveArticle=true";
+      const queryParam = "?limit=8&onlyHaveActiveArticle=true";
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {

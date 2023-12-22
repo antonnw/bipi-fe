@@ -11,6 +11,7 @@ import { useMediaQuery } from "react-responsive";
 import { motion } from "framer-motion";
 
 import AuthContext from "../components/shared/AuthContext";
+import Jumbotron from '../assets/images/jumbotron.webp'
 
 export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
@@ -111,7 +112,7 @@ export function Home() {
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getCategories = async () => {
-      const queryParam = "?limit=7&onlyHaveActiveArticle=true";
+      const queryParam = "?limit=8&onlyHaveActiveArticle=true";
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
@@ -134,7 +135,7 @@ export function Home() {
   const [categoriesImage, setCategoriesImage] = useState([]);
   useEffect(() => {
     const getCategoriesImages = async () => {
-      const queryParam = "?limit=7&country=" + dataSearch[0];
+      const queryParam = "?limit=8&country=" + dataSearch[0];
       const res = await articlesData.getCategories(queryParam);
       if (res.code !== 200) {
       }
@@ -251,7 +252,7 @@ export function Home() {
         <Metadata page={window.location.href} isPublic={true} />
         {/* banner start */}
         <section id="intro">
-          <div className="jumbotron jumbotron-fluid">
+          <div className="jumbotron jumbotron-fluid" style={{ backgroundImage: `url(${Jumbotron})`}}>
             <div className="container">
               <h1 className="display-4">Your Virtual Travel Buddy</h1>
               <h2 className="d-none">Bipi Articles</h2>
