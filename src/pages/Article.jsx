@@ -456,13 +456,16 @@ export function Article() {
           )}
 
           <div className="d-flex mt-5 gap-2">
-            <div>
-              <p>Tags :</p>
-            </div>
-            <div className="text-wrap">
+            <table>
+              <tr>
+                <td valign="top">Tags</td>
+                <td valign="top">:</td>
+              </tr>
+            </table>
+            <div className="d-flex flex-wrap gap-2">
               {tags.length
                 ? tags.map((tag, index) => (
-                    <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-1 px-3 mx-1">
+                    <Tag href={`/article-list?byTag=${tag}&orderBy=Newest`} key={index} className="btn btn-outline-dark py-2 px-3">
                       {tag}
                     </Tag>
                   ))
