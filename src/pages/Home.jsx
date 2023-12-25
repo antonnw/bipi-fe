@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect, useContext } from "react";
-import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData, PopupCampaign } from "../components";
+import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData, PopupCampaign, LoadingScreen } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
 import globe from "../assets/images/globe.svg";
@@ -18,6 +18,7 @@ export function Home() {
   const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
   const [selectCountry, setSelectCountry] = useState();
+  const [isFetchingArticles, setIsFetchingArticles] = useState(true);
 
   const [contributors, setContributors] = useState([]);
   const { user } = useContext(AuthContext)
@@ -82,6 +83,7 @@ export function Home() {
       const res = await articlesData.getArticles(queryParam);
       if (res.code !== 200) {
         setArticles(() => []);
+        setIsFetchingArticles(false)
       }
       setArticles(() => res.data);
 
@@ -89,8 +91,10 @@ export function Home() {
       const res2 = await articlesData.getArticles(queryParamTraveler);
       if (res2.code !== 200) {
         setArticlesTraveler(() => []);
+        setIsFetchingArticles(false)
       }
       setArticlesTraveler(() => res2.data);
+      setIsFetchingArticles(false)
     };
 
     getArticles();
@@ -369,16 +373,22 @@ export function Home() {
               </div>
             </div>
             <hr />
-            {!dataSearch.length  > 0  ? (
+            {!dataSearch.length > 0  ? (
               <div className="media-scroller">
-                <div className={`d-flex gap-3 ${articles.filter((articles) => articles.isSubArticle === true).length > 0 ? '' : 'w-100'}`}>
-                  {articles.filter((articles) => articles.isSubArticle === true).length > 0
+                <div className={`${!isFetchingArticles
+                  ? `${articles.filter((articles) => articles.isSubArticle === true).length > 0 
+                    ? 'd-flex gap-3' : 'w-100'}` 
+                  : 'w-100 d-flex justify-content-center p-5'}`}>
+                  {!isFetchingArticles 
+                  ? articles.filter((articles) => articles.isSubArticle === true).length > 0
                     ? articles
                         .filter((articles) => articles.isSubArticle === true)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescBottom key={index} article={article} />)
-                    : <NoData />}
-                    {articles.filter((articles) => articles.isSubArticle === true).length >= 10
+                    : <NoData /> 
+                  : <LoadingScreen />}
+
+                  {!isFetchingArticles && articles.filter((articles) => articles.isSubArticle === true).length >= 10
                     ? <span className="sub-article ms-2 me-2 show-all-btn">
                         <a href="/articles" className="text-decoration-none">
                           <div className="rounded-circle ms-2">
@@ -387,21 +397,25 @@ export function Home() {
                           <p className="fw-normal text-nowrap d-none d-md-block mt-2">Show All</p>
                         </a>
                       </span>
-                    : ""}
+                    : "" }
                 </div>
               </div>
             ) : articlesLength.filter(filterSubArticle).length <= 10 ? (
               <div className="media-scroller">
-                <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
-                  {articles.filter(filterSubArticle).length > 0
+                <div className={`${!isFetchingArticles 
+                  ? `${articles.filter(filterSubArticle).length > 0 ? 'd-flex gap-3' : 'w-100'}` 
+                  : 'w-100 d-flex justify-content-center p-5' }`}>
+                  {!isFetchingArticles 
+                  ? articles.filter(filterSubArticle).length > 0
                     ? articles
                         .filter(filterSubArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                    : <NoData />}
-                    {articles.filter(filterSubArticle).length >= 10
-                      ? 
-                      <span className="sub-article ms-4 show-all-btn">
+                    : <NoData /> 
+                  : <LoadingScreen />}
+
+                  {!isFetchingArticles && articles.filter(filterSubArticle).length >= 10
+                    ? <span className="sub-article ms-4 show-all-btn">
                         <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
                           <div className="rounded-circle ms-2">
                             <i className="fa-md-xl fa-solid fa-arrow-right"></i>
@@ -409,19 +423,23 @@ export function Home() {
                           <p className="fw-normal text-nowrap  mt-2">Show All</p>
                         </a>
                       </span>
-                      : ""}
+                    : ""}
                 </div>
               </div>
             ) : (
               <div>
                 <div className="media-scroller">
-                  <div className={`d-flex gap-3 ${articles.filter(filterSubArticle).length > 0 ? '' : 'w-100'}`}>
-                    {articles.filter(filterSubArticle).length > 0
+                  <div className={`${!isFetchingArticles 
+                    ? `${articles.filter(filterSubArticle).length > 0 ? 'd-flex gap-3' : 'w-100'}` 
+                    : 'w-100 d-flex justify-content-center p-5'}`}>
+                    {!isFetchingArticles 
+                    ? articles.filter(filterSubArticle).length > 0
                       ? articles
                           .filter(filterSubArticle)
                           .slice(0, 10)
                           .map((article, index) => <CardArticleDescBottom key={index} article={article} index={index} />)
-                      : <NoData />}
+                      : <NoData />
+                    : <LoadingScreen />}
                   </div>
                 </div>
               </div>
@@ -434,14 +452,19 @@ export function Home() {
             </div>
             {!dataSearch.length > 0 ? (
               <div className="media-scroller">
-                <div className={`d-flex gap-3 ${articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0 ? '' : 'w-100'}`}>
-                  {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
+                <div className={`${!isFetchingArticles 
+                  ? `${articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0 ? 'd-flex gap-3' : 'w-100'}` 
+                  : 'w-100 d-flex justify-content-center p-5'}`}>
+                  {!isFetchingArticles 
+                  ? articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length > 0
                     ? articles
                         .filter((article) => article.isSubArticle === false && article.category.name !== "News")
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                    : <NoData />}
-                    {articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
+                    : <NoData />
+                  : <LoadingScreen />}
+
+                  {!isFetchingArticles && articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
                     ? <span className=" main-article  ms-2 me-2 show-all-btn">
                         <a href="/articles" className="text-decoration-none">
                           <div className="rounded-circle ms-3">
@@ -451,21 +474,24 @@ export function Home() {
                         </a>
                       </span>
                     : ""}
-                  
                 </div>
               </div>
             ) : articles.filter(filterMainArticle).length <= 10 ? (
               <div className="media-scroller">
-                <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
-                  {articles.filter(filterMainArticle).length > 0
+                <div className={`${!isFetchingArticles 
+                  ? `${articles.filter(filterMainArticle).length > 0 ? 'd-flex gap-3' : 'w-100'}` 
+                  : 'w-100 d-flex justify-content-center p-5'}`}>
+                  {!isFetchingArticles 
+                  ? articles.filter(filterMainArticle).length > 0
                     ? articles
                         .filter(filterMainArticle)
                         .slice(0, 10)
                         .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                    : <NoData />}
-                    {articles.filter(filterMainArticle).length >= 10 
-                      ? 
-                      <span className="main-article ms-4 show-all-btn">
+                    : <NoData /> 
+                  : <LoadingScreen />}
+
+                  {!isFetchingArticles && articles.filter(filterMainArticle).length >= 10 
+                    ? <span className="main-article ms-4 show-all-btn">
                         <a href={`/articles?country=${selectCountry}&city=${selectCity}&category=${dataSearch[2]}`} className="text-decoration-none">
                           <div className="rounded-circle ms-2">
                             <i className="fa-md-xl fa-solid fa-arrow-right"></i>
@@ -473,19 +499,23 @@ export function Home() {
                           <p className="fw-normal text-nowrap  mt-2">Show All</p>
                         </a>
                       </span>
-                      : ""}
+                    : ""}
                 </div>
               </div>
             ) : (
               <div className="d-flex">
                 <div className="media-scroller">
-                  <div className={`d-flex gap-3 ${articles.filter(filterMainArticle).length > 0 ? '' : 'w-100'}`}>
-                    {articles.filter(filterMainArticle).length > 0
+                  <div className={`${!isFetchingArticles 
+                    ? `${articles.filter(filterMainArticle).length > 0 ? 'd-flex gap-3' : 'w-100'}` 
+                    : 'w-100 d-flex justify-content-center p-5'}`}>
+                    {!isFetchingArticles 
+                    ? articles.filter(filterMainArticle).length > 0
                       ? articles
                           .filter(filterMainArticle)
                           .slice(0, 10)
                           .map((article, index) => <CardArticleDescTop key={index} article={article} />)
-                      : <NoData />}
+                      : <NoData />
+                    : <LoadingScreen />}
                   </div>
                 </div>
               </div>

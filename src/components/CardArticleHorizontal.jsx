@@ -60,6 +60,7 @@ const ArticleStyle = styled.div`
 
   .card-body {
     overflow: hidden;
+    margin-top: 0.7rem;
   }
   
   @media only screen and (min-width: 400px) {
@@ -98,11 +99,11 @@ const ArticleStyle = styled.div`
     }
     
     .image-section {
-      width: 25%;
+      width: 29%;
     }
 
     .card-body {
-      width: 75%;
+      width: 71%;
     }
   }
 
