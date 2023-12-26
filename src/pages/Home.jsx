@@ -265,7 +265,7 @@ export function Home() {
           </div>
         </section>
         {/* banner ends */}
-        <div className="container d-flex flex-column" style={{ gap: "2rem", marginBottom: "3rem" }}>
+        <div className="container d-flex flex-column" style={{ gap: "2rem", marginBottom: "5rem" }}>
           {/* link panel */}
           <div className="row justify-content-center">
             <div className="col-lg-6 col-11 info-panel">
@@ -420,7 +420,7 @@ export function Home() {
                           <div className="rounded-circle ms-2">
                             <i className="fa-md-xl fa-solid fa-arrow-right"></i>
                           </div>
-                          <p className="fw-normal text-nowrap  mt-2">Show All</p>
+                          <p className="fw-normal text-nowrap mt-2">Show All</p>
                         </a>
                       </span>
                     : ""}
@@ -465,12 +465,12 @@ export function Home() {
                   : <LoadingScreen />}
 
                   {!isFetchingArticles && articles.filter((article) => article.isSubArticle === false && article.category.name !== "News").length >= 10
-                    ? <span className=" main-article  ms-2 me-2 show-all-btn">
+                    ? <span className="main-article ms-2 me-2 show-all-btn">
                         <a href="/articles" className="text-decoration-none">
-                          <div className="rounded-circle ms-3">
+                          <div className="rounded-circle ms-2">
                             <i className="fa-md-xl fa-solid fa-arrow-right"></i>
                           </div>
-                          <p className="fw-normal d-none d-md-block text-nowrap  mt-2">Show All</p>
+                          <p className="fw-normal d-none d-md-block text-nowrap mt-2">Show All</p>
                         </a>
                       </span>
                     : ""}
@@ -496,7 +496,7 @@ export function Home() {
                           <div className="rounded-circle ms-2">
                             <i className="fa-md-xl fa-solid fa-arrow-right"></i>
                           </div>
-                          <p className="fw-normal text-nowrap  mt-2">Show All</p>
+                          <p className="fw-normal text-nowrap mt-2">Show All</p>
                         </a>
                       </span>
                     : ""}

@@ -56,7 +56,7 @@ export function TitleArticle(props) {
   return (
     <Card className="col-12 mt-3">
       <h4>
-        <Link to={`/articles/${subArticle.slug}`} className="card-title">{subArticle.title} </Link>
+        <Link to={`/articles/${subArticle.slug}`} className="card-title link-focus">{subArticle.title} </Link>
       </h4>
       <p className="reading-time">
         {subArticle.readingTime.text}

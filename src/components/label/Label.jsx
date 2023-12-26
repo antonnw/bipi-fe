@@ -31,10 +31,11 @@ export function Label(props) {
 
   const bgLabel = " position-relative ps-4 pt-1 pb-1 label-link label-link-blue";
   const bgCircle = "position-absolute top-50 start-1 translate-middle p-1 pt-1 border rounded-circle circle circle-blue";
+
   return (
-    <Label className=" ps-0 mb-2">
-      <span className=" ps-1 pt-1 pb-1 label-link ">
-        <img src={props.icon ? props.icon : props.blankImg} alt={props.text} />
+    <Label className="ps-0 mb-2">
+      <span className={`ps-1 pt-1 pb-1 label-link`}>
+        <img src={props.icon ? props.icon : props.image ? props.image : props.blankImg} alt={props.text} />
         {props.text}
       </span>
     </Label>

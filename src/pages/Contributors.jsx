@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata, Contributor, RecommendedArticles, RecommendedTopics, NoData } from "../components";
+import { Metadata, Contributor, RecommendedArticles, RecommendedTopics, NoData, ImageComponent, LoadingScreen } from "../components";
 import "./style.css";
 import blankImg from "../assets/images/404.svg";
 import moment from "moment";
@@ -36,6 +36,7 @@ const ContributorStyle = styled.div`
   flex-direction: column;
   justify-content: center;
   cursor: pointer;
+
   .card-text {
     overflow: hidden;
     display: -webkit-box;
@@ -96,6 +97,7 @@ const ContributorStyle = styled.div`
     }
   }
 `;
+
 const Profile = styled.div`
   border-radius: 15px;
   transition: 2s;
@@ -233,12 +235,15 @@ const Profile = styled.div`
     }
   }
 `;
+
 const Card = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
   display: flex;
   margin-bottom: 10px;
+
   .card-text {
+    width: 72%;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -246,7 +251,7 @@ const Card = styled.div`
   }
   .time {
     font-weight: 400;
-    font-size: 14px;
+    font-size: 10px;
     line-height: 24px;
     color: #393939;
     margin-bottom: 0;
@@ -254,7 +259,7 @@ const Card = styled.div`
   }
   .card-title {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 12px;
     line-height: 21px;
     margin-bottom: 2px;
     text-decoration: none;
@@ -269,27 +274,46 @@ const Card = styled.div`
     line-height: 24px;
     color: rgba(57, 57, 57, 0.6);
   }
-  .image {
-    width: 65px;
-    min-width: 65px;
-    height: 55.3px;
+  .image-article {
+    width: 28%;
     overflow: hidden;
     border-radius: 8px;
     margin-right: 10px;
   }
-  .image > img {
+  .image-article > img {
+    aspect-ratio: 1 / 1;
     height: 100%;
     width: 100%;
     object-fit: cover;
   }
 
+
+  @media only screen and (min-width: 440px) {
+    .card-text {
+      width: 80%;
+    }
+    .image-article {
+      width: 20%;
+    }
+  }
+
+  
+  @media only screen and (min-width: 466px) {
+    .card-text {
+      width: 85%;
+    }
+    .image-article {
+      width: 15%;
+    }
+  }
+
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    .time {
-      font-size: 14px;
+    .card-text {
+      width: 75%;
     }
-    .card-title {
-      font-size: 14px;
+    .image-article {
+      width: 25%;
     }
     .reading-time {
       font-size: 12px;
@@ -298,14 +322,46 @@ const Card = styled.div`
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
+    .card-text {
+      width: 62%;
+    }
+    .image-article {
+      width: 38%;
+    }
     .time {
-      font-size: 14px;
+      font-size: 10px;
     }
     .card-title {
-      font-size: 16px;
+      font-size: 12px;
     }
     .reading-time {
       font-size: 12px;
+    }
+  }
+
+  
+  @media only screen and (min-width: 1200px) {
+    .card-text {
+      width: 75%;
+    }
+    .image-article {
+      width: 25%;
+    }
+    .card-title {
+      font-size: 14px;
+    }
+    .time {
+      font-size: 14px;
+    }
+  }
+
+  
+  @media only screen and (min-width: 1480px) {
+    .card-text {
+      width: 75%;
+    }
+    .image-article {
+      width: 25%;
     }
   }
 `;
@@ -313,6 +369,7 @@ const Card = styled.div`
 export function Contributors() {
   const [contributors, setContributors] = useState([]);
   const [contributor, setContributor] = useState();
+  const [isFetching, setIsFetching] = useState(true);
 
   useEffect(() => {
     const getContributors = async () => {
@@ -320,6 +377,7 @@ export function Contributors() {
       const res = await articlesData.getContributors(queryParam);
 
       if (res.code !== 200) {
+        setIsFetching(false)
       }
 
       const filteredContributors = res.data.filter(contributor => contributor.articles.length > 0);
@@ -329,6 +387,7 @@ export function Contributors() {
       if (filteredContributors.length > 0) {
         setContributor(filteredContributors[0]);
       }
+      setIsFetching(false)
     };
 
     getContributors();
@@ -351,43 +410,35 @@ export function Contributors() {
           <h1 className="section-title">Buddies</h1>
           <h4 className="pt-2">Popular Contributors</h4>
           <div className="flex flex-column pt-2">
-            <div className="d-flex scroll gap-4">
-              {contributors.length
+            <div className='d-flex scroll gap-4'>
+              {!isFetching 
+              ? contributors.length
                 ? contributors.map((contributor, index) => (
                     <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
                       <div className="image mt-1">
-                        <img src={!isImage(contributor?.traveler?.image) ? defaultImageUser : contributor?.traveler?.image} alt={contributor.imageCaption} width="70px" height="60px" />
+                        <ImageComponent src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} alt={contributor.imageCaption} />
                       </div>
-                      <div className="card-text mt-1">
+                      <div className="card-text mt-1 d-none">
                         <p className="card-title">{contributor.traveler.name}</p>
                       </div>
                     </ContributorStyle>
                   ))
-                : <NoData />}
+                : <NoData />
+              : 
+              <div className="w-100 d-flex justify-content-center p-3">
+                <LoadingScreen />
+              </div>}
             </div>
+
             <Profile>
-              <div className="d-flex align-items-center d-lg-none p-2">
-                <div className="image">
-                  <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
-                </div>
-                <div className="d-flex engagement">
-                  <div className="text-center ">
-                    <div className="number pb-1">{contributor?.articleTotal > 0 ? kFormatter(contributor?.articleTotal) : 0}</div>
-                    <p>Post</p>
-                  </div>
-                  <div>
-                    <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
-                    <p>Likes</p>
-                  </div>
-                </div>
-              </div>
-              <div className="d-lg-flex pt-md-4">
-                <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
-                  <div className="d-none  d-lg-block">
+              {!isFetching 
+                ?
+                <>
+                  <div className="d-flex align-items-center d-lg-none p-2">
                     <div className="image">
-                      <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
+                      <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
                     </div>
-                    <div className="d-flex engagement ">
+                    <div className="d-flex engagement">
                       <div className="text-center ">
                         <div className="number pb-1">{contributor?.articleTotal > 0 ? kFormatter(contributor?.articleTotal) : 0}</div>
                         <p>Post</p>
@@ -398,44 +449,75 @@ export function Contributors() {
                       </div>
                     </div>
                   </div>
-                  <Link to={`/user-articles/${contributor?.username}`} className="text-decoration-none">
-                    <h2 className="name text-decoration-underline ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
-                  </Link>
 
-                  {/* <span className="pb-1 text-occupation">{contributor?.traveler?.occupation === null ? "traveler" : contributor?.traveler?.occupation} </span> */}
-                  <div>
-                    <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
+                  <div className="d-lg-flex pt-md-4">
+                    <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
+                      <div className="d-none d-lg-block">
+                        <div className="image">
+                          <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
+                        </div>
+                        <div className="d-flex engagement ">
+                          <div className="text-center ">
+                            <div className="number pb-1">{contributor?.articleTotal > 0 ? kFormatter(contributor?.articleTotal) : 0}</div>
+                            <p>Post</p>
+                          </div>
+                          <div>
+                            <div className="number text-center pb-1">{contributor?.articleLikes > 0 ? kFormatter(contributor?.articleLikes) : 0}</div>
+                            <p>Likes</p>
+                          </div>
+                        </div>
+                      </div>
+                      <Link to={`/user-articles/${contributor?.username}`} className="link-focus">
+                        <h2 className="name text-decoration-none ps-2 ps-md-0">{contributor?.traveler?.name}</h2>
+                      </Link>
+
+                      {/* <span className="pb-1 text-occupation">{contributor?.traveler?.occupation === null ? "traveler" : contributor?.traveler?.occupation} </span> */}
+                      <div>
+                        <h4 className="text-bio ps-2 ps-md-0">{contributor?.traveler?.bio}</h4>
+                      </div>
+                    </div>
+
+                    <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px", width: "100%" }}>
+                      <h5>Popular Article</h5>
+                      {contributor?.articles.length
+                        ? contributor?.articles.map((article, index) => (
+                            <Card key={index}>
+                              <div className="image-article">
+                                <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+                              </div>
+                              <div className="card-text">
+                                <p className="card-title">
+                                  <Link to={`/articles/${article.slug}`} className="card-title link-focus">
+                                    {article.title}
+                                  </Link>
+                                </p>
+                                <p className="time">{moment(article.updatedAt).format("MMM D, YYYY")}</p>
+                              </div>
+                            </Card>
+                          ))
+                        : <NoData IsBgGray={true} />}
+                    </div>
                   </div>
+                </>
+                :
+                <div className="d-flex justify-content-center">
+                  <LoadingScreen />
                 </div>
-                <div className="bd-highlight p-3" style={{ backgroundColor: "#eee", borderRadius: "15px", width: "100%" }}>
-                  <h5>Popular Article</h5>
-                  {contributor?.articles.length
-                    ? contributor?.articles.map((article, index) => (
-                        <Card key={index}>
-                          <div className="image mt-3">
-                            <img src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} width="70px" height="60px" />
-                          </div>
-                          <div className="card-text">
-                            <p className="card-title">
-                              <Link to={`/articles/${article.slug}`} className="card-title">
-                                {article.title}
-                              </Link>
-                            </p>
-                            <p className="time">{moment(article.updatedAt).format("MMM D, YYYY")}</p>
-                          </div>
-                        </Card>
-                      ))
-                    : <NoData IsBgGray={true} />}
-                </div>
-              </div>
+              }
+              
             </Profile>
           </div>
           <h4 className="pt-2">Suggested Contributors</h4>
           <div className="flex flex-column pt-2">
             <Accordion>
-              {contributors.length 
-              ? contributors.map((contributor, index) => <Contributor key={index} index={index} contributor={contributor} article={contributor.articles} />) 
-              : <NoData />
+              {!isFetching 
+              ? contributors.length 
+                ? contributors.map((contributor, index) => <Contributor key={index} index={index} contributor={contributor} article={contributor.articles} />) 
+                : <NoData />
+              : 
+                <div className="d-flex justify-content-center">
+                  <LoadingScreen />
+                </div>
               }
             </Accordion>
 

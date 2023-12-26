@@ -1,4 +1,4 @@
-import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData } from "../components";
+import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData, CardArticleHorizontal } from "../components";
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { useParams, Link, useSearchParams } from "react-router-dom";
@@ -8,6 +8,8 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 
 import moment from "moment";
 import AuthContext from "../components/shared/AuthContext";
+
+import { useMediaQuery } from "react-responsive";
 
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -241,13 +243,14 @@ export function Article() {
   const params = useParams();
   let [searchParams, setSearchParams] = useSearchParams();
 
-
   const [articles, setArticles] = useState([]);
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
 
   const [isFetchingArticle, setFetchingArticle] = useState(false);
   const [isFetchingComment, setFetchingComment] = useState(false);
+
+  const isMobile = useMediaQuery({ maxWidth: 767 })
 
   const { user } = useContext(AuthContext)
 
@@ -416,13 +419,13 @@ export function Article() {
                     tabIndex="0"
                   />
                 }
-                <h4 className="mt-1 mt-md-2  mb-0">
-                  <Link to={`/articles/${mainArticles?.slug}`} className="text-decoration-none">
+                <h4 className="mt-1 mt-md-2 my-4">
+                  <a href={`/articles/${mainArticles?.slug}`} className="text-decoration-none link-focus">
                     {mainArticles?.title}{" "}
-                  </Link>
+                  </a>
                 </h4>
                 {mSubArticle.length > 0
-                ? mSubArticle?.map((subArticle, index) => <TitleArticle key={subArticle.id} subArticle={subArticle} />) 
+                ? mSubArticle?.map((subArticle, index) => isMobile ? <CardArticleHorizontal key={subArticle.id} article={subArticle} type="article" /> : <TitleArticle key={subArticle.id} subArticle={subArticle} />) 
                 : ""}
                 <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
                   {galleries.length ? <Gallery /> : ""}
@@ -437,9 +440,9 @@ export function Article() {
                 {subArticle.length > 0
                   ? subArticle?.map((subArticle, index) => (
                       <div className="mt-5" key={index}>
-                        <Link className="text-decoration-none" to={`/articles/${subArticle.slug}`}>
+                        <a className="text-decoration-none link-focus" href={`/articles/${subArticle.slug}`}>
                           <TitleSubArticle>{subArticle?.title}</TitleSubArticle>
-                        </Link>
+                        </a>
                         <ImageSubArticle>
                           <img src={!isImage(subArticle?.image) ? blankImg : subArticle?.image} alt={subArticle?.imageCaption} width="917px" height="560px" />
                         </ImageSubArticle>
@@ -458,8 +461,8 @@ export function Article() {
           <div className="d-flex mt-5 gap-2">
             <table>
               <tr>
-                <td valign="top">Tags</td>
-                <td valign="top">:</td>
+                <td valign="top" style={{ paddingTop: '0.4rem' }}>Tags</td>
+                <td valign="top" style={{ paddingTop: '0.4rem' }}>:</td>
               </tr>
             </table>
             <div className="d-flex flex-wrap gap-2">

@@ -6,7 +6,9 @@ import {
   RecommendedTopics,
   RecommendedBuddies,
   Paginate,
-  Metadata 
+  Metadata,
+  NoData,
+  LoadingScreen
 } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
@@ -21,6 +23,7 @@ export function Favorite() {
   const [articlesFavorite, setArticlesFavorite] = useState([]);
   const [articlesSaved, setArticlesSaved] = useState([]);
   const [activeCategory, setActiveCategory] = useState();
+  const [isFetching, setIsFetching] = useState(true)
 
   useEffect(() => {
     const getArticles = async () => {
@@ -29,6 +32,7 @@ export function Favorite() {
 
       setArticlesFavorite(() => likedArticles.data);
       setArticlesSaved(() => bookmarkedArticles.data);
+      setIsFetching(false)
     };
     getArticles();
     setActiveCategory(params?.category)
@@ -110,32 +114,55 @@ export function Favorite() {
         <div className="row g-4 justify-content-center">
           <div className="col-sm-12 col-md-8">
             <div className="flex flex-column gap-4">
-              {activeCategory === 'liked' &&
-                articlesFavorite.length
-                  ? articlesFavorite
-                      ?.slice(pageVisited, pageVisited + usersPerPage)
-                      .map((article) => (
-                        <CardArticleHorizontal
-                          key={article.id}
-                          article={article}
-                          type="article-list"
-                        />
-                      ))
-                  : ""
+              {activeCategory === 'liked' 
+              ?
+                (
+                  !isFetching 
+                    ? articlesFavorite.length
+                      ? articlesFavorite
+                          ?.slice(pageVisited, pageVisited + usersPerPage)
+                          .map((article) => (
+                            <CardArticleHorizontal
+                              key={article.id}
+                              article={article}
+                              type="article-list"
+                            />
+                          ))
+                      : <NoData />
+                  : <div className="d-flex justify-content-center"><LoadingScreen /></div>
+                ) 
+              :
+                (
+                  !isFetching 
+                    ? articlesSaved.length
+                      ? articlesSaved
+                          ?.slice(pageVisited, pageVisited + usersPerPage)
+                          .map((article) => (
+                            <CardArticleHorizontal
+                              key={article.id}
+                              article={article}
+                              type="article-list"
+                            />
+                          ))
+                      : <NoData />
+                  : <div className="d-flex justify-content-center"><LoadingScreen /></div>
+                )
               }
-              {activeCategory === 'saved' &&
-                articlesSaved.length
-                  ? articlesSaved
-                      ?.slice(pageVisited, pageVisited + usersPerPage)
-                      .map((article) => (
-                        <CardArticleHorizontal
-                          key={article.id}
-                          article={article}
-                          type="article-list"
-                        />
-                      ))
-                  : ""
-              }
+              {/* {activeCategory === 'saved' &&
+                !isFetching 
+                  ? articlesSaved.length
+                    ? articlesSaved
+                        ?.slice(pageVisited, pageVisited + usersPerPage)
+                        .map((article) => (
+                          <CardArticleHorizontal
+                            key={article.id}
+                            article={article}
+                            type="article-list"
+                          />
+                        ))
+                    : <NoData />
+                : <div className="d-flex justify-content-center"><LoadingScreen /></div>
+              } */}
             </div>
             {/* <ReactPaginate
               breakLabel="..."

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Button, Metadata } from "../components";
+import { UserNotification, LinkCategory, RecommendedArticles, RecommendedBuddies, RecommendedTopics, Button, Metadata, LoadingScreen, NoData } from "../components";
 import "./style.css";
 import { BASE_URL } from "../config/config";
 
@@ -9,6 +9,8 @@ import Swal from 'sweetalert2';
 
 export function Notification() {
   const [notifications, setNotifications] = useState([]);
+  const [isFetching, setIsFetching] = useState(true)
+  const [activeCategory, setActiveCategory] = useState("Show All");
 
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
 
@@ -16,11 +18,22 @@ export function Notification() {
     async function fetchData() {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
       const response = await axios.get(`${BASE_URL}/notifications?limit=100`);
-      setNotifications(response.data)
+
+      let filteredResponse;
+
+      if (activeCategory === 'Show All'){
+        filteredResponse = response?.data?.data;
+      } else if (activeCategory === 'Comments') {
+        filteredResponse = response?.data?.data.filter((notification) => notification.type === 2)
+      } else if (activeCategory === 'Like') {
+        filteredResponse = response?.data.data?.filter((notification) => notification.type === 1);
+      }
+
+      setNotifications(filteredResponse);
+      setIsFetching(false);
     }
     fetchData();
-  }, [token]);
-  const [activeCategory, setActiveCategory] = useState("Show All");
+  }, [token, activeCategory]);
 
   const readNotif = async (idNotif, idArticle, isComment = false, commentId = '') => {
     axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
@@ -126,9 +139,8 @@ export function Notification() {
   };
   const [editNotif, setEditNotif] = useState(false);
 
-
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: '5rem' }}>
       <div className="container d-flex flex-column gap-3">
         <Metadata page={window.location.href} titlePage={`Notifications • Bipi World`} />
 
@@ -157,71 +169,79 @@ export function Notification() {
         <div className="row g-4 pt-0 justify-content-between">
           <div className="col-sm-12 col-md-7">
             <div className="d-flex flex-column gap-2">
-              {activeCategory === "Show All" && notifications.data?.length
-                ? notifications.data?.map((notification, index) => (
-                    <UserNotification
-                      key={index}
-                      deleteNotif={deleteNotif}
-                      readNotif={readNotif}
-                      id={notification.id}
-                      idArticle={notification?.article?.slug || notification.relationId}
-                      commentId={notification?.commentId}
-                      author={notification.userFrom.username}
-                      activity={notification.subject}
-                      content={notification.description}
-                      time={notification.createdAt}
-                      read={notification.isRead}
-                      imageUser={notification?.userFrom?.traveler?.image}
-                      imageArticle={notification?.article?.image}
-                      userFrom={notification?.userFrom.traveler.name}
-                      type={0}
-                    />
-                  ))
-                : ""}
-              {activeCategory === "Comments" && notifications.data?.length
-                ? notifications.data
-                    ?.filter((notification) => notification.type === 2)
-                    .map((notification, index) => (
-                      <UserNotification
-                        key={index}
-                        deleteNotif={deleteNotif}
-                        readNotif={readNotif}
-                        id={notification.id}
-                        idArticle={notification?.article?.slug || notification.relationId}
-                        commentId={notification?.commentId}
-                        author={notification.userFrom.username}
-                        activity={notification.subject}
-                        content={notification.description}
-                        time={notification.createdAt}
-                        read={notification.isRead}
-                        imageUser={notification?.userFrom?.traveler?.image}
-                        imageArticle={notification?.article?.image}
-                        userFrom={notification?.userFrom.traveler.name}
-                        type={2}
-                      />
-                    ))
-                : ""}
-              {activeCategory === "Like" && notifications.data?.length
-                ? notifications.data
-                    ?.filter((notification) => notification.type === 1)
-                    .map((notification, index) => (
-                      <UserNotification
-                        key={index}
-                        deleteNotif={deleteNotif}
-                        readNotif={readNotif}
-                        id={notification.id}
-                        author={notification.userFrom.username}
-                        activity={notification.subject}
-                        content={notification.description}
-                        time={notification.createdAt}
-                        read={notification.isRead}
-                        imageUser={notification?.userFrom?.traveler?.image}
-                        imageArticle={notification?.article?.image}
-                        userFrom={notification?.userFrom.traveler.name}
-                        type={1}
-                      />
-                    ))
-                : ""}
+              {!isFetching 
+                ? (
+                  <>
+                    {activeCategory === "Show All" 
+                      ? notifications.length
+                        ? notifications.map((notification, index) => (
+                            <UserNotification
+                              key={index}
+                              deleteNotif={deleteNotif}
+                              readNotif={readNotif}
+                              id={notification.id}
+                              idArticle={notification?.article?.slug || notification.relationId}
+                              commentId={notification?.commentId}
+                              author={notification.userFrom.username}
+                              activity={notification.subject}
+                              content={notification.description}
+                              time={notification.createdAt}
+                              read={notification.isRead}
+                              imageUser={notification?.userFrom?.traveler?.image}
+                              imageArticle={notification?.article?.image}
+                              userFrom={notification?.userFrom.traveler.name}
+                              type={0}
+                            />
+                          ))
+                        : <NoData /> 
+                      : activeCategory === "Comments" 
+                        ? notifications.length
+                          ? notifications.map((notification, index) => (
+                                <UserNotification
+                                  key={index}
+                                  deleteNotif={deleteNotif}
+                                  readNotif={readNotif}
+                                  id={notification.id}
+                                  idArticle={notification?.article?.slug || notification.relationId}
+                                  commentId={notification?.commentId}
+                                  author={notification.userFrom.username}
+                                  activity={notification.subject}
+                                  content={notification.description}
+                                  time={notification.createdAt}
+                                  read={notification.isRead}
+                                  imageUser={notification?.userFrom?.traveler?.image}
+                                  imageArticle={notification?.article?.image}
+                                  userFrom={notification?.userFrom.traveler.name}
+                                  type={2}
+                                />
+                              ))
+                        : <NoData />
+                      : activeCategory === "Like" 
+                      ? notifications.length
+                        ? notifications.map((notification, index) => (
+                              <UserNotification
+                                key={index}
+                                deleteNotif={deleteNotif}
+                                readNotif={readNotif}
+                                id={notification.id}
+                                author={notification.userFrom.username}
+                                activity={notification.subject}
+                                content={notification.description}
+                                time={notification.createdAt}
+                                read={notification.isRead}
+                                imageUser={notification?.userFrom?.traveler?.image}
+                                imageArticle={notification?.article?.image}
+                                userFrom={notification?.userFrom.traveler.name}
+                                type={1}
+                              />
+                            ))
+                        : <NoData />
+                      : ""
+                    }
+                  </>
+                ) 
+                : <div className="d-flex justify-content-center p-4"><LoadingScreen /></div>
+              }
             </div>
           </div>
           <div className="col-md-4 mt-3 g-5 d-flex flex-column">

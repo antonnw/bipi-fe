@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import * as articlesData from "../data/articles";
 import styled from "styled-components";
-import { NoData } from "../components"
+import { NoData, LoadingScreen } from "../components"
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -44,30 +44,34 @@ const Tag = styled.a`
 
 export function RecommendedTopics(props) {
   const [tags, setTags] = useState([]);
+  const [isFetching, setIsFetching] = useState(true);
+
   useEffect(() => {
     const getTags = async () => {
     const queryParam = "?limit=6&random=true&onlyHaveActiveArticle=true";
     const res = await articlesData.getTags(queryParam);
     if (res.code !== 200) {
+      setIsFetching(false)
     }
     setTags(() => res.data);
+    setIsFetching(false)
   };
     getTags();
   }, []);
-
-
   
   return (
     <div className="col-12 mt-3">
       <Title>Recommended Topics</Title>
-      <div className={`d-flex flex-wrap gap-3 ${tags.length < 1 ? 'justify-content-center' : ''}`}>
-        {tags.length
+      <div className={`d-flex flex-wrap gap-3 ${isFetching || tags.length < 1 ? 'justify-content-center' : ''}`}>
+        {!isFetching 
+        ? tags.length
           ? tags.map((tag, index) => (
-              <Tag href={`/article-list?byTag=${tag.name}`} key={tag.id} className="btn btn-outline-dark py-1 px-3">
+              <Tag href={`/article-list?byTag=${tag.name}`} key={tag.id} className="btn btn-outline-dark py-1 px-3 link-focus">
                 {tag.name}
               </Tag>
             ))
-          : <NoData />}
+          : <NoData />
+        : <LoadingScreen />}
       </div>
     </div>
   );
