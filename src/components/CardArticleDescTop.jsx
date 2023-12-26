@@ -23,7 +23,7 @@ const ArticleDescTop = styled.div`
     width: 100%;
     overflow: hidden;
 
-    > img {
+    > a > img {
       aspect-ratio: 1 / 1;
       width: 100%;
       height: 100%;
@@ -83,21 +83,25 @@ const ArticleDescTop = styled.div`
 
 export function CardArticleDescTop(props) {
   const { article } = props;
+
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
+
   return (
     <ArticleDescTop className="card mb-lg-5">
       <div className="card-body ps-2">
-        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} icon={article.category.image} blankImg={blankImg}/>
+        <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} image={article.category.image} icon={article.category.icon} blankImg={blankImg}/>
         <h3 className="card-title">
-          <Link className="card-title" to={`/articles/${article.slug}`}>
+          <Link className="card-title link-focus" to={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>
       </div>
       <div className="inner">
-        <img src={!isImage(article.image) ? blankImg : article.image} className="card-img-top" alt={"props.title"} width="150px" height="auto" />
+        <Link to={`/articles/${article.slug}`}>
+          <img src={!isImage(article.image) ? blankImg : article.image} className="card-img-top" alt={props.title} />
+        </Link>
       </div>
     </ArticleDescTop>
   );

@@ -82,7 +82,7 @@ export const TopContributor = (props) => {
       <img src={contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="80px" height="80px" />
       <div>
         <h3 className="name-user">
-          <Link className="name-user" to={`/user-articles/${contributor.username}`}>
+          <Link className="name-user link-focus" to={`/user-articles/${contributor.username}`}>
             {contributor.traveler?.name ?? "no name"}
           </Link>
         </h3>

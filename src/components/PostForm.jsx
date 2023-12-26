@@ -976,6 +976,7 @@ export function PostForm({ mode, idArticle }) {
           <CKEditor
             editor={ ClassicEditor }
             data={ content }
+            
             onReady={ editor => {
               editor.editing.view.change((writer) => {
                 writer.setStyle(
@@ -1006,7 +1007,11 @@ export function PostForm({ mode, idArticle }) {
                   { model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5' },
                   { model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6' },
                 ]
-              }
+              },
+              ckfinder: {
+                uploadUrl: 'https://example.com/ckfinder/core/connector/php/connector.php?command=QuickUpload&type=Images&responseType=json'
+              },
+              removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle', 'ImageToolbar', 'ImageUpload']
             }}
           />
           {/* <textarea

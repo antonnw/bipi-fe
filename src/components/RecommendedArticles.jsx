@@ -3,7 +3,7 @@ import * as articlesData from "../data/articles";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import blankImg from "../assets/images/404.svg";
-import { NoData, ImageComponent } from "../components"
+import { NoData, ImageComponent, LoadingScreen } from "../components"
 
 import Articles from './../data/json/Articles.json'
 
@@ -117,6 +117,11 @@ const SeeAll = styled.a`
 
 export function RecommendedArticles(props) {
   const [articles, setArticles] = useState([]);
+  const [isFetching, setIsFetching] = useState(true);
+
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
 
   useEffect(() => {
     const getArticles = async () => {
@@ -124,19 +129,20 @@ export function RecommendedArticles(props) {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        setIsFetching(false)
       }
       setArticles(() => res.data);
+      setIsFetching(false)
     };
     getArticles();
   }, []);
-  function isImage(url) {
-    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
-  }
+
   return (
     <div className="col-12 pt-5">
       <Title>Recommended Article</Title>
-      <div className="d-flex flex-column gap-3">
-        {articles.length
+      <div className='d-flex flex-column gap-3'>
+        {!isFetching 
+        ? articles.length
           ? articles.map((article, index) => (
               <Card key={index}>
                 <div className="image mt-1 d-md-none d-lg-block">
@@ -147,7 +153,7 @@ export function RecommendedArticles(props) {
                     {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                   </p>
                   <p className="card-title">
-                    <Link to={`/articles/${article.slug}`} className="card-title">
+                    <Link to={`/articles/${article.slug}`} className="card-title link-focus">
                       {article.title}
                     </Link>
                   </p>
@@ -172,7 +178,8 @@ export function RecommendedArticles(props) {
                 </div>
               </Card>
             )) 
-            : <NoData /> }
+            : <NoData /> 
+          : <div className="d-flex justify-content-center"><LoadingScreen /></div>}
       </div>
     </div>
   );

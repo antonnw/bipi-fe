@@ -32,7 +32,7 @@ const ArticleDescBottom = styled.div`
     background-color: grey;
     width: 100%;
 
-    > img {
+    > a > img {
       width: 100%;
       height: 100%;
       aspect-ratio: 1 / 1;
@@ -94,13 +94,15 @@ export function CardArticleDescBottom(props) {
   return (
     <ArticleDescBottom className="card mb-lg-5">
       <div className="inner">
-        <ImageComponent src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
+        <Link to={`/articles/${article.slug}`}>
+          <ImageComponent src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
+        </Link>
       </div>
 
       <div className="card-body ps-2 ps-md-3 pe-1">
         <div className="d-flex justify-content-between">
           <p className="card-text fw-normal">
-            <Link className="name-user" to={`/user-articles/${article.user.username}`}>
+            <Link className="name-user link-focus" to={`/user-articles/${article.user.username}`}>
               {article.user.traveler?.name || "not name"}
             </Link>
           </p>
@@ -108,7 +110,7 @@ export function CardArticleDescBottom(props) {
         </div>
 
         <h3 className="card-title">
-          <Link className="card-title" to={`/articles/${article.slug}`}>
+          <Link className="link-focus" to={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
           </Link>
         </h3>

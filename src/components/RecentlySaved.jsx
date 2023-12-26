@@ -5,6 +5,8 @@ import blankImg from "../assets/images/404.svg";
 import AuthContext from "./../components/shared/AuthContext";
 import * as articlesData from "../data/articles";
 
+import { NoData, LoadingScreen } from "./";
+
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
 
@@ -114,23 +116,32 @@ const SeeAll = styled.a`
 `;
 
 export function RecentlySaved(props) {
+  const { user } = useContext(AuthContext);
   const [articles, setArticles] = useState([]);
-
+  const [isFetching, setIsFetching] = useState(true)
+  
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
 
-  useEffect(() => {
-    async function fetchData() {
-      if (!token) return;
-      const response = await articlesData.getbookmarkedArticles('?limit=100').then((response) => setArticles(response?.data));
-      return response;
-    }
-    fetchData();
-  }, [token]);
 
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
-  const { user } = useContext(AuthContext);
+
+  useEffect(() => {
+    async function fetchData() {
+      if (!token) return;
+      const response = await articlesData.getbookmarkedArticles('?limit=100');
+      
+      if (response.code && response.code !== 200) {
+        setIsFetching(false);
+        return;
+      }
+
+      setArticles(response?.data)
+      setIsFetching(false);
+    }
+    fetchData();
+  }, [token]);
 
   return (
     <>
@@ -138,7 +149,8 @@ export function RecentlySaved(props) {
         <div className="col-12 mt-5">
           <Title>Recently Saved</Title>
           <div className="d-flex flex-column gap-3">
-            {articles?.length
+            {!isFetching 
+            ? articles?.length
               ? articles?.map((article, index) => (
                   <Card key={index}>
                     <div className="image mt-1 d-md-none d-lg-block">
@@ -149,16 +161,17 @@ export function RecentlySaved(props) {
                         {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                       </p>
                       <p className="card-title">
-                        <Link to={`/articles/${article.slug}`} className="card-title">
+                        <Link to={`/articles/${article.slug}`} className="card-title link-focus">
                           {article.title}
                         </Link>
                       </p>
                     </div>
                   </Card>
                 ))
-              : " "}
+              : <NoData />
+            : <div className="d-flex justify-content-center"><LoadingScreen /></div> }
 
-            <SeeAll href="/favorite/saved">See All</SeeAll>
+            {articles?.length && <SeeAll href="/favorite/saved">See All</SeeAll>}
           </div>
         </div>
       )}

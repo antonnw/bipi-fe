@@ -5,7 +5,7 @@ import { PieChart, Pie, BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Toolti
 import { Line, LineChart } from "recharts";
 import moment from 'moment';
 import styled from "styled-components";
-import { ImageComponent, Metadata } from "../components";
+import { ImageComponent, Metadata, LoadingScreen } from "../components";
 
 import blankImg from "../assets/images/404.svg";
 import * as usersData from "../data/users";
@@ -189,15 +189,22 @@ export function Statistic() {
   const queryParameters = new URLSearchParams(window.location.search);
   const id = queryParameters.get("id");
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
+  
+  const [isFetching, setIsFetching] = useState(true)
 
   useEffect(() => {
     async function fetchData() {
-      const response = await usersData.getArticlesStatistics().then((response) => {
-        setArticles(response.data);
-        setDataInsight(response.data.summary?.articlesReadsSummaryGroupByMonthYear);
-      });
+      const response = await usersData.getArticlesStatistics();
 
-      return response;
+      if (response.code && response.code !== 200) {
+        setIsFetching(false)
+        return
+      }
+
+      setArticles(response.data);
+      setDataInsight(response.data.summary?.articlesReadsSummaryGroupByMonthYear);
+
+      setIsFetching(false)
     }
     fetchData();
   }, [token]);
@@ -318,7 +325,7 @@ export function Statistic() {
   }, [windowSize])
 
   return (
-    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "3rem" }}>
+    <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: "5rem" }}>
       <div className="container d-flex flex-column ">
         <Metadata page={window.location.href} titlePage={`Statistics • Bipi World`} />
 
@@ -331,68 +338,77 @@ export function Statistic() {
                 {article.title}
               </Link>
             </Title>
+
             <Banner>
-              <img src={article?.image && isImage(article?.image) ? article?.image : blankImg} alt="banner" width="1116px" height="520px" />
+              <img src={article?.image && isImage(article?.image) ? article?.image : blankImg} alt={`Banner ${article?.title}`} />
             </Banner>
           </div>
         )}
 
-        <div className="row">
-          <div className="col-sm-12 col-lg-7 mb-3" style={{ marginLeft: "-24px" }}>
-            <ResponsiveContainer width="100%" aspect={1.7}>
-              <LineChart data={id ? dataInsightArticle : dataInsight}>
-                {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="views" stroke="#F84343" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Save") && <Line type="monotone" dataKey="bookmarks" stroke="#3663e8" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="likes" stroke="#44d187" strokeWidth={1.25} />}
-                {(activeCategory === "Engagement" || activeCategory === "Comments") && <Line type="monotone" dataKey="comments" stroke="#f9cb08" strokeWidth={1.25} />}
-                <CartesianGrid stroke="#cccccc" />
-                <XAxis dataKey="monthYear" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip />
-                {/* <Legend iconType="circle" align="center" iconSize={8} /> */}
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+        <div className="row mt-5">
+          {!isFetching 
+            ? (
+              <>
+                <div className="col-sm-12 col-lg-7 mb-3" style={{ marginLeft: "-24px" }}>
+                  <ResponsiveContainer width="100%" aspect={1.7}>
+                    <LineChart data={id ? dataInsightArticle : dataInsight}>
+                      {(activeCategory === "Engagement" || activeCategory === "Views") && <Line type="monotone" dataKey="views" stroke="#F84343" strokeWidth={1.25} />}
+                      {(activeCategory === "Engagement" || activeCategory === "Save") && <Line type="monotone" dataKey="bookmarks" stroke="#3663e8" strokeWidth={1.25} />}
+                      {(activeCategory === "Engagement" || activeCategory === "Likes") && <Line type="monotone" dataKey="likes" stroke="#44d187" strokeWidth={1.25} />}
+                      {(activeCategory === "Engagement" || activeCategory === "Comments") && <Line type="monotone" dataKey="comments" stroke="#f9cb08" strokeWidth={1.25} />}
+                      <CartesianGrid stroke="#cccccc" />
+                      <XAxis dataKey="monthYear" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
+                      <Tooltip />
+                      {/* <Legend iconType="circle" align="center" iconSize={8} /> */}
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
 
-          <div className="col-sm-12 col-lg-5 d-flex flex-wrap  pt-0 justify-content-center align-items-center " style={{ marginTop: "-28px" }}>
-            <div className="justify-content-center row" style={{ marginLeft: "0.5vw", marginRight: "0.5vw" }}>
-              <ButtonEngagement className={`mb-2 col-12 ${activeCategory === "Engagement" && "border-bottom-blue"}`}>
-                <span onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`} style={{ cursor: 'pointer' }}>
-                  <div className="d-flex justify-content-center align-items-center">
-                    <div className="total-text me-3">{!id ? articles?.summary?.totalEngagement : article.engagement}</div>
-                    <div>Engagement</div>
+                <div className="col-sm-12 col-lg-5 d-flex flex-wrap  pt-0 justify-content-center align-items-center " style={{ marginTop: "-28px" }}>
+                  <div className="justify-content-center row" style={{ marginLeft: "0.5vw", marginRight: "0.5vw" }}>
+                    <ButtonEngagement className={`mb-2 col-12 ${activeCategory === "Engagement" && "border-bottom-blue"}`}>
+                      <span onClick={() => setActiveCategory("Engagement")} className={`text-black text-decoration-none ${activeCategory === "Engagement" && "text-blue "}`} style={{ cursor: 'pointer' }}>
+                        <div className="d-flex justify-content-center align-items-center">
+                          <div className="total-text me-3">{!id ? articles?.summary?.totalEngagement : article.engagement}</div>
+                          <div>Engagement</div>
+                        </div>
+                      </span>
+                    </ButtonEngagement>
+                    {["Views", "Save", "Likes", "Comments"].map((item, index) => (
+                      <ButtonStats key={index} className={`p-2 justify-content-between  col-6  ${activeCategory === item && "border-bottom-blue"}`}>
+                        <div className="p-3 " style={{ border: "1px solid grey", borderRadius: "10px" }}>
+                          <span onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue "}`} style={{ cursor: 'pointer'}}>
+                            {item !== "image" && (
+                              <>
+                                <div className="d-flex justify-content-between">
+                                  <div className="total-text">
+                                    {item === "Views" && (!id ? articles.summary?.totalViews : article?.totalViews)}
+                                    {item === "Save" && (!id ? articles.summary?.totalBookmarks : article?.totalBookmarks)}
+                                    {item === "Likes" && (!id ? articles.summary?.totalLikes : article?.totalLikes)}
+                                    {item === "Comments" && (!id ? articles.summary?.totalComments : article?.totalComments)}
+                                  </div>
+                                  <p>
+                                    {item === "Views" && <i className="fa-regular fa-eye fa-xl pt-4 pe-2"></i>}
+                                    {item === "Save" && <i className="fa-regular fa-bookmark fa-xl pt-4 pe-2"></i>}
+                                    {item === "Likes" && <i className="fa-regular fa-heart fa-xl pt-4 pe-2"></i>}
+                                    {item === "Comments" && <i className="fa-regular fa-comments fa-xl pt-4 pe-2"></i>}
+                                  </p>
+                                </div>
+                                <div>{item}</div>
+                              </>
+                            )}
+                          </span>
+                        </div>
+                      </ButtonStats>
+                    ))}
                   </div>
-                </span>
-              </ButtonEngagement>
-              {["Views", "Save", "Likes", "Comments"].map((item, index) => (
-                <ButtonStats key={index} className={`p-2 justify-content-between  col-6  ${activeCategory === item && "border-bottom-blue"}`}>
-                  <div className="p-3 " style={{ border: "1px solid grey", borderRadius: "10px" }}>
-                    <span onClick={() => setActiveCategory(item)} className={`text-black text-decoration-none ${activeCategory === item && "text-blue "}`} style={{ cursor: 'pointer'}}>
-                      {item !== "image" && (
-                        <>
-                          <div className="d-flex justify-content-between">
-                            <div className="total-text">
-                              {item === "Views" && (!id ? articles.summary?.totalViews : article?.totalViews)}
-                              {item === "Save" && (!id ? articles.summary?.totalBookmarks : article?.totalBookmarks)}
-                              {item === "Likes" && (!id ? articles.summary?.totalLikes : article?.totalLikes)}
-                              {item === "Comments" && (!id ? articles.summary?.totalComments : article?.totalComments)}
-                            </div>
-                            <p>
-                              {item === "Views" && <i className="fa-regular fa-eye fa-xl pt-4 pe-2"></i>}
-                              {item === "Save" && <i className="fa-regular fa-bookmark fa-xl pt-4 pe-2"></i>}
-                              {item === "Likes" && <i className="fa-regular fa-heart fa-xl pt-4 pe-2"></i>}
-                              {item === "Comments" && <i className="fa-regular fa-comments fa-xl pt-4 pe-2"></i>}
-                            </p>
-                          </div>
-                          <div>{item}</div>
-                        </>
-                      )}
-                    </span>
-                  </div>
-                </ButtonStats>
-              ))}
-            </div>
-          </div>
+                </div>
+              </>
+            ) 
+            : <div className="d-flex justify-content-center p-5"><LoadingScreen /></div>
+          }
+
         </div>
 
         {id && (
@@ -513,56 +529,64 @@ export function Statistic() {
         )}
 
         {!id && (
-          <Table className="scroll mt-3 row g-4 justify-content-between">
-            <div className="col-sm-12 col-md-12 table">
-              <table className="table table-responsive">
-                <thead>
-                  <tr>
-                    <th scope="col" style={{ width: "40%" }}></th>
-                    <th scope="col" style={{ width: "12%" }} className="text-center">
-                      View
-                    </th>
-                    <th scope="col" style={{ width: "12%" }} className="text-center">
-                      Save
-                    </th>
-                    <th scope="col" style={{ width: "12%" }} className="text-center">
-                      Likes
-                    </th>
-                    <th scope="col" style={{ width: "12%" }} className="text-center">
-                      Comments
-                    </th>
-                    <th scope="col" style={{ width: "12%" }} className="text-center">
-                      Engagement
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {articles
-                    ? articles.articles?.map((article, index) => (
-                        <tr key={index} className="align-middle">
-                          <th className="text-start d-flex" scope="row">
-                            <div className="image">
-                              <ImageComponent src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} />
-                            </div>
-                            <div className="title-container">
-                              <a className="title" href={`/statistic?id=${article.id}`}>
-                                {truncateContent(article.title, printLimitedContent)}
-                              </a>
-                              <br /> <small className="time fw-normal">Published on { moment(article?.createdAt).format("MMM D, YYYY") } </small>
-                            </div>
+          <>
+            {!isFetching 
+              ? (
+                <Table className="scroll mt-3 row g-4 justify-content-between">
+                  <div className="col-sm-12 col-md-12 table">
+                    <table className="table table-responsive">
+                      <thead>
+                        <tr>
+                          <th scope="col" style={{ width: "40%" }}></th>
+                          <th scope="col" style={{ width: "12%" }} className="text-center">
+                            View
                           </th>
-                          <td className="text-center">{article?.totalViews}</td>
-                          <td className="text-center">{article?.totalBookmarks}</td>
-                          <td className="text-center">{article?.totalLikes}</td>
-                          <td className="text-center">{article?.totalComments}</td>
-                          <td className="text-center">{totalEngagemen(article?.totalViews, article?.totalBookmarks, article?.totalLikes, article?.totalComments)}</td>
+                          <th scope="col" style={{ width: "12%" }} className="text-center">
+                            Save
+                          </th>
+                          <th scope="col" style={{ width: "12%" }} className="text-center">
+                            Likes
+                          </th>
+                          <th scope="col" style={{ width: "12%" }} className="text-center">
+                            Comments
+                          </th>
+                          <th scope="col" style={{ width: "12%" }} className="text-center">
+                            Engagement
+                          </th>
                         </tr>
-                      ))
-                    : "No data"}
-                </tbody>
-              </table>
-            </div>
-          </Table>
+                      </thead>
+
+                      <tbody>
+                        {articles
+                          ? articles.articles?.map((article, index) => (
+                              <tr key={index} className="align-middle">
+                                <th className="text-start d-flex" scope="row">
+                                  <div className="image">
+                                    <ImageComponent src={article.image && isImage(article.image) ? article.image : blankImg} className="img-fluid" alt={article.imageCaption} />
+                                  </div>
+                                  <div className="title-container">
+                                    <a className="title" href={`/statistic?id=${article.id}`}>
+                                      {truncateContent(article.title, printLimitedContent)}
+                                    </a>
+                                    <br /> <small className="time fw-normal">Published on { moment(article?.createdAt).format("MMM D, YYYY") } </small>
+                                  </div>
+                                </th>
+                                <td className="text-center">{article?.totalViews}</td>
+                                <td className="text-center">{article?.totalBookmarks}</td>
+                                <td className="text-center">{article?.totalLikes}</td>
+                                <td className="text-center">{article?.totalComments}</td>
+                                <td className="text-center">{totalEngagemen(article?.totalViews, article?.totalBookmarks, article?.totalLikes, article?.totalComments)}</td>
+                              </tr>
+                            ))
+                          : "No data"}
+                      </tbody>
+                    </table>
+                  </div>
+                </Table>
+              )
+              : <div className="d-flex justify-content-center p-5"><LoadingScreen /></div>
+            }
+          </>
         )}
       </div>
     </div>

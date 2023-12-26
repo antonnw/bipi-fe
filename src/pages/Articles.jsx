@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react";
-import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData, Paginate } from "../components";
+import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData, Paginate, LoadingScreen } from "../components";
 import "./style.css";
 import globe from "../assets/images/globe.svg";
 import map from "../assets/images/map.svg";
@@ -49,6 +49,8 @@ export function Articles() {
   const [selectCountry, setSelectCountry] = useState();
   const [selectCity, setSelectCity] = useState();
 
+  const [isFetching, setIsFetching] = useState(true)
+
   useEffect(() => {
     const getArticles = async () => {
       let queryParam;
@@ -65,8 +67,11 @@ export function Articles() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        setIsFetching(false)
+        return;
       }
       setArticles((data) => res.data);
+      setIsFetching(false)
     };
     getArticles();
   }, []);
@@ -83,6 +88,7 @@ export function Articles() {
 
     getCountries();
   }, []);
+
   const [cities, setCities] = useState([]);
   useEffect(() => {
     const getCities = async () => {
@@ -96,6 +102,7 @@ export function Articles() {
 
     getCities();
   }, [selectCountry]);
+
   const [categories, setCategories] = useState([]);
   useEffect(() => {
     const getArticles = async () => {
@@ -105,14 +112,13 @@ export function Articles() {
       if (res.code !== 200) {
       }
       setCategories(() => res.data);
-
-      //  // console.log({ res });
     };
     getArticles();
   }, []);
 
   const categoryName = ["Show All"];
   const categoryNameLength = categories.length;
+
   for (var i = 0; i < categoryNameLength; i++) {
     categoryName.push(categories?.[i].name);
   }
@@ -295,11 +301,25 @@ export function Articles() {
           <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
               {!dataSearch.length && !dataSearch.includes(undefined) ? (
-                <div>{articles.length ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : <NoData />}</div>
+                <>
+                  {!isFetching 
+                    ? articles.length 
+                      ? articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) 
+                      : <NoData />
+                    : <div className='d-flex justify-content-center'><LoadingScreen /></div>
+                  }
+                </>
               ) : (
-                <div>{articles.length ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) : <NoData />}</div>
+                <>
+                  {!isFetching 
+                    ? articles.length 
+                      ? articles.filter(filter).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />) 
+                      : <NoData />
+                    : <div className='d-flex justify-content-center'><LoadingScreen /></div>}
+                </>
               )}
             </div>
+
             {/* {!dataSearch.length && (
               <ReactPaginate
                 breakLabel="..."

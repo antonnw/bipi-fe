@@ -145,6 +145,15 @@ export function UploadImageModal({
 
     }
     if (modeUpload === "gallery") {
+      if (imageBase64 === undefined || imageBase64 === "") {
+        setErrorImage(true)
+        return;
+      }
+      if (imageCaption === undefined || imageCaption === "") {
+        setErrorCaption(true)
+        return
+      };
+
       setImageGalleryPreview(imagePreview);
       setListImageGallery([
         ...listImageGallery,
@@ -157,6 +166,15 @@ export function UploadImageModal({
       addImageGallery(newImageGallery);
     }
     if (modeUpload === "editGallery") {
+      if (imageBase64 === undefined || imageBase64 === "") {
+        setErrorImage(true)
+        return;
+      }
+      if (imageCaption === undefined || imageCaption === "") {
+        setErrorCaption(true)
+        return
+      };
+
       const updateImage = {
         filename: imageName,
         base64: imageBase64,

@@ -132,7 +132,7 @@ export function CardArticleHorizontal(props) {
             ""
           )}
 
-          <Link to={`/articles/${article.slug}`} className="text-decoration-none">
+          <Link to={`/articles/${article.slug}`} className="text-decoration-none link-focus">
             <h3 className="card-title mt-1">{article.title}</h3>
           </Link>
 

@@ -148,7 +148,7 @@ export function FavoriteArticles(props) {
                         {article.user.traveler?.name} - <span className="reading-time">{article.readingTime.text}</span>
                       </p>
                       <p className="card-title">
-                        <Link to={`/articles/${article.slug}`} className="card-title">
+                        <Link to={`/articles/${article.slug}`} className="card-title link-focus">
                           {article.title}
                         </Link>
                       </p>

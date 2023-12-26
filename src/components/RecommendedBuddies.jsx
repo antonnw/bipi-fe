@@ -3,7 +3,7 @@ import * as articlesData from "../data/articles";
 import { Link } from "react-router-dom";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
-import { NoData } from "../components"
+import { NoData, LoadingScreen } from "../components"
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -66,42 +66,50 @@ const Card = styled.div`
 
 export const RecommendedBuddies = (props) => {
   const [contributors, setContributors] = useState([]);
+  const [isFetching, setIsFetching] = useState(true)
+  
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+
   useEffect(() => {
     const getContributors = async () => {
       const queryParam = "&limit=6&random=true";
       const res = await articlesData.getContributors(queryParam);
 
       if (res.code !== 200) {
+        setIsFetching(false)
       }
       setContributors(() => res.data);
+      setIsFetching(false)
     };
     getContributors();
-    //  // console.log({ res });
   }, []);
-  function isImage(url) {
-    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
-  }
+
   return (
     <div className="col-12 pt-5">
       <Title>Suggested for you</Title>
       <Card className="d-flex flex-column gap-3">
-        {contributors.length
-          ? contributors.map((contributor, index) => (
-              <div key={contributor.id} className="d-flex align-items-center  gap-3">
-                <div>
-                  <img src={isImage(contributor?.traveler?.image) ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="66px" height="66px" />
+        {!isFetching 
+          ? contributors.length
+            ? contributors.map((contributor, index) => (
+                <div key={contributor.id} className="d-flex align-items-center  gap-3">
+                  <div>
+                    <img src={isImage(contributor?.traveler?.image) ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="66px" height="66px" />
+                  </div>
+                  <div className="card-text">
+                    <h6>
+                      <Link to={`/user-articles/${contributor.username}`} className="text-decoration-none link-focus">
+                        <span className="fw-bolde">{contributor.traveler?.name ?? "no name"}</span>
+                      </Link>
+                    </h6>
+                    <p>{contributor.traveler?.bio ?? "no bio"}</p>
+                  </div>
                 </div>
-                <div className="card-text">
-                  <h6>
-                    <Link to={`/user-articles/${contributor.username}`} className="text-decoration-none">
-                      <span className="fw-bolde">{contributor.traveler?.name ?? "no name"}</span>
-                    </Link>
-                  </h6>
-                  <p>{contributor.traveler?.bio ?? "no bio"}</p>
-                </div>
-              </div>
-            ))
-          : <NoData />}
+              ))
+            : <NoData />
+          : <div className="d-flex justify-content-center"><LoadingScreen /></div>
+        }
       </Card>
     </div>
   );

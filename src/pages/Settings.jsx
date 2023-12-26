@@ -487,7 +487,7 @@ export function Settings() {
   return (
     <div
       className="articles d-flex flex-column"
-      style={{ marginTop: "6.5rem", gap: "4.5rem" }}
+      style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: '5rem' }}
     >
       <div className="container d-flex flex-column gap-5">
         <Metadata page={window.location.href} titlePage={`Account Settings • Bipi World`} />
