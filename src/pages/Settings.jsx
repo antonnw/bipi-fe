@@ -142,7 +142,7 @@ const Suggestions = styled.ul`
 
 export function Settings() {
   const [activeCategory, setActiveCategory] = useState("Account");
-  const [view, setView] = useState(true);
+  const [view, setView] = useState(false);
   const [reviewImage, setReviewImage] = useState();
   const [saveImage, setSaveImage] = useState();
   const [name, setName] = useState("");
@@ -225,9 +225,8 @@ export function Settings() {
     try {
       const url = image;
       let blob = await getBlobFromUrl(url);
-      setReviewImage(blob)
+      // setReviewImage(blob)
       let imageData = await getDataFromBlob(blob);
-      // const filename = image.substring(image.lastIndexOf("/") + 1);
       const fileName = getFileName(image)
       setSaveImage({
         filename: fileName,
@@ -354,7 +353,6 @@ export function Settings() {
       confirmButtonText: "Yes",
     }).then((result) => {
       if (result.isConfirmed) {
-
         const newProfile = {
           email: email,
           username: username,
@@ -484,6 +482,10 @@ export function Settings() {
     setShowSuggestionsCities(false);
   };
 
+  useEffect(() => {
+    console.log(reviewImage)
+  }, [reviewImage])
+
   return (
     <div
       className="articles d-flex flex-column"
@@ -602,7 +604,7 @@ export function Settings() {
                         <ImageProfile>
                           <img
                             alt="profile"
-                            src={defaultImageUser}
+                            src={`https://media.sproutsocial.com/uploads/2022/06/profile-picture.jpeg`}
                             className="justify-content-center"
                           />
                           <div className="image-upload">
@@ -865,6 +867,7 @@ export function Settings() {
                         type="submit"
                       />
                       <Button
+                        isHidden={true}
                         text="Cancel"
                         onClick={function () {
                           setView(true);
