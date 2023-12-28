@@ -1,4 +1,4 @@
-import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData, CardArticleHorizontal } from "../components";
+import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData, CardArticleHorizontal, Loading, LoadingScreen } from "../components";
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { useParams, Link, useSearchParams } from "react-router-dom";
@@ -14,24 +14,14 @@ import { useMediaQuery } from "react-responsive";
 const Banner = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   font-family: "DM Sans", sans-serif;
-  width: 100%;
+  min-width: 100%;
   overflow: hidden;
 
   > img {
     width: 100%;
-    height: 100%;
-    position: center;
-    object-fit: cover;
-  }
-
-  /* Small devices (portrait tablets and large phones, 600px and up) */
-  @media only screen and (min-width: 768px) {
-    height: 40vh;
-  }
-
-  /* Large devices (laptops/desktops, 992px and up) */
-  @media only screen and (min-width: 992px) {
-    height: 50em;
+    height: auto;
+    // object-fit: cover;
+    display: block;
   }
 
 `;
@@ -358,6 +348,12 @@ export function Article() {
 
   }, [searchParams, isFetchingArticle, isFetchingComment])
 
+  if (!isFetchingArticle && !isFetchingComment) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}><LoadingScreen /></div>
+    )
+  }
+
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
 
@@ -368,7 +364,7 @@ export function Article() {
 
         <Title className="text-center">{article?.title}</Title>
         <Banner>
-          <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} width="1280px" height="853px" />
+          <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} />
         </Banner>
       </div>
 

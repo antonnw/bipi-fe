@@ -170,6 +170,8 @@ export function Settings() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
 
+  const [isPhotoProfileNew, setIsPhotoProfileNew] = useState(false);
+
 
   const token = JSON.parse(localStorage.getItem("tokens")).data.access_token;
   useEffect(() => {
@@ -316,6 +318,7 @@ export function Settings() {
 
   function handleUploadChange(e) {
     let uploaded = e.target.files[0];
+    setIsPhotoProfileNew(true);
     setReviewImage(URL.createObjectURL(uploaded));
     setImageName(uploaded.name);
     encodeFileBase64(uploaded, uploaded.name);
@@ -353,7 +356,7 @@ export function Settings() {
       confirmButtonText: "Yes",
     }).then((result) => {
       if (result.isConfirmed) {
-        const newProfile = {
+        let newProfile = {
           email: email,
           username: username,
           birthDate: birthDate,
@@ -362,9 +365,16 @@ export function Settings() {
           countryId: selectCountryId,
           cityId: city,
           gender: gender,
-          image: saveImage,
+          // image: saveImage,
           name: name,
         };
+
+        if (setIsPhotoProfileNew) {
+          newProfile = {
+            ...newProfile,
+            image: saveImage
+          }
+        }
 
         axios({
           method: "patch",
@@ -481,10 +491,6 @@ export function Settings() {
     setCity(suggestion.id);
     setShowSuggestionsCities(false);
   };
-
-  useEffect(() => {
-    console.log(reviewImage)
-  }, [reviewImage])
 
   return (
     <div

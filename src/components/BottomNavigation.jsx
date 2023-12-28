@@ -26,8 +26,8 @@ const BottomNav = styled.div`
   background: white;
   z-index: 100;
 
-  padding: 0.5rem 1.2rem;
-  margin: 0;
+  padding: 0.8rem 1.2rem;
+  margin: 0 0 -2px 0;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 
   
@@ -44,8 +44,8 @@ const ItemNav = styled.a`
   margin: 0;
 
   img {
-    width: 30px;
-    height: 30px;
+    width: 33px;
+    height: 33px;
     border-radius: 25px;
     border: ${(props) => (props.currentLocation === props.hrefMenu ? '2px solid rgba(0, 0, 0, 0.7)' : '2px solid transparent')};
   }
@@ -63,8 +63,8 @@ export function BottomNavigation() {
       href: '/',
       icon: GoHome,
       iconActive: GoHomeFill,
-      width: 25,
-      height: 25,
+      width: 29,
+      height: 29,
       order: 1
     },
     {
@@ -72,8 +72,8 @@ export function BottomNavigation() {
       href: '/articles',
       icon: FaRegCompass,
       iconActive: FaCompass,
-      width: 22,
-      height: 22,
+      width: 26,
+      height: 26,
       order: 2
     },
     {
@@ -81,8 +81,8 @@ export function BottomNavigation() {
       href: '/post?mode=add',
       icon: FiPlusCircle,
       iconActive: FiPlusCircle,
-      width: 25,
-      height: 25,
+      width: 29,
+      height: 29,
       order: 3
     },
     {
@@ -90,8 +90,8 @@ export function BottomNavigation() {
       href: '/contributors',
       icon: FaRegUser,
       iconActive: FaUser,
-      width: 22,
-      height: 22,
+      width: 26,
+      height: 26,
       order: 4
     },
     {

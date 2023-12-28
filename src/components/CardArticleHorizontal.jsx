@@ -47,11 +47,16 @@ const ArticleStyle = styled.div`
     text-decoration: none;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
   }
   .card-text {
     font-size: 11px;
+    
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
   .card-text.date {
     font-size: 11px;
@@ -107,6 +112,10 @@ const ArticleStyle = styled.div`
     }
   }
 
+  
+  @media only screen and (min-width: 992px) {
+
+  }
 
 `;
 export function CardArticleHorizontal(props) {
@@ -120,7 +129,9 @@ export function CardArticleHorizontal(props) {
     <ArticleStyle className="mb-3">
       <div className="innerContainer">
         <div className="image-section">
-          <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+          <a href={`/articles/${article.slug}`}>
+            <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+          </a>
         </div>
 
         <div className="card-body">
@@ -132,9 +143,9 @@ export function CardArticleHorizontal(props) {
             ""
           )}
 
-          <Link to={`/articles/${article.slug}`} className="text-decoration-none link-focus">
+          <a href={`/articles/${article.slug}`} className="text-decoration-none link-focus">
             <h3 className="card-title mt-1">{article.title}</h3>
-          </Link>
+          </a>
 
           {type === "news" || type === "news-home" ? <span className="card-text date mt-2"> {moment(article.updatedAt).format("MMM D, YYYY")}</span> : ""}
           <div className={`card-text mt-2 ${type === "news-home" && ""}`} dangerouslySetInnerHTML={{__html: truncateContent(article.content, 100) }} />
