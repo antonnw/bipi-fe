@@ -365,7 +365,6 @@ export function Settings() {
           countryId: selectCountryId,
           cityId: city,
           gender: gender,
-          // image: saveImage,
           name: name,
         };
 

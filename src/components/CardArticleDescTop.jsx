@@ -4,7 +4,7 @@ import { Label } from "./label/Label";
 import blankImg from "../assets/images/404.svg";
 
 const ArticleDescTop = styled.div`
-  width: 210px;
+  width: 250px;
 
   .card-body {
     padding: 0;

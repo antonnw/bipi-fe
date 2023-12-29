@@ -343,7 +343,7 @@ export function Home() {
           </div>
 
           <div className={`container section-category ${categories.length > 0 ? 'd-block' : 'd-none'}`}>
-            <div className="scroll scroll-content">
+            <div className="scroll-homepage scroll-content">
               {categories.length > 0
                 ? categories.map((category, index) => (
                     <div

@@ -1,8 +1,10 @@
+import React, { useReducer } from "react";
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
+
 import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
-import React, { useReducer } from "react";
 import Unauthorized from "./pages/Unauthorized";
+
 import { AuthContextProvider } from "./components/shared/AuthContext";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
 
