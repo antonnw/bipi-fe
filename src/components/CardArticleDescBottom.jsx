@@ -5,7 +5,7 @@ import blankImg from "../assets/images/404.svg";
 import { ImageComponent } from "./Image/index";
 
 const ArticleDescBottom = styled.div`
-  width: 210px;
+  width: 250px;
   line-height: 1px;
   overflow: hidden;
   padding: 0;
