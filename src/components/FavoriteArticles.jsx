@@ -1,9 +1,12 @@
 import { useState, useEffect, useContext } from "react";
-import styled from "styled-components";
-import blankImg from "../assets/images/404.svg";
 import { Link } from "react-router-dom";
+
+import styled from "styled-components";
 import AuthContext from "./../components/shared/AuthContext";
+import blankImg from "../assets/images/404.svg";
 import * as articlesData from "../data/articles";
+
+import { NoData, LoadingScreen } from './'
 
 const Title = styled.h4`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -114,22 +117,27 @@ const SeeAll = styled.a`
 `;
 
 export function FavoriteArticles(props) {
+  const { user } = useContext(AuthContext);
+
   const [articles, setArticles] = useState([]);
+  const [isFetching, setIsFetching] = useState(true)
 
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
+  
+  function isImage(url) {
+    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
+  }
+
   useEffect(() => {
     async function fetchData() {
       const response = await articlesData.getLikedArticles('?limit=5');
       setArticles(response?.data)
+      setIsFetching(false);
     }
     if (token){
       fetchData();
     }
   }, [token]);
-  function isImage(url) {
-    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
-  }
-  const { user } = useContext(AuthContext);
 
   return (
     <>
@@ -137,7 +145,8 @@ export function FavoriteArticles(props) {
         <div className="col-12 mt-5">
           <Title>Favorite Articles</Title>
           <div className="d-flex flex-column gap-3">
-            {articles?.length
+            {!isFetching 
+            ? articles?.length
               ? articles?.map((article, index) => (
                   <Card key={index}>
                     <div className="image mt-1 d-md-none d-lg-block">
@@ -155,9 +164,10 @@ export function FavoriteArticles(props) {
                     </div>
                   </Card>
                 ))
-              : ""}
+              : <NoData />
+            : <LoadingScreen />}
 
-            <SeeAll href="/favorite/liked">See All</SeeAll>
+            {articles?.length > 0 && <SeeAll href="/favorite/liked">See All</SeeAll>}
           </div>
         </div>
       )}

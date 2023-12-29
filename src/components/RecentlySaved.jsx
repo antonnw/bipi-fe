@@ -171,7 +171,7 @@ export function RecentlySaved(props) {
               : <NoData />
             : <div className="d-flex justify-content-center"><LoadingScreen /></div> }
 
-            {articles?.length && <SeeAll href="/favorite/saved">See All</SeeAll>}
+            {articles?.length > 0 && <SeeAll href="/favorite/saved">See All</SeeAll>}
           </div>
         </div>
       )}
