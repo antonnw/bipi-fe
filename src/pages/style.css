@@ -258,6 +258,10 @@ ul li a.nav-link:hover {
   overflow-y: hidden;
 }
 
+.scroll-homepage::-webkit-scrollbar {
+  display: none;
+}
+
 .scroll-homepage {
   display: flex;
   overflow-x: scroll;
