@@ -123,7 +123,7 @@ export function FavoriteArticles(props) {
   const [isFetching, setIsFetching] = useState(true)
 
   const token = JSON.parse(localStorage.getItem("tokens"))?.data.access_token;
-  
+
   function isImage(url) {
     return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|_)$/.test(url);
   }
@@ -165,7 +165,7 @@ export function FavoriteArticles(props) {
                   </Card>
                 ))
               : <NoData />
-            : <LoadingScreen />}
+            : <div className="d-flex justify-content-center"><LoadingScreen /></div>}
 
             {articles?.length > 0 && <SeeAll href="/favorite/liked">See All</SeeAll>}
           </div>
