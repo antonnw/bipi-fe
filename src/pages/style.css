@@ -258,7 +258,7 @@ ul li a.nav-link:hover {
   overflow-y: hidden;
 }
 
-.scroll-homepage::-webkit-scrollbar {
+.scroll::-webkit-scrollbar {
   display: none;
 }
 
