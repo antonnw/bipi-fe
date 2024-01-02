@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Slide } from 'react-slideshow-image';
 
 import 'react-slideshow-image/dist/styles.css'
@@ -6,6 +6,7 @@ import './style.css'
 
 export function ImageSlider(props) {
   const { imageList, isMobile } = props;
+  const [isSwiping, setIsSwiping] = useState(false);
 
   const buttonStyle = {
     background: 'none',
@@ -34,13 +35,25 @@ export function ImageSlider(props) {
     </button>
   }
 
+  const handleTouchStart = () => {
+    const bodyElement = document.body;
+    bodyElement.classList.add('swiping');
+  }
+
+  const handleTouchEnd = () => {
+    const bodyElement = document.body;
+    bodyElement.classList.remove('swiping');
+  }
+
   return(
-    <Slide {...settings}>
-      {imageList.map((image, index) => 
-        <div key={index}>
-          <img style={{ width: '100%', height: 'auto' }} src={image} alt={`slider`} />
-        </div>
-      )}
-    </Slide>
+    <div onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      <Slide {...settings}>
+        {imageList.map((image, index) => 
+          <div key={index}>
+            <img style={{ width: '100%', height: 'auto' }} src={image} alt={`slider ${index + 1}`} />
+          </div>
+        )}
+      </Slide>
+    </div>
   )
 }
