@@ -265,7 +265,7 @@ export function PostForm({ mode, idArticle }) {
   useEffect(() => {
     const getCategories = async () => {
       const currentUser = jwt_decode(token);
-      let queryParam = "?limit=8";
+      let queryParam = "?limit=9";
       if (currentUser.is_admin) {
         queryParam += `&is_admin=${currentUser.is_admin}`
       }

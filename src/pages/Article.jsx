@@ -1,4 +1,4 @@
-import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData, CardArticleHorizontal, Loading, LoadingScreen } from "../components";
+import { Metadata, Comments, Share, ShareModal, Like, Save, Gallery, TitleArticle, CardArticleDescBottom, NoData, CardArticleHorizontal, LoadingScreen, ImageSlider } from "../components";
 import { useState, useEffect, useContext } from "react";
 import * as articlesData from "../data/articles";
 import { useParams, Link, useSearchParams } from "react-router-dom";
@@ -237,8 +237,10 @@ export function Article() {
   const [article, setArticle] = useState([]);
   const [mainArticles, setMainArticles] = useState([]);
 
-  const [isFetchingArticle, setFetchingArticle] = useState(false);
-  const [isFetchingComment, setFetchingComment] = useState(false);
+  const [isNotFetchingArticle, setNotFetchingArticle] = useState(false);
+  const [isNotFetchingComment, setNotFetchingComment] = useState(false);
+
+  const [imageList, setImageList] = useState([]);
 
   const isMobile = useMediaQuery({ maxWidth: 767 })
 
@@ -275,7 +277,12 @@ export function Article() {
       if (res.code !== 200) {
       }
       setArticle(res.data);
-      setFetchingArticle(true);
+
+      setImageList([res.data?.image])
+      if (res.data.articleGallery && res.data.articleGallery.length > 0) {
+        res.data.articleGallery.map((img) => setImageList(currentImg => [...currentImg, img.image]))
+      }
+      setNotFetchingArticle(true);
 
       if (res.data.mainArticle) {
         const queryParam2 = "/" + res.data?.mainArticle?.id;
@@ -344,11 +351,11 @@ export function Article() {
       }
     }
 
-    if (isFetchingArticle && isFetchingComment) goToComment()
+    if (isNotFetchingArticle && isNotFetchingComment) goToComment()
 
-  }, [searchParams, isFetchingArticle, isFetchingComment])
+  }, [searchParams, isNotFetchingArticle, isNotFetchingComment])
 
-  if (!isFetchingArticle && !isFetchingComment) {
+  if (!isNotFetchingArticle && !isNotFetchingComment) {
     return (
       <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}><LoadingScreen /></div>
     )
@@ -363,9 +370,11 @@ export function Article() {
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>
 
         <Title className="text-center">{article?.title}</Title>
-        <Banner>
+        {/* <Banner>
           <img src={!isImage(article?.image) ? blankImg : article?.image} alt={article?.imageCaption} />
-        </Banner>
+        </Banner> */}
+
+        <ImageSlider imageList={imageList} isMobile={isMobile} />
       </div>
 
       <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
@@ -423,9 +432,9 @@ export function Article() {
                 {mSubArticle.length > 0
                 ? mSubArticle?.map((subArticle, index) => isMobile ? <CardArticleHorizontal key={subArticle.id} article={subArticle} type="article" /> : <TitleArticle key={subArticle.id} subArticle={subArticle} />) 
                 : ""}
-                <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
+                {/* <section className="gallery mt-1" style={{ borderRadius: "8px" }}>
                   {galleries.length ? <Gallery /> : ""}
-                </section>
+                </section> */}
               </div>
             </div>
           ) : (
@@ -474,7 +483,7 @@ export function Article() {
         </Content>
 
         <Profile
-          className="author-desc py-4 px-1"
+          className="author-desc py-4 px-1 mt-3"
           style={{
             borderTop: "1px solid black",
             borderBottom: "1px solid black",
@@ -501,7 +510,7 @@ export function Article() {
               <CommentText>Comments</CommentText>
             </div>
             <div className="mx-2 pt-0 mt-0" id="comments">
-              <Comments currentId={params.id} setFetchingComment={setFetchingComment} />
+              <Comments currentId={params.id} setFetchingComment={setNotFetchingComment} />
             </div>
             
             <section className={`${articles.length > 0 ? 'd-block' : 'd-none'}`}>
