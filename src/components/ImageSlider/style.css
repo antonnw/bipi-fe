@@ -1,28 +1,62 @@
-.slider-arrows-custom {
-  background: none;
-  border: 0px;
-  margin: 0 0.5rem;
-  padding: 0;
-}
-
 .icon-arrows {
   width: 30px;
   height: 30px;
-  /* border: 1px solid white;
+  color: white;
+}
+
+.dots_indicators {
+  display: inline-block;
+  margin-bottom: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.dots_indicators li {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  margin: 0 3px;
+  padding: 0;
+}
+
+.dots_indicators li button {
+  border: none;
+  background: #DADADA;
+  color: transparent;
+  cursor: pointer;
+  display: block;
+  height: 12px;
+  width: 10px;
+  border-radius: 8px;
+}
+
+.dots_indicators li.slick-active button {
+  background-color: #0D6EFD;
+}
+
+.custom_arrows_sliders {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  bottom: 50%;
+  transform: translateY(-50px);
+
+  /* background-color: rgba(0, 0, 0, 0.5); */
   border-radius: 50%;
-  padding: 5px; */
+  padding: 5px;
+  /* border: 1px solid black; */
+  cursor: pointer;
 }
-
-.each-slideshow-indicator {
-  opacity: 1 !important;
+.custom_arrows_sliders.prev {
+  left: 10px;
 }
-
-.each-slideshow-indicator:before {
-  background-color: #DADADA !important;
-}
-
-.each-slideshow-indicator.active:before {
-  background-color: #0D6EFD !important;
+.custom_arrows_sliders.next {
+  right: 10px;
 }
 
 @media only screen and (min-width: 992px) {

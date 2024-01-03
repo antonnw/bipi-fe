@@ -52,8 +52,9 @@
     "react-router-dom": "^6.4.2",
     "react-scripts": "^5.0.1",
     "react-share": "^4.4.1",
-    "react-slideshow-image": "^4.3.0",
+    "react-slick": "^0.29.0",
     "recharts": "^2.3.2",
+    "slick-carousel": "^1.8.1",
     "styled-components": "^5.3.6",
     "sweetalert2": "^11.7.3",
     "web-vitals": "^2.1.4"

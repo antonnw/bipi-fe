@@ -64,9 +64,9 @@ export function CardArticleBig(props) {
       {/* big content */}
       <div className="card border-none" style={{ boxShadow: "none" }}>
         <h3 className="card-title">
-          <Link className="card-title" to={`/articles/${article.slug}`}>
+          <a className="card-title link-focus" href={`/articles/${article.slug}`}>
             {article.title}{" "}
-          </Link>
+          </a>
         </h3>
         <div
           style={{
