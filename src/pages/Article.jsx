@@ -383,7 +383,7 @@ export function Article() {
           <div className="d-flex gap-3 align-items-center">
             <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={article?.user?.username} />
             <div>
-              <Link className="fw-bolder name-user" onClick={() => (window.location.href = `/user-articles/${article?.user?.username}`)}>
+              <Link to={`/user-articles/${article?.user?.username}`} className="fw-bolder name-user link-focus">
                 {article?.user?.traveler?.name}{" "}
               </Link>
               {/* <h6 className="occupation">{article?.user?.traveler?.occupation === null && "Traveler"}</h6> */}
@@ -494,7 +494,7 @@ export function Article() {
             <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={article?.user?.username} width="80px" height="80px" />
             <div style={{ lineHeight: "10px" }}>
               <p className="name-user mb-2" style={{ fontWeight: "700" }}>
-                <Link className="name-user" onClick={() => (window.location.href = `/user-articles/${article?.user?.username}`)}>
+                <Link to={`/user-articles/${article?.user?.username}`} className="name-user link-focus">
                   {article?.user?.traveler?.name ?? "no name"}
                 </Link>
               </p>
