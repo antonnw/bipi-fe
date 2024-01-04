@@ -1122,7 +1122,7 @@ export function PostForm({ mode, idArticle }) {
               </NameLabel>
             </div>
             {isArticleGallery && (
-              <div className="mb-3  p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
+              <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
                 {listImageGallery.map((imageGallery, index) => (
                   <div
                     type="button"

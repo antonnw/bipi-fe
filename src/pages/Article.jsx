@@ -138,10 +138,10 @@ const Breadcrumb = styled.p`
 const Profile = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
   display: flex;
-  border-top: 1.5px solid black;
-  padding-top: 1.5em;
   margin-top: -1em;
-  margin-left: 8px;
+  // border-top: 1.5px solid black;
+  // padding-top: 1.5em;
+  // margin-left: 8px;
 
   img {
     width: 50px;
@@ -379,7 +379,7 @@ export function Article() {
       </div>
 
       <div className="container d-flex flex-column gap-4 col-md-10 col-lg-9">
-        <Profile className=" align-items-center  justify-content-between gap-3 mb-3">
+        <Profile className="align-items-center justify-content-between gap-3 mb-3">
           <div className="d-flex gap-3 align-items-center">
             <img src={article?.user?.traveler?.image !== "" && article?.user?.traveler !== null ? article?.user?.traveler?.image : defaultImageUser} className="rounded-circle" alt={article?.user?.username} />
             <div>
