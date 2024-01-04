@@ -49,7 +49,7 @@ const ArticleDescTop = styled.div`
     line-height: 5px;
 
     .card-title {
-      font-size: 18px;
+      font-size: 16px;
       padding-top: 5px;
     }
     .card-body {
@@ -65,10 +65,10 @@ const ArticleDescTop = styled.div`
       width: 100%;
     }
 
-    .card-title {
-      font-size: 18px;
-      padding-top: 5px;
-    }
+    // .card-title {
+    //   font-size: 18px;
+    //   padding-top: 5px;
+    // }
   }
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
@@ -93,15 +93,15 @@ export function CardArticleDescTop(props) {
       <div className="card-body ps-2">
         <Label circle={"circle-blue"} label={"label-link-blue"} text={article.category.name} image={article.category.image} icon={article.category.icon} blankImg={blankImg}/>
         <h3 className="card-title">
-          <Link className="card-title link-focus" to={`/articles/${article.slug}`}>
+          <a className="card-title link-focus" href={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
-          </Link>
+          </a>
         </h3>
       </div>
       <div className="inner">
-        <Link to={`/articles/${article.slug}`}>
+        <a href={`/articles/${article.slug}`}>
           <img src={!isImage(article.image) ? blankImg : article.image} className="card-img-top" alt={props.title} />
-        </Link>
+        </a>
       </div>
     </ArticleDescTop>
   );

@@ -55,7 +55,7 @@ const ArticleDescBottom = styled.div`
       font-size: 12px;
     }
     .card-title {
-      font-size: 18px;
+      font-size: 16px;
     }
   }
 
@@ -69,9 +69,9 @@ const ArticleDescBottom = styled.div`
     .reading-time {
       font-size: 13px;
     }
-    .card-title {
-      font-size: 20px;
-    }
+    // .card-title {
+    //   font-size: 20px;
+    // }
   }
 
   /* Extra large devices (large laptops and desktops, 1200px and up) */
@@ -94,25 +94,25 @@ export function CardArticleDescBottom(props) {
   return (
     <ArticleDescBottom className="card mb-lg-5">
       <div className="inner">
-        <Link to={`/articles/${article.slug}`}>
+        <a href={`/articles/${article.slug}`}>
           <ImageComponent src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
-        </Link>
+        </a>
       </div>
 
       <div className="card-body ps-2 ps-md-3 pe-1">
         <div className="d-flex justify-content-between">
           <p className="card-text fw-normal">
-            <Link className="name-user link-focus" to={`/user-articles/${article.user.username}`}>
+            <a className="name-user link-focus" href={`/user-articles/${article.user.username}`}>
               {article.user.traveler?.name || "not name"}
-            </Link>
+            </a>
           </p>
           <span className="reading-time d-none d-lg-block">{article.readingTime.text}</span>
         </div>
 
         <h3 className="card-title">
-          <Link className="link-focus" to={`/articles/${article.slug}`}>
+          <a className="link-focus" href={`/articles/${article.slug}`}>
             {article.title.length >= 60 ? article.title.slice(0, 60).concat("...") : article.title}
-          </Link>
+          </a>
         </h3>
 
         <span className="reading-time d-md-block d-lg-none">{article.readingTime.text}</span>
