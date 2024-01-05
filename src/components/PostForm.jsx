@@ -30,12 +30,13 @@ const NameLabel = styled.label`
 const LabelFeatured = styled.label`
   width: 100%;
   aspect-ratio: 3/2;
-  border: 1px dashed grey;
+  border: 1px solid #aaa;
+  border-radius: 8px;
   font-size: 1rem;
   overflow: hidden;
   color: white;
   font-size: 0.7rem;
-  background-color: #aaaaaa;
+  background-color: #aaa;
 
   &:hover {
     color: black;
@@ -920,7 +921,7 @@ export function PostForm({ mode, idArticle }) {
             className={`position-relative d-flex flex-column justify-content-center }`}
           >
             {featuredPreview || articleEdit?.image ? (
-              <img src={featuredPreview === undefined && mode === "edit" ? articleEdit?.image : featuredPreview} style={{ width: "100%", overflow: "hidden" }} className=" position-absolute top-0" alt="featured preview" />
+              <img src={featuredPreview === undefined && mode === "edit" ? articleEdit?.image : featuredPreview} style={{ width: "100%", overflow: "hidden" }} className="position-absolute" alt="featured preview" />
             ) : (
               ""
             )}

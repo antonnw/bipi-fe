@@ -3,6 +3,19 @@ import styled from "styled-components";
 import { useState } from "react";
 import Cropper from "react-easy-crop";
 import getCroppedImg from "./cropImage/EasyCrop";
+import { useMediaQuery } from "react-responsive";
+
+const Container = styled.div`
+  .btn-close {
+    margin-left: 0;
+  }
+
+  @media screen and (min-width: 767px) {
+    .btn-close {
+      margin-left: auto;
+    }
+  }
+`;
 
 const NameLabel = styled.label`
   font-size: 1.3rem;
@@ -16,6 +29,7 @@ const NameLabel = styled.label`
     font-size: 1em;
   }
 `;
+
 const LabelGallery = styled.label`
   width: 100%;
   height: 300px;
@@ -32,17 +46,47 @@ const LabelGallery = styled.label`
 `;
 
 const Button = styled.button`
-  background: transparent;
-  border-radius: 4px;
-  margin: 0 0.5em;
+  background: ${(props) => (props.selected && props.selected === props.currentValue ? '#212529' : 'transparent' )};
+  color: ${(props) => (props.selected && props.selected === props.currentValue ? 'white' : '#212529' )};
+  
   padding: 0.25em 0.75em;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  
   border: 1px solid black;
+  border-radius: 4px;
+
+  :hover {
+    background: #212529;
+    color: white;
+  }
 
   @media (max-width: 768px) {
-    font-size: 0.5rem;
+    font-size: 0.9rem;
   }
 `;
+
+const CropperContainer = styled.div`
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  background: black;
+`;
+
+const AspectRatioContainer = styled.div`
+  display: ${(props) => (props.isShow ? 'flex' : 'none')};
+  flex-direction: column;
+  margin-bottom: 1rem;
+
+  .aspect-ratio-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+`;
+
 export function UploadImageModal({
   newImageGallery,
   setListImageGallery,
@@ -66,8 +110,12 @@ export function UploadImageModal({
   indexGallery,
   imageEdit,
 }) {
+  
+  const isMobile = useMediaQuery({ maxWidth: 767 })
+
   const [errorImage, setErrorImage] = useState(false)
   const [errorCaption, setErrorCaption] = useState(false)
+
   async function reduce_image_file_size(base64Str, MAX_WIDTH = 1275, MAX_HEIGHT = 850) {
     let resized_base64 = await new Promise((resolve) => {
         let img = new Image()
@@ -135,6 +183,7 @@ export function UploadImageModal({
       });
       setFeaturedPreview(imagePreview);
     }
+
     if (modeUpload === "subArticle") {
       setSubArticleImagePreview(imagePreview);
       setSubArticleImage({
@@ -144,6 +193,7 @@ export function UploadImageModal({
       });
 
     }
+
     if (modeUpload === "gallery") {
       if (imageBase64 === undefined || imageBase64 === "") {
         setErrorImage(true)
@@ -165,6 +215,7 @@ export function UploadImageModal({
       ]);
       addImageGallery(newImageGallery);
     }
+
     if (modeUpload === "editGallery") {
       if (imageBase64 === undefined || imageBase64 === "") {
         setErrorImage(true)
@@ -185,6 +236,7 @@ export function UploadImageModal({
       updatedGallery[indexGallery] = updateImage;
       setListImageGallery(updatedGallery);
     }
+
     setImagePreview("");
     setImageName("");
     setImageBase64("");
@@ -193,6 +245,7 @@ export function UploadImageModal({
 
   const [reviewCrop, setReviewCrop] = useState();
   const [imgBlob, setImgBlob] = useState();
+
   function handleUpload(e) {
     let uploaded = e.target.files[0];
     setImageName(uploaded.name);
@@ -211,12 +264,85 @@ export function UploadImageModal({
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [loading, setLoading] = useState();
 
+  const [aspectRatios, setAspectRatios] = useState([
+    {
+      label: "1 / 1", 
+      value: 1 / 1,
+      type: 'square'
+    },
+    {
+      label: "3 / 4", 
+      value: 3 / 4,
+      type: 'potrait'
+    },
+    {
+      label: "4 / 3", 
+      value: 4 / 3,
+      type: 'landscape'
+    },
+    {
+      label: "4 / 5", 
+      value: 4 / 5,
+      type: 'potrait'
+    },
+    {
+      label: "5 / 4", 
+      value: 5 / 4,
+      type: 'landscape'
+    },
+    {
+      label: "5 / 7", 
+      value: 5 / 7,
+      type: 'potrait'
+    },
+    {
+      label: "7 / 5", 
+      value: 7 / 5,
+      type: 'landscape'
+    },
+    {
+      label: "16 / 9", 
+      value: 16 / 9,
+      type: 'landscape'
+    },
+  ])
+
+  const [modeImage, setModeImage] = useState("")
+
+  const [selectedAspectRatio, setSelectedAspectRatio] = useState({
+    label: "4 / 3", 
+    value: 4 / 3,
+    type: 'landscape'
+  })
+
+  const selectAspectRatio = (aspect) => {
+    setSelectedAspectRatio({
+      label: aspect?.label,
+      value: aspect?.value
+    })
+  }
+
+  const cancelImageCrop = () => {
+    setOpenCrop(false)
+    setReviewCrop(undefined)
+
+    resetImagePosition()
+  }
+
+  const resetImagePosition = ()  => {
+    setCrop({ x: 0, y: 0 })
+    setZoom(1)
+    setRotation(0)
+  }
+
   const cropComplete = (croppedArea, croppedAreaPixels) => {
     setCroppedAreaPixels(croppedAreaPixels);
   };
+
   const zoomPercent = (value) => {
     return `${Math.round(value * 33.3)}%`;
   };
+
   const cropImage = async () => {
     setLoading(true);
     try {
@@ -228,6 +354,7 @@ export function UploadImageModal({
       throw error;
     }
   };
+
   async function URLtoFile(url) {
     const res = await fetch(url, { mode: 'no-cors' });
     const blob = await res.blob();
@@ -245,20 +372,24 @@ export function UploadImageModal({
       setReviewCrop(URL.createObjectURL(file));
     }
   }
+
   if (reviewCrop === undefined && imageEdit !== undefined) {
     URLtoFile(imageEdit);
   }
 
   return (
-    <div className="modal fade" id="uploadImage" aria-hidden="true" aria-labelledby="uploadImageLabel" tabIndex="0">
+    <Container className="modal fade position-absolute top-50 start-50 translate-middle" id="uploadImage" aria-hidden="true" aria-labelledby="uploadImageLabel" tabIndex="0" data-bs-backdrop="static">
       <div className="modal-dialog" style={{ display: "block" }}>
         <form className="modal-content">
           <div className="modal-header">
-            <h1 className="modal-title fs-5" id="exampleModalLabel">
+            <h1 className="d-none d-md-block modal-title fs-5" id="exampleModalLabel">
               Image
             </h1>
-            <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            {/* <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> */}
+            <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" onClick={cancelImageCrop}></button>
+            <button type="button" className={`${!openCrop ? 'd-none' : 'd-block d-md-none btn btn-dark'}`} onClick={cropImage}>Done</button>
           </div>
+
           <div className="modal-body">
             {openCrop === false ? (
               <>
@@ -303,17 +434,9 @@ export function UploadImageModal({
                 </div>
               </>
             ) : (
-              <>
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <Cropper image={reviewCrop ? reviewCrop : imageEdit} crop={crop} zoom={zoom} rotation={rotation} aspect={3 / 2} onZoomChange={setZoom} onRotationChange={setRotation} onCropChange={setCrop} onCropComplete={cropComplete} />
-              </>
+              <CropperContainer>
+                <Cropper image={reviewCrop ? reviewCrop : imageEdit} crop={crop} zoom={zoom} rotation={rotation} aspect={selectedAspectRatio.value} onZoomChange={setZoom} onRotationChange={modeImage === 'rotation' ? setRotation : null} onCropChange={setCrop} onCropComplete={cropComplete} showGrid={false} objectFit="horizontal-cover"/>
+              </CropperContainer>
             )}
           </div>
           {modeUploadImage === true && openCrop === false ? (
@@ -326,24 +449,49 @@ export function UploadImageModal({
               </button>
             </div>
           ) : (
-            <div className="modal-footer d-flex flex-column">
-              <div>
+            <div className="modal-footer d-flex flex-column pb-5" style={{ borderTop: '0px'}}>
+              <div className={`${isMobile ? 'd-none' : modeImage !== "" ? 'd-md-block' : 'd-none '}`}>
                 <label htmlFor="customRange2" className="form-label">
                   Zoom : {zoomPercent(zoom)}
                 </label>
                 <input type="range" className="form-range" min="1" max="3" step="0.1" value={zoom} onChange={(e) => setZoom(e.target.value)} id="customRange2"></input>
               </div>
-              <div>
+
+              <div className="d-none">
                 <label htmlFor="customRange2" className="form-label">
                   Rotation : {rotation}
                 </label>
                 <input type="range" className="form-range" min="0" max="360" value={rotation} onChange={(e) => setRotation(e.target.value)} id="customRange2"></input>
               </div>
-              <div>
+
+              <AspectRatioContainer isShow={modeImage !== ""} mode={modeImage}>
+                <label htmlFor="" className="form-label">
+                    Aspect Ratio : {selectedAspectRatio.label}
+                </label>
+
+                <div className="aspect-ratio-list">
+                  {aspectRatios.filter(aspect => aspect.type === modeImage).map((aspect, index) => 
+                    <Button key={index} type="button" selected={selectedAspectRatio.value} currentValue={aspect.value} onClick={() => selectAspectRatio(aspect)}>{aspect.label}</Button>
+                  )}
+                </div>
+
+                <div className="d-flex flex-row align-items-center justify-content-center gap-2 mt-3">
+                  <Button type="button" onClick={resetImagePosition}>Reset position</Button>
+                  <Button type="button" onClick={() => { setModeImage("") }} className={`${modeImage !== "" ? 'd-block' : 'd-none'}`}>Other</Button>
+                </div>
+              </AspectRatioContainer>
+
+              <div className={modeImage !== "" ? 'd-none' : 'd-flex flex-row justify-content-center gap-2'}>
+                <Button type="button" onClick={() => {setModeImage("landscape")}}>Landscape</Button>
+                <Button type="button" onClick={() => {setModeImage("square")}}>Square</Button>
+                <Button type="button" onClick={() => {setModeImage("potrait")}}>Potrait</Button>
+              </div>
+
+              <div className={`${isMobile ? 'd-none' : 'd-block'}`}>
                 <button type="button" className="btn btn-outline-dark me-2" onClick={() => setOpenCrop(false)}>
                   Cancel
                 </button>
-                <button type="button" className="btn btn-dark" onClick={cropImage}>
+                <button type="button" className="btn btn-dark mb-1" onClick={cropImage}>
                   Crop
                 </button>
               </div>
@@ -351,6 +499,6 @@ export function UploadImageModal({
           )}
         </form>
       </div>
-    </div>
+    </Container>
   );
 }
