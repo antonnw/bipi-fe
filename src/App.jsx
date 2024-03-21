@@ -1,7 +1,7 @@
 import React, { useReducer } from "react";
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
 
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import Unauthorized from "./pages/Unauthorized";
 
@@ -119,7 +119,12 @@ window.dataLayer.push({
                 }
               />
               <Route path="/after-register" element={<AfterRegister />} />
-              <Route path="/itinenary" element={<Itinenary />} />
+              <Route path="/itinerary" element={ <ProtectedRoute accessBy="authenticated"><Itinenary /></ProtectedRoute>} />
+
+              {/* route untuk demo itinerary */}
+              <Route path="demo-page/itinerary" element={ <ProtectedRoute accessBy="authenticated"><Itinenary isDemo /></ProtectedRoute>} />
+              <Route path="demo-page/itinerary/:itineraryId" element={ <ProtectedRoute accessBy="authenticated"><ItinenaryTrip /></ProtectedRoute>} />
+
               <Route path="/contributors" element={<Contributors />} />
               <Route path="/unauthorized" element={<Unauthorized />} />
               <Route path="*" element={<NotFound />} />

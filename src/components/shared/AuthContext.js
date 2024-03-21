@@ -31,6 +31,7 @@ export function AuthContextProvider({ children }) {
     axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.data.access_token}`;
     setUser(() => jwt_decode(res.data.data.access_token));
   };
+
   const logout = async () => {
     // invoke the logout API call, for our NestJS API no logout API
     delete axios.defaults.headers.common["Authorization"];

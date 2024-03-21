@@ -418,6 +418,198 @@ h2.section-title {
   color: #DADADA;
 }
 
+/* style page itinerary **/
+.custom-calendar-contaier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.option-view {
+  list-style: none;
+  display: inline-flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.option-view-item {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 1.2em;
+}
+
+.option-view-item:hover {
+  background-color: #212529;
+  color: white;
+}
+
+.option-view-item.active {
+  background-color: #212529;
+  color: white;
+}
+
+.content-calendar {
+  display: none;
+}
+
+.content-calendar.active {
+  display: flex;
+}
+
+.content-calendar-month-view {
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.content-calendar-week-view {
+  justify-content: center;
+  width: max-content;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.content-calendar-day-view {
+  width: 100%;
+}
+
+.title {
+  font-size: 1.5em;
+  margin: 0;
+  padding: 0;
+}
+
+.btn-add {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.form-input-itinerary {
+  padding: 0 0.5rem;
+}
+
+.form-input-itinerary, .form-input-trip, .form-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-input-group {
+  gap: 5px;
+
+  &.w-full {
+    width: 100%;
+  }
+}
+
+.form-input-group .form-input {
+  padding: 0.5rem 1rem;
+
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+.form-date-input-group {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-input-detail-trip-container {
+  display: none;
+  margin-top: 0.5rem;
+}
+
+.form-input-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-input-detail-trip {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.form-input-detail-trip form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  border-top: 1px solid #aaa;
+  padding-top: 1rem;
+}
+
+.list-detail-trip {
+  display: flex;
+  flex-direction: column;
+
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  
+  width: 100%;
+  gap: 10px;
+  position: relative;
+}
+
+.list-detail-trip:first-child {
+  margin-top: 1rem
+}
+
+.list-detail-trip .title {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.list-detail-trip .detail-trip {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.list-detail-trip .detail-trip .sub-detail-trip {
+  display: inline-flex;
+  gap: 5px;
+
+  font-size: 0.8em;
+}
+
+.list-detail-trip .detail-trip .sub-detail-trip span {
+  padding: 0.2rem 0.5rem;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+}
+
+.list-detail-trip .detail-trip .time {
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.list-detail-trip .icon-remove {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 100;
+
+  width: 30px;
+  height: 30px;
+
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+/* end style page itinerary **/
+
 @media only screen and (min-width: 576px) {
   .media-scroller {
     margin: 0 -2.5rem;
@@ -555,6 +747,9 @@ h2.section-title {
   }
   .scroll-content {
     justify-content: center;
+  }
+  .content-month-view {
+    margin-bottom: 0;
   }
 }
 
