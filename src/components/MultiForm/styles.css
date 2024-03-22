@@ -1,0 +1,8 @@
+.form-input-extension--container {
+
+  &.overflow-scroll {
+    max-height: 550px;
+    overflow-y: scroll;
+    padding: 5px;
+  }
+}

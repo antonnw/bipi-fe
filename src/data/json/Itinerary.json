@@ -1,0 +1,283 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "id": "1",
+      "code": "",
+      "name": "Travel to Europe",
+      "start_date": "2024-01-09 10:15:00",
+      "end_date": "2024-01-15 12:15:00",
+      "trip": [
+        {
+          "id": "1",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "On the way to Airport",
+          "trip_category": {
+            "id": "1",
+            "name": "TRANSPORTATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "INDONESIA",
+          "city": "SURABAYA",
+          "start_date": "2024-01-09",
+          "end_date": "2024-01-10",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "2",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Checkin and stay at Hotel Lounge in Milan",
+          "trip_category": {
+            "id": "2",
+            "name": "ACCOMODATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "MILAN",
+          "start_date": "2024-01-10",
+          "end_date": "2024-01-12",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "3",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Visit Pisa Tower",
+          "trip_category": {
+            "id": "3",
+            "name": "TRAVEL",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "PISA",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-11",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "4",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Visit Colosseum in Roma",
+          "trip_category": {
+            "id": "3",
+            "name": "TRAVEL",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "ROMA",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-11",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "5",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Back to Hotel in Milan",
+          "trip_category": {
+            "id": "2",
+            "name": "ACCOMODATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "MILAN",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-12",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        }
+      ],
+      "color": "#EFF9DA",
+      "created_date": "2024-01-03",
+      "created_by": null,
+      "updated_date": null,
+      "updated_by": null,
+      "is_active": 1
+    },
+    {
+      "id": "2",
+      "code": "",
+      "name": "Travel to Europe Part 2",
+      "start_date": "2024-01-25 13:15:00",
+      "end_date": "2024-01-30 15:30:00",
+      "trip": [
+        {
+          "id": "1",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "On the way to Airport",
+          "trip_category": {
+            "id": "1",
+            "name": "TRANSPORTATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "INDONESIA",
+          "city": "SURABAYA",
+          "start_date": "2024-01-09",
+          "end_date": "2024-01-10",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "2",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Checkin and stay at Hotel Lounge in Milan",
+          "trip_category": {
+            "id": "2",
+            "name": "ACCOMODATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "MILAN",
+          "start_date": "2024-01-10",
+          "end_date": "2024-01-12",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "3",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Visit Pisa Tower Part 2",
+          "trip_category": {
+            "id": "3",
+            "name": "TRAVEL",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "PISA",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-11",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "4",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Visit Colosseum in Roma Part 2",
+          "trip_category": {
+            "id": "3",
+            "name": "TRAVEL",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "ROMA",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-11",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        },
+        {
+          "id": "5",
+          "itinerary_id": "1",
+          "code": "",
+          "name": "Back to Hotel in Milan Part 2",
+          "trip_category": {
+            "id": "2",
+            "name": "ACCOMODATION",
+            "icon": "1",
+            "is_active": 1
+          },
+          "article_id": null,
+          "country": "ITALY",
+          "city": "MILAN",
+          "start_date": "2024-01-11",
+          "end_date": "2024-01-12",
+          "created_date": null,
+          "created_by": null,
+          "updated_date": null,
+          "updated_by": null,
+          "is_active": 1
+        }
+      ],
+      "color": "#FFCAAF",
+      "created_date": "2024-01-03",
+      "created_by": null,
+      "updated_date": null,
+      "updated_by": null,
+      "is_active": 1
+    },
+    {
+      "id": "3",
+      "code": "",
+      "name": "South Africa Trip on New Year",
+      "start_date": "2024-01-01 17:15:00",
+      "end_date": "2024-01-04 19:15:00",
+      "trip": [],
+      "color": "#C6E2E9",
+      "created_date": "2024-01-03",
+      "created_by": null,
+      "updated_date": null,
+      "updated_by": null,
+      "is_active": 1
+    },
+    {
+      "id": "4",
+      "code": "",
+      "name": "South Africa Trip on New Year",
+      "start_date": "2024-01-01 17:15:00",
+      "end_date": "2024-01-04 19:15:00",
+      "trip": [],
+      "color": "#C6E2E9",
+      "created_date": "2024-01-03",
+      "created_by": null,
+      "updated_date": null,
+      "updated_by": null,
+      "is_active": 1
+    }
+  ]
+}

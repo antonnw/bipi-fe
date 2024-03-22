@@ -4,6 +4,7 @@ import { Navbar, Footer, ModalAuth } from "./";
 
 export function Layout(props) {
   const [isBottomMenuVisible, setBottomMenuVisibility] = useState(false);
+  const [windowSize, setWindowSize] = useState(getWindowSize());
 
   const toggleBottomMenuVisibility = () => {
     setBottomMenuVisibility(!isBottomMenuVisible)
@@ -17,8 +18,6 @@ export function Layout(props) {
     const {innerWidth, innerHeight} = window;
     return {innerWidth, innerHeight};
   }
-  
-  const [windowSize, setWindowSize] = useState(getWindowSize());
 
   useEffect(() => {
     function handleWindowResize() {

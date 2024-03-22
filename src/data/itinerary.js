@@ -1,0 +1,87 @@
+import axios from "../plugins/axios";
+import { setHeaderToken } from "../utils/auth";
+
+export async function getItineraries(query){
+  try {
+    setHeaderToken()
+    const result = await axios.get(`itinerary` + query);
+    return result.data;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function getItinerary(id, query){
+  try {
+    setHeaderToken()
+    const result = await axios.get(`itinerary/${id}` + query);
+    return result.data;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function createItinerary(payload) {
+  try {
+    setHeaderToken()
+    const result = await axios.post(`itinerary`, payload)
+    return result;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function removeItinerary(id) {
+  try {
+    setHeaderToken()
+    const result = await axios.delete(`itinerary/${id}`)
+    return result;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function getTripsByItineraryId(id) {
+  try {
+    setHeaderToken()
+    const result = await axios.get(`/itinerary/${id}/trips`)
+    return result.data;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function createTrip(payload) {
+  try {
+    setHeaderToken()
+    const result = await axios.post(`itinerary/trip`, payload)
+    return result;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function uploadFile(formData, onUploadProgress) {
+  try {
+    setHeaderToken()
+    const result = await axios.post('/itinerary/file/upload', formData, {
+      onUploadProgress: onUploadProgress
+    })
+
+    return result;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function deleteFile(formData, onUploadProgress) {
+  try {
+    setHeaderToken()
+    const result = await axios.post('itinerary/file/delete', formData, {
+      onUploadProgress: onUploadProgress
+    })
+    return result
+  } catch (error) {
+    return error
+  }
+}
