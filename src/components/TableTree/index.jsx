@@ -48,7 +48,7 @@ const TableTree = (props) => {
       <thead>
         <tr>
           {parentHeader && parentHeader.map((head, _) => 
-            <th key={_} width={`1%`}>{head}</th>
+            <th key={_}>{head}</th>
           )}
         </tr>
       </thead>

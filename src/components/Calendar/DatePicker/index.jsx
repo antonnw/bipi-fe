@@ -21,6 +21,7 @@ export function DatePickerComponent(props) {
         plugins={listPlugins}
         calendarPosition={calendarPosition}
         hideOnScroll={hideOnScroll}
+        inputMode="none"
         mapDays={({ date }) => {
           if (disableOutsideTwoDates.length > 1) {
             if (date.format('DD') < formatDate(disableOutsideTwoDates[0], 'dd') || date.format('DD') > formatDate(disableOutsideTwoDates[1], 'dd') ) return {

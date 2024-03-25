@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import styled from "styled-components";
@@ -18,6 +18,7 @@ import { getCountries } from '../data/articles';
 import ItineraryList from './../data/json/Itinerary.json'
 
 import Swal from 'sweetalert2';
+import AuthContext from '../components/shared/AuthContext';
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -403,6 +404,8 @@ export function Itinenary(props) {
   const navigate = useNavigate()
   const isMobile = useMediaQuery({ maxWidth: 767 })
 
+  const { user } = useContext(AuthContext)
+  
   const currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
   const [colorItinerary, setColorItinerary] = useColor("#A04F4F");
@@ -484,6 +487,17 @@ export function Itinenary(props) {
   }
 
   const onSubmitItinerary = async() => {
+    setIsSubmit(true)
+
+    if (!itineraryName || !itineraryDestinationCountry) {
+      setIsSubmit(false)
+      return Swal.fire({
+        title: 'Failed enter itinerary...',
+        text: 'Fill all the forms',
+        icon: 'error',
+      })
+    }
+
     const payload = {
       name: itineraryName,
       startDate: formatDate(itineraryStartDate, 'yyyy-MM-dd HH:mm:ss'),
@@ -493,13 +507,14 @@ export function Itinenary(props) {
       trips: tripDetailList,
     }
 
-    setIsSubmit(true)
     const result = await createItinerary(payload);
 
     if (!result.data) {
       setIsSubmit(false)
+      console.log(result)
       Swal.fire({
         title: 'Failed enter itinerary...',
+        text: result?.response?.data?.error?.message ?? '',
         icon: 'error',
       })
       return;
@@ -511,7 +526,7 @@ export function Itinenary(props) {
       title: 'Success enter itinerary...',
       icon: 'success',
     }).then((res) => {
-      if (res.isConfirmed) navigate(`/demo-page/itinerary/${result.data.data.id}`)
+      if (res.isConfirmed) navigate(`/demo-page/itinerary/${result.data.data.id}`, { replace: true })
     })
   }
 
@@ -548,7 +563,7 @@ export function Itinenary(props) {
   /** handle fetching calendar */
   useEffect(() => {
     async function fetchingItinerary() {
-      const query = '?limit=10'
+      const query = `?limit=10&userId=${user.id}`
       const result = await getItineraries(query);
 
       if (result?.code !== 200) {

@@ -416,7 +416,6 @@ export function ItinenaryTrip() {
   const params = useParams()
   const isMobile = useMediaQuery({ maxWidth: 767 })
 
-
   const [showModalMap, setShowMap] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const [showCategoryTrip, setShowCategoryTrip] = useState(false)
@@ -624,7 +623,7 @@ export function ItinenaryTrip() {
         setSelectedCategory('')
       }} title={'Add Plan'} centered isCustomWidth>
         <>
-          <ItineraryTripForm selectedCategory={selectedCategory} showForm={showForm} itineraryId={params.itineraryId} itineraryStartDate={itineraryStartDate} itineraryEndDate={itineraryEndDate} />
+          <ItineraryTripForm selectedCategory={selectedCategory} showForm={showForm} itineraryId={params.itineraryId} itineraryStartDate={itineraryStartDate} itineraryEndDate={itineraryEndDate} isMobile={isMobile} />
         </>
       </ModalComponent>
     </Container>

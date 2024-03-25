@@ -21,7 +21,7 @@ import { capitalizeFirstLetter } from "../../utils/capitalizeString.js";
 
 export function ItineraryTripForm(props) {
   const navigate = useNavigate()
-  const { selectedCategory, showForm, itineraryId, itineraryStartDate = new Date(), itineraryEndDate = new Date() } = props;
+  const { selectedCategory, showForm, itineraryId, itineraryStartDate = new Date(), itineraryEndDate = new Date(), isMobile } = props;
   
   const currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
@@ -629,7 +629,7 @@ export function ItineraryTripForm(props) {
       endDateTimezone: endDateTimezone,
       color: colorTrip,
       totalGuest: totalGuest,
-      notes: trip_notes,
+      notes: trip_notes ?? '',
       guestTrip: guestsData,
       extensionsData: extesionPayload,
       attachmentTrip: attachmentList,
@@ -1000,7 +1000,7 @@ export function ItineraryTripForm(props) {
   return(
     <div>
       <div className="trip-form--container">
-        <div style={{ width: '40%'}}>
+        <div className="trip-form--parent">
           <h3 className="data-extension--title"><span>Trip Form</span></h3>
           <div className='form-input-trip'>
             <div className='form-input-group'>
@@ -1026,7 +1026,7 @@ export function ItineraryTripForm(props) {
                   setDate={setTripStartDate}
                   isTimePicker
                   hideOnScroll
-                  calendarPosition='right-center'
+                  calendarPosition={isMobile ? 'bottom-start' : `right-center`}
                   disableOutsideTwoDates={[itineraryStartDate, itineraryEndDate]}
                 />
                 <TimezoneComponent date={tripStartDateTz} setDate={setTripStartDateTz} label={`abbrev`} />
@@ -1040,7 +1040,7 @@ export function ItineraryTripForm(props) {
                   date={tripEndDate}
                   setDate={setTripEndDate}
                   isTimePicker
-                  calendarPosition='right-center'
+                  calendarPosition={isMobile ? 'bottom-start' : `right-center`}
                   disableOutsideTwoDates={[itineraryStartDate, itineraryEndDate]}hideOnScroll 
                 />
                 <TimezoneComponent date={tripEndDateTz} setDate={setTripEndDateTz} label={`abbrev`} />
@@ -1072,7 +1072,7 @@ export function ItineraryTripForm(props) {
           </div>
         </div>
 
-        <div style={{ width: '60%' }}>
+        <div className="extension-form--parent">
           <div className={`form-input-extension--container visible`}>
             <MultiForm page={page} onPageNumberClick={handlePageNumber} setPage={setPage} formList={formListBySelectedCategory} showForm={showForm} handleSubmit={handleSubmitForm} isSubmit={isSubmit} />
           </div>

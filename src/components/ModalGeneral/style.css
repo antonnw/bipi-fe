@@ -15,7 +15,7 @@
 }
 
 .modal-general-content.w-full > .modal-body {
-  overflow: hidden;
+  overflow: scroll;
 }
 
 
@@ -23,5 +23,9 @@
   .w-full {
     width: 90%;
     max-width: none;
+  }
+
+  .modal-general-content.w-full > .modal-body {
+    overflow: hidden;
   }
 }
