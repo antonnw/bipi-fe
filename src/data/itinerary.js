@@ -41,6 +41,16 @@ export async function removeItinerary(id) {
   }
 }
 
+export async function updateItinerary(id, payload) {
+  try {
+    setHeaderToken()
+    const result = await axios.patch(`itinerary/${id}`, payload)
+    return result
+  } catch (error) {
+    return error
+  }
+}
+
 export async function getTripsByItineraryId(id) {
   try {
     setHeaderToken()
@@ -56,6 +66,26 @@ export async function createTrip(payload) {
     setHeaderToken()
     const result = await axios.post(`itinerary/trip`, payload)
     return result;
+  } catch (error) {
+    return error
+  }
+}
+
+export async function removeTrip(id) {
+  try {
+    setHeaderToken()
+    const result = await axios.delete(`itinerary/trip/${id}`)
+    return result
+  } catch (error) {
+    return error
+  }
+}
+
+export async function updateTrip(id, payload) {
+  try {
+    setHeaderToken()
+    const result = await axios.patch(`itinerary/trip/${id}`, payload)
+    return result
   } catch (error) {
     return error
   }

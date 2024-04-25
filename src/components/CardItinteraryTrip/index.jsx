@@ -1,13 +1,41 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import './style.css'
 
 import { IoIosArrowRoundForward  } from "react-icons/io";
 import { IoPencil, IoTrash, IoSettingsOutline, IoTriangle } from "react-icons/io5";
 
 import { ItineraryTripExtension } from './../'
+import { removeTrip } from '../../data/itinerary';
+
+import Swal from 'sweetalert2'
 
 export function ItineraryTripCard(props) {
-  const { index, trip, iconCategory, tripDuration, countryFlag, dataExtension, formatDate, actionShow, toggleActionShow, cardExpand, toggleCardExpand } = props;
+  const { index, trip, iconCategory, tripDuration, countryFlag, dataExtension, formatDate, actionShow, toggleActionShow, cardExpand, toggleCardExpand, navigate, handleUpdateTrip } = props;
+
+  const [isRemoving, setIsRemoving] = useState(false)
+
+  const handleRemoveTrip = async() => {
+    setIsRemoving(true)
+    const result = await removeTrip(trip.id)
+
+    if (result?.data?.code !== 201) {
+      setIsRemoving(false)
+      const message = result?.response?.data?.data?.message ?? 'Remove trip failed'
+      return Swal.fire({ title: 'Something went wrong!', text: message, icon: 'error' })
+    }
+    
+    setIsRemoving(false)
+    return Swal.fire({ title: 'Remove Trip Success!', text: 'trip remove successfully!', icon: 'success', })
+    .then((result) => {
+      if (result.isConfirmed) navigate(0)
+    })
+  }
+
+  const removeTripDialog = () => {
+    Swal.fire({ title: 'Are you sure ?', icon: 'warning' }).then((result) => {
+      if (result.isConfirmed) handleRemoveTrip()
+    })
+  }
 
   return (
     <div className='itinerary-card bubble-left'>
@@ -23,7 +51,7 @@ export function ItineraryTripCard(props) {
           <div className='destination-event'>
             <h5>{trip?.title ?? ''}</h5>
           </div>
-          {trip.categoryTrip === "Travel" && <h5 className='duration-event'>{`${tripDuration?.hours ?? 0}h ${tripDuration?.minutes ?? 0}m`}</h5>}
+          {trip.categoryTrip === "Transportation" && <h5 className='duration-event'>{`${tripDuration?.hours ?? 0}h ${tripDuration?.minutes ?? 0}m`}</h5>}
         </div>
 
         <div className='itinerary-card--budget d-none'>
@@ -113,11 +141,11 @@ export function ItineraryTripCard(props) {
 
       <div className='action--list--container' style={{ display: `${actionShow ? 'block' : 'none'}`}}>
         <ul>
-          <li>
+          <li onClick={() => handleUpdateTrip(trip)}>
             <IoPencil width={20} height={20} />
             Update
           </li>
-          <li>
+          <li onClick={removeTripDialog}>
             <IoTrash width={20} height={20} />
             Delete
           </li>

@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from "react";
+import React, { useState, Fragment, useEffect } from "react";
 import "./style.css"
 
 import { IoTriangle } from "react-icons/io5";
@@ -115,39 +115,16 @@ const TableSubDetails = (props) => {
       <table style={{ width: '100%' }}>
         <thead>
           <tr>
-            {childData && childData.map((childHead, _) => {
+            {childData && childData.map((childHead) => {
                 return Object.keys(childHead).map((key) => {
                   let header = '';
 
-                  switch (key) {
-                    case 'transportation_travel_agency_name':
-                      header = 'Travel Agency';
-                      break;
-                  
-                    case 'transportation_travel_agency_email':
-                      header = 'Email';
-                      break;
-                  
-                    case 'transportation_travel_agency_phone':
-                      header = 'Phone';
-                      break;
-                  
-                    case 'transportation_travel_agency_contact_name':
-                      header = 'Contact Name';
-                      break;
-                  
-                    case 'transportation_travel_agency_code':
-                      header = 'Code';
-                      break;
-                  
-                    case 'transportation_travel_agency_url':
-                      header = 'Url';
-                      break;
-
-                    default:
-                      header = '';
-                      break;
-                  }
+                  if (key.includes('_travel_agency_name')) header = 'Travel Agency';
+                  if (key.includes('_travel_agency_email')) header = 'Email';
+                  if (key.includes('_travel_agency_phone')) header = 'Phone';
+                  if (key.includes('_travel_agency_contact_name')) header = 'Contact Name';
+                  if (key.includes('_travel_agency_code')) header = 'Code';
+                  if (key.includes('_travel_agency_url')) header = 'Url';
 
                   return <th key={key}>{header}</th>;
               });

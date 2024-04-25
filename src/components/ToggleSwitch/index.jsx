@@ -12,7 +12,7 @@ export function ToggleSwitch(props) {
   return (
     <>
       <label className="switch">
-        <input type="checkbox" name={name} onChange={handleOnChange} />
+        <input type="checkbox" checked={value} name={name} onChange={handleOnChange} />
         <div></div>
       </label>
     </>
