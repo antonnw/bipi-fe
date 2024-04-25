@@ -4,7 +4,7 @@ import './styles.css'
 import MultiStepProgressBar from './ProgressBar';
 
 export const MultiForm = (props) => {
-  const { page, onPageNumberClick, formList, showForm, handleSubmit, isSubmit } = props;
+  const { page, onPageNumberClick, formList, showForm, handleSubmit, isSubmit, handleSubmitUpdate, isModeUpdate } = props;
 
   return (
     <div className='multiform--wrapper'>
@@ -27,7 +27,7 @@ export const MultiForm = (props) => {
             </> 
           : <>
               <button type="button" className="rounded btn btn-outline-dark btn-md" onClick={() => onPageNumberClick(page, 'start')}>Edit</button>
-              <button type="button" className="rounded btn btn-outline-dark btn-md" onClick={handleSubmit} disabled={isSubmit}>{isSubmit ? 'Loading...' : 'Submit'}</button>
+              <button type="button" className="rounded btn btn-outline-dark btn-md" onClick={() => {if (!isModeUpdate) {handleSubmit()} else {handleSubmitUpdate()} }} disabled={isSubmit}>{isSubmit ? 'Loading...' : 'Submit'}</button>
             </>
         }
       </div>

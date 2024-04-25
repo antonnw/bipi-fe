@@ -13,7 +13,7 @@ import { useMediaQuery } from "react-responsive";
 import { formatDate } from '../utils/formatDate';
 import { randomHexColor } from '../utils/generateFunction';
 
-import { getItineraries, createItinerary, removeItinerary } from '../data/itinerary.js';
+import { getItineraries, createItinerary, removeItinerary, updateItinerary } from '../data/itinerary.js';
 import { getCountries } from '../data/articles';
 import ItineraryList from './../data/json/Itinerary.json'
 
@@ -445,6 +445,10 @@ export function Itinenary(props) {
   const [isFetching, setIsFetching] = useState(true)
   const [isSubmit, setIsSubmit] = useState(false)
 
+  const [formTitle, setFormTitle] = useState('Add Itinerary')
+  const [isModeUpdate, setIsModeUpdate] = useState(false)
+  const [updatedItinerary, setUpdatedItinerary] = useState(null)
+
 
   const handleInputChange = (e) =>  {
     const { name, value } = e.target;
@@ -511,13 +515,11 @@ export function Itinenary(props) {
 
     if (!result.data) {
       setIsSubmit(false)
-      console.log(result)
-      Swal.fire({
+      return Swal.fire({
         title: 'Failed enter itinerary...',
         text: result?.response?.data?.error?.message ?? '',
         icon: 'error',
       })
-      return;
     }
 
     setIsFormInputLoaded(false)
@@ -540,6 +542,72 @@ export function Itinenary(props) {
     alert(`Success remove itinerary...`)
   }
 
+  const handleViewUpdateItinerary = (itinerary) => {
+    if (itinerary) {
+      setUpdatedItinerary(itinerary)
+      setIsModeUpdate(true)
+
+      setIsFormInputLoaded(true)
+      setFormTitle('Update Itinerary')
+
+      setItineraryName(itinerary.name)
+      setItineraryStartDate(itinerary.startDate)
+      setItineraryEndDate(itinerary.endDate)
+      setColorItinerary(prev => ({
+        ...prev,
+        hex: itinerary.color
+      }))
+      setItineraryDestinationCountry(itinerary.destinationCountry)
+    }
+  }
+
+  const onUpdateSubmitItinerary = async() => {
+    setIsSubmit(true)
+
+    if (!itineraryName || !itineraryDestinationCountry) {
+      setIsSubmit(false)
+      return Swal.fire({
+        title: 'Failed enter itinerary...',
+        text: 'Fill all the forms',
+        icon: 'error',
+      })
+    }
+
+    const payload = {
+      name: itineraryName,
+      startDate: formatDate(itineraryStartDate, 'yyyy-MM-dd HH:mm:ss'),
+      endDate: formatDate(itineraryEndDate, 'yyyy-MM-dd HH:mm:ss'),
+      color: colorItinerary.hex,
+      destinationCountry: itineraryDestinationCountry,
+      trips: tripDetailList,
+    }
+
+    if (updatedItinerary) {
+      const result = await updateItinerary(updatedItinerary.id, payload);
+
+      if (!result.data) {
+        setIsSubmit(false)
+        return Swal.fire({
+          title: 'Failed enter itinerary...',
+          text: result?.response?.data?.error?.message ?? '',
+          icon: 'error',
+        })
+      }
+  
+      setIsFormInputLoaded(false)
+      setIsSubmit(false)
+  
+      Swal.fire({
+        title: 'Success update itinerary...',
+        icon: 'success',
+      }).then((res) => {
+        if (res.isConfirmed) navigate(0, { replace: true })
+      })
+    }
+
+
+  }
+
   const toggleActions = (index) => {
     if (showAction === '') {
       setShowAction(index)
@@ -558,6 +626,21 @@ export function Itinenary(props) {
     setIsSelectedDateSame(false)
     setModeInputTrip(false)
     setIsFormInputLoaded(false)
+    
+    setFormTitle('Add Itinerary')
+
+    // reset update form value
+    
+    setIsModeUpdate(false)
+    setItineraryName('')
+    setItineraryStartDate(new Date())
+    setItineraryEndDate(new Date())
+    setColorItinerary(prev => ({
+      ...prev,
+      hex: '#A04F4F'
+    }))
+    setItineraryDestinationCountry('')
+    setUpdatedItinerary(null)
   }
 
   /** handle fetching calendar */
@@ -781,7 +864,7 @@ export function Itinenary(props) {
                               </svg>
                             </li>
 
-                            <li onClick={() => alert('update')}>
+                            <li onClick={() => handleViewUpdateItinerary(data)}>
                               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                               </svg>
@@ -810,11 +893,11 @@ export function Itinenary(props) {
         </div>
       </ContainerCalendar>
 
-      <ModalComponent showModal={isFormInputLoaded} handleClose={handleCloseModal} title={'Add Itinerary'} centered>
+      <ModalComponent showModal={isFormInputLoaded} handleClose={handleCloseModal} title={formTitle} centered>
         <div className='form-input-itinerary'>
           <div className='form-input-group'>
             <label htmlFor="">Itinerary Name</label>
-            <input type="text" name='itinereary_name' onChange={handleInputChange} className='form-input' />
+            <input type="text" name='itinereary_name' value={itineraryName} onChange={handleInputChange} className='form-input' />
           </div>
 
           <div className='form-input-group'>
@@ -829,7 +912,7 @@ export function Itinenary(props) {
 
           <div className='form-input-group'>
             <label htmlFor="">Destination</label>
-            <Dropdown options={countries} value={itineraryDestinationCountry} setSelected={setItineraryDestinationCountry} />
+            <Dropdown options={countries} value={itineraryDestinationCountry} setSelected={setItineraryDestinationCountry} defaultValue={itineraryDestinationCountry} />
           </div>
 
           <div className='form-input-group'>
@@ -929,7 +1012,7 @@ export function Itinenary(props) {
           </div>
 
           <div className='mt-3 d-flex justify-content-end'>
-            {!modeInputTrip && <ButtonCustom type='button' onClick={onSubmitItinerary} disabled={isSubmit}>{isSubmit ? 'Submiting...' : 'Submit' }</ButtonCustom> }
+            {!modeInputTrip && <ButtonCustom type='button' onClick={() => {if (!isModeUpdate) {onSubmitItinerary()} else {onUpdateSubmitItinerary()}}} disabled={isSubmit}>{isSubmit ? 'Submiting...' : 'Submit' }</ButtonCustom> }
           </div>
         </div>
       </ModalComponent>

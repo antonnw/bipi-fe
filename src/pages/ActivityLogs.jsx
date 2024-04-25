@@ -525,8 +525,7 @@ export function ActivityLogs(){
   }
 
   function removePTagFromHTML(htmlString) {
-    
-      // Mencari indeks pertama dari tag <p> dalam string
+    // Mencari indeks pertama dari tag <p> dalam string
     const firstPIndex = htmlString?.indexOf('<p>');
     if (firstPIndex !== undefined) {
       if (firstPIndex !== -1) {
@@ -805,7 +804,7 @@ export function ActivityLogs(){
                         ? searchData.map((search) => (
                           <SearchContent key={search.id}>
                             <div className="searchContent">
-                              <img className="circle-img" src={search?.userFrom?.traveler?.image !== "" ? search?.userFrom?.image : defaultImageUser} alt={search?.userFrom?.name} />
+                              <img className="circle-img" src={search?.userFrom?.traveler?.image !== "" ? search?.userFrom?.traveler?.image : defaultImageUser} alt={search?.userFrom?.name} />
                               <div className="content" dangerouslySetInnerHTML={{__html: search.detailActivity}} />
                             </div>
 
@@ -834,7 +833,7 @@ export function ActivityLogs(){
                               <div className="post-date">{moment(comment?.relationPost?.createdAt).format("MMM D, YYYY")}</div>
 
                               <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', margin: '10px 0px' }}>
-                                <img className="circle-img" src={comment?.userFrom?.traveler?.image !== "" ? comment?.userFrom?.image : defaultImageUser} alt={comment?.userFrom?.name} />
+                                <img className="circle-img" src={comment?.userFrom?.traveler?.image !== "" ? comment?.userFrom?.traveler?.image : defaultImageUser} alt={comment?.userFrom?.name} />
                                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                                   <div style={{display: 'flex', flexDirection: 'row', marginTop: 10}}>
                                     <div className="content-text" dangerouslySetInnerHTML={{__html: concatString(`<strong>${comment?.userFrom?.username}</strong>`, comment?.detailActivity)}} />

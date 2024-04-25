@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import styled from 'styled-components'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useMediaQuery } from "react-responsive";
 
 import { formatDate } from '../utils/formatDate';
@@ -414,6 +414,7 @@ const NoDateContainer = styled.div`
 
 export function ItinenaryTrip() {
   const params = useParams()
+  const navigate = useNavigate()
   const isMobile = useMediaQuery({ maxWidth: 767 })
 
   const [showModalMap, setShowMap] = useState(false)
@@ -432,6 +433,9 @@ export function ItinenaryTrip() {
   const [isCardExpand, setIsCardExpand] = useState(null)
 
   const [selectedCategory, setSelectedCategory] = useState('')
+  const [modalTitle, setModalTitle] = useState('Add Trip')
+
+  const [updatedTrip, setUpdatedTrip] = useState(null)
 
   const handleCloseModal = () => {
     setShowMap(false)
@@ -463,6 +467,13 @@ export function ItinenaryTrip() {
     setShowForm(true)
   }
 
+  const handleUpdateTrip = (trip) => {
+    setModalTitle('Update Trip')
+    setShowForm(true)
+    setSelectedCategory(trip.categoryTrip)
+    setUpdatedTrip(trip)
+  }
+
   useEffect(() => {
     async function getItineraryDetail() {
       const id = params.itineraryId
@@ -471,7 +482,8 @@ export function ItinenaryTrip() {
       
       if (result?.code === 200) {
         setItinerary(result.data)
-        setTrips(result.data.itineraryTrip)
+        const sortedTripByStartDateASC = result.data.itineraryTrip.sort((a, b) => Date.parse(new Date(a.startDate)) - Date.parse(new Date(b.startDate)))
+        setTrips(sortedTripByStartDateASC)
       }
 
       setIsFetching(false)
@@ -593,6 +605,8 @@ export function ItinenaryTrip() {
                             toggleActionShow={() => toggleAction(actionShow, index, setActionShow)}
                             cardExpand={isCardExpand === index}
                             toggleCardExpand={() => toggleAction(isCardExpand, index, setIsCardExpand)}
+                            navigate={navigate}
+                            handleUpdateTrip={handleUpdateTrip}
                           />
                       )
                     })
@@ -621,9 +635,10 @@ export function ItinenaryTrip() {
       <ModalComponent showModal={showForm} handleClose={() => {
         setShowForm(false)
         setSelectedCategory('')
-      }} title={'Add Plan'} centered isCustomWidth>
+        setUpdatedTrip(null)
+      }} title={modalTitle} centered isCustomWidth>
         <>
-          <ItineraryTripForm selectedCategory={selectedCategory} showForm={showForm} itineraryId={params.itineraryId} itineraryStartDate={itineraryStartDate} itineraryEndDate={itineraryEndDate} isMobile={isMobile} />
+          <ItineraryTripForm selectedCategory={selectedCategory} showForm={showForm} itineraryId={params.itineraryId} itineraryStartDate={itineraryStartDate} itineraryEndDate={itineraryEndDate} isMobile={isMobile} isModeUpdate={updatedTrip !== null} updatedTrip={updatedTrip}  />
         </>
       </ModalComponent>
     </Container>
