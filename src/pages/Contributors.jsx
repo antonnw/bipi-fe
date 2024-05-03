@@ -416,7 +416,7 @@ export function Contributors() {
                 ? contributors.map((contributor, index) => (
                     <ContributorStyle key={index} onClick={() => setContributor(contributor)}>
                       <div className="image mt-1">
-                        <ImageComponent src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} alt={contributor.imageCaption} />
+                        <ImageComponent src={contributor?.traveler?.thumbnail ? contributor?.traveler?.thumbnail : contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} alt={contributor.imageCaption} />
                       </div>
                       <div className="card-text mt-1 d-none">
                         <p className="card-title">{contributor.traveler.name}</p>
@@ -436,7 +436,7 @@ export function Contributors() {
                 <>
                   <div className="d-flex align-items-center d-lg-none p-2">
                     <div className="image">
-                      <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
+                      <img src={contributor?.traveler?.thumbnail ? contributor?.traveler?.thumbnail : contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name}/>
                     </div>
                     <div className="d-flex engagement">
                       <div className="text-center ">
@@ -454,7 +454,7 @@ export function Contributors() {
                     <div className="profile col-lg-5 pe-3 mb-3 mb-lg-0">
                       <div className="d-none d-lg-block">
                         <div className="image">
-                          <img src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
+                          <img src={contributor?.traveler?.thumbnail ? contributor?.traveler?.thumbnail : contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} width="150px" height="150px" alt={contributor?.traveler?.name} />
                         </div>
                         <div className="d-flex engagement ">
                           <div className="text-center ">
@@ -483,7 +483,7 @@ export function Contributors() {
                         ? contributor?.articles.map((article, index) => (
                             <Card key={index}>
                               <div className="image-article">
-                                <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+                                <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
                               </div>
                               <div className="card-text">
                                 <p className="card-title">

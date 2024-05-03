@@ -79,7 +79,7 @@ export const TopContributor = (props) => {
   const { contributor } = props;
   return (
     <ContributorStyle className="d-flex align-items-center gap-3">
-      <img src={contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="80px" height="80px" />
+      <img src={contributor?.traveler?.thumbnail ? contributor?.traveler?.thumbnail : contributor?.traveler?.image !== "" ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={contributor?.traveler?.imageCaption} width="80px" height="80px" />
       <div>
         <h3 className="name-user">
           <Link className="name-user link-focus" to={`/user-articles/${contributor.username}`}>

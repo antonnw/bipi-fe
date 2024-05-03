@@ -150,7 +150,7 @@ export const Contributor = (props) => {
       <Card.Header style={{ padding: '1rem 1.5rem', backgroundColor: isCurrentEventKey ? 'rgba(0, 0, 0, 0.1)' : 'white'  , display: 'flex', flexDirection: 'row', alignItems: 'center', border: '1px solid rgba(0, 0, 0, 0.1)', borderBottom: 0}}>
         <HeaderContent>
           <Link to={`/user-articles/${contributor?.username}`}>
-            <ImageComponent src={contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={`${contributor.username}`} />
+            <ImageComponent src={contributor?.traveler?.thumbnail ? contributor?.traveler?.thumbnail : contributor?.traveler?.image ? contributor?.traveler?.image : defaultImageUser} className="rounded-circle" alt={`${contributor.username}`} />
           </Link>
           <div>
             <Link to={`/user-articles/${contributor?.username}`} className="text-decoration-none link-focus">
@@ -193,7 +193,7 @@ export const Contributor = (props) => {
                 ? article.map((article, index) => (
                     <BodyContent key={index}>
                       <div className="image mt-1">
-                        <ImageComponent src={!isImage(article.image) ? blankImg : article.image} alt={article.imageCaption} />
+                        <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
                       </div>
                       <div className="card-text">
                         
