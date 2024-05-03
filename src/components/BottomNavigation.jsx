@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react'
 import styled from "styled-components"
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 
 import AuthContext from "../components/shared/AuthContext";
 import defaultImageUser from "../assets/images/defaultUser.svg";
@@ -30,6 +30,19 @@ const BottomNav = styled.div`
   margin: 0 0 -2px 0;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 
+  a {
+    font-size: 20px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+
+    img {
+      width: 33px;
+      height: 33px;
+      border-radius: 25px;
+    }
+  }
   
   @media only screen and (min-width: 768px) {
     display: none;
@@ -119,12 +132,12 @@ export function BottomNavigation() {
   return (
     <BottomNav>
       {menusBot.length > 0 ? menusBot.map((menu, index) => 
-        <ItemNav key={index} href={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.href} data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : ''} currentLocation={location.pathname} hrefMenu={`${menu.href}/${user?.username}`}>
-
+        <Link key={index} to={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.href} data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : ''}>
           {menu.name === 'Account' ? (
             <ImageComponent
               src={user && user?.photo ? user?.photo : defaultImageUser}
               alt="User Profile"
+              styles={{ border: location.pathname === `${menu.href}/${user?.username}` ? '2px solid rgba(0, 0, 0, 0.7)' : '2px solid transparent'}}
             />
           ) : menu.href === location.pathname 
           ? (
@@ -132,7 +145,21 @@ export function BottomNavigation() {
           ) : (
             <menu.icon style={{width: menu.width, height: menu.height}}/>
           )}
-        </ItemNav>
+        </Link>
+        // <ItemNav key={index} href={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.href} data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : ''} currentLocation={location.pathname} hrefMenu={`${menu.href}/${user?.username}`}>
+
+        //   {menu.name === 'Account' ? (
+        //     <ImageComponent
+        //       src={user && user?.photo ? user?.photo : defaultImageUser}
+        //       alt="User Profile"
+        //     />
+        //   ) : menu.href === location.pathname 
+        //   ? (
+        //     <menu.iconActive style={{width: menu.width, height: menu.height}}/>
+        //   ) : (
+        //     <menu.icon style={{width: menu.width, height: menu.height}}/>
+        //   )}
+        // </ItemNav>
       ) : ''}
     </BottomNav>
   )

@@ -95,7 +95,7 @@ export function CardArticleDescBottom(props) {
     <ArticleDescBottom className="card mb-lg-5">
       <div className="inner">
         <a href={`/articles/${article.slug}`}>
-          <ImageComponent src={isImage(article.image) ? article?.image : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
+          <ImageComponent src={isImage(article.thumbnail) ? article?.thumbnail : blankImg} className="card-img-top" alt={props.title ?? "Bipi Article"} />
         </a>
       </div>
 

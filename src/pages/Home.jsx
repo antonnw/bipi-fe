@@ -247,12 +247,12 @@ export function Home() {
   };
 
   return (
-    <motion.main 
-    initial={{ opacity: animationVal.opacity, x: animationVal.x_initial }} // Mulai dari luar layar sebelah kiri
-    animate={{ opacity: animationVal.opacity, x: animationVal.x_animate }} // Animasi masuk ke posisi normal
-    exit={{ opacity: animationVal.opacity, x: animationVal.x_exit }} // Animasi keluar ke luar layar sebelah kanan
-    transition={{ duration: animationVal.duration }} // Durasi animasi
-    >
+    // <motion.main 
+    // initial={{ opacity: animationVal.opacity, x: animationVal.x_initial }} // Mulai dari luar layar sebelah kiri
+    // animate={{ opacity: animationVal.opacity, x: animationVal.x_animate }} // Animasi masuk ke posisi normal
+    // exit={{ opacity: animationVal.opacity, x: animationVal.x_exit }} // Animasi keluar ke luar layar sebelah kanan
+    // transition={{ duration: animationVal.duration }} // Durasi animasi
+    // >
       <div className="home">
         <Metadata page={window.location.href} isPublic={true} />
         {/* banner start */}
@@ -353,7 +353,7 @@ export function Home() {
                       }}
                       className="category"
                       type="button">
-                      <img src={category?.image ? category.image : blankImg} alt={category.name} />
+                      <img src={category?.thumbnail ? category.thumbnail : blankImg} alt={category.name} />
                       <h5 className="text-center">{category.name}</h5>
                     </div>
                   ))
@@ -584,6 +584,6 @@ export function Home() {
 
         <PopupCampaign show={isPopupOpen} handleClose={handleClosePopup} />
       </div>
-    </motion.main>
+    // </motion.main>
   );
 }
