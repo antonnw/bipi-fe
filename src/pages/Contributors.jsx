@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect } from "react";
-import { Metadata, Contributor, RecommendedArticles, RecommendedTopics, NoData, ImageComponent, LoadingScreen } from "../components";
+import { Metadata, Contributor, RecommendedArticles, RecommendedTopics, NoData, ImageComponent, LoadingScreen, CardItineraryHorizontal } from "../components";
 import "./style.css";
 import blankImg from "../assets/images/404.svg";
 import moment from "moment";
@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import defaultImageUser from "../assets/images/defaultUser.svg";
 import styled from "styled-components";
 import * as articlesData from "../data/articles";
+import * as ItinerariesModule from "../data/itinerary"
 
 import { Accordion } from 'react-bootstrap'
 
@@ -369,7 +370,9 @@ const Card = styled.div`
 export function Contributors() {
   const [contributors, setContributors] = useState([]);
   const [contributor, setContributor] = useState();
+  const [itineraries, setItineraries] = useState([])
   const [isFetching, setIsFetching] = useState(true);
+  const [isFetchingItineraries, setIsFetchingItineraries] = useState(true);
 
   useEffect(() => {
     const getContributors = async () => {
@@ -390,7 +393,18 @@ export function Contributors() {
       setIsFetching(false)
     };
 
+    const getItineraries = async () => {
+      const query = '?limit=5'
+      const result = await ItinerariesModule.getItineraries(query, true)
+
+      if (result.code !== 200) return setIsFetchingItineraries(false)
+
+      setItineraries(result.data)
+      setIsFetchingItineraries(false)
+    }
+
     getContributors();
+    getItineraries()
   }, []);
 
   function isImage(url) {
@@ -408,6 +422,7 @@ export function Contributors() {
       <div className="row justify-content-center">
         <div className="col-sm-12 col-md-7">
           <h1 className="section-title">Buddies</h1>
+
           <h4 className="pt-2">Popular Contributors</h4>
           <div className="flex flex-column pt-2">
             <div className='d-flex scroll gap-4'>
@@ -483,7 +498,7 @@ export function Contributors() {
                         ? contributor?.articles.map((article, index) => (
                             <Card key={index}>
                               <div className="image-article">
-                                <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
+                                <ImageComponent src={isImage(article.thumbnail) ? article.thumbnail : article.image ? article.image : blankImg} alt={article.imageCaption} />
                               </div>
                               <div className="card-text">
                                 <p className="card-title">
@@ -507,6 +522,7 @@ export function Contributors() {
               
             </Profile>
           </div>
+
           <h4 className="pt-2">Suggested Contributors</h4>
           <div className="flex flex-column pt-2">
             <Accordion>
@@ -521,6 +537,22 @@ export function Contributors() {
               }
             </Accordion>
 
+          </div>
+          
+          <div className="mt-3">
+            <h4 className="pt-2">Itinerary</h4>
+            <div className="itinerary-list--container">
+              {!isFetchingItineraries 
+                ? itineraries.length > 0 
+                  ? itineraries.map(data => (
+                    <CardItineraryHorizontal key={data.id} itinerary={data} />
+                  ))
+                  : <NoData />
+                : <div className="w-100 d-flex justify-content-center p-3">
+                    <LoadingScreen />
+                  </div>
+              }
+            </div>
           </div>
         </div>
         <div className="col-md-4 mt-0 ">

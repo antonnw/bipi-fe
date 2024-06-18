@@ -1,7 +1,7 @@
 import React, { useReducer } from "react";
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
 
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip, Itineraries, ItinerariesDetail } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout } from "./components";
 import Unauthorized from "./pages/Unauthorized";
 
@@ -119,11 +119,14 @@ window.dataLayer.push({
                 }
               />
               <Route path="/after-register" element={<AfterRegister />} />
-              <Route path="/itinerary" element={ <ProtectedRoute accessBy="authenticated"><Itinenary /></ProtectedRoute>} />
+              <Route path="/itineraries" element={ <Itineraries />} />
+              <Route path="/itineraries/:slug" element={ <ItinerariesDetail />} />
+              <Route path="/itineraries/user/:username" element={ <ProtectedRoute accessBy="authenticated"><Itinenary /></ProtectedRoute>} />
+              <Route path="/itinerary/:itineraryId" element={ <ProtectedRoute accessBy="authenticated"><ItinenaryTrip /></ProtectedRoute>} />
 
               {/* route untuk demo itinerary */}
-              <Route path="demo-page/itinerary" element={ <ProtectedRoute accessBy="authenticated"><Itinenary isDemo /></ProtectedRoute>} />
-              <Route path="demo-page/itinerary/:itineraryId" element={ <ProtectedRoute accessBy="authenticated"><ItinenaryTrip /></ProtectedRoute>} />
+              {/* <Route path="demo-page/itinerary" element={ <ProtectedRoute accessBy="authenticated"><Itinenary isDemo /></ProtectedRoute>} />
+              <Route path="demo-page/itinerary/:itineraryId" element={ <ProtectedRoute accessBy="authenticated"><ItinenaryTrip /></ProtectedRoute>} /> */}
 
               <Route path="/contributors" element={<Contributors />} />
               <Route path="/unauthorized" element={<Unauthorized />} />

@@ -193,7 +193,7 @@ export const Contributor = (props) => {
                 ? article.map((article, index) => (
                     <BodyContent key={index}>
                       <div className="image mt-1">
-                        <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
+                        <ImageComponent src={isImage(article.thumbnail) ? article.thumbnail : article.image ? article.image : blankImg} alt={article.imageCaption} />
                       </div>
                       <div className="card-text">
                         

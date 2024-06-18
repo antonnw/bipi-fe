@@ -239,6 +239,7 @@ export function PostForm({ mode, idArticle }) {
   const [selectCity, setSelectCity] = useState();
   const [selectCategory, setSelectCategory] = useState();
   const [countries, setCountries] = useState([]);
+
   useEffect(() => {
     const getCountries = async () => {
       const queryParam = "?limit=240";
@@ -348,6 +349,8 @@ export function PostForm({ mode, idArticle }) {
   const [isUpdateSubmit, setIsUpdateSubmit] = useState(false);
   const [isUpdateSaveSubmit, setIsUpdateSaveSubmit] = useState(false);
 
+  const [imageThumbnail, setImageThumbnail] = useState()
+
   const validateMandatoryField = () => {
     if(!imageFeatured || imageFeatured?.base64 === "") {
       Swal.fire({
@@ -409,6 +412,7 @@ export function PostForm({ mode, idArticle }) {
       slug: slug,
       content: content,
       image: imageFeatured,
+      imageThumbnail,
       hasMap: isLocation ? isLocation : false,
       placeName: placeName,
       placeAddress: placeAddress,
@@ -479,6 +483,7 @@ export function PostForm({ mode, idArticle }) {
       slug: slug,
       content: content,
       image: imageFeatured,
+      imageThumbnail,
       hasMap: isLocation ? isLocation : false,
       placeName: placeName,
       placeAddress: placeAddress,
@@ -1451,6 +1456,8 @@ export function PostForm({ mode, idArticle }) {
         imagePreview={imagePreview}
         indexGallery={indexGallery}
         imageEdit={articleEdit?.image}
+        imageThumbnail={imageThumbnail}
+        setImageThumbnail={setImageThumbnail}
       />
     </>
   );

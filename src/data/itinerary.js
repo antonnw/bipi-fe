@@ -1,21 +1,31 @@
 import axios from "../plugins/axios";
 import { setHeaderToken } from "../utils/auth";
 
-export async function getItineraries(query){
+export async function getItineraries(query, isPublic = false) {
   try {
-    setHeaderToken()
-    const result = await axios.get(`itinerary` + query);
-    return result.data;
+    if (!isPublic) {
+      setHeaderToken()
+      const result = await axios.get(`itinerary` + query);
+      return result.data;
+    } else {
+      const result = await axios.get(`itinerary/open/public` + query);
+      return result.data;
+    }
   } catch (error) {
     return error
   }
 }
 
-export async function getItinerary(id, query){
+export async function getItinerary(id, isPublic = false){
   try {
-    setHeaderToken()
-    const result = await axios.get(`itinerary/${id}` + query);
-    return result.data;
+    if (!isPublic) {
+      setHeaderToken()
+      const result = await axios.get(`itinerary/${id}`);
+      return result.data;
+    } else {
+      const result = await axios.get(`itinerary/open/public/${id}`);
+      return result.data;
+    }
   } catch (error) {
     return error
   }
@@ -111,6 +121,15 @@ export async function deleteFile(formData, onUploadProgress) {
       onUploadProgress: onUploadProgress
     })
     return result
+  } catch (error) {
+    return error
+  }
+}
+
+export async function readItinereary(id) {
+  try {
+    const result = await axios.get(`itinerary/${id}/read`)
+    return result.data
   } catch (error) {
     return error
   }

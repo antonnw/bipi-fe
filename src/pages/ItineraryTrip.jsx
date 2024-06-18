@@ -4,7 +4,7 @@ import styled from 'styled-components'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useMediaQuery } from "react-responsive";
 
-import { formatDate } from '../utils/formatDate';
+import { formatDate, getDateTime } from '../utils/formatDate';
 import { BsTriangleFill } from "react-icons/bs";
 
 import JapanFlag from './../assets/images/flag/japan.png'
@@ -440,19 +440,6 @@ export function ItinenaryTrip() {
   const handleCloseModal = () => {
     setShowMap(false)
   }
-
-  const getDateTime = (dateString) => {
-    const date = new Date(dateString);
-
-    return {
-        years: date.getFullYear(),
-        months: date.getMonth(),
-        days: date.getDate(),
-        hours: date.getHours(),
-        minutes: date.getMinutes(),
-        seconds: date.getSeconds()
-    };
-  };
 
   const toggleAction = (action, index, setAction) => {
     if (action === index) {

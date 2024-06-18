@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react";
-import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData, Paginate, LoadingScreen } from "../components";
+import { Metadata, CardArticleHorizontal, LinkCategory, RecommendedTopics, RecommendedArticles, RecommendedBuddies, RecentlySaved, FavoriteArticles, NoData, Paginate, LoadingScreen, CardArticleImage } from "../components";
 import "./style.css";
 import globe from "../assets/images/globe.svg";
 import map from "../assets/images/map.svg";
@@ -67,12 +67,12 @@ export function Articles() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
-        setIsFetching(false)
-        return;
+        return setIsFetching(false)
       }
-      setArticles((data) => res.data);
+      setArticles(res.data);
       setIsFetching(false)
     };
+
     getArticles();
   }, []);
 
@@ -157,14 +157,12 @@ export function Articles() {
     filter = (articles) => articles?.country?.name === dataSearch[0] && articles?.category?.name === dataSearch[2];
   }
 
-  const countArticle = [];
-  // articles.filter(h).map((index) => countArticle.push(index));
-
   const [pageNumber, setPageNumber] = useState(0);
   const usersPerPage = 10;
   const pageVisited = pageNumber * usersPerPage;
   const displayUser = articles.slice(pageVisited, pageVisited + usersPerPage).map((article, index) => <CardArticleHorizontal key={article.id} article={article} type="article-list" />);
   const pageCount = Math.ceil(articles.length / usersPerPage);
+
   const changePage = ({ selected }) => {
     setPageNumber(selected);
   };
@@ -182,6 +180,7 @@ export function Articles() {
   return (
     <div className="articles d-flex flex-column container" style={{ marginTop: "6.5rem", gap: "3rem", marginBottom: '5rem' }}>
       <Metadata page={window.location.href} isPublic={true} />
+
       <div className="row justify-content-center mt-4">
         <h1 className="d-none">List Article Bipi</h1>
         <h2 className="d-none">Bipi Articles</h2>
@@ -274,12 +273,24 @@ export function Articles() {
       </div>
 
       <div className="container d-flex flex-column gap-5">
+        <div className="media-scroller pb-5">
+          <div className="d-flex align-items-center gap-3">
+            {!isFetching 
+              ? articles.length
+                ? articles.slice(0, 10).sort((a, b) => b.views - a.views).map((article, index) => <CardArticleImage key={index} data={article} /> ) 
+                : <NoData />
+              : ''
+            }
+          </div>
+        </div>
+        
         <div className="d-flex justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex scroll gap-4">
             {categoryName.map((categoryName, index) => (
               <LinkCategory key={index} item={categoryName} activeCategory={activeCategory} setActiveCategory={setActiveCategory} onClick={() => addCategory(categoryName)} />
             ))}
           </div>
+
           <SortStyled className="dropdown">
             <select
               className="border-none w-100"
@@ -297,6 +308,7 @@ export function Articles() {
             </select>
           </SortStyled>
         </div>
+
         <div className="row g-4 justify-content-between">
           <div className="col-sm-12 col-md-7">
             <div className="flex flex-column gap-4">
@@ -320,23 +332,6 @@ export function Articles() {
               )}
             </div>
 
-            {/* {!dataSearch.length && (
-              <ReactPaginate
-                breakLabel="..."
-                nextLabel={">"}
-                onPageChange={changePage}
-                pageRangeDisplayed={3}
-                pageCount={pageCount}
-                previousLabel={"<"}
-                renderOnZeroPageCount={null}
-                containerClassName={"paginationBttns"}
-                pageLinkClassName="pagee-num"
-                previousLinkClassName={"previousBttn"}
-                nextLinkClassName={"nextBttn"}
-                disabledClassName={"paginationDisabled"}
-                activeClassName={"paginationActive"}
-              />
-            )} */}
             {!dataSearch.length && (
               <Paginate changePage={changePage} pageCount={pageCount} />
             )}

@@ -610,6 +610,13 @@ h2.section-title {
 }
 /* end style page itinerary **/
 
+.itinerary-list--container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
 @media only screen and (min-width: 576px) {
   .media-scroller {
     margin: 0 -2.5rem;

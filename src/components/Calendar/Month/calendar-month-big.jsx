@@ -33,7 +33,7 @@ export default function CalendarMonthBig(props) {
     e.stopPropagation()
     console.log(event)
     if (event && event !== '') {
-      navigate(`/demo-page/itinerary/${event}`)
+      navigate(`/itinerary/${event}`)
     }
   }
 
