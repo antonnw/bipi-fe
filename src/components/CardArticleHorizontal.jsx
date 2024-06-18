@@ -130,7 +130,7 @@ export function CardArticleHorizontal(props) {
       <div className="innerContainer">
         <div className="image-section">
           <a href={`/articles/${article.slug}`}>
-            <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
+            <ImageComponent src={isImage(article.thumbnail) ? article.thumbnail : article.image ? article.image : blankImg} alt={article.imageCaption} />
           </a>
         </div>
 

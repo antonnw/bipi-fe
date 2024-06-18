@@ -105,7 +105,7 @@ export default function AttachmentForm(props) {
       </div>
 
       <div className='form-input-group'>
-        <UploadForm selectedFile={selectedFile} setSelectedFile={setSelectedFile} handleUploadChange={handleUploadChange} isUploading={isUploading} />
+        <UploadForm selectedFile={selectedFile} setSelectedFile={setSelectedFile} handleUploadChange={handleUploadChange} isUploading={isUploading} directUplad />
         {showAlert && <p style={{ color: 'red', fontWeight: 600 }}>{alertMessage ? alertMessage : 'Upload failed, try again...'}</p>}
         <div>
           {uploadProgress > 0 && 

@@ -114,7 +114,7 @@ export function Navbar(props) {
     {
       name: "Itinerary",
       icon: "fa-lg fa-regular fa-rectangle-list pe-2 pe-lg-0",
-      href: "/itinerary",
+      href: "/itineraries",
     },
     {
       name: "Notification",

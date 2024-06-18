@@ -146,7 +146,7 @@ export function RecommendedArticles(props) {
           ? articles.map((article, index) => (
               <Card key={index}>
                 <div className="image mt-1 d-md-none d-lg-block">
-                  <ImageComponent src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} alt={article.imageCaption} />
+                  <ImageComponent src={isImage(article.thumbnail) ? article.thumbnail : article.image ? article.image : blankImg} alt={article.imageCaption} />
                 </div>
                 <div className="card-text">
                   <p className="username">

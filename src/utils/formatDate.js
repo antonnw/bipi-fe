@@ -8,3 +8,16 @@ export function checkValidDate(dateString) {
   const parsedDate = parseISO(dateString);
   return isValid(parsedDate);
 }
+
+export const getDateTime = (dateString) => {
+  const date = new Date(dateString);
+
+  return {
+      years: date.getFullYear(),
+      months: date.getMonth(),
+      days: date.getDate(),
+      hours: date.getHours(),
+      minutes: date.getMinutes(),
+      seconds: date.getSeconds()
+  };
+};

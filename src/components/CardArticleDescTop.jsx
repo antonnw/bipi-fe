@@ -100,7 +100,7 @@ export function CardArticleDescTop(props) {
       </div>
       <div className="inner">
         <a href={`/articles/${article.slug}`}>
-          <img src={!isImage(article.thumbnail) ? blankImg : article.thumbnail} className="card-img-top" alt={props.title} />
+          <img src={isImage(article.thumbnail) ? article.thumbnail : article.image ? article.image : blankImg} className="card-img-top" alt={props.title} />
         </a>
       </div>
     </ArticleDescTop>

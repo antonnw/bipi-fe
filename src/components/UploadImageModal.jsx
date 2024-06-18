@@ -5,6 +5,8 @@ import Cropper from "react-easy-crop";
 import getCroppedImg from "./cropImage/EasyCrop";
 import { useMediaQuery } from "react-responsive";
 
+import Resizer from 'react-image-file-resizer';
+
 const Container = styled.div`
   .btn-close {
     margin-left: 0;
@@ -109,6 +111,8 @@ export function UploadImageModal({
   imagePreview,
   indexGallery,
   imageEdit,
+  imageThumbnail,
+  setImageThumbnail
 }) {
   
   const isMobile = useMediaQuery({ maxWidth: 767 })
@@ -148,14 +152,23 @@ export function UploadImageModal({
     return resized_base64;
   }
 
-  const encodeFileBase64 = (file) => {
+  const encodeFileBase64 = (file, fileName, setImage) => {
     var reader = new FileReader();
     if (file) {
       reader.readAsDataURL(file);
       reader.onload = () => {
         var Base64 = reader.result;
-        reduce_image_file_size(Base64)
-        setImageBase64(Base64);
+        if (!setImage) {
+          reduce_image_file_size(Base64)
+          setImageBase64(Base64);
+          return setErrorImage(false)
+        }
+
+        setImage({
+          filename: imageName,
+          base64: Base64,
+          imageCaption,
+        });
         setErrorImage(false)
       };
       reader.oneerror = (error) => {
@@ -350,6 +363,23 @@ export function UploadImageModal({
       setImagePreview(url);
       encodeFileBase64(file, file.name);
       setOpenCrop(false);
+      if (file) {
+        console.log('original file', file)
+        const maxSide = Math.max(file.width, file.height);
+        console.log(maxSide)
+        Resizer.imageFileResizer(
+          file,
+          maxSide, // original width
+          maxSide, // original height
+          'WEBP', // format
+          100, // quality
+          0, // rotation
+          (uri) => {
+            encodeFileBase64(file, file.name, setImageThumbnail);
+          },
+          'blob' // output type
+        );
+      }
     } catch (error) {
       throw error;
     }

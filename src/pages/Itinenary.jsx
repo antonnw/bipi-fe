@@ -2,7 +2,7 @@ import { useEffect, useState, useRef, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import styled from "styled-components";
-import { Metadata, CalendarMonthMini, CalendarMonthBig, CalendarWeek, CalendarDay, ModalComponent, DatePickerComponent, TimezoneComponent, Dropdown, ComingSoon } from "./../components"
+import { Metadata, CalendarMonthMini, CalendarMonthBig, CalendarWeek, CalendarDay, ModalComponent, DatePickerComponent, TimezoneComponent, Dropdown, ComingSoon, UploadForm } from "./../components"
 
 import { formatDistance } from 'date-fns';
 
@@ -11,14 +11,15 @@ import "react-color-palette/css";
 
 import { useMediaQuery } from "react-responsive";
 import { formatDate } from '../utils/formatDate';
-import { randomHexColor } from '../utils/generateFunction';
 
-import { getItineraries, createItinerary, removeItinerary, updateItinerary } from '../data/itinerary.js';
+import { getItineraries, createItinerary, removeItinerary, updateItinerary } from '../data/itinerary';
 import { getCountries } from '../data/articles';
-import ItineraryList from './../data/json/Itinerary.json'
 
 import Swal from 'sweetalert2';
 import AuthContext from '../components/shared/AuthContext';
+import { imageToBase64, } from '../utils/uploadFile';
+import { checkIsImage } from '../utils/image-check';
+import { getFileName } from '../utils/getFileName';
 
 const Style = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -432,6 +433,7 @@ export function Itinenary(props) {
   const [itineraryEndDate, setItineraryEndDate] = useState(new Date());
   const [tripStartDate, setTripStartDate] = useState(new Date());
   const [tripEndDate, setTripEndDate] = useState(new Date());
+  const [selectedThumbnail, setSelectedThumbnail] = useState(null)
 
   const [countries, setCountries] = useState([])
   const [itineraryDestinationCountry, setItineraryDestinationCountry] = useState('')
@@ -502,6 +504,14 @@ export function Itinenary(props) {
       })
     }
 
+    let thumbnail = { name: '', base64: ''};
+    if (selectedThumbnail) {
+      thumbnail = {
+        name: selectedThumbnail.name,
+        base64: await imageToBase64(selectedThumbnail)
+      }
+    }
+
     const payload = {
       name: itineraryName,
       startDate: formatDate(itineraryStartDate, 'yyyy-MM-dd HH:mm:ss'),
@@ -509,6 +519,7 @@ export function Itinenary(props) {
       color: colorItinerary.hex,
       destinationCountry: itineraryDestinationCountry,
       trips: tripDetailList,
+      thumbnail: thumbnail ? thumbnail : null
     }
 
     const result = await createItinerary(payload);
@@ -528,21 +539,33 @@ export function Itinenary(props) {
       title: 'Success enter itinerary...',
       icon: 'success',
     }).then((res) => {
-      if (res.isConfirmed) navigate(`/demo-page/itinerary/${result.data.data.id}`, { replace: true })
+      if (res.isConfirmed) navigate(`/itinerary/${result.data.data.id}`, { replace: true })
     })
   }
 
   const handleRemoveItinerary = async(id) => {
-    const result = await removeItinerary(id)
-    if (!result.data) {
-      alert(`Failed remove itinerary...`)
-      return;
-    }
-
-    alert(`Success remove itinerary...`)
+    Swal.fire({
+      title: 'Are you sure to delete this itinerary ?',
+      text: 'this action will delete itinerary permanently',
+      icon: 'warning',
+      showCancelButton: true,
+      cancelButtonColor: '#198754',
+      confirmButtonColor: '#dc3545'
+    }).then(async(res) => {
+      if (res.isConfirmed) {
+        const result = await removeItinerary(id)
+        if (!result.data) {
+          return Swal.fire({title: 'Remove itinerary Failed', text: 'Error Occured', icon: 'error' });
+        }
+        Swal.fire({
+          title: 'Remove itinerary success...',
+          icon: 'success'
+        }).then(res => { navigate(0) })
+      }
+    })
   }
 
-  const handleViewUpdateItinerary = (itinerary) => {
+  const handleViewUpdateItinerary = async(itinerary) => {
     if (itinerary) {
       setUpdatedItinerary(itinerary)
       setIsModeUpdate(true)
@@ -558,19 +581,33 @@ export function Itinenary(props) {
         hex: itinerary.color
       }))
       setItineraryDestinationCountry(itinerary.destinationCountry)
+      setSelectedThumbnail(itinerary.thumbnail)
     }
   }
 
   const onUpdateSubmitItinerary = async() => {
     setIsSubmit(true)
 
-    if (!itineraryName || !itineraryDestinationCountry) {
+    if (!itineraryName || !itineraryDestinationCountry || !selectedThumbnail) {
       setIsSubmit(false)
       return Swal.fire({
         title: 'Failed enter itinerary...',
         text: 'Fill all the forms',
         icon: 'error',
       })
+    }
+
+    let thumbnail = null
+    if (checkIsImage(selectedThumbnail)) {
+      thumbnail = {
+        name: getFileName(selectedThumbnail),
+        base64: ''
+      }
+    } else {
+      thumbnail = {
+        name: selectedThumbnail.name,
+        base64: await imageToBase64(selectedThumbnail)
+      }
     }
 
     const payload = {
@@ -580,6 +617,7 @@ export function Itinenary(props) {
       color: colorItinerary.hex,
       destinationCountry: itineraryDestinationCountry,
       trips: tripDetailList,
+      thumbnail: thumbnail ? thumbnail : null,
     }
 
     if (updatedItinerary) {
@@ -604,7 +642,6 @@ export function Itinenary(props) {
         if (res.isConfirmed) navigate(0, { replace: true })
       })
     }
-
 
   }
 
@@ -641,6 +678,11 @@ export function Itinenary(props) {
     }))
     setItineraryDestinationCountry('')
     setUpdatedItinerary(null)
+    setSelectedThumbnail(null)
+  }
+
+  const handleThumbnailChange = (e) => {
+    setSelectedThumbnail(e.target.files[0])
   }
 
   /** handle fetching calendar */
@@ -679,7 +721,9 @@ export function Itinenary(props) {
               start: new Date(tripItem.startDate),
               end: new Date(tripItem.endDate),
               colorEvent: tripItem.color,
-              categoryEvent: tripItem.categoryTrip
+              categoryEvent: tripItem.categoryTrip,
+              startTimeZone: tripItem.startDateTz,
+              endTimeZone: tripItem.endDateTz,
             }))
 
             result.push(...modifiedTrips);
@@ -732,12 +776,12 @@ export function Itinenary(props) {
     }
   }, [focusedDate, isFormInputLoaded, isSelectedDateSame])
 
-  if (!isDemo) return (
-    <Style className="mt-5 px-2 d-flex">
-      <Metadata page={window.location.href} titlePage={`Itinerary • Bipi World`} isPublic />
-      <ComingSoon />
-    </Style>
-  ) 
+  // if (!isDemo) return (
+  //   <Style className="mt-5 px-2 d-flex">
+  //     <Metadata page={window.location.href} titlePage={`Itinerary • Bipi World`} isPublic />
+  //     <ComingSoon />
+  //   </Style>
+  // )
 
   return (
     <Style className="mt-5 px-2 d-flex">
@@ -746,8 +790,8 @@ export function Itinenary(props) {
       <ContainerHeader>
         <div className='header-desktop'>
           <div className='title-section'>
-            <h1>Itinerary</h1>
-            <input type='input' placeholder='Search...' className='search-bar' /> 
+            <h1>Your Itineraries</h1>
+            {/* <input type='input' placeholder='Search...' className='search-bar' />  */}
           </div>
 
           <div className='view-option-container d-none'>
@@ -857,7 +901,7 @@ export function Itinenary(props) {
 
                         <div className='option-pop-up' style={{ display: `${showAction === index ? 'block' : 'none'}` }}>
                           <ul>
-                            <li onClick={() => navigate(`/demo-page/itinerary/${data.id}`)}>
+                            <li onClick={() => navigate(`/itinerary/${data.id}`)}>
                               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -916,6 +960,12 @@ export function Itinenary(props) {
           </div>
 
           <div className='form-input-group'>
+            <label htmlFor="">Thumbnail / Cover (optional)</label>
+            <UploadForm selectedFile={selectedThumbnail} setSelectedFile={setSelectedThumbnail} handleUploadChange={handleThumbnailChange} acceptedFile={'image/png, image/jpg, image/jpeg'} isUploading={selectedThumbnail} />
+          </div>
+
+          <div className='form-input-group'>
+            <label htmlFor="">Color</label>
             <ColorPicker color={colorItinerary} onChange={setColorItinerary} height={150} hideInput={["rgb", "hsv", "hex"]} />
           </div>
 
