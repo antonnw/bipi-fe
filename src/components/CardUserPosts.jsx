@@ -257,8 +257,6 @@ const ArticleStyle = styled.div`
 
 export function CardUserPosts(props) {
   const { article, deleteArticle, comment, type, restoreArticle, setDeleteBeforeDate } = props;
-
-  console.log(comment)
   const date = new Date(article?.updatedAt);
   const dateComment = new Date(comment?.updatedAt);
 
