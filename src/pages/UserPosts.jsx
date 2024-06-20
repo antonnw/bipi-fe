@@ -122,6 +122,7 @@ export function UserPosts() {
           <h2 className="d-none">article Published</h2>
           <ButtonPlus href="/post?mode=add">&#43;</ButtonPlus>
         </div>
+
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 " style={{ borderBottom: "1px grey solid" }}>
           <div className="d-flex scroll ">
             {tabs.map((item, index) => (
@@ -129,6 +130,7 @@ export function UserPosts() {
             ))}
           </div>
         </div>
+
         <div className="row g-4 justify-content-between">
           <div className="col-sm-12 col-md-8 col-lg-7">
             <div className="flex flex-column gap-4">

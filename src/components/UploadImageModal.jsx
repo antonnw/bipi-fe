@@ -364,9 +364,7 @@ export function UploadImageModal({
       encodeFileBase64(file, file.name);
       setOpenCrop(false);
       if (file) {
-        console.log('original file', file)
         const maxSide = Math.max(file.width, file.height);
-        console.log(maxSide)
         Resizer.imageFileResizer(
           file,
           maxSide, // original width
