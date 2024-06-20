@@ -543,6 +543,7 @@ export function PostForm({ mode, idArticle }) {
     setIsUpdateSubmit(true)
     setSaved(true);
     Swal.showLoading();
+
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -552,6 +553,7 @@ export function PostForm({ mode, idArticle }) {
       slug: slug ? slug : articleEdit?.slug,
       content: content ? content : articleEdit?.content,
       image: imageFeatured,
+      imageThumbnail,
       hasMap: isLocation,
       placeName: placeName,
       placeAddress: placeAddress,
@@ -612,6 +614,7 @@ export function PostForm({ mode, idArticle }) {
     setIsUpdateSaveSubmit(true)
     setSaved(true);
     Swal.showLoading();
+
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -621,6 +624,7 @@ export function PostForm({ mode, idArticle }) {
       slug: slug ? slug : articleEdit?.slug,
       content: content ? content : articleEdit?.content,
       image: imageFeatured,
+      imageThumbnail,
       hasMap: isLocation,
       placeName: placeName,
       placeAddress: placeAddress,
@@ -763,18 +767,31 @@ export function PostForm({ mode, idArticle }) {
 
   // Gallery
 
-  const convertUrlToFeatured = async (image, imageCaption) => {
+  const convertUrlToFeatured = async (image, imageCaption, isThumbnail = false) => {
     try {
-      const url = image;
-      let blob = await getBlobFromUrl(url);
-      let imageData = await getDataFromBlob(blob);
-      // const filename = image.substring(image.lastIndexOf("/") + 1);
-      const fileName = getFileName(image);
-      setImageFeatured({
-        filename: fileName,
-        base64: imageData,
-        imageCaption: imageCaption,
-      });
+      if (isThumbnail) {
+        const blobThumbnail = await getBlobFromUrl(image)
+        let imageData = await getDataFromBlob(blobThumbnail)
+        const thumbnailName = getFileName(image)
+
+        setImageThumbnail({
+          filename: thumbnailName,
+          base64: imageData,
+          imageCaption,
+        })
+      } else {
+        const url = image;
+        let blob = await getBlobFromUrl(url);
+        const imageData = await getDataFromBlob(blob);
+        // const filename = image.substring(image.lastIndexOf("/") + 1);
+        const fileName = getFileName(image);
+
+        setImageFeatured({
+          filename: fileName,
+          base64: imageData,
+          imageCaption: imageCaption,
+        });
+      }
     } catch (err) {
       return null;
     }
@@ -849,9 +866,10 @@ export function PostForm({ mode, idArticle }) {
 
       if (res.code !== 200) {
       }
+
       setArticleEdit(res.data);
       const SEOKeyword = res.data?.SEOKeyword ? res.data.SEOKeyword.includes(',') ? res.data?.SEOKeyword.split(',') : [res.data?.SEOKeyword] : [];
-      // if (mode === "edit") {
+
       setTitle(res.data.title);
       setSlug(res.data.slug);
       setPublishStatus(res.data.publishStatus);
@@ -864,12 +882,13 @@ export function PostForm({ mode, idArticle }) {
       setContent(parseLinesForm(res.data.content));
       setIsSubArticle(res.data?.isSubArticle);
       convertUrlToFeatured(res.data.image, res.data?.imageCaption);
+      convertUrlToFeatured(res.data?.thumbnail ?? '', res.data?.imageCaption, true);
       convertUrlToImageData(res.data?.subArticles);
       res.data?.articleGallery.map((gallery, index) => {
-        convertUrlToGallery(gallery);
+        return convertUrlToGallery(gallery);
       });
       res.data?.subArticles.map((article, index) => {
-        setListSubArticle(currentList => [
+        return setListSubArticle(currentList => [
           ...currentList,
           {
             id: article.id,
@@ -881,12 +900,9 @@ export function PostForm({ mode, idArticle }) {
       res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
       setSEODescription(res.data?.SEODescription);
       setSEOKeyword(SEOKeyword)
-      // }
-
     };
-    if (mode === "edit") {
-      getArticles();
-    }
+
+    if (mode === "edit") getArticles();
   }, [idArticle]);
 
   return (

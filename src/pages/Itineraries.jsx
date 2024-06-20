@@ -12,6 +12,9 @@ import { formatDate, getDateTime } from '../utils/formatDate';
 import AuthContext from '../components/shared/AuthContext';
 import { useCallbackState } from '../hooks';
 
+import { checkIsImage } from '../utils/image-check';
+import blankImg from "./../assets/images/404.svg";
+
 import { HiLocationMarker, HiOutlineSearch, HiArrowNarrowLeft, HiArrowNarrowRight, HiOutlineX } from "react-icons/hi";
 import { FaBookOpen, FaPen, FaSearchLocation, FaHubspot } from "react-icons/fa";
 
@@ -1053,11 +1056,14 @@ export function Itineraries() {
 
           <TopItinerariesContainer isFetching={isFetchingImage}>
             {!isFetchingImage 
-              ? topDestinationImages.slice(0, 5).map((img, idx) => (
-                <GridItem key={idx} className={`${idx < 2 ? 'row--2-column' : idx > 4 ? 'row--1-column' : 'row--3-column'}`}>
-                  <img src={img.image} alt={`img ${idx}`} />
-                </GridItem>
-              ))
+              ? topDestination.length > 0 
+                ? topDestinationImages.slice(0, 5).map((img, idx) => (
+                  <GridItem key={idx} className={`${idx < 2 ? 'row--2-column' : idx > 4 ? 'row--1-column' : 'row--3-column'}`}>
+                    <ImageComponent src={img?.image ?? blankImg} alt={`img ${idx}`} />
+                  </GridItem>
+                  ))
+                :
+                  <>No Data...</>
               :
               <div className='w-100 d-flex justify-content-center'><LoadingScreen /></div>
             }

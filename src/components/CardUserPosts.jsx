@@ -6,6 +6,7 @@ import moment from "moment";
 
 import blankImg from "../assets/images/404.svg";
 import { ImageComponent } from '../components'
+import { checkIsImage } from "../utils/image-check";
 
 const DeleteButton = styled.i`
   cursor: pointer;
@@ -256,15 +257,10 @@ const ArticleStyle = styled.div`
 
 export function CardUserPosts(props) {
   const { article, deleteArticle, comment, type, restoreArticle, setDeleteBeforeDate } = props;
-  function isImage(url) {
-    return /(.jpg|.jpeg|.png|.webp|.avif|.gif|.svg|)$/.test(url);
-  }
+
+  console.log(comment)
   const date = new Date(article?.updatedAt);
   const dateComment = new Date(comment?.updatedAt);
-
-  const parseLines = (value) => {
-    return value.replace("<br/>", ' ');
-  };
 
   useEffect(() => {
     if (setDeleteBeforeDate && type !== 'comments') {
@@ -277,9 +273,20 @@ export function CardUserPosts(props) {
       <div className="image">
         <a href={type !== "deleted" && type !== 'comments' ? type !== 'draft' ? `/articles/${article?.slug}` : `/articles/preview/${article?.slug}` : `/articles/${comment?.article?.slug}?comment=${comment?.id || ''}`}>
           {type !== "comments" ? (
-            <ImageComponent src={isImage(article?.image) && article?.image} alt={article?.imageCaption} />
+            <ImageComponent
+              src={article.thumbnail && checkIsImage(article?.thumbnail) ? article.thumbnail : article.image && checkIsImage(article?.image) ? article?.image : blankImg}
+              alt={article?.imageCaption}
+            />
           ) : (
-            <ImageComponent src={!isImage(comment?.article?.image) && !article?.image ? blankImg : comment?.article?.image} className="me-3" alt={comment?.article?.imageCaption} />
+            <ImageComponent
+              src={comment.article && comment.article.thumbnail && checkIsImage(comment.article.thumbnail) 
+                ? comment.article.thumbnail
+                : comment.article && comment.article.image && checkIsImage(comment.article.image)
+                  ? comment.article.image
+                  : blankImg}
+              className="me-3"
+              alt={comment?.article?.imageCaption}
+            />
           )}
         </a>
       </div>
