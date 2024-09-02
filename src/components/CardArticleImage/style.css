@@ -1,12 +1,12 @@
 .card-article-image--container {
-  width: 250px;
-  height: 300px;
+  /* width: 250px; move to inline style */
+  /* height: 300px; move to inline style */
   display: flex;
 
   color: white;
 
   overflow: hidden;
-  border-radius: 12px;
+  /* border-radius: 12px; move to inline style */
 
   padding: 0.5rem;
 

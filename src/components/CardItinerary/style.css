@@ -20,7 +20,7 @@
     flex-shrink: 0;
     overflow: hidden;
     border: 0px;
-    border-radius: 8px;
+    border-radius: 18px;
     position: relative;
   }
   
@@ -90,7 +90,30 @@
 
   .range-date {
     font-size: 0.9em;
-    font-weight: 500;
+    font-weight: 600;
+  }
+
+  .content {
+    font-size: 0.9em;
+    display: block;
+    width: 80px; 
+    text-overflow: ellipsis;
+    overflow: hidden; 
+    white-space: nowrap;
+  }
+}
+
+.card-content-table {
+  border-collapse: collapse;
+  width: 100%;
+
+  td {
+    padding: 0;
+    vertical-align: top;
+
+    &:last-child {
+      padding-left: 0.5rem;
+    }
   }
 }
 
@@ -100,6 +123,10 @@
 
     .image-section {
       width: 37%;
+    }
+
+    .content {
+      width: 120px;
     }
   }
 }
@@ -126,6 +153,10 @@
     .card-text {
       font-size: 12px;
     }
+
+    .content {
+      width: 250px; 
+    }
   }
 }
 
@@ -147,11 +178,9 @@
   
     .card-body {
       width: 71%;
+      padding: 0 0 0.5rem;
     }
   }
 }
 
-
-@media only screen and (min-width: 992px) {
-
-}
+@media only screen and (min-width: 992px) {}
