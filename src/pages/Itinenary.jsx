@@ -688,17 +688,12 @@ export function Itinenary(props) {
   /** handle fetching calendar */
   useEffect(() => {
     async function fetchingItinerary() {
-      const query = `?limit=10&userId=${user.id}`
+      const query = `?limit=10&createdBy=${user.username}`
       const result = await getItineraries(query);
 
-      if (result?.code !== 200) {
-        console.log('failed fetching itineraries')
-        setIsFetching(false)
-        return;
-      }
+      if (result?.code !== 200) return setIsFetching(false);
 
       const itineraries = result?.data
-      // const itineraries = ItineraryList?.data
 
       if (itineraries.length > 0) {
         const plannedDate = itineraries.map((data) => [formatDate(data?.startDate, 'yyyy-MM-dd'), formatDate(data?.endDate, 'yyyy-MM-dd'), data?.color])
@@ -782,6 +777,8 @@ export function Itinenary(props) {
   //     <ComingSoon />
   //   </Style>
   // )
+
+  useEffect(() => {console.log(user)}, [user])
 
   return (
     <Style className="mt-5 px-2 d-flex">

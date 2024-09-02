@@ -178,15 +178,23 @@ const GridItem = styled.div`
 `;
 
 const TagFlag = styled.span`
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.7rem;
   margin: 0;
 
   border-radius 9999px;
   border: 1px solid black;
 
-  font-size: 1em;
   font-weight: 600;
   cursor: pointer;
+  font-size: 0.9em;
+  
+  min-width: 100px;
+  max-width: 130px;
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   &:hover {
     background: gray;
@@ -196,6 +204,15 @@ const TagFlag = styled.span`
   &.active {
     background: black;
     color: white;
+  }
+
+  @media only screen and (min-width: 768x) {
+    padding: 0.5rem 1rem;
+    font-size: 1em;
+
+    min-width: 150px;
+    max-width: 180px;
+    text-align: center;
   }
 `;
 
@@ -231,7 +248,8 @@ const LandingPage = styled.div`
   }
 
   .widget {
-    padding: 0.5rem 1.5rem;
+    // padding: 0.5rem 1.5rem;
+    padding: 0.5rem 0.8rem 0.5rem 1.5rem;
     border-radius: 9999px;
 
     display: flex;
@@ -268,6 +286,7 @@ const LandingPage = styled.div`
       color: black;
       font-weight: 600;
       font-size: 0.9em;
+      line-height: 1;
     }
 
     .text-widget {
@@ -316,6 +335,7 @@ const LandingPage = styled.div`
   
 
     .widget {
+
       .where--container {
         flex: 1;
       }
@@ -335,7 +355,7 @@ const LandingPage = styled.div`
     }
 
     .widget {
-      padding: 0.5rem 1.5rem;
+      // padding: 0.5rem 1.5rem;
       margin-top: 3rem;
 
       .title-widget {
@@ -364,7 +384,7 @@ const LandingPage = styled.div`
     }
 
     .widget {
-      padding: 0.5rem 2rem;
+      // padding: 0.5rem 2rem;
       width: 70%;
     }
   }
@@ -494,9 +514,16 @@ const TopItineraries = styled.div`
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 0.7rem;
 
     margin-top: 1rem;
+  }
+
+  
+  @media only screen and (min-width: 768px) {
+    .list-country {
+      gap: 1rem;
+    }
   }
 `;
 
@@ -600,14 +627,6 @@ const OurItineraries = styled.div`
   @media only screen and (min-width: 510px) {
     
     margin: 5rem 0;
-
-    .card-stories {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-    }
   }
 
   @media only screen and (min-width: 630px) {
@@ -643,12 +662,22 @@ const OurItineraries = styled.div`
     .content-section {
       width: 50%;
     }
-
+  }
+  
+  @media only screen and (min-width: 992px) {
     .card-stories {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    
+      padding: 2.5rem 0;
 
       .text-info--wrapper {
         align-items: start;
       }
+
     }
   }
 `;

@@ -277,7 +277,7 @@ export function Articles() {
           <div className="d-flex align-items-center gap-3">
             {!isFetching 
               ? articles.length
-                ? articles.slice(0, 10).sort((a, b) => b.views - a.views).map((article, index) => <CardArticleImage key={index} data={article} /> ) 
+                ? articles.slice(0, 10).sort((a, b) => b.views - a.views).map((article, index) => <CardArticleImage key={index} data={article} width={`250px`} /> ) 
                 : <NoData />
               : ''
             }
