@@ -11,6 +11,7 @@ import { FaRegNewspaper, FaBell, FaChevronDown } from "react-icons/fa6";
 import { HiOutlineCog8Tooth } from "react-icons/hi2";
 
 import icNotification from '../assets/images/ic_notification.svg'
+import { useScrollDirection } from "../hooks/scrollDirectionCheck";
 
 const TopNav = styled.div`
   width: 100%;
@@ -21,10 +22,11 @@ const TopNav = styled.div`
   align-items: center;
 
   position: fixed;
-  top: 0;
+  top: ${(props) => props.top ? props.top : '0'};
   overflow: hidden;
   background: white;
   z-index: 100;
+  transition: top 0.5s ease;
 
   padding: 0 1rem;
   margin: 0;
@@ -108,6 +110,8 @@ export function TopNavigation(props) {
 
   const currentPage = window.location.pathname;
 
+  const scrollDirection = useScrollDirection()
+
   const [userNotif, setUserNotif] = useState([]);
 
   const rightMenus = [
@@ -144,7 +148,7 @@ export function TopNavigation(props) {
   }, [user])
 
   return(
-    <TopNav currentLocation={location.pathname} currentUser={user?.username}>
+    <TopNav top={scrollDirection === 'down' ? '-6rem' : '0'} currentLocation={location.pathname} currentUser={user?.username}>
       <div className="m-0">
         {location.pathname === '/articles' ? <SearchBar placeholder="Where do you travel?" page={window.location.pathname.includes('/news') ? 'news' : 'article'} /> : 
         location.pathname === '/' || location.pathname === '/top-buddies' 

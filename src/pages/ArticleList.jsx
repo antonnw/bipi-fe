@@ -104,7 +104,7 @@ export function ArticleList() {
               </div>
             )}
 
-            <div className="flex flex-column gap-4 mt-4">{articles?.length ? displayUser : "Your search did not match any articles"}</div>
+            <div className="flex flex-column gap-4 mt-4">{articles?.length > 0 ? displayUser : "Your search did not match any articles"}</div>
             {/* {articles?.length > 0 && (
               <ReactPaginate
                 breakLabel="..."
@@ -122,7 +122,7 @@ export function ArticleList() {
                 activeClassName={"paginationActive"}
               />
             )} */}
-            {articles.length && (
+            {articles.length > 0 && (
               <Paginate changePage={changePage} pageCount={pageCount} />
             )}
           </div>

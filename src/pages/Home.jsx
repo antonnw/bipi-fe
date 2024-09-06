@@ -1,5 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useState, useEffect, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { Metadata,  CardArticleDescBottom, Button, CardArticleDescTop, CardArticleHorizontal, HighlightNews, TopContributor, NoData, PopupCampaign, LoadingScreen } from "../components";
 import "./style.css";
 import * as articlesData from "../data/articles";
@@ -15,6 +16,7 @@ import Jumbotron from '../assets/images/jumbotron.webp'
 import Jumbotron2 from '../assets/images/jumbotron2.webp'
 
 export function Home() {
+  const navigate = useNavigate();
   const [articlesTraveler, setArticlesTraveler] = useState([]);
   const [articles, setArticles] = useState([]);
   const [selectCountry, setSelectCountry] = useState();
@@ -79,7 +81,7 @@ export function Home() {
     const getArticles = async () => {
       const filterByCountry = selectCountry ? `&countryId=${selectCountry}` : "";
 
-      const queryParam = `?limit=50&createdByGroup=admin${filterByCountry}`;
+      const queryParam = `?limit=-1&createdByGroup=admin${filterByCountry}`;
       const res = await articlesData.getArticles(queryParam);
       if (res.code !== 200) {
         setArticles(() => []);
@@ -87,7 +89,7 @@ export function Home() {
       }
       setArticles(() => res.data);
 
-      const queryParamTraveler = `?limit=50&createdByGroup=traveler${filterByCountry}`;
+      const queryParamTraveler = `?limit=-1&createdByGroup=traveler${filterByCountry}`;
       const res2 = await articlesData.getArticles(queryParamTraveler);
       if (res2.code !== 200) {
         setArticlesTraveler(() => []);
@@ -367,7 +369,7 @@ export function Home() {
               <div className="scroll">
                 <div className="d-flex">
                   {dataSearch.map((data) => (
-                    <Button key={data} className="btn btn-outline-dark" text={data}></Button>
+                    <Button key={data} className="btn btn-outline-dark" text={data} onClick={() => navigate(`/article-list?search=${data}`)}></Button>
                   ))}
                 </div>
               </div>
