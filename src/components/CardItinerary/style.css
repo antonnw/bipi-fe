@@ -26,6 +26,8 @@
   
   .card-body {
     width: 70%;
+    overflow: hidden;
+    margin: 0.7rem 0;
   }
 
   .user-profile--container {
@@ -35,6 +37,8 @@
     gap: 5px;
 
     cursor: pointer;
+
+    ._ {}
 
     img {
       width: 20px;
@@ -73,16 +77,11 @@
     font-size: 11px;
     font-weight: bolder;
   }
-  
-  .card-body {
-    overflow: hidden;
-    margin-top: 0.7rem;
-  }
 
   .flag-country {
     padding: 0.2rem 0.5rem;
     font-weight: 500;
-    font-size: 0.9em;
+    font-size: 0.8em;
     color: white;
     width: fit-content;
     border-radius: 18px;
@@ -108,6 +107,7 @@
   width: 100%;
 
   td {
+    font-size: 0.8em;
     padding: 0;
     vertical-align: top;
 
@@ -120,6 +120,8 @@
 
 @media only screen and (min-width: 400px) {
   .card-itineray--container {
+    
+    ._ {}
 
     .image-section {
       width: 37%;
@@ -134,11 +136,21 @@
 @media only screen and (min-width: 450px) {
   .card-itineray--container {
 
+    ._ {}
+
+    .flag-country {
+      font-size: 0.9em;
+    }
+
     .image-section {
       width: 28%;
     }
     .card-body {
       width: 72%;
+    }
+
+    .content {
+      width: 160px;
     }
   }
 }
@@ -152,6 +164,14 @@
     }
     .card-text {
       font-size: 12px;
+    }
+
+    .image-section {
+      width: 29%;
+    }
+
+    .card-body {
+      width: 71%;
     }
 
     .content {
@@ -172,12 +192,12 @@
       font-size: 14px;
     }
     
-    .image-section {
+    /* .image-section {
       width: 29%;
-    }
+    } */
   
     .card-body {
-      width: 71%;
+      /* width: 71%; */
       padding: 0 0 0.5rem;
     }
   }

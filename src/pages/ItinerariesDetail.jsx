@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 
 import styled from 'styled-components'
@@ -21,14 +21,28 @@ const Container = styled.div`
   max-width: 1024px;
   
   margin: auto;
-  // padding: 4rem 0 8rem;
+  padding-top: 2rem;
+  padding-bottom ${(props) => props.pb ? props.pb : '10vh'};
   
   display: flex;
   flex-direction: column;
   background-color: #FEFDFF;
   
-  @media only screen and (min-width: 1280px) {
+  @media only screen and (min-width: 400px) {}
+
+  @media only screen and (min-width: 413px) {}
+
+  @media only screen and (min-width: 768px) {
+    padding: 4rem 0 0;
+  }
+  
+  @media only screen and (min-width: 992px) {
     padding: 8rem 0 0;
+  }
+
+  @media only screen and (min-width: 1024px) {}
+
+  @media only screen and (min-width: 1280px) {
     max-width: 1236px;
   }
 
@@ -71,7 +85,9 @@ const CardContent = styled.div`
   padding: 2rem 1.5rem;
 
   
-  @media only screen and (min-width: 768px) {
+  @media only screen and (min-width: 768px) {}
+
+  @media only screen and (min-width: 992px) {
     width: 50%;
   }
 `;
@@ -151,15 +167,24 @@ const TripItem = styled.div`
 
 const Card2 = styled.div`
   width: 100%;
-  height: 100vh;
 
   display: flex;
-  position: relative;
+  flex-direction: column;
   
-  background-image: ${(props) => props.src ? `url(${props.src})` : 'url("https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")'};
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: bottom;
+  // background-image: ${(props) => props.src ? `url(${props.src})` : 'url("https://images.unsplash.com/photo-1486299267070-83823f5448dd?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")'};
+
+  // background-repeat: no-repeat;
+  // background-size: cover;
+  // background-position: bottom;
+
+  
+  @media only screen and (min-width: 992px) {
+    flex-direction: row;
+
+    gap: 1rem;
+  }
+  
+  @media only screen and (min-width: 1024px) {}
 `;
 
 const CardOverlay = styled.div`
@@ -168,15 +193,18 @@ const CardOverlay = styled.div`
 
   transition: height 0.5s ease;
 
-  background: black;
-  border-radius: 2rem;
-
-  position: absolute;
-  bottom: 0;
+  border-radius: 0 0 2rem 2rem;
 
   display: flex;
   flex-direction: column;
-  padding: 1rem 2rem;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
   .swipe-indicator {
     width: 100px;
@@ -184,42 +212,59 @@ const CardOverlay = styled.div`
 
     align-self: center;
 
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: red;
     border-radius: 12px;
     cursor: pointer;
+
+    margin-top: 1rem;
   }
 
+  @media only screen and (min-width: 992px) {
+    width: 50%;
+    height: 100%;
+
+    border-radius: 12px;
+    
+    box-shadow: unset;
+  }
+`;
+
+const Card2Content = styled.div`
+  width: 100%;
+
   .content {
-    color: white;
+    padding: 0.5rem 1.5rem;
     
     display: flex;
     flex-direction: column;
-    margin-top: 2rem;
+    margin-top: 0.5rem;
 
     .title {
       font-size: 1.4em;
-      line-height: 1rem;
+      font-weight: 600;
+      line-height: 1.8rem;
       margin-top: 0.6rem;
       letter-spacing: 2px;
     }
 
     .code {
-        letter-spacing: 2px;
+        letter-spacing: 1.5px;
+        font-weight: 600;
         font-size: 0.7em;
     }
 
     .desc {
-      font-size: 0.9;
-      margin-top: 1rem;
+      font-size: 0.95;
+      margin: 1rem 0 0;
+      text-align: justify;
 
       // max-width: 300px;
       // white-space: nowrap;
-      // overflow: hidden;
+      overflow: hidden;
       // text-overflow: ellipsis;
 
-      
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
     }
   }
@@ -247,14 +292,22 @@ const CardOverlay = styled.div`
     .sub-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 0.7rem;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 0.5rem;
+      padding 5px 7px;
+
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 
       .photo-profile {
-        width: 28px;
-        height: 28px;
+        width: 25px;
+        height: 25px;
 
         border-radius: 9999px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
         overflow: hidden;
 
         img {
@@ -267,7 +320,8 @@ const CardOverlay = styled.div`
       span {
         font-size: 1em;
         font-weight: 400;
-        color: rgba(255, 255, 255, 0.5);
+        margin: 0;
+        padding: 0;
       }
     }
   }
@@ -275,13 +329,13 @@ const CardOverlay = styled.div`
   .trip-creator {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 2px;
   }
 
   .trip-duration {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 2px;
   }
 
   .trip-list {
@@ -310,6 +364,15 @@ const CardOverlay = styled.div`
       }
     }
   }
+
+  
+  @media only screen and (min-width: 992px) {
+    width: 50%;
+
+    .content {
+      padding: 0 1rem;
+    }
+  }
 `;
 
 export function ItinerariesDetail() {
@@ -318,25 +381,20 @@ export function ItinerariesDetail() {
   const [itineraryDetail, setItineraryDetail] = useState(null)
   const [isFetching, setIsFetching] = useState(true)
 
-  const [overlayHeight, setOverlayHeight] = useState('21%')
-  const [overlayOpen, setOverlayOpen] = useState(false)
+  const [bannerHeight, setBannerHeight] = useState('65vh')
+  const [containerPaddingBott, setContainerPaddingBott] = useState('0')
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  let startY;
+  const bannerRef = useRef(null);
 
-  const handleTouchStart = (e) => {
-      startY = e.touches[0].clientY;
+  const updatePaddingBottom = () => {
+    if (bannerRef.current) {
+      const bannerHeight = bannerRef.current.clientHeight;
+      const viewportHeight = window.innerHeight;
+      const calculatedPadding = Math.max(viewportHeight - bannerHeight, 0); // Hitung padding bottom berdasarkan sisa ruang
+      setContainerPaddingBott(calculatedPadding);
+    }
   };
-
-  const handleTouchMove = (e) => {
-    const currentY = e.touches[0].clientY;
-    if (startY > currentY + 50) { // Swipe up
-        setOverlayHeight('60%'); // Increased height
-        setOverlayOpen(true)
-    } else if (startY < currentY - 50) { // Swipe down
-        setOverlayHeight('21%'); // Original height
-        setOverlayOpen(false)
-      }
-};
 
   useEffect(() => {
     const fetchingData = async(id) => {
@@ -381,10 +439,60 @@ export function ItinerariesDetail() {
     }
   }, [params])
 
+  useEffect(() => {
+    updatePaddingBottom();
+
+    const handleScrollOrTouchMove = () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const triggerHeight = 50; // Misalkan perubahan terjadi jika scroll lebih dari 50px
+  
+      if (scrollTop > triggerHeight && !isScrolled) {
+        setBannerHeight('25vh'); // Mengubah tinggi div pertama menjadi 1/4
+        setIsScrolled(true); // Menandai bahwa perubahan sudah terjadi
+        setContainerPaddingBott('8rem')
+      } else if (scrollTop <= triggerHeight && isScrolled) {
+        setBannerHeight('65vh'); // Mengembalikan tinggi div pertama ke 3/4
+        setIsScrolled(false); // Menandai bahwa tinggi sudah kembali ke awal
+        setContainerPaddingBott('0')
+      }
+    };
+  
+    // Menggunakan `touchmove` untuk menangani scroll pada perangkat mobile
+    const onScrollOrTouchMove = () => {
+      window.requestAnimationFrame(handleScrollOrTouchMove);
+    };
+  
+    // Menambahkan event listener untuk scroll dan touchmove
+    window.addEventListener('scroll', onScrollOrTouchMove, { passive: true });
+    window.addEventListener('touchmove', onScrollOrTouchMove, { passive: true });
+  
+    // Bersihkan event listener ketika komponen di-unmount
+    return () => {
+      window.removeEventListener('scroll', onScrollOrTouchMove);
+      window.removeEventListener('touchmove', onScrollOrTouchMove);
+    };
+
+  }, [isScrolled])
+
+  useEffect(() => {
+    // Menambahkan event listener untuk resize
+    const handleResize = () => {
+      updatePaddingBottom(); // Update padding saat ukuran layar berubah
+    };
+    
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  useEffect(() => {console.log(containerPaddingBott)}, [containerPaddingBott])
+
   if (isFetching || !itineraryDetail) return <div className='d-flex justify-content-center align-items-center' style={{ padding: '20rem 0' }}><LoadingScreen /></div>
 
   return (
-    <Container>
+    <Container pb={containerPaddingBott + 'px'}>
       <Card src={itineraryDetail?.thumbnail ?? 'https://plus.unsplash.com/premium_photo-1676393904171-738ff11eceaa?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'}>
         <CardContent>
           <div className='d-flex mb-4'>
@@ -431,77 +539,69 @@ export function ItinerariesDetail() {
         </CardContent>
       </Card>
 
-      <Card2 src={itineraryDetail?.thumbnail ?? 'https://plus.unsplash.com/premium_photo-1676393904171-738ff11eceaa?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'}>
-        <CardOverlay
-          height={overlayHeight}>
-          <div 
-            className='swipe-indicator' 
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}></div>
-          <div className='content'>
-            {overlayOpen 
-              ? <>
-                  <span className='code'>Code : #{itineraryDetail.code}</span>
-                  <h1 className='title'>{itineraryDetail?.name ?? ''}</h1>
-
-                  <p className='desc'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-
-                  <div class='detail-content hor'>
-                    <div className='trip-creator'>
-                      <span className='title'>Creator</span>
-
-                      <div className='sub-title'>
-                        <div className='photo-profile'>
-                          <img src={itineraryDetail?.user?.traveler?.image ?? ''} alt={itineraryDetail?.user?.username} />
-                        </div>
-                        <span>@{itineraryDetail?.user?.username}</span>
-                      </div>
-                    </div>
-
-                    <div className='trip-duration'>
-                      <span className='title'>Duration</span>
-
-                      <div className='sub-title'>
-                        <span>
-                          {`${itineraryDetail.itineraryDuration.days} ${itineraryDetail.itineraryDuration.days > 1 ? 'Days' : 'Day'}`}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class='detail-content ver'>
-                    <div className='trip-list'>
-                      <span className='title'>
-                        Top Trips
-                        <FaPlaneDeparture className='icon' />
-                      </span>
-
-                      <ul className='list'>
-                      {itineraryDetail.itineraryTrip.length > 0
-                        ?
-                          itineraryDetail
-                          .itineraryTrip
-                          .sort((a, b) => Date.parse(new Date(a.startDate)) - Date.parse(new Date(b.startDate)))
-                          .slice(0, 3)
-                          .map((data, _) => (
-                            <li key={_} className='trip-content'>
-                              <FaRegDotCircle style={{ width: 15, height: 15 }} />
-                              <span>{data.title}</span>
-                            </li>
-                        ))
-                        :
-                        <li>No trip added...</li>
-                      }
-                      </ul>
-                    </div>
-                  </div>
-                </>
-              : <>
-                <h1 className='title'>{itineraryDetail?.name ?? ''}</h1>
-              </>
-            }
-          </div>
+      <Card2>
+        <CardOverlay height={bannerHeight} ref={bannerRef}>
+            <img src={itineraryDetail?.thumbnail ?? 'https://plus.unsplash.com/premium_photo-1676393904171-738ff11eceaa?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'} alt="itinerary's banner" />
         </CardOverlay>
+
+        <Card2Content>
+          <div className='content'>
+            <span className='code'>Code : #{itineraryDetail.code}</span>
+            <h1 className='title'>{itineraryDetail?.name ?? ''}</h1>
+
+            <p className='desc'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.</p>
+
+            <div class='detail-content hor'>
+              <div className='trip-creator'>
+                <span className='title'>Creator</span>
+
+                <div className='sub-title'>
+                  <div className='photo-profile'>
+                    <img src={itineraryDetail?.user?.traveler?.image ?? ''} alt={itineraryDetail?.user?.username} />
+                  </div>
+                  <a href="#"><span>@{itineraryDetail?.user?.username}</span></a>
+                </div>
+              </div>
+
+              <div className='trip-duration'>
+                <span className='title'>Duration</span>
+
+                <div className='sub-title'>
+                  <span>
+                    {`${itineraryDetail.itineraryDuration.days} ${itineraryDetail.itineraryDuration.days > 1 ? 'Days' : 'Day'}`}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class='detail-content ver'>
+              <div className='trip-list'>
+                <span className='title'>
+                  Top Trips
+                  <FaPlaneDeparture className='icon' />
+                </span>
+
+                <ul className='list'>
+                {itineraryDetail.itineraryTrip.length > 0
+                  ?
+                    itineraryDetail
+                    .itineraryTrip
+                    .sort((a, b) => Date.parse(new Date(a.startDate)) - Date.parse(new Date(b.startDate)))
+                    .slice(0, 3)
+                    .map((data, _) => (
+                      <li key={_} className='trip-content'>
+                        <FaRegDotCircle style={{ width: 15, height: 15 }} />
+                        <span>{data.title}</span>
+                      </li>
+                  ))
+                  :
+                  <li>No trip added...</li>
+                }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Card2Content>
       </Card2>
     </Container>
   )

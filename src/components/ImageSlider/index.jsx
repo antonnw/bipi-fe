@@ -54,7 +54,7 @@ export function ImageSlider(props) {
       <Slider {...settings}>
         {imageList.map((image, index) => 
           <div key={index}>
-            <img style={{ width: '100%', height: 'auto' }} src={image} alt={`slider ${index + 1}`} />
+            <img style={{ width: '100%', height: 'auto', objectFit: 'cover' }} src={image} alt={`slider ${index + 1}`} />
           </div>
         )}
       </Slider>
