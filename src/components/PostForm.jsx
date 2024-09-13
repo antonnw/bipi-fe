@@ -349,7 +349,9 @@ export function PostForm({ mode, idArticle }) {
   const [isUpdateSubmit, setIsUpdateSubmit] = useState(false);
   const [isUpdateSaveSubmit, setIsUpdateSaveSubmit] = useState(false);
 
-  const [imageThumbnail, setImageThumbnail] = useState()
+  const [imageThumbnail, setImageThumbnail] = useState();
+
+  const [bannerImageRatio, setBannerImageRatio] = useState("")
 
   const validateMandatoryField = () => {
     if(!imageFeatured || imageFeatured?.base64 === "") {
@@ -403,6 +405,7 @@ export function PostForm({ mode, idArticle }) {
 
     setIsPublishSubmit(true)
     Swal.showLoading();
+
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -423,7 +426,8 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
       SEODescription: SEODescription,
-      SEOKeyword: SEOKeyword.join(',')
+      SEOKeyword: SEOKeyword.join(','),
+      bannerImageRatio,
     };
     
     await articlesData.storeArticle(newArticle)
@@ -473,6 +477,7 @@ export function PostForm({ mode, idArticle }) {
 
     setIsSaveSubmit(true);
     Swal.showLoading();
+
     const newArticle = {
       countryId: selectCountryId,
       cityId: selectCity,
@@ -494,7 +499,8 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
       SEODescription: SEODescription,
-      SEOKeyword: SEOKeyword.join(',')
+      SEOKeyword: SEOKeyword.join(','),
+      bannerImageRatio
     };
 
     await articlesData.storeArticle(newArticle)
@@ -1172,12 +1178,10 @@ export function PostForm({ mode, idArticle }) {
                   <div>
                     <input type="file" id="file" style={{ display: "none" }} />
                     <ButtonImage
-                      onClick={() => {
-                        setModeUpload("gallery");
-                      }}
+                      onClick={() => setModeUpload("gallery")}
                       type="button"
                       data-bs-toggle="modal"
-                      data-bs-target="#uploadImage"
+                      data-bs-target={imageFeatured && "#uploadImage"}
                       className="d-flex flex-column jus"
                     >
                       {" "}
@@ -1471,9 +1475,11 @@ export function PostForm({ mode, idArticle }) {
         setImagePreview={setImagePreview}
         imagePreview={imagePreview}
         indexGallery={indexGallery}
-        imageEdit={articleEdit?.image}
+        imageEdit={imageEdit}
         imageThumbnail={imageThumbnail}
         setImageThumbnail={setImageThumbnail}
+        modeForm={mode}
+        setBannerImageRatio={setBannerImageRatio}
       />
     </>
   );
