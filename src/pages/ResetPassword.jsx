@@ -4,7 +4,7 @@ import styled from 'styled-components'
 
 import * as auth from './../data/auth'
 import Swal from 'sweetalert2';
-import {Metadata} from './../components'
+import { Metadata, LoadingScreen } from './../components'
 
 const Container = styled.div`
   @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&family=Kanit&family=Press+Start+2P&display=swap");
@@ -49,6 +49,9 @@ export function ResetPassword() {
   const [newPassword, setNewPassword] = useState('')
   const [confirmNewPassword, setConfirmNewPassword] = useState('')
   const [isSubmit, setIsSubmit] = useState(false);
+
+  const [isTokenValid, setTokenIsValid] = useState(true)
+  const [isLoading, setIsLoading] = useState(true)
 
   const resetPassword = async(e) => {
     e.preventDefault()
@@ -95,9 +98,32 @@ export function ResetPassword() {
 
   }
 
-  useEffect(() => {
+  const checkTokenValidation = async() => {
+    const token = params.resetToken
+    const req = await auth.isTokenValid(token);
 
+    const isValid = req?.data
+
+    if (!isValid) setTokenIsValid(false)
+
+    setIsLoading(false)
+  }
+
+  useEffect(() => {
+    checkTokenValidation()
   }, [])
+
+  if (isLoading) return <div className='d-flex justify-content-center align-items-center' style={{ padding: '20rem 0' }}><LoadingScreen /></div>
+
+  if (!isTokenValid) return(
+    <div className="container">
+      <Container>
+        <div className='row d-flex gap-3 justify-content-center'>
+          <h4>Page is not found...</h4>
+        </div>
+      </Container>
+    </div>
+  )
 
   return(
     <div className="container">

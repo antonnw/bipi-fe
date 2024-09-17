@@ -30,3 +30,12 @@ export async function resetPassword(data, token) {
     return error.response.data
   }
 }
+
+export async function isTokenValid(token) {
+  try {
+    const response = await axios.post('auth/check-token-validity/' + token);
+    return response;
+  } catch (error) {
+    return error.response.data
+  }
+}
