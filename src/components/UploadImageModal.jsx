@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import styled from "styled-components";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Cropper from "react-easy-crop";
 import getCroppedImg from "./cropImage/EasyCrop";
 import { useMediaQuery } from "react-responsive";
@@ -112,7 +112,9 @@ export function UploadImageModal({
   indexGallery,
   imageEdit,
   imageThumbnail,
-  setImageThumbnail
+  setImageThumbnail,
+  modeForm,
+  setBannerImageRatio
 }) {
   
   const isMobile = useMediaQuery({ maxWidth: 767 })
@@ -333,11 +335,20 @@ export function UploadImageModal({
       label: aspect?.label,
       value: aspect?.value
     })
+
+    setBannerImageRatio(aspect?.label)
   }
 
   const cancelImageCrop = () => {
+    setSelectedAspectRatio({
+      label: "4 / 3", 
+      value: 4 / 3,
+      type: 'landscape'
+    })
+    setModeImage("")
     setOpenCrop(false)
-    setReviewCrop(undefined)
+
+    if (!reviewCrop) setReviewCrop(undefined)
 
     resetImagePosition()
   }
@@ -384,20 +395,24 @@ export function UploadImageModal({
   };
 
   async function URLtoFile(url) {
-    const res = await fetch(url, { mode: 'no-cors' });
-    const blob = await res.blob();
-    // Gets URL data and read to blob
+    try {
+      const res = await fetch(url);
 
-    const mime = blob.type;
-    const ext = mime.slice(mime.lastIndexOf("/") + 1, mime.length);
-    // Gets blob MIME type (e.g. image/png) and extracts extension
+      if (!res.ok) throw new Error("Network response was not ok");
 
-    const file = new File([blob], `filename.${ext}`, {
-      type: mime,
-    });
-    // Creates new File object using blob data, extension and MIME type
-    if (reviewCrop === undefined) {
-      setReviewCrop(URL.createObjectURL(file));
+      const blob = await res.blob();
+      const mime = blob.type;
+      const ext = mime.slice(mime.lastIndexOf("/") + 1, mime.length);
+      // Gets blob MIME type (e.g. image/png) and extracts extension
+
+      const file = new File([blob], `filename.${ext}`, { type: mime });
+      // Creates new File object using blob data, extension and MIME type
+
+      if (!reviewCrop) {
+        setReviewCrop(URL.createObjectURL(file));
+      }
+    } catch (error) {
+      console.error("Error fetching the URL: ", error);
     }
   }
 
@@ -492,31 +507,47 @@ export function UploadImageModal({
                 <input type="range" className="form-range" min="0" max="360" value={rotation} onChange={(e) => setRotation(e.target.value)} id="customRange2"></input>
               </div>
 
-              <AspectRatioContainer isShow={modeImage !== ""} mode={modeImage}>
-                <label htmlFor="" className="form-label">
-                    Aspect Ratio : {selectedAspectRatio.label}
-                </label>
+              {modeUpload !== "gallery" && modeUpload !== "editGallery" && modeForm === 'add' ? 
+                <AspectRatioContainer isShow={modeImage !== ""} mode={modeImage}>
+                  <label htmlFor="" className="form-label">
+                      Aspect Ratio : {selectedAspectRatio.label}
+                  </label>
 
-                <div className="aspect-ratio-list">
-                  {aspectRatios.filter(aspect => aspect.type === modeImage).map((aspect, index) => 
-                    <Button key={index} type="button" selected={selectedAspectRatio.value} currentValue={aspect.value} onClick={() => selectAspectRatio(aspect)}>{aspect.label}</Button>
-                  )}
+                  <div className="aspect-ratio-list">
+                    {aspectRatios.filter(aspect => aspect.type === modeImage).map((aspect, index) => 
+                      <Button key={index} type="button" selected={selectedAspectRatio.value} currentValue={aspect.value} onClick={() => selectAspectRatio(aspect)}>{aspect.label}</Button>
+                    )}
+                  </div>
+
+                  <div className="d-flex flex-row align-items-center justify-content-center gap-2 mt-3">
+                    <Button type="button" onClick={resetImagePosition}>Reset position</Button>
+                    <Button type="button" onClick={() => { setModeImage("") }} className={`${modeImage !== "" ? 'd-block' : 'd-none'}`}>Other</Button>
+                  </div>
+                </AspectRatioContainer>
+              : ''}
+
+              {modeUpload !== "gallery" && modeUpload !== "editGallery" && modeForm === 'add'
+              ? <div className={modeImage !== "" 
+                  ? 'd-none' : 'd-flex flex-row justify-content-center gap-2'}>
+                  <Button type="button" onClick={() => {setModeImage("landscape")}}>Landscape</Button>
+                  <Button type="button" onClick={() => {setModeImage("square")}}>Square</Button>
+                  <Button type="button" onClick={() => {setModeImage("potrait")}}>Potrait</Button>
                 </div>
-
-                <div className="d-flex flex-row align-items-center justify-content-center gap-2 mt-3">
-                  <Button type="button" onClick={resetImagePosition}>Reset position</Button>
-                  <Button type="button" onClick={() => { setModeImage("") }} className={`${modeImage !== "" ? 'd-block' : 'd-none'}`}>Other</Button>
-                </div>
-              </AspectRatioContainer>
-
-              <div className={modeImage !== "" ? 'd-none' : 'd-flex flex-row justify-content-center gap-2'}>
-                <Button type="button" onClick={() => {setModeImage("landscape")}}>Landscape</Button>
-                <Button type="button" onClick={() => {setModeImage("square")}}>Square</Button>
-                <Button type="button" onClick={() => {setModeImage("potrait")}}>Potrait</Button>
-              </div>
+              : ''}
 
               <div className={`${isMobile ? 'd-none' : 'd-block'}`}>
-                <button type="button" className="btn btn-outline-dark me-2" onClick={() => setOpenCrop(false)}>
+                <button
+                  type="button"
+                  className="btn btn-outline-dark me-2"
+                  onClick={() => {
+                    setSelectedAspectRatio({
+                      label: "4 / 3", 
+                      value: 4 / 3,
+                      type: 'landscape'
+                    })
+                    setModeImage("")
+                    setOpenCrop(false)
+                  }}>
                   Cancel
                 </button>
                 <button type="button" className="btn btn-dark mb-1" onClick={cropImage}>
