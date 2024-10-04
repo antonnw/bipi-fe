@@ -25,7 +25,7 @@ export function PrivacyPolicy() {
 
   return(
     <div className="container">
-      <Metadata page={window.location.href} titlePage={`Privacy Policy • Bipi World`} isPublic={true} />
+      <Metadata page={window.location.href} titlePage={`Privacy Policy • Bipi World`} isPublic />
 
       <Container>
         <h1>Bipi Privacy Policy</h1>

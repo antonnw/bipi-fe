@@ -7,7 +7,7 @@ import { SearchBar } from "./SearchBar"
 
 import * as notificationsData from "../data/notifications";
 
-import { FaRegNewspaper, FaBell, FaChevronDown } from "react-icons/fa6";
+import { FaRegNewspaper, FaBell, FaChevronDown, FaHeart, FaRegHeart, FaRegUser, FaUser } from "react-icons/fa6";
 import { HiOutlineCog8Tooth } from "react-icons/hi2";
 
 import icNotification from '../assets/images/ic_notification.svg'
@@ -102,6 +102,13 @@ const NullContainer = styled.div`
   padding: 1rem 0;
 `;
 
+const RightTopNavbar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 3px 5px;
+`;
+
 export function TopNavigation(props) {
   const { toggleBottomMenuVisibility } = props;
 
@@ -150,64 +157,81 @@ export function TopNavigation(props) {
   return(
     <TopNav top={scrollDirection === 'down' ? '-6rem' : '0'} currentLocation={location.pathname} currentUser={user?.username}>
       <div className="m-0">
-        {location.pathname === '/articles' ? <SearchBar placeholder="Where do you travel?" page={window.location.pathname.includes('/news') ? 'news' : 'article'} /> : 
-        location.pathname === '/' || location.pathname === '/top-buddies' 
-        ? 
-          <MenuContainer>
-            {rightMenus.length > 0 
-            ? rightMenus.slice(0, 2).map((menu, index) => 
-              <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
-                <Link to={menu.href}>{menu.name}</Link>
-              </MenuItems>) 
-            : ''}
-          </MenuContainer>
-        : location.pathname === '/news' 
-        ? <MenuContainer>
-            {rightMenus.length > 0 
-            ? rightMenus.slice(2, 4).map((menu, index) => 
-              <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
-                <Link to={menu.href}>{menu.name}</Link>
-              </MenuItems>) 
-            : ''}
-          </MenuContainer>
-        : location.pathname === '/user-profile/' + user?.username
-        ? <UsernameContainer>
-            <h3>{user?.username}</h3>
-            <button type="button" onClick={toggleBottomMenuVisibility}>
-              <FaChevronDown style={{width: 12, height: 12, marginTop: "0px"}} />
-            </button>
-          </UsernameContainer>
-        : <NullContainer>&nbsp;</NullContainer>
+        {location.pathname === '/articles' 
+        ? <SearchBar placeholder="Where do you travel?" page={window.location.pathname.includes('/news') ? 'news' : 'article'} /> 
+        : location.pathname === '/' || location.pathname === '/top-buddies' 
+          ? 
+            <MenuContainer>
+              {rightMenus.length > 0 
+              ? rightMenus.slice(0, 2).map((menu, index) => 
+                <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
+                  <Link to={menu.href}>{menu.name}</Link>
+                </MenuItems>) 
+              : ''}
+            </MenuContainer>
+          : location.pathname === '/news' 
+            ? <MenuContainer>
+                {rightMenus.length > 0 
+                ? rightMenus.slice(2, 4).map((menu, index) => 
+                  <MenuItems key={index} currentLocation={location.pathname} href={menu.href}>
+                    <Link to={menu.href}>{menu.name}</Link>
+                  </MenuItems>) 
+                : ''}
+              </MenuContainer>
+            : location.pathname === '/user-profile/' + user?.username
+              ? <UsernameContainer>
+                  <h3>{user?.username}</h3>
+                  <button type="button" onClick={toggleBottomMenuVisibility}>
+                    <FaChevronDown style={{width: 12, height: 12, marginTop: "0px"}} />
+                  </button>
+                </UsernameContainer>
+              : <NullContainer>&nbsp;</NullContainer>
         }
       </div>
 
       <div className="top-nav">
-        <a href={user ? '/notification' : '#authModal'} data-bs-toggle={user ? '' : 'modal'} className="btn-top notification">
-          {location.pathname === '/notification' 
-           ?
-            <FaBell style={{width: 20, height: 20}} />
-           :
-            // <FaRegBell style={{width: 20, height: 20}} />
-            <button className="btn-top">
-              <img src={icNotification} width={20} height={20} alt="icon_notification" />
+        {currentPage.includes('/user-profile') || currentPage.includes('/favorite')
+        ? 
+          <RightTopNavbar>
+            <Link to={`/favorite/liked`}>
+              {currentPage.includes('/favorite') 
+                ? <FaHeart style={{ width: 22, height: 22 }} /> 
+                : <FaRegHeart style={{ width: 22, height: 22 }} />
+              }
+            </Link>
+            <button type="button" className="btn-top" onClick={toggleBottomMenuVisibility}>
+              <HiOutlineCog8Tooth style={{ width: 25, height: 25 }} />
             </button>
-          }
-          {user && (
-            <NotifCount className="position-absolute top-5 p-1 translate-middle badge rounded-pill bg-danger">
-              {userNotif.length < 10 ? userNotif.length : "10+"}
-            </NotifCount>
-          )}
-        </a>
+          </RightTopNavbar>
+        : currentPage.includes('/articles') || currentPage.includes('/contributors')
+          ? <RightTopNavbar>
+              <Link to={`/contributors`}>
+                {currentPage.includes('/contributors') 
+                  ? <FaUser style={{ width: 20, height: 20 }} /> 
+                  : <FaRegUser style={{ width: 20, height: 20 }} />
+                }
+              </Link>
 
-        {currentPage.includes('/user-profile') ? (
-          <button type="button" className="btn-top" onClick={toggleBottomMenuVisibility}>
-            <HiOutlineCog8Tooth style={{width: 25, height: 25, }} />
-          </button>
-        ) : (
-          <Link to={`/news`}>
-            <FaRegNewspaper style={{width: 20, height: 20, }} />
-          </Link>
-        )}
+              <Link to={`/news`}>
+                <FaRegNewspaper style={{ width: 20, height: 20 }} />
+              </Link>
+            </RightTopNavbar>
+          : <a href={user ? '/notification' : '#authModal'} data-bs-toggle={user ? '' : 'modal'} className="btn-top notification">
+              {location.pathname === '/notification' 
+              ?
+                <FaBell style={{width: 20, height: 20}} />
+              :
+                <button className="btn-top">
+                  <img src={icNotification} width={20} height={20} alt="icon_notification" />
+                </button>
+              }
+              {user && (
+                <NotifCount className="position-absolute top-5 p-1 translate-middle badge rounded-pill bg-danger">
+                  {userNotif.length < 10 ? userNotif.length : "10+"}
+                </NotifCount>
+              )}
+            </a>
+        }
       </div>
     </TopNav>
   )

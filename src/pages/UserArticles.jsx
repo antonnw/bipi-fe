@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import {
   Metadata,
   CardArticleBig,
@@ -10,8 +10,10 @@ import {
   Paginate,
   LoadingScreen,
   CardItineraryHorizontal,
-  CardArticleImage
+  CardArticleImage,
+  ButtonModal
 } from "../components";
+
 import "./style.css";
 import * as articlesData from "../data/articles";
 import { useParams, useNavigate } from "react-router-dom";
@@ -20,9 +22,12 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 
 import Swal from "sweetalert2";
 import { getItineraries } from "../data/itinerary";
+import { followsActions } from "../data/users";
 
 import { HiDotsVertical } from "react-icons/hi";
 import { useMediaQuery } from "react-responsive";
+
+import AuthContext from "../components/shared/AuthContext";
 
 const Layout = styled.div`
   .search h6 {
@@ -128,8 +133,13 @@ const Profile = styled.div`
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }
+  .engagement {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+  }
   .engagement > div {
-    margin: 0 2em;
+    margin: 0;
   }
   .number {
     font-size: 28px;
@@ -299,6 +309,7 @@ export function UserArticles() {
   const params = useParams();
   const navigate = useNavigate();
   const isMobile = useMediaQuery({ maxWidth: '767px' })
+  const { user, logout } = useContext(AuthContext);
 
   const queryParameters = new URLSearchParams(window.location.search);
   const search = queryParameters.get("search");
@@ -316,6 +327,8 @@ export function UserArticles() {
         setIsFetchingUser(false)
         return Swal.fire({ title: 'Fetching Profile Failed', text: 'Please refresh page!', icon: 'error' })
       }
+
+      if (user) checkIsFollowed(res)
 
       setUserProfile(res.data);
       setIsFetchingUser(false)
@@ -394,6 +407,9 @@ export function UserArticles() {
   ])
   const [selectedViewMode, setSelectedViewMode] = useState('big-grid')
 
+  const [isFollowSubmit, setIsFollowSubmit] = useState(false)
+  const [isFollowing, setIsFollowing] = useState(false)
+
   const handleChangeViewMode = (value) => {
     setSelectedViewMode(value)
     setShowViewMode(false)
@@ -403,6 +419,31 @@ export function UserArticles() {
     return Math.abs(num) > 999
       ? Math.sign(num) * (Math.abs(num) / 1000).toFixed(1) + "K"
       : Math.sign(num) * Math.abs(num);
+  }
+
+  function checkIsFollowed(res) {
+    const follows = res?.data?.follows;
+    if (!follows) return;
+  
+    const isFollowing = follows.followers.data.some(follower => follower.id === user.id);
+    setIsFollowing(isFollowing);
+  }
+
+  const handleFollowsAction = async (type) => {
+    if (!userProfile || !type) return
+
+    setIsFollowSubmit(true)
+
+    const payload = { targetUserId: userProfile?.id }
+    const { data: res } = await followsActions(type, payload);
+
+    if (!res.code) {
+      setIsFollowSubmit(false)
+      return Swal.fire({ title: 'Something went wrong!', icon: "error" })
+    }
+
+    setIsFollowing(type === "follow");
+    setIsFollowSubmit(false)
   }
 
   useEffect(() => {
@@ -428,7 +469,7 @@ export function UserArticles() {
       className="articles d-flex flex-column"
       style={{ marginTop: "6.5rem", gap: "4.5rem", marginBottom: '5rem' }}
     >
-      <Metadata page={window.location.href} userProfile={userProfile} isPublic={true} />
+      <Metadata page={window.location.href} userProfile={userProfile} isPublic />
       <div className="d-flex flex-column gap-5">
         <Layout selectedViewMode={selectedViewMode} className="container">
           <div className="row g-4 justify-content-between">
@@ -509,7 +550,7 @@ export function UserArticles() {
                   />
                 </div>
 
-                <div className="d-flex engagement ">
+                <div className="engagement">
                   <div className="text-center ">
                     <div className="number pb-1">
                       {userProfile?.articles?.length > 0
@@ -518,13 +559,31 @@ export function UserArticles() {
                     </div>
                     <p>Post</p>
                   </div>
-                  <div>
+                  <div className="text-center">
                     <div className="number text-center pb-1">
                       {userProfile?.statistic?.totalLikes > 0
                         ? kFormatter(userProfile?.statistic?.totalLikes)
                         : 0}
                     </div>
                     <p>Likes</p>
+                  </div>
+
+                  <div className="text-center">
+                    <div className="number pb-1">
+                      {userProfile?.traveler?.follower > 0
+                        ? kFormatter(userProfile?.traveler?.follower)
+                        : 0}
+                    </div>
+                    <p>Followers</p>
+                  </div>
+
+                  <div className="text-center">
+                    <div className="number pb-1">
+                      {userProfile?.traveler?.following > 0
+                        ? kFormatter(userProfile?.traveler?.following)
+                        : 0}
+                    </div>
+                    <p>Following</p>
                   </div>
                 </div>
               </div>
@@ -552,7 +611,23 @@ export function UserArticles() {
                     {userProfile?.traveler?.bio}
                   </p>
                 )}
-                <div className="mt-4">
+                <div className="mt-3">
+                {!user ? (
+                  <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                ) : (
+                  user.username !== params.username && (
+                    <Button
+                      type="button"
+                      disabled={isFollowSubmit}
+                      colorBg="black"
+                      text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                      onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                      styles={'w-100 pt-1 pb-1'}
+                    />
+                  )
+                )}
+                </div>
+                <div className="mt-2">
                   <SearchBar placeholder="Search Posts" page={`article`} />
                 </div>
               </div>

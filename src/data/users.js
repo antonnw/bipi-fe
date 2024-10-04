@@ -52,4 +52,12 @@ export async function getActivityLogs(activity) {
   }
 }
 
-
+export async function followsActions(action = "follow", payload) {
+  try {
+    setHeaderToken()
+    const request = await axios.post(`users/${action}`, payload)
+    return request
+  } catch (error) {
+    return error.response.data;
+  }
+}

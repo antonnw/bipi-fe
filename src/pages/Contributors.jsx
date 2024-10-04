@@ -417,7 +417,7 @@ export function Contributors() {
 
   return (
     <Container className="articles d-flex flex-column container">
-      <Metadata page={window.location.href} isPublic={true} />
+      <Metadata page={window.location.href} isPublic />
 
       <div className="row justify-content-center">
         <div className="col-sm-12 col-md-7">

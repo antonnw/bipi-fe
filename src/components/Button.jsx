@@ -15,28 +15,34 @@ const Buttons = styled.button`
   &.black {
     background-color: black;
     color: white;
+    border: 1px solid transparent;
+
+    font-weight: 400;
   }
 
   &:hover {
-    color: white;
-    background-color: black;
+    color: black;
+    background-color: white;
+    border: 1px solid black;
+
+    font-weight: 600;
   }
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
-    font-size: 16px;
+    font-size: 0.9em;
   }
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
-    font-size: 18px;
+    font-size: 1empx;
   }
 `;
 
 export function Button(props) {
-  const {type, disabled, colorBg, text, isHidden, url, onClick} = props;
+  const {type, disabled, colorBg, text, isHidden, url, onClick, styles = ''} = props;
 
   return (
-    <Buttons type={type} disabled={disabled} className={`me-2 text-nowrap mb-2 pe-3 ps-3 ${colorBg === "black" && "black"} ${text === undefined && "d-none"} ${isHidden ? 'd-none' : ''}`} href={url} onClick={onClick}>
+    <Buttons type={type} disabled={disabled} className={`me-2 text-nowrap mb-2 pe-3 ps-3 ${colorBg === "black" && "black"} ${!text && "d-none"} ${isHidden ? 'd-none' : ''} ${styles && styles}`} href={url} onClick={onClick}>
       {props.text}
     </Buttons>
   );

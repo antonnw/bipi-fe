@@ -20,14 +20,35 @@ const StyledButton = styled.button`
     color: white;
     background-color: black;
   }
+
+  &.no-min-width {
+    min-width: unset;
+  }
+
+  &.fs-custom {
+    font-size: 0.9em;
+  }
+
+  &.w-full {
+    width: 100%;
+  }
+
   /* Small devices (portrait tablets and large phones, 600px and up) */
   @media only screen and (min-width: 768px) {
     font-size: 16px;
+
+    &.fs-custom {
+      font-size: 0.95em;
+    }
   }
 
   /* Large devices (laptops/desktops, 992px and up) */
   @media only screen and (min-width: 992px) {
     font-size: 18px;
+
+    &.fs-custom {
+      font-size: 1em;
+    }
   }
 `;
 

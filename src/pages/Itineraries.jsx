@@ -442,16 +442,23 @@ const PopularDestination = styled.div`
   display: flex;
   flex-direction: column;
   margin: 1rem 0;
+  position: relative;
+  padding-bottom: 3rem;
 
   .header-section {
     display: flex;
     flex-direction: column;
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
 
     .header-button--section {
       display: flex;
       align-items: center;
       justify-content: space-between;
+
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 0 1.2rem;
 
       span {
         background: black;
@@ -477,17 +484,24 @@ const PopularDestination = styled.div`
   @media only screen and (min-width: 510px) {
     margin-top: 2rem;
     margin-bottom: 1rem;
+    padding-bottom: 0;
 
     .header-section {
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
+      
+      margin-bottom: 3rem;
 
       .header-button--section {
         display: flex;
         align-items: center;
         gap: 1rem;
+
+        position: unset;
+        width: unset;
+        padding: 0;
       }
     }
   }
@@ -963,7 +977,7 @@ export function Itineraries() {
 
   return (
     <Container>
-      <Metadata page={window.location.href} titlePage={`Itineraries • Bipi World`} isPublic={false} />
+      <Metadata page={window.location.href} titlePage={`Itineraries • Bipi World`} isPublic />
       
       <LandingPage>
         <div className='content'>
@@ -1104,7 +1118,7 @@ export function Itineraries() {
       <MaxWidth>
         <HeaderContainer id='itineraries-section'>
           <div className='title-section'>
-            <h1>Itineraries Buddies</h1>
+            <h1>Buddies Itineraries</h1>
             <SearchInput type='input' placeholder='Search title, destination, country...' value={querySearch} onChange={(e) => setQuerySearch(e.target.value)} /> 
           </div>
 
