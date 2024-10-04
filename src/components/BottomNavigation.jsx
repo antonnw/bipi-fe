@@ -7,7 +7,7 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 import { getUsersProfile } from '../data/users';
 import { ImageComponent } from './Image';
 
-import { FaCompass, FaRegCompass, FaRegUser, FaUser } from "react-icons/fa6"
+import { FaCompass, FaRegCompass, FaRegUser, FaUser, FaRegMap, FaMap  } from "react-icons/fa6"
 import { GoHome, GoHomeFill  } from "react-icons/go";
 import { FiPlusCircle } from "react-icons/fi";
 
@@ -99,14 +99,23 @@ export function BottomNavigation() {
       order: 3
     },
     {
-      name: 'Buddies',
-      href: '/contributors',
-      icon: FaRegUser,
-      iconActive: FaUser,
+      name: 'Itineraries',
+      href: '/itineraries',
+      icon: FaRegMap,
+      iconActive: FaMap,
       width: 26,
       height: 26,
       order: 4
     },
+    // {
+    //   name: 'Buddies',
+    //   href: '/contributors',
+    //   icon: FaRegUser,
+    //   iconActive: FaUser,
+    //   width: 26,
+    //   height: 26,
+    //   order: 4
+    // },
     {
       name: 'Account',
       href: '/user-profile',

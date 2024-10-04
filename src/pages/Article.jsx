@@ -365,7 +365,7 @@ export function Article() {
   return (
     <article className="article d-flex flex-column" style={{ marginTop: "4.5rem", gap: "3rem", marginBottom: "3rem" }}>
 
-      <Metadata page={window.location.href} article={article} id={params.id} isPublic={!params?.mode ? true : false} />
+      <Metadata page={window.location.href} article={article} id={params.id} isPublic={!params?.mode} />
 
       <div className="d-flex flex-column gap-1">
         <Breadcrumb className="text-center mt-lg-3">{article?.category?.name}</Breadcrumb>

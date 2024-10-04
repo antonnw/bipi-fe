@@ -782,7 +782,7 @@ export function Itinenary(props) {
 
   return (
     <Style className="mt-5 px-2 d-flex">
-      <Metadata page={window.location.href} titlePage={`Itinerary • Bipi World`} isPublic={false} />
+      <Metadata page={window.location.href} titlePage={`Itinerary • Bipi World`} />
 
       <ContainerHeader>
         <div className='header-desktop'>

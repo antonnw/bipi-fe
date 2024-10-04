@@ -40,7 +40,7 @@ export function News() {
 
   return (
     <div className="news mt-3" style={{  marginBottom: '5rem' }}>
-      <Metadata page={window.location.href} isPublic={true} />
+      <Metadata page={window.location.href} isPublic />
       <div className="container">
         <div className="row mt-5 pt-5 justify-content-between">
           <div className="col-sm-12 col-md-8 col-lg-7">

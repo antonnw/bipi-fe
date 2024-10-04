@@ -179,7 +179,7 @@ export function Articles() {
 
   return (
     <div className="articles d-flex flex-column container" style={{ marginTop: "6.5rem", gap: "3rem", marginBottom: '5rem' }}>
-      <Metadata page={window.location.href} isPublic={true} />
+      <Metadata page={window.location.href} isPublic />
 
       <div className="row justify-content-center mt-4">
         <h1 className="d-none">List Article Bipi</h1>

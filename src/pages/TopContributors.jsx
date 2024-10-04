@@ -38,7 +38,7 @@ export function TopContributors() {
     // transition={{ duration: 0.1 }} // Durasi animasi
     // >
       <div className="container d-flex flex-column" style={{margin: "5rem 0px"}}>
-      <Metadata page={window.location.href} titlePage={`Top Contributors • Bipi World`} isPublic={true} />
+      <Metadata page={window.location.href} titlePage={`Top Contributors • Bipi World`} />
 
         <section id="top-contributors">
           <div className="section-header mb-4">

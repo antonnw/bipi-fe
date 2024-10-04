@@ -18,7 +18,7 @@ export function Help() {
   return (
     <div className="articles d-flex flex-column" style={{ marginTop: "6.5rem", gap: "4.5rem" }}>
       <div className="container d-flex flex-column gap-5">
-        <Metadata page={window.location.href} titlePage={`Help • Bipi World`} isPublic={false} />
+        <Metadata page={window.location.href} titlePage={`Help • Bipi World`} />
 
         <h6 className="text-center" style={{ marginBottom: "-30px" }}>
           FAQ

@@ -8,6 +8,8 @@
 
   border-radius: 18px;
 
+  ._ {}
+
   .innerContainer {
     display: flex;
     flex-direction: row;
@@ -105,6 +107,8 @@
 .card-content-table {
   border-collapse: collapse;
   width: 100%;
+
+  ._ {}
 
   td {
     font-size: 0.8em;
