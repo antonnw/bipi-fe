@@ -203,6 +203,7 @@ export function TopNavigation(props) {
               <HiOutlineCog8Tooth style={{ width: 25, height: 25 }} />
             </button>
           </RightTopNavbar>
+
         : currentPage.includes('/articles') || currentPage.includes('/contributors')
           ? <RightTopNavbar>
               <Link to={`/contributors`}>
@@ -216,6 +217,7 @@ export function TopNavigation(props) {
                 <FaRegNewspaper style={{ width: 20, height: 20 }} />
               </Link>
             </RightTopNavbar>
+
           : <a href={user ? '/notification' : '#authModal'} data-bs-toggle={user ? '' : 'modal'} className="btn-top notification">
               {location.pathname === '/notification' 
               ?

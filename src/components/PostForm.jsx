@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import { SubArticleForm, UploadImageModal, CropImage } from "../components";
 import "./../pages/style.css";
@@ -428,6 +428,7 @@ export function PostForm({ mode, idArticle }) {
       SEODescription: SEODescription,
       SEOKeyword: SEOKeyword.join(','),
       bannerImageRatio,
+      isCover: imageFeatured.isCover
     };
     
     await articlesData.storeArticle(newArticle)
@@ -500,7 +501,8 @@ export function PostForm({ mode, idArticle }) {
       isSubArticle: isSubArticle,
       SEODescription: SEODescription,
       SEOKeyword: SEOKeyword.join(','),
-      bannerImageRatio
+      bannerImageRatio,
+      isCover: imageFeatured.isCover
     };
 
     await articlesData.storeArticle(newArticle)
@@ -570,44 +572,73 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
       SEODescription: SEODescription,
-      SEOKeyword: SEOKeyword.join(',')
+      SEOKeyword: SEOKeyword.join(','),
+      isCover: imageFeatured.isCover
     };
 
-    await articlesData.updateArticle(idArticle, newArticle)
-      .then((response) => {
-        setIsUpdateSubmit(false)
-        Swal.hideLoading();
-        setSaved(true);
-        window.onmouseleave = "";
-        window.onbeforeunload = "";
+    const result = await articlesData.updateArticle(idArticle, newArticle)
 
-        if (response?.code === 400) {
-          Swal.fire({
-            title: "Updating Failed",
-            text: response?.data?.message,
-            icon: "warning",
-            confirmButtonColor: "#1c1c1c",
-            confirmButtonText: "Try Again",
-          });
-          return;
-        }
-        Swal.fire( typeArticle() + 'Updated!', '', 'success');
-        window.location.href = "/user-posts";
-      })
-      .catch((error) => {
-        setIsUpdateSubmit(false)
-        Swal.hideLoading();
-        if (error.response.status === 400) {
-          Swal.fire({
-            title: "Updating Failed",
-            text: "complete the image data and field with an asterisk(*)!",
-            icon: "warning",
-            confirmButtonColor: "#1c1c1c",
-            confirmButtonText: "Try Again",
-          });
-        }
-        setSaved(false);
+    if (result.code !== 200) {
+      setIsUpdateSubmit(false)
+      Swal.hideLoading();
+      setSaved(true);
+      window.onmouseleave = "";
+      window.onbeforeunload = "";
+
+      return Swal.fire({
+        title: "Updating Failed",
+        text: result?.message,
+        icon: "warning",
+        confirmButtonColor: "#1c1c1c",
+        confirmButtonText: "Try Again",
       });
+    }
+
+    setIsUpdateSubmit(false)
+    Swal.hideLoading();
+    setSaved(true);
+    window.onmouseleave = "";
+    window.onbeforeunload = "";
+
+    Swal.fire(typeArticle() + 'Updated!', '', 'success')
+      .then((res) => {
+        if (res.isConfirmed) window.location.href = "/user-posts";
+      });
+
+      // .then((response) => {
+      //   setIsUpdateSubmit(false)
+      //   Swal.hideLoading();
+      //   setSaved(true);
+      //   window.onmouseleave = "";
+      //   window.onbeforeunload = "";
+
+      //   if (response?.code === 400) {
+      //     return Swal.fire({
+      //       title: "Updating Failed",
+      //       text: response?.data?.message,
+      //       icon: "warning",
+      //       confirmButtonColor: "#1c1c1c",
+      //       confirmButtonText: "Try Again",
+      //     });
+      //   }
+
+      //   Swal.fire( typeArticle() + 'Updated!', '', 'success');
+      //   window.location.href = "/user-posts";
+      // })
+      // .catch((error) => {
+      //   setIsUpdateSubmit(false)
+      //   Swal.hideLoading();
+      //   if (error.response.status === 400) {
+      //     Swal.fire({
+      //       title: "Updating Failed",
+      //       text: "complete the image data and field with an asterisk(*)!",
+      //       icon: "warning",
+      //       confirmButtonColor: "#1c1c1c",
+      //       confirmButtonText: "Try Again",
+      //     });
+      //   }
+      //   setSaved(false);
+      // });
   };
 
   const updateSaveArticle = async () => {
@@ -641,7 +672,8 @@ export function PostForm({ mode, idArticle }) {
       gallery: listImageGallery,
       isSubArticle: isSubArticle,
       SEODescription: SEODescription,
-      SEOKeyword: SEOKeyword.join(',')
+      SEOKeyword: SEOKeyword.join(','),
+      isCover: imageFeatured.isCover
     };
 
     await articlesData.updateArticle(idArticle, newArticle)
@@ -741,14 +773,15 @@ export function PostForm({ mode, idArticle }) {
 
   // Gallery
 
-  const convertUrlToGallery = async (gallery) => {
+  const convertUrlToGallery = async (gallery, isCover = false) => {
     try {
       const url = gallery.image;
-      if(!url || url === '') {
+      if (!url || url === '') {
         setListImageGallery(currentList => [...currentList, {
           filename: '',
           base64: '',
-          imageCaption: gallery.imageCaption
+          imageCaption: gallery.imageCaption,
+          isCover
         }])
       } else {
         let blob = await getBlobFromUrl(url);
@@ -762,7 +795,8 @@ export function PostForm({ mode, idArticle }) {
         setListImageGallery(currentList => [...currentList, {
           filename: filename,
           base64: imageData,
-          imageCaption: gallery.imageCaption
+          imageCaption: gallery.imageCaption,
+          isCover
         }])
       }
       setIsArticleGallery(true);
@@ -773,7 +807,7 @@ export function PostForm({ mode, idArticle }) {
 
   // Gallery
 
-  const convertUrlToFeatured = async (image, imageCaption, isThumbnail = false) => {
+  const convertUrlToFeatured = async (image, imageCaption, isThumbnail = false, isCover = false) => {
     try {
       if (isThumbnail) {
         const blobThumbnail = await getBlobFromUrl(image)
@@ -784,6 +818,7 @@ export function PostForm({ mode, idArticle }) {
           filename: thumbnailName,
           base64: imageData,
           imageCaption,
+          isCover: isCover
         })
       } else {
         const url = image;
@@ -796,6 +831,7 @@ export function PostForm({ mode, idArticle }) {
           filename: fileName,
           base64: imageData,
           imageCaption: imageCaption,
+          isCover: isCover
         });
       }
     } catch (err) {
@@ -865,6 +901,31 @@ export function PostForm({ mode, idArticle }) {
     return text
   }
 
+  const [bootstrapAttributes, setBootstrapAttributes] = useState({});
+  const [mainCover, setMainCover] = useState({})
+
+  const handleGalleryPopup = (e, imageGallery, index) => {
+    
+    setBootstrapAttributes({
+      'data-bs-toggle': 'modal',
+      'data-bs-target': '#uploadImage',
+    });
+
+    setModeUpload("editGallery");
+    setModeUploadImage(true);
+    setImageCaption(imageGallery.imageCaption);
+    setImagePreview(imageGallery.base64);
+    setImageName(imageGallery.filename);
+    setImageBase64(imageGallery.base64);
+    setIndexGallery(index);
+  }
+
+  const handleRemoveGallery = (e, imageGallery) => {
+    e.stopPropagation()
+  
+    removeImageGallery(imageGallery.base64)
+  }
+
   useEffect(() => {
     const getArticles = async () => {
       const queryParam = "/" + idArticle;
@@ -887,11 +948,11 @@ export function PostForm({ mode, idArticle }) {
       setIsSubArticle(isSubArticle);
       setContent(parseLinesForm(res.data.content));
       setIsSubArticle(res.data?.isSubArticle);
-      convertUrlToFeatured(res.data.image, res.data?.imageCaption);
-      convertUrlToFeatured(res.data?.thumbnail ?? '', res.data?.imageCaption, true);
+      convertUrlToFeatured(res.data.image, res.data?.imageCaption, false, res.data?.isCover);
+      // convertUrlToFeatured(res.data?.thumbnail ?? '', res.data?.imageCaption, true);
       convertUrlToImageData(res.data?.subArticles);
       res.data?.articleGallery.map((gallery, index) => {
-        return convertUrlToGallery(gallery);
+        return convertUrlToGallery(gallery, gallery.isCover);
       });
       res.data?.subArticles.map((article, index) => {
         return setListSubArticle(currentList => [
@@ -1153,22 +1214,13 @@ export function PostForm({ mode, idArticle }) {
               <div className="mb-3 p-3 d-flex flex-wrap" style={{ border: "1px solid gray" }}>
                 {listImageGallery.map((imageGallery, index) => (
                   <div
+                    key={index + 1}
                     type="button"
-                    onClick={() => {
-                      setModeUpload("editGallery");
-                      setModeUploadImage(true);
-                      setImageCaption(imageGallery.imageCaption);
-                      setImagePreview(imageGallery.base64);
-                      setImageName(imageGallery.filename);
-                      setImageBase64(imageGallery.base64);
-                      setIndexGallery(index);
-                    }}
-                    data-bs-toggle="modal"
-                    data-bs-target="#uploadImage"
-                    key={imageGallery.imageCaption}
+                    onClick={(e) => handleGalleryPopup(e, imageGallery, index)}
+                    {...bootstrapAttributes}
                     className="pe-2 pb-2 position-relative"
                   >
-                    <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={() => removeImageGallery(imageGallery.base64)}>
+                    <Button type="button" modeUpload="gallery" className="position-absolute top-0 end-0" onClick={(e) => handleRemoveGallery(e, imageGallery)}>
                       &#10005;
                     </Button>
                     <img src={imageGallery?.base64 || imageGallery?.base64 !== '' ? imageGallery.base64 : blankImg } className="img-thumbnail" alt="gallery" style={{ width: "12vmax", height: "12vmax" }} />
@@ -1480,6 +1532,9 @@ export function PostForm({ mode, idArticle }) {
         setImageThumbnail={setImageThumbnail}
         modeForm={mode}
         setBannerImageRatio={setBannerImageRatio}
+        setBootstrapAttributes={setBootstrapAttributes}
+        setMainCover={setMainCover}
+        mainCover={mainCover}
       />
     </>
   );

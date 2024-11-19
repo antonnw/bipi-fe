@@ -11,7 +11,8 @@ import {
   LoadingScreen,
   CardItineraryHorizontal,
   CardArticleImage,
-  ButtonModal
+  ButtonModal,
+  ModalComponent
 } from "../components";
 
 import "./style.css";
@@ -305,6 +306,122 @@ const ArticlesContainer = styled.div`
   margin-bottom: 2rem;
 `;
 
+const FollowsContainer = styled.div`
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  ._{}
+
+  .child {
+    width: 100%;
+    padding: 0 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    overflow-y: scroll;
+    height: 5500px;
+    max-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    ._{}
+
+    h1 {
+      margin-top: 1rem;
+      font-size: 1.5em;
+      text-align: center;
+    }
+  }
+
+  .follower {
+    display: ${(props) => props.popMode === 'follower' ? 'flex' : `none`};
+  }
+
+  .following {
+    display: ${(props) => props.popMode === 'following' ? 'flex' : `none`};
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  
+  @media only screen and (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+
+    ._ {}
+
+    .child {
+      width: 50%;
+    }
+
+    .follower {
+      display: flex;
+    }
+
+    .following {
+      display: flex;
+    }
+  }
+`;
+
+const CardFollows = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  ._ {}
+
+  .img-container {
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 9999px;
+    overflow: hidden;
+
+    ._ {}
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+
+    ._ {}
+
+    .username {
+      font-size: 1em;
+      color: black;
+      font-weight: 600;
+    }
+
+    .name {
+      font-size: 0.9em;
+    }
+  }
+
+  .utils-container {
+    display: flex;
+    flex-direction: column;
+  }
+`;
+
 export function UserArticles() {
   const params = useParams();
   const navigate = useNavigate();
@@ -317,6 +434,8 @@ export function UserArticles() {
   const [activeCategory, setActiveCategory] = useState();
   const [userProfile, setUserProfile] = useState(null);
   const [isFetchingUser, setIsFetchingUser] = useState(true)
+
+  const [follows, setFollows] = useState(null)
 
   useEffect(() => {
     const getArticles = async () => {
@@ -331,6 +450,7 @@ export function UserArticles() {
       if (user) checkIsFollowed(res)
 
       setUserProfile(res.data);
+      setFollows(res.data.follows)
       setIsFetchingUser(false)
     };
     if (params && params.username) getArticles();
@@ -410,6 +530,9 @@ export function UserArticles() {
   const [isFollowSubmit, setIsFollowSubmit] = useState(false)
   const [isFollowing, setIsFollowing] = useState(false)
 
+  const [showModal, setShowModal] = useState(false)
+  const [modePopup, setModePopup] = useState('')
+
   const handleChangeViewMode = (value) => {
     setSelectedViewMode(value)
     setShowViewMode(false)
@@ -444,6 +567,11 @@ export function UserArticles() {
 
     setIsFollowing(type === "follow");
     setIsFollowSubmit(false)
+  }
+
+  const handleClickPopupFollows = (mode) => {
+    setModePopup(mode)
+    setShowModal(true)
   }
 
   useEffect(() => {
@@ -568,7 +696,7 @@ export function UserArticles() {
                     <p>Likes</p>
                   </div>
 
-                  <div className="text-center">
+                  <div className="text-center" onClick={() => handleClickPopupFollows('follower')}>
                     <div className="number pb-1">
                       {userProfile?.traveler?.follower > 0
                         ? kFormatter(userProfile?.traveler?.follower)
@@ -577,7 +705,7 @@ export function UserArticles() {
                     <p>Followers</p>
                   </div>
 
-                  <div className="text-center">
+                  <div className="text-center" onClick={() => handleClickPopupFollows('following')}>
                     <div className="number pb-1">
                       {userProfile?.traveler?.following > 0
                         ? kFormatter(userProfile?.traveler?.following)
@@ -612,20 +740,20 @@ export function UserArticles() {
                   </p>
                 )}
                 <div className="mt-3">
-                {!user ? (
-                  <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
-                ) : (
-                  user.username !== params.username && (
-                    <Button
-                      type="button"
-                      disabled={isFollowSubmit}
-                      colorBg="black"
-                      text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
-                      onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
-                      styles={'w-100 pt-1 pb-1'}
-                    />
-                  )
-                )}
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
                 </div>
                 <div className="mt-2">
                   <SearchBar placeholder="Search Posts" page={`article`} />
@@ -641,6 +769,362 @@ export function UserArticles() {
           </div>
         </Layout>
       </div>
+      <ModalComponent showModal={showModal} handleClose={() => setShowModal(false)} noHeader isCustomWidth keyboard>
+        <Button
+          type="button"
+          colorBg="black"
+          text="X"
+          onClick={() => setShowModal(false)}
+          objectStyle={{width: 'fit-content', minWidth: 'fit-content'}}
+        />
+        <FollowsContainer popMode={modePopup}>
+          <div className="child following">
+            <h1>Following</h1>
+            <div className="list">
+              {!isFetchingUser
+                && follows.followed.data.length < 1
+                  ? <NoData />
+                  : follows.followed.data.map((data, key) => (
+                    <CardFollows key={key}>
+                      <div className='img-container'>
+                        <img src={data.image} alt={data.username + 'photos'} />
+                      </div>
+                      <div className="info-container">
+                        <span className="username">@{data.username}</span>
+                        <span className="name">{data.name}</span>
+                      </div>
+
+                      <div className="utils-container">
+                        {!user ? (
+                          <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                        ) : (
+                          user.username !== params.username && (
+                            <Button
+                              type="button"
+                              disabled={isFollowSubmit}
+                              colorBg="black"
+                              text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                              onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                              styles={'w-100 pt-1 pb-1'}
+                            />
+                          )
+                        )}
+                      </div>
+                    </CardFollows>
+                  ))
+              }
+
+              {/* <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows> */}
+            </div>
+          </div>
+
+          <div className="child follower">
+            <h1>Followers</h1>
+            <div className="list">
+              {!isFetchingUser
+                && follows.followers.data.length < 1
+                  ? <NoData />
+                  : follows.followers.data.map((data, key) => (
+                    <CardFollows key={key}>
+                      <div className='img-container'>
+                        <img src={data.image} alt={data.username + 'photos'} />
+                      </div>
+                      <div className="info-container">
+                        <span className="username">@{data.username}</span>
+                        <span className="name">{data.name}</span>
+                      </div>
+
+                      <div className="utils-container">
+                        {!user ? (
+                          <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                        ) : (
+                          user.username !== params.username && (
+                            <Button
+                              type="button"
+                              disabled={isFollowSubmit}
+                              colorBg="black"
+                              text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                              onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                              styles={'w-100 pt-1 pb-1'}
+                            />
+                          )
+                        )}
+                      </div>
+                    </CardFollows>
+                  ))
+              }
+
+              {/* <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows>
+
+              <CardFollows>
+                <div className='img-container'>
+                  <img src={'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDR8H0rgV-zmSodkT_erGjzA_VhfWE22Pg7Q&s'} alt={'photos'} />
+                </div>
+                <div className="info-container">
+                  <span className="username">@johndoe</span>
+                  <span className="name">John Doe</span>
+                </div>
+
+                <div className="utils-container">
+                  {!user ? (
+                    <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        disabled={isFollowSubmit}
+                        colorBg="black"
+                        text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
+                        onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+                </div>
+              </CardFollows> */}
+            </div>
+          </div>
+        </FollowsContainer>
+      </ModalComponent>
     </div>
   );
 }

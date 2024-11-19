@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react'
-import styled from "styled-components"
 import { useLocation, Link } from "react-router-dom";
+import styled from "styled-components"
 
 import AuthContext from "../components/shared/AuthContext";
 import defaultImageUser from "../assets/images/defaultUser.svg";
@@ -22,7 +22,7 @@ const BottomNav = styled.div`
 
   position: fixed;
   bottom: 0;
-  overflow: hidden;
+  // overflow: hidden;
   background: white;
   z-index: 100;
 
@@ -64,6 +64,34 @@ const ItemNav = styled.a`
   }
 `;
 
+const OverlayAddMenu = styled.ul`
+  width: 100px;
+  height: fit-content;
+
+  list-style: disc;
+
+  bottom: 4rem !important;
+  top: unset !important;
+  left: 50% !important;
+  transform: translate(-50%, 0);
+
+  ._ {}
+
+  a {
+    font-size: 1em;
+
+    ._ {}
+
+    &:hover {
+      color: var(--bs-link-color)
+    }
+  }
+
+  .dropdown-menu {
+    background: purple;
+  }
+`;
+
 export function BottomNavigation() {
   const location = useLocation();
   const { user } = useContext(AuthContext)
@@ -91,7 +119,8 @@ export function BottomNavigation() {
     },
     {
       name: 'Post',
-      href: '/post?mode=add',
+      // href: '/post?mode=add',
+      href: '#',
       icon: FiPlusCircle,
       iconActive: FiPlusCircle,
       width: 29,
@@ -139,9 +168,17 @@ export function BottomNavigation() {
   }, [user])
 
   return (
-    <BottomNav>
+    <BottomNav className='navbar'>
       {menusBot.length > 0 ? menusBot.map((menu, index) => 
-        <Link key={index} to={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.href} data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : ''}>
+        <Link
+          key={index}
+          to={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.name !== 'Post' ? menu.href : '#'} 
+          data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : menu.name === 'Post' ? 'dropdown' : ' '}
+          className={menu.name === 'Post' ? 'dropdown' : ' '}
+          id={menu.name === 'Post' ? 'bottomNavbarDropdown' : menu.name}
+          role={menu.name === 'Post' ? 'button' : ' '}
+          aria-expanded={menu.name === 'Post' ? 'false' : ' '}
+        >
           {menu.name === 'Account' ? (
             <ImageComponent
               src={user && user?.photo ? user?.photo : defaultImageUser}
@@ -150,9 +187,9 @@ export function BottomNavigation() {
             />
           ) : menu.href === location.pathname 
           ? (
-            <menu.iconActive style={{width: menu.width, height: menu.height}}/>
+            <menu.iconActive style={{width: menu.width, height: menu.height}} />
           ) : (
-            <menu.icon style={{width: menu.width, height: menu.height}}/>
+            <menu.icon style={{width: menu.width, height: menu.height}} />
           )}
         </Link>
         // <ItemNav key={index} href={(menu.name === 'Account' || menu.name === 'Post') && !user ? `#authModal` : menu.name === 'Account' ? `${menu.href}/${user?.username}` : menu.href} data-bs-toggle={(menu.name === 'Account' || menu.name === 'Post') && !user ? 'modal' : ''} currentLocation={location.pathname} hrefMenu={`${menu.href}/${user?.username}`}>
@@ -170,6 +207,22 @@ export function BottomNavigation() {
         //   )}
         // </ItemNav>
       ) : ''}
+
+      {user && 
+        <OverlayAddMenu
+          className="dropdown-menu"
+          aria-labelledby="bottomNavbarDropdown"
+        >
+          <h5 className="pt-2 ps-3 ">What's New ?</h5>
+          <ul>
+            <li>
+              <a href="/user-posts">Articles</a>
+            </li>
+            <li>
+              <a href={`/itineraries/user/${user.username}`}>Itineraries</a>
+            </li>
+          </ul>
+        </OverlayAddMenu>}
     </BottomNav>
   )
 }

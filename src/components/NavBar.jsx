@@ -1,12 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useContext } from "react";
-import { ButtonModal, SearchBar, PopNotification, TopNavigation } from "./";
-import logo from "../assets/images/BipiLogoBlack.svg";
-import AuthContext from "./shared/AuthContext";
-import { useState, useEffect } from "react";
-import styled from "styled-components";
-import defaultImageUser from "../assets/images/defaultUser.svg";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
+
+import { ButtonModal, SearchBar, PopNotification, TopNavigation } from "./";
+import AuthContext from "./shared/AuthContext";
+
+import logo from "../assets/images/BipiLogoBlack.svg";
+import defaultImageUser from "../assets/images/defaultUser.svg";
+
 import * as notificationsData from "../data/notifications";
 import { getUsersProfile } from "../data/users";
 
@@ -57,6 +59,22 @@ const PopAlert = styled.div`
   // opacity: 0.9;
   // border-radius: 8px;
   // padding: 8px;
+`;
+
+const AddDropdown = styled.ul`
+  list-style: disc;
+
+  ._ {}
+
+  a {
+    color: black;
+
+    ._ {}
+
+    &:hover {
+      color: blue;
+    }
+  }
 `;
 
 export function Navbar(props) {
@@ -121,6 +139,11 @@ export function Navbar(props) {
       icon: "fa-lg fa-regular fa-bell pe-2 pe-lg-0",
       href: "#",
     },
+    {
+      name: "Add",
+      icon: "fa-lg fa-regular fa-square-plus pe-2 pe-lg-0",
+      href: "#",
+    },
   ];
   const [isNavCollapse, setIsNavCollapse] = useState(true);
   const handleNavCollapse = () => setIsNavCollapse(!isNavCollapse);
@@ -170,7 +193,7 @@ export function Navbar(props) {
     userImage = userProfile?.traveler?.image;
   }
 
-  const filteredNavigation = navigation.filter(item => user || (item.name !== "Favorite" && item.name !== "Notification"));
+  const filteredNavigation = navigation.filter(item => user || (item.name !== "Favorite" && item.name !== "Notification" && item.name !== "Add"));
 
   return (
     <div className="navbar">
@@ -215,14 +238,14 @@ export function Navbar(props) {
                 ? filteredNavigation?.map((item, index) => (
                     <li
                       className={`nav-item ${
-                        (item.name === "Notification" && user) &&
+                        ((item.name === "Notification" || item.name === "Add") && user) &&
                         "dropdown d-none d-lg-block"
-                      }`}
+                      } ${item.name === "Add" ? 'position-relative' : ''}`}
                       key={index}
                     >
                       <a
                         className={`nav-link d-flex align-items-center active ${
-                          item.name === "Notification" &&
+                          (item.name === "Notification" || item.name === "Add") &&
                           "position-relative notification dropdown-toggle"
                         }`}
                         aria-current={
@@ -230,14 +253,14 @@ export function Navbar(props) {
                         }
                         href={item.href}
                         id={
-                          item.name === "Notification" ? "navbarDropdown" : ""
+                          item.name === "Notification" || item.name === "Add" ? "navbarDropdown" : ""
                         }
-                        role={item.name === "Notification" ? "button" : ""}
+                        role={item.name === "Notification" || item.name === "Add" ? "button" : ""}
                         data-bs-toggle={
-                          item.name === "Notification" ? "dropdown" : ""
+                          item.name === "Notification" || item.name === "Add" ? "dropdown" : ""
                         }
                         aria-expanded={
-                          item.name === "Notification" ? "false" : ""
+                          item.name === "Notification" || item.name === "Add" ? "false" : ""
                         }
                         onClick={() => setFocusSearchBar(false)}
                       >
@@ -249,13 +272,12 @@ export function Navbar(props) {
                           </NotifCount>
                         )}
                         <i className={`${item.icon} `}></i>
-                        <span
-                          className={`navbar-link ${
-                            focusSearchBar ? "d-lg-none" : "px-2  "
-                          }`}
-                        >
-                          {item.name}
-                        </span>
+
+                        {item.name !== 'Add' && 
+                          <span className={`navbar-link ${ focusSearchBar ? "d-lg-none" : "px-2"} `}>
+                            {item.name}
+                          </span>
+                        }
                       </a>
                       {item.name === "Notification" && (
                         <ul
@@ -323,23 +345,77 @@ export function Navbar(props) {
                           </a>
                         </ul>
                       )}
+
+                      {item.name === "Add" && (
+                        <ul
+                          className="dropdown-menu"
+                          aria-labelledby="navbarDropdown"
+                          style={{
+                            width: "200px",
+                            borderRadius: "5%",
+                            minHeight: "fit-content",
+                            maxHeight: "300px",
+                            fontSize: '0.9em',
+                            top: '2rem',
+                            left: '-5rem'
+                          }}
+                        >
+                          <h5 className="pt-2 ps-3 ">What's New ?</h5>
+                          <AddDropdown>
+                            <li>
+                              <a href="/user-posts">Articles</a>
+                            </li>
+                            <li>
+                              <a href={`/itineraries/user/${user.username}`}>Itineraries</a>
+                            </li>
+                          </AddDropdown>
+                        </ul>
+                      )}
                     </li>
                   ))
                 : ""}
 
               {user && (
-                <li className="nav-item d-md-block d-lg-none ">
-                  <a
-                    className="nav-link position-relative active"
-                    href="/notification"
-                  >
-                    <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
-                      {notificationsCount.length < 100 ? notificationsCount.length : "99+"}
-                    </NotifCount>
-                    <i className="fa-lg fa-regular fa-bell"></i>{" "}
-                    <span className="ps-3">Notification</span>
-                  </a>
-                </li>
+                <>
+                  <li className="nav-item d-md-block d-lg-none ">
+                    <a
+                      className="nav-link position-relative active"
+                      href="/notification"
+                    >
+                      <NotifCount className="active position-absolute p-1 ms-3 translate-middle badge rounded-pill bg-danger">
+                        {notificationsCount.length < 100 ? notificationsCount.length : "99+"}
+                      </NotifCount>
+                      <i className="fa-lg fa-regular fa-bell"></i>{" "}
+                      <span className="ps-3">Notification</span>
+                    </a>
+                  </li>
+                  <li className="nav-item d-md-block d-lg-none ">
+                    <a
+                      href="#" 
+                      className="dropdown-toggle pe-5"
+                      id="navbarDropdown"
+                      role="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i className="fa-lg fa-regular fa-square-plus"></i>{" "}
+                      <span className="ps-3">Add</span>
+                    </a>
+                    <ul
+                      className="dropdown-menu"
+                      aria-labelledby="navbarDropdown">
+                      <h5 className="pt-2 ps-3 ">What's New ?</h5>
+                      <AddDropdown>
+                        <li>
+                          <a href="/user-posts">Articles</a>
+                        </li>
+                        <li>
+                          <a href={`/itineraries/user/${user.username}`}>Itineraries</a>
+                        </li>
+                      </AddDropdown>
+                    </ul>
+                  </li>
+                </>
               )}
 
               <li className="nav-item dropdown mt-0 ps-2">
@@ -432,7 +508,7 @@ export function Navbar(props) {
                           Sign Out
                         </span>
                       </li>
-                    </ul>{" "}
+                    </ul>
                   </div>
                 )}
               </li>
