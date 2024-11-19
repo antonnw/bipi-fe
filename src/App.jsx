@@ -1,8 +1,8 @@
 import React, { useReducer } from "react";
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
 
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip, Itineraries, ItinerariesDetail } from "./pages";
-import { Navbar, Footer, ModalAuth, Layout } from "./components";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip, Itineraries, ItinerariesDetail, FeedbackPage } from "./pages";
+import { Navbar, Footer, ModalAuth, Layout, FeedbackForm } from "./components";
 import Unauthorized from "./pages/Unauthorized";
 
 import { AuthContextProvider } from "./components/shared/AuthContext";
@@ -119,8 +119,8 @@ window.dataLayer.push({
                 }
               />
               <Route path="/after-register" element={<AfterRegister />} />
-              <Route path="/itineraries" element={ <Itineraries />} />
-              <Route path="/itineraries/:slug" element={ <ItinerariesDetail />} />
+              <Route path="/itineraries" element={ <ProtectedRoute accessBy="authenticated"><Itineraries /></ProtectedRoute>} />
+              <Route path="/itineraries/:slug" element={ <ProtectedRoute accessBy="authenticated"><ItinerariesDetail /></ProtectedRoute>} />
               <Route path="/itineraries/user/:username" element={ <ProtectedRoute accessBy="authenticated"><Itinenary /></ProtectedRoute>} />
               <Route path="/itinerary/:itineraryId" element={ <ProtectedRoute accessBy="authenticated"><ItinenaryTrip /></ProtectedRoute>} />
 
@@ -194,6 +194,24 @@ window.dataLayer.push({
                 path={"/privacy-policy"}
                 element={<PrivacyPolicy />} 
                 />
+
+              <Route
+                path="/feedback-users"
+                element={
+                  <ProtectedRoute accessBy="authenticated">
+                    <FeedbackPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/submit-feedback"
+                element={
+                  <ProtectedRoute accessBy="authenticated">
+                    <FeedbackForm />
+                  </ProtectedRoute>
+                }
+              />
             </Route>
           </Routes>
         </AnimatePresence>

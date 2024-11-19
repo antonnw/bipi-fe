@@ -39,10 +39,10 @@ const Buttons = styled.button`
 `;
 
 export function Button(props) {
-  const {type, disabled, colorBg, text, isHidden, url, onClick, styles = ''} = props;
+  const {type, disabled, colorBg, text, isHidden, url, onClick, styles = '', objectStyle = {}} = props;
 
   return (
-    <Buttons type={type} disabled={disabled} className={`me-2 text-nowrap mb-2 pe-3 ps-3 ${colorBg === "black" && "black"} ${!text && "d-none"} ${isHidden ? 'd-none' : ''} ${styles && styles}`} href={url} onClick={onClick}>
+    <Buttons type={type} disabled={disabled} className={`me-2 text-nowrap mb-2 pe-3 ps-3 ${colorBg === "black" && "black"} ${!text && "d-none"} ${isHidden ? 'd-none' : ''} ${styles && styles}`} href={url} onClick={onClick} style={objectStyle}>
       {props.text}
     </Buttons>
   );

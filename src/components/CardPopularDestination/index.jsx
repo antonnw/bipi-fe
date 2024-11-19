@@ -30,7 +30,7 @@ export function CardPopularDestination(props) {
 
         <div className='content-section'>
           <div className='sub-content--container'>
-            <h3 className='title-card'>{data.name}</h3>
+            <h3 className='title-card'>{data.name} asdasdasdasd</h3>
           </div>
           <div className='sub-content--container'>
             <span className='link-active'><Link to={`/user-articles/${data?.user?.username ?? ''}`}>{`@${data?.user?.username ?? ''}`}</Link></span>

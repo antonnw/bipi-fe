@@ -6,6 +6,7 @@ import getCroppedImg from "./cropImage/EasyCrop";
 import { useMediaQuery } from "react-responsive";
 
 import Resizer from 'react-image-file-resizer';
+import { getFileName } from "../utils/getFileName.js";
 
 const Container = styled.div`
   .btn-close {
@@ -95,6 +96,7 @@ export function UploadImageModal({
   listImageGallery,
   setSubArticleImage,
   setSubArticleImagePreview,
+  imageFeatured,
   setImageFeatured,
   setFeaturedPreview,
   modeUpload,
@@ -114,7 +116,10 @@ export function UploadImageModal({
   imageThumbnail,
   setImageThumbnail,
   modeForm,
-  setBannerImageRatio
+  setBannerImageRatio,
+  setBootstrapAttributes,
+  mainCover,
+  setMainCover
 }) {
   
   const isMobile = useMediaQuery({ maxWidth: 767 })
@@ -195,7 +200,12 @@ export function UploadImageModal({
         filename: imageName,
         base64: imageBase64,
         imageCaption: imageCaption,
+        isCover: imageFeatured ? mainCover.base64 === imageFeatured.base64 : false
       });
+
+      setListImageGallery(prevItems =>
+        prevItems.map(item => ({ ...item, isCover: false }))
+      );
       setFeaturedPreview(imagePreview);
     }
 
@@ -226,6 +236,7 @@ export function UploadImageModal({
           filename: imageName,
           base64: imageBase64,
           imageCaption: imageCaption,
+          isCover: mainCover.base64 === imageBase64
         },
       ]);
       addImageGallery(newImageGallery);
@@ -241,14 +252,24 @@ export function UploadImageModal({
         return
       };
 
-      const updateImage = {
-        filename: imageName,
-        base64: imageBase64,
-        imageCaption: imageCaption,
-      };
+      // const updateImage = {
+      //   filename: imageName,
+      //   base64: imageBase64,
+      //   imageCaption: imageCaption,
+      //   isCover: mainCover.base64 === imageBase64
+      // };
 
-      const updatedGallery = [...listImageGallery];
-      updatedGallery[indexGallery] = updateImage;
+      // const updatedGallery = [...listImageGallery];
+      // updatedGallery[indexGallery] = updateImage;
+
+      const updatedGallery = listImageGallery.map((item, index) => ({
+        ...item,
+        filename: index === indexGallery ? imageName : item.filename,
+        base64: index === indexGallery ? imageBase64 : item.base64,
+        imageCaption: index === indexGallery ? imageCaption : item.imageCaption,
+        isCover: index === indexGallery // Set isCover true hanya untuk indeks yang sesuai
+      }));
+
       setListImageGallery(updatedGallery);
     }
 
@@ -256,6 +277,7 @@ export function UploadImageModal({
     setImageName("");
     setImageBase64("");
     setImageCaption("");
+    setBootstrapAttributes({})
   }
 
   const [reviewCrop, setReviewCrop] = useState();
@@ -265,11 +287,9 @@ export function UploadImageModal({
     let uploaded = e.target.files[0];
     setImageName(uploaded.name);
 
-
     setReviewCrop(URL.createObjectURL(uploaded));
 
     setOpenCrop(true);
-
   }
 
   const [openCrop, setOpenCrop] = useState(false);
@@ -351,6 +371,7 @@ export function UploadImageModal({
     if (!reviewCrop) setReviewCrop(undefined)
 
     resetImagePosition()
+    setBootstrapAttributes({})
   }
 
   const resetImagePosition = ()  => {
@@ -417,7 +438,21 @@ export function UploadImageModal({
   }
 
   if (reviewCrop === undefined && imageEdit !== undefined) {
+    const imageName = getFileName(imageEdit);
+    setImageName(imageName)
     URLtoFile(imageEdit);
+  }
+
+  const handleMainCover = (e) => {
+    if (e.currentTarget.checked) {
+      setMainCover({
+        base64: imageBase64
+      })
+    } else {
+      setMainCover({
+        base64: ''
+      })
+    }
   }
 
   return (
@@ -474,6 +509,13 @@ export function UploadImageModal({
                     <input type="text" required readOnly className="form-control" value={imageCaption} onChange={(e) => {setImageCaption(e.target.value); setErrorCaption(false)}} name="imageCaption" id="imageCaption" placeholder="Add caption image ..." />
                   )}
                   {errorCaption && <span className="text-danger ml-3">Fill the image caption please...</span>}
+
+                  <div className="form-check form-switch">
+                    <input className="form-check-input" checked={mainCover.base64 === imageBase64} onChange={handleMainCover} type="checkbox" id="flexSwitchCheckDefault1" />
+                    <NameLabel className="form-check-label" htmlFor="flexSwitchCheckDefault1">
+                      <h6>Main Cover</h6>
+                    </NameLabel>
+                  </div>
                 </div>
               </>
             ) : (
@@ -484,7 +526,7 @@ export function UploadImageModal({
           </div>
           {modeUploadImage === true && openCrop === false ? (
             <div className="modal-footer">
-              <button type="button" className="btn btn-outline-dark" data-bs-dismiss="modal">
+              <button type="button" className="btn btn-outline-dark" data-bs-dismiss="modal" onClick={() => setBootstrapAttributes({})}>
                 Cancel
               </button>
               <button type="button" id="btn-upload-img" className="btn btn-dark" data-bs-dismiss={imageBase64 === undefined || imageBase64 === "" || imageCaption === undefined || imageCaption === "" ? '' : 'modal'} onClick={addImage}>

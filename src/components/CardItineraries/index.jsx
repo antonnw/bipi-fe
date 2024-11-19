@@ -7,9 +7,6 @@ import './style.css';
 import blankImg from "../../assets/images/404.svg";
 import defaultImageUser from "../../assets/images/defaultUser.svg";
 
-import { checkIsImage } from '../../utils/image-check';
-import { formatDate } from '../../utils/formatDate';
-
 import { FaWalking } from "react-icons/fa";
 
 export function CardItineraries(props) {
