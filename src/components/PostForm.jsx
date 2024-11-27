@@ -131,7 +131,6 @@ const Suggestions = styled.ul`
 `;
 
 
-
 export function PostForm({ mode, idArticle }) {
   const token = JSON.parse(localStorage.getItem("tokens"))?.data?.access_token;
   // sub article
@@ -1234,7 +1233,7 @@ export function PostForm({ mode, idArticle }) {
                       type="button"
                       data-bs-toggle="modal"
                       data-bs-target={imageFeatured && "#uploadImage"}
-                      className="d-flex flex-column jus"
+                      className="d-flex flex-column"
                     >
                       {" "}
                       <div>
