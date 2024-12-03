@@ -12,6 +12,8 @@ import defaultImageUser from "../assets/images/defaultUser.svg";
 import * as notificationsData from "../data/notifications";
 import { getUsersProfile } from "../data/users";
 
+import { FaReceipt, FaPlaneUp } from "react-icons/fa6";
+
 const NotifCount = styled.span`
   height: 18px;
   line-height: 11px;
@@ -62,12 +64,24 @@ const PopAlert = styled.div`
 `;
 
 const AddDropdown = styled.ul`
-  list-style: disc;
+  list-style: none;
+  padding-left: 1.2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 
   ._ {}
 
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   a {
     color: black;
+    font-size: 1.1em;
 
     ._ {}
 
@@ -357,15 +371,17 @@ export function Navbar(props) {
                             maxHeight: "300px",
                             fontSize: '0.9em',
                             top: '2rem',
-                            left: '-5rem'
+                            left: '-5rem',
                           }}
                         >
                           <h5 className="pt-2 ps-3 ">What's New ?</h5>
                           <AddDropdown>
                             <li>
+                              <FaReceipt width={20} height={20} />
                               <a href="/user-posts">Articles</a>
                             </li>
                             <li>
+                              <FaPlaneUp width={20} height={20} />
                               <a href={`/itineraries/user/${user.username}`}>Itineraries</a>
                             </li>
                           </AddDropdown>
@@ -407,9 +423,11 @@ export function Navbar(props) {
                       <h5 className="pt-2 ps-3 ">What's New ?</h5>
                       <AddDropdown>
                         <li>
+                          <FaReceipt width={20} height={20} />
                           <a href="/user-posts">Articles</a>
                         </li>
                         <li>
+                          <FaPlaneUp width={20} height={20} />
                           <a href={`/itineraries/user/${user.username}`}>Itineraries</a>
                         </li>
                       </AddDropdown>

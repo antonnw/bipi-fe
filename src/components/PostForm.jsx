@@ -835,6 +835,7 @@ export function PostForm({ mode, idArticle }) {
         });
       }
     } catch (err) {
+      console.log('err', err)
       return null;
     }
   };
@@ -967,6 +968,9 @@ export function PostForm({ mode, idArticle }) {
       res.data?.tags.map((tag) => setListLabel(currentList => [...currentList, tag.name]));
       setSEODescription(res.data?.SEODescription);
       setSEOKeyword(SEOKeyword)
+
+      setPlaceLatitude(res.data.placeLatitude)
+      setPlaceLongitude(res.data.placeLongitude)
     };
 
     if (mode === "edit") getArticles();
@@ -1233,7 +1237,7 @@ export function PostForm({ mode, idArticle }) {
                       onClick={() => setModeUpload("gallery")}
                       type="button"
                       data-bs-toggle="modal"
-                      data-bs-target={imageFeatured && "#uploadImage"}
+                      data-bs-target={"#uploadImage"}
                       className="d-flex flex-column jus"
                     >
                       {" "}
@@ -1264,8 +1268,8 @@ export function PostForm({ mode, idArticle }) {
             {isLocation && (
               <div className="mb-3 p-3" style={{ border: "1px solid gray" }}>
                 <iframe
-                title="location"
-                  src={`https://www.google.com/maps?q=${placeLatitude}, ${placeLongitude}&z=15&output=embed`}
+                  title="location"
+                  src={`https://www.google.com/maps?q=${placeLatitude},${placeLongitude}&z=15&output=embed`}
                   // -7.215650, 112.769650
                   // src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662873.2451231668!2d139.76981209999997!3d35.50924044999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x605d1b87f02e57e7%3A0x2e01618b22571b89!2sTokyo%2C%20Jepang!5e0!3m2!1sid!2sid!4v1672185595475!5m2!1sid!2sid"
                   width="100%"
