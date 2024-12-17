@@ -1,6 +1,14 @@
-import { format, isValid, parseISO } from 'date-fns';
+import { format, isValid, parseISO, addDays, isBefore, formatDistanceToNow } from 'date-fns';
 
-export const formatDate = (date, givenFormat) => {
+export const formatDate = (date, givenFormat, timeAgo = false) => {
+  if (!timeAgo) return format(new Date(date), givenFormat)
+
+  const now = new Date();
+  const twoDaysAgo = addDays(now, -2);
+  const parsedDate = new Date(date);
+
+  if (isBefore(twoDaysAgo, parsedDate)) return formatDistanceToNow(parsedDate, { addSuffix: true });
+  
   return format(new Date(date), givenFormat)
 }
 
