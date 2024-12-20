@@ -8,27 +8,40 @@ import { ImageComponent } from '../Image';
 
 export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }) => {
   const inputRef = useRef(null);
+  const chatContainer = useRef(null)
 
-  const { username, photo } = userDetail
-
-  const [messages, setMessages] = useState([]);
+  const { username, photo } = userDetail;
 
   const [input, setInput] = useState('');
   const [heightInput, setHeightInput] = useState('31px')
-
   
   const sendMessage = () => {
+    const value = input.trim()
+
+    if (!value) {
+      setHeightInput('31px')
+      setInput('')
+      console.log('no input...', value)
+      return;
+    } 
+
     const socket = getSocket();
 
     const message = {
-      senderId: currentUserId, // Replace with dynamic user ID
-      receiverId: otherUserId, // Replace with dynamic receiver ID
-      message: input,
+      senderId: currentUserId,
+      receiverId: otherUserId,
+      message: value,
     };
 
     socket.emit('sendMessage', message);
     setInput('');
   };
+
+  const onKeyUp = (event) => {
+    const key = event.key
+
+    if (key === 'Enter') sendMessage()
+  }
 
   useEffect(() => {
     if (inputRef.current) {
@@ -41,21 +54,13 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
     }
   }, [input]);
 
-  // useEffect(() => {
-  //   const socket = initializeSocket(currentUserId);
-
-  //   if (otherUserId) socket.emit('getMessages', { userId1: currentUserId, userId2: otherUserId });
-
-  //   // Listen for incoming messages
-  //   socket.on('messagesUpdated', (updatedMessages) => {
-  //     setMessages(updatedMessages);
-  //   });
-
-
-  //   return () => {
-  //     socket.off('messagesUpdated');
-  //   }
-  // }, [currentUserId, otherUserId]);
+  useEffect(() => {
+    if (otherUserId && messageList.length > 1) {
+      if (chatContainer.current) {
+        chatContainer.current.scrollTop = chatContainer.current.scrollHeight;
+      }
+    }
+  }, [otherUserId, messageList])
 
   return (
     <div className='chat-list--container'>
@@ -73,7 +78,7 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
         </div>
       </div>
 
-      <div className='chat-list--parent'>
+      <div className='chat-list--parent' ref={chatContainer}>
           {messageList.length > 0 
             ? messageList.map((group) => (
                 <div key={group.date} style={{ display: 'flex', flexDirection: 'column' }}>
@@ -88,25 +93,6 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
                 </div>
               )) 
             : <div style={{ textAlign: 'center' }}>No message available...</div>}
-
-          {/* {messages.map((group) => (
-            <div key={group.date} style={{ display: 'flex', flexDirection: 'column' }}>
-              <h3 className='date-group'>{group.date}</h3>
-              <div className='chat-list'>
-                {group.messages.map((msg, index) => (
-                  <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
-                    {msg.message}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))} */}
-
-        {/* {messages.map((msg, index) => (
-          <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
-            {msg.message}
-          </div>
-        ))} */}
       </div>
 
       <div className='input-chat--container'>
@@ -117,6 +103,7 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type your message"
           style={{ height: heightInput }}
+          onKeyUp={onKeyUp}
         ></textarea>
         <button onClick={sendMessage}>
           <FaPaperPlane width={25} height={25} color='black' />

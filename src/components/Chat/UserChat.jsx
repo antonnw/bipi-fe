@@ -10,7 +10,9 @@ const UserChatCard = styled.div`
   display: flex;
   gap: 10px;
 
-  margin: 0 0.5rem;
+  width: 100%;
+
+  // margin: 0 0.5rem;
   padding: 0.5rem 0.7rem;
   border-radius: 12px;
 
@@ -25,7 +27,7 @@ const UserChatCard = styled.div`
   }
 `;
 
-export const UserChat = ({ user, chatActive, onClick, lastMessages }) => {
+export const UserChat = ({ user, chatActive, onClick }) => {
   const { userId, username, photo, message,  createdAt } = user
 
   return (
@@ -41,7 +43,7 @@ export const UserChat = ({ user, chatActive, onClick, lastMessages }) => {
         </div>
 
         <div className={`content-message`}>
-          <p className={`message text-dots`}>{lastMessages[userId]  ? lastMessages[userId]  : message}</p>
+          <p className={`message text-dots`}>{message}</p>
           {/* <span className={`new-messages`}>1</span> */}
         </div>
       </div>

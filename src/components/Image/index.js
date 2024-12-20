@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import blankImage from '../../assets/images/404.svg'
 
 export const ImageComponent = (props) => {

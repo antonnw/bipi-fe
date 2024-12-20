@@ -1,15 +1,16 @@
 .card--img-section {
   width: 22%;
-  height: 49px;
-  border-radius: 9999px;
+  border-radius: 50%;
   overflow: hidden;
+  position: relative;
 
   ._ {}
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover
+    object-fit: cover;
+    object-position: center;
   }
 }
 
@@ -17,8 +18,8 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  width: 78%;
-  padding-top: 5px;
+  padding-top: 3px;
+  width: 73%;
 
   ._ {}
 
@@ -103,16 +104,18 @@
   ._ {}
 
   .img {
-    border-radius: 9999px;
+    border-radius: 50%;
     overflow: hidden;
+    width: 50px;
     height: 50px;
-    height: 50px;
+
     ._ {}
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
   }
 

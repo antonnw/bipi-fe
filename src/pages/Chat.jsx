@@ -7,7 +7,7 @@ import { ChatList, UserChat } from "../components";
 
 import { GetChatList } from "../data/chat";
 
-import { initializeSocket } from "../config/socket";
+import { getSocket, initializeSocket } from "../config/socket";
 
 const Container = styled.div`
   display: flex;
@@ -33,7 +33,7 @@ const UserListContainer = styled.div`
   overflow-y: auto;
   position: relative;
 
-  width: 25%;
+  width: 23%;
   max-width: 25%;
 
   // background: peru;
@@ -42,7 +42,8 @@ const UserListContainer = styled.div`
 `;
 
 const ChatListContainer = styled.div`
-  width: 75%;
+  width: 72%;
+  flex: 1;
 `;
 
 const SearchInput = styled.div`
@@ -104,35 +105,31 @@ export function ChatPages() {
   }, [user])
 
   useEffect(() => {
-    const socket = initializeSocket(user.id);
-
-    if (chatActive) socket.emit('getMessages', { userId1: user.id, userId2: chatActive });
-
-    const handleMessagesUpdated = (updatedMessages) => {
-      console.log('console nich', updatedMessages)
-
-      setMessageList(updatedMessages);
-      // if (updatedMessages.userList) setUserList(updatedMessages.userList.data)
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setChatActive(null)
     };
 
-    // Listen for incoming messages (old code)
-    // socket.on('messagesUpdated', (updatedMessages) => {
-    //   setMessageList(updatedMessages);
+    const socket = initializeSocket(user.id);
+    
+    const handleUserChatListUpdated = (data) => setUserList(data.res.data);
 
-    //   if (updatedMessages.length > 0) {
-    //     const lastIndex = updatedMessages.length - 1
+    const handleMessagesUpdated = (updatedMessages) => setMessageList(updatedMessages);
 
-    //     if (updatedMessages[lastIndex].messages) {
-    //       const lastMessage = updatedMessages[lastIndex].messages.length - 1
-    //       setLastMessageActiveUser(updatedMessages[lastIndex].messages[lastMessage].message)
-    //     }
-    //   }
-    // });
+    socket.on('userChatListUpdated', handleUserChatListUpdated);
+    
+    if (chatActive) {
+      socket.emit('getMessages', { userId1: user.id, userId2: chatActive });
+
+      window.addEventListener("keydown", handleKeyDown);
+    }
 
     socket.on('messagesUpdated', handleMessagesUpdated);
 
     return () => {
+      socket.off('userChatListUpdated', handleUserChatListUpdated);
       socket.off('messagesUpdated', handleMessagesUpdated);
+
+      window.removeEventListener("keydown", handleKeyDown);
     }
   }, [user.id, chatActive]);
 
@@ -147,11 +144,11 @@ export function ChatPages() {
 
           {userList.length > 0
             ? userList.map((user, index) => (
-              <UserChat key={index} user={user} chatActive={chatActive} onClick={() => handleClick(user.userId)} lastMessages={lastMessageActiveUser} />
+              <UserChat key={index} user={user} chatActive={chatActive} onClick={() => handleClick(user.userId)} />
             ))
             : <span style={{ textAlign: 'center' }}>No Data...</span>
           }
-          {userList.length > 9 && <span style={{ textAlign: 'center' }}>end of list</span>}
+          {userList.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>end of list</span>}
         </UserListContainer>
 
         <ChatListContainer>
