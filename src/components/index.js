@@ -72,3 +72,5 @@ export * from "./CardArticleImage"
 export * from "./Slider"
 export * from "./CardPopularDestination"
 export * from './FeedbackForm'
+export * from './Chat'
+export * from './Chat/UserChat.jsx'

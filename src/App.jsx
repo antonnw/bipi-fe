@@ -1,7 +1,7 @@
 import React, { useReducer } from "react";
 import { Route, Routes, Switch, useLocation } from "react-router-dom";
 
-import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip, Itineraries, ItinerariesDetail, FeedbackPage } from "./pages";
+import { Home, Help, Post, Articles, AfterRegister, Article, Notes, News, Favorite, UserArticles, NewsList, Settings, Notification, UserPosts, Statistic, ArticleList, NotFound, UserProfile, Contributors, Itinenary, ActivityLogs, TopContributors, ForgotPassword, ResetPassword, PrivacyPolicy, ItinenaryTrip, Itineraries, ItinerariesDetail, FeedbackPage, ChatPages } from "./pages";
 import { Navbar, Footer, ModalAuth, Layout, FeedbackForm } from "./components";
 import Unauthorized from "./pages/Unauthorized";
 
@@ -209,6 +209,15 @@ window.dataLayer.push({
                 element={
                   <ProtectedRoute accessBy="authenticated">
                     <FeedbackForm />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/chat-list"
+                element={
+                  <ProtectedRoute accessBy="authenticated">
+                    <ChatPages />
                   </ProtectedRoute>
                 }
               />
