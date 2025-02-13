@@ -50,7 +50,5 @@
   "serviceworker": {
     "src": "/src/service-worker.js"
   },
-  "permissions": [
-    "camera"
-  ]
+  "permissions": ["camera", "geolocation"]
 }

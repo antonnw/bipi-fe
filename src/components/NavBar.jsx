@@ -464,15 +464,15 @@ export function Navbar(props) {
                       </p>
                     </span>
                     <ul
-                      className="dropdown-menu"
-                      style={{ marginLeft: "-15px" }}
-                      aria-labelledby="navbarDropdown"
+                        className="dropdown-menu"
+                        style={{marginLeft: "-15px"}}
+                        aria-labelledby="navbarDropdown"
                     >
                       <li>
                         <b>
                           <a
-                            className="dropdown-item fw-bold"
-                            href={`/user-profile/${userProfile?.username}`}
+                              className="dropdown-item fw-bold"
+                              href={`/user-profile/${userProfile?.username}`}
                           >
                             {userProfile?.username}
                           </a>
@@ -500,7 +500,7 @@ export function Navbar(props) {
                         </a>
                       </li>
                       <li>
-                        <hr className="dropdown-divider" />
+                        <hr className="dropdown-divider"/>
                       </li>
                       <li className="d-none">
                         <span className="dropdown-item" style={{cursor: 'pointer'}}>
@@ -519,9 +519,27 @@ export function Navbar(props) {
                       </li>
                       <li>
                         <span
-                          className="dropdown-item"
-                          onClick={() => logout()}
-                          style={{ cursor: 'pointer' }}
+                            className="dropdown-item"
+                            onClick={() => {
+                              if (window.confirm("Are you sure you want to delete your account? This action cannot be undone.")) {
+                                logout();
+                              }
+                            }}
+                            style={{
+                              cursor: 'pointer',
+                              color: 'black',
+                              backgroundColor: 'white',
+                            }}
+                        >
+                          Delete Account
+                        </span>
+                      </li>
+
+                      <li>
+                        <span
+                            className="dropdown-item"
+                            onClick={() => logout()}
+                            style={{cursor: 'pointer'}}
                         >
                           Sign Out
                         </span>
@@ -534,9 +552,9 @@ export function Navbar(props) {
           </NavStyled>
         </div>
 
-        {user && (userProfile && (userProfile?.email === null || !userProfile?.email?.includes('@'))) && 
-          <PopAlert>
-            <div className={`alert alert-danger`} role="alert">
+        {user && (userProfile && (userProfile?.email === null || !userProfile?.email?.includes('@'))) &&
+            <PopAlert>
+              <div className={`alert alert-danger`} role="alert">
               <div className="text-center">
                 Anda belum mengisi email, isi email terlebih dahulu <a href="/settings">disini!</a>
               </div>
