@@ -272,7 +272,7 @@ export const ModalAuth = () => {
                     <div className="text-danger">{errors.name && errors.name}</div>
                   </div>
                   <div className={`col-sm-12 col-md-6`}>
-                    <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={20} required ref={username} disabled={isSubmit} />
+                    <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={30} required ref={username} disabled={isSubmit} />
                     <div className="text-danger">{errors.username && errors.username}</div>
                   </div>
                   <div className={`col-sm-12`}>
