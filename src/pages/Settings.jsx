@@ -691,7 +691,7 @@ export function Settings() {
                       className="form-control"
                       id="inputUsername3"
                       readOnly={view}
-                      maxLength={20}
+                      maxLength={30}
                     />
                   </div>
                 </div>

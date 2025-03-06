@@ -272,7 +272,7 @@ export const ModalAuth = () => {
                     <div className="text-danger">{errors.name && errors.name}</div>
                   </div>
                   <div className={`col-sm-12 col-md-6`}>
-                    <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={20} required ref={username} disabled={isSubmit} />
+                    <input type="text" autoComplete="none" placeholder="Username" className="form-control" name="username" onKeyUp={handleChange} maxLength={30} required ref={username} disabled={isSubmit} />
                     <div className="text-danger">{errors.username && errors.username}</div>
                   </div>
                   <div className={`col-sm-12`}>
@@ -311,9 +311,9 @@ export const ModalAuth = () => {
               </>
             }
 
-            <div className="strike">
-              <span>or sign in with me</span>
-            </div>
+            {/*<div className="strike">*/}
+            {/*  <span>or sign in with me</span>*/}
+            {/*</div>*/}
             <div className="row g-2 mt-3">
               <div className="col-sm-12 col-md-4 d-none">
                 <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => facebookLogin()}>
@@ -321,12 +321,12 @@ export const ModalAuth = () => {
                   &ensp; <span>Sign with Facebook</span>
                 </button>
               </div>
-              <div className="col-sm-12">
-                <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => googleLogin()}>
-                  <i className="fa-brands fa-google"></i>
-                  &ensp; <span>Sign with Google</span>
-                </button>
-              </div>
+              {/*<div className="col-sm-12">*/}
+              {/*  <button type="button" disabled={isSubmit} className="btn btn-outline-dark w-100" onClick={() => googleLogin()}>*/}
+              {/*    <i className="fa-brands fa-google"></i>*/}
+              {/*    &ensp; <span>Sign with Google</span>*/}
+              {/*  </button>*/}
+              {/*</div>*/}
               <div className="col-sm-12 col-md-4 d-none">
                 <button className="btn btn-outline-dark w-100" disabled={isSubmit} onClick={() => twitterLogin()}>
                   <i className="fa-brands fa-twitter"></i>
