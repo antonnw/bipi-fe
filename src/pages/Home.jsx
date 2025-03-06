@@ -81,7 +81,7 @@ export function Home() {
     const getArticles = async () => {
       const filterByCountry = selectCountry ? `&countryId=${selectCountry}` : "";
 
-      const queryParam = `?limit=-1&createdByGroup=admin${filterByCountry}`;
+      const queryParam = `?limit=100&createdByGroup=admin${filterByCountry}`;
       const res = await articlesData.getArticles(queryParam);
       if (res.code !== 200) {
         setArticles(() => []);
@@ -89,7 +89,7 @@ export function Home() {
       }
       setArticles(() => res.data);
 
-      const queryParamTraveler = `?limit=-1&createdByGroup=traveler${filterByCountry}`;
+      const queryParamTraveler = `?limit=100&createdByGroup=traveler${filterByCountry}`;
       const res2 = await articlesData.getArticles(queryParamTraveler);
       if (res2.code !== 200) {
         setArticlesTraveler(() => []);
