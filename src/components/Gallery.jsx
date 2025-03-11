@@ -11,6 +11,7 @@ export function Gallery(props) {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setArticle(() => res.data);
     };

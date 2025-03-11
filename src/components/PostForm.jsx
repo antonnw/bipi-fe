@@ -245,6 +245,7 @@ export function PostForm({ mode, idArticle }) {
       const res = await articlesData.getCountries(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCountries(() => res.data);
     };
@@ -258,6 +259,7 @@ export function PostForm({ mode, idArticle }) {
     const res = await articlesData.getCities(queryParam);
 
     if (res.code !== 200) {
+      return
     }
     setCities(() => res.data);
   };
@@ -273,6 +275,7 @@ export function PostForm({ mode, idArticle }) {
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCategories(() => res.data);
     };
@@ -932,6 +935,7 @@ export function PostForm({ mode, idArticle }) {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
 
       setArticleEdit(res.data);

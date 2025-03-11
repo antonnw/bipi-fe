@@ -31,6 +31,7 @@ export function Home() {
       const res = await articlesData.getContributors(queryParam);
 
       if (res.code !== 200) {
+        return
       }
 
       let filteredContributors = res.data;
@@ -50,6 +51,7 @@ export function Home() {
       const queryParam = "?limit=240&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
+        return
       }
       setCountries(() => res.data);
     };
@@ -109,6 +111,7 @@ export function Home() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setNews(() => res.data);
     };
@@ -123,6 +126,7 @@ export function Home() {
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCategories(() => res.data);
     };
@@ -145,6 +149,7 @@ export function Home() {
       const queryParam = "?limit=8&country=" + dataSearch[0];
       const res = await articlesData.getCategories(queryParam);
       if (res.code !== 200) {
+        return
       }
       setCategoriesImage(() => res.data);
     };

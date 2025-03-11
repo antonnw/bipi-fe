@@ -262,6 +262,7 @@ export function Settings() {
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCities(() => res.data);
     };

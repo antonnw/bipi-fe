@@ -32,10 +32,9 @@ export function NewsList() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setNews(() => res.data);
-
-       // console.log({ res });
     };
     getArticles();
   }, [search]);

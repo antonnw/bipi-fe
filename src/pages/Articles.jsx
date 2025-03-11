@@ -82,6 +82,7 @@ export function Articles() {
       const queryParam = "?limit=240&onlyHaveActiveArticle=true";
       const res = await articlesData.getCountries(queryParam);
       if (res.code !== 200) {
+        return
       }
       setCountries(() => res.data);
     };
@@ -96,6 +97,7 @@ export function Articles() {
       const res = await articlesData.getCities(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCities(() => res.data);
     };
@@ -110,6 +112,7 @@ export function Articles() {
       const res = await articlesData.getCategories(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setCategories(() => res.data);
     };

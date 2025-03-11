@@ -261,6 +261,7 @@ export function UserProfile() {
       const res = await articlesData.getArticlesUser(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setUserProfile(res.data);
       setIsFetchingUser(false);
