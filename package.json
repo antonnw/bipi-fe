@@ -62,7 +62,12 @@
     "start": "react-app-rewired start",
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    
+    "dev": "react-scripts start",
+    "dev:build": "react-scripts build",
+    "dev:test": "react-scripts test",
+    "dev:eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
