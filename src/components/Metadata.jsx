@@ -67,6 +67,7 @@ export function Metadata(props) {
         const res = await articlesData.getArticles(queryParam);
   
         if (res.code !== 200) {
+          return
         }
 
         if (res.data) {

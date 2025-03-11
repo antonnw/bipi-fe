@@ -253,6 +253,7 @@ export function Article() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setArticles(() => res.data);
 
@@ -275,6 +276,7 @@ export function Article() {
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
+        return
       }
       setArticle(res.data);
 
