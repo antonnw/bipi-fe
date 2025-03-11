@@ -24,7 +24,7 @@ export function News() {
   
   useEffect(() => {
     const getNews = async () => {
-      const queryParam = "?limit=100&&category=news";
+      const queryParam = "?limit=100&category=news";
       const res = await articlesData.getArticles(queryParam);
 
       if (res.code !== 200) {
