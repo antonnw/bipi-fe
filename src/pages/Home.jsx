@@ -88,6 +88,7 @@ export function Home() {
       if (res.code !== 200) {
         setArticles(() => []);
         setIsFetchingArticles(false)
+        return
       }
       setArticles(() => res.data);
 
@@ -96,6 +97,7 @@ export function Home() {
       if (res2.code !== 200) {
         setArticlesTraveler(() => []);
         setIsFetchingArticles(false)
+        return
       }
       setArticlesTraveler(() => res2.data);
       setIsFetchingArticles(false)
