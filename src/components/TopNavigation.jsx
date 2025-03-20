@@ -144,9 +144,8 @@ export function TopNavigation(props) {
     const fetchNotif = async() => {
       const res = await notificationsData.getNotifications("?limit=20")
       
-      if (res.code !== 200) {
-        return;
-      }
+      if (res.code !== 200) return;
+
       const filteredUnreadNotif = res.data.filter((item) => !item.isRead)
       setUserNotif(filteredUnreadNotif);
     }

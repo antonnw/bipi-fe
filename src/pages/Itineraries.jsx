@@ -800,6 +800,7 @@ export function Itineraries() {
   })
 
   const [querySearch, setQuerySearch] = useState('')
+  const [debouncedInputValue, setDebouncedInputValue] = useState('');
 
   const [isFetching, setIsFetching] = useState(true);
   const [isFetchingPopularItineraries, setIsFetchingPopularItineraries] = useState(true);
@@ -884,7 +885,8 @@ export function Itineraries() {
 
       if (result.code !== 200) {
         setIsFetching(false)
-        return Swal.fire({title: 'Something went wrong', text:'Error Occured', icon: 'error'})
+        Swal.fire({title: 'Something went wrong', text:'Error Occured', icon: 'error'})
+        return
       }
 
       const topDestination = result.data.topDestination;
@@ -931,11 +933,19 @@ export function Itineraries() {
     fetchingCountry()
   }, [])
 
+  
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedInputValue(querySearch);
+    }, 500);
+    return () => clearTimeout(timeoutId);
+  }, [querySearch]);
+
   useEffect(() => {
     const fetchItineraries = async() => {
-      if (querySearch.length > 0 && querySearch.length < 3) return;
+      if (debouncedInputValue.length > 0 && debouncedInputValue.length < 3) return;
       setIsFetchingItinerariesList(true)
-      const query = `?limit=10${querySearch && `&q=${querySearch}`}`;
+      const query = `?limit=10${debouncedInputValue ? `&q=${debouncedInputValue}` : ''}`;
       const result = await getItineraries(query, true);
 
       if (result.code !== 200) {
@@ -964,7 +974,7 @@ export function Itineraries() {
     }
 
     fetchItineraries()
-  }, [querySearch])
+  }, [debouncedInputValue])
 
   useEffect(() => {
     if (searchCountry.length > 0) {
