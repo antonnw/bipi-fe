@@ -103,8 +103,7 @@ export function Navbar(props) {
   const [userProfile, setUserProfile] = useState(null);
   useEffect(() => {
     async function fetchData() {
-      const notifications = await notificationsData
-        .getNotifications("?limit=20")
+      const notifications = await notificationsData.getNotifications("?limit=20")
 
       const response = await getUsersProfile().then((response) =>
         setUserProfile(response.data)
@@ -117,9 +116,8 @@ export function Navbar(props) {
 
       return { response, notifications };
     }
-    if (user) {
-      fetchData();
-    }
+
+    if (user) fetchData();
   }, [user]);
 
   const navigation = [
