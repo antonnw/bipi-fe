@@ -85,9 +85,12 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
                   <h3 className='date-group'>{group.date}</h3>
                   <div className='chat-list'>
                     {group.messages.map((msg, index) => (
-                      <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
-                        {msg.message}
-                      </div>
+                        msg.message 
+                        ?
+                         <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
+                            {msg.message}
+                          </div>
+                        : null
                     ))}
                   </div>
                 </div>

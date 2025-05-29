@@ -3,11 +3,13 @@ import { useContext, useEffect, useState } from "react";
 import styled from "styled-components";
 
 import AuthContext from "../components/shared/AuthContext";
-import { ChatList, UserChat } from "../components";
+import { ChatList, LoadingScreen, UserChat } from "../components";
 
-import { GetChatList } from "../data/chat";
+import { CreateRoomChat, GetChatList } from "../data/chat";
 
-import { getSocket, initializeSocket } from "../config/socket";
+import { initializeSocket } from "../config/socket";
+import { useLocation } from "react-router-dom";
+import Swal from "sweetalert2";
 
 const Container = styled.div`
   display: flex;
@@ -70,23 +72,33 @@ const SearchInput = styled.div`
 
 export function ChatPages() {
   const { user } = useContext(AuthContext)
+  const { search } = useLocation()
 
   const [userList, setUserList] = useState([])
-  const [dummyUser, setDummyUser] = useState(new Array(10).fill(0))
 
   const [chatActive, setChatActive] = useState(null)
   const [userActiveDetail, setUserActiveDetail] = useState(null)
 
   const [messageList, setMessageList] = useState([])
   const [lastMessageActiveUser, setLastMessageActiveUser] = useState({})
+  const [isLoading, setLoading] = useState(true)
 
   const handleClick = (userId) => {
+    if (!userId) return
+
+    assignActiveUser(userId)
+  }
+
+  const assignActiveUser = (userId) => {
     if (!userId) return
 
     setChatActive(userId)
 
     const userActiveDetail = userList.find(item => item.userId === userId)
     if (userActiveDetail) setUserActiveDetail(userActiveDetail)
+
+      
+    if (isLoading) setLoading(false)
   }
 
   useEffect(() => {
@@ -98,6 +110,8 @@ export function ChatPages() {
       const data = result.data
 
       setUserList(data)
+
+      if (isLoading) setLoading(false)
     }
 
     if (user) fetchUserList()
@@ -133,6 +147,15 @@ export function ChatPages() {
     }
   }, [user.id, chatActive]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const targetUserId = params.get('user')
+
+    if (userList.length > 0 && targetUserId) assignActiveUser(targetUserId)
+    
+  }, [userList, search])
+
+  if (isLoading) return <div style={{ padding: '15rem 0 10rem', display: 'flex', justifyContent: 'center' }}><LoadingScreen /></div>
 
   return (
     <div style={{ padding: '5rem 4rem 0'}}>
@@ -146,7 +169,7 @@ export function ChatPages() {
             ? userList.map((user, index) => (
               <UserChat key={index} user={user} chatActive={chatActive} onClick={() => handleClick(user.userId)} />
             ))
-            : <span style={{ textAlign: 'center' }}>No Data...</span>
+            : <span style={{ textAlign: 'center', marginTop: '1rem' }}><LoadingScreen /></span>
           }
           {userList.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>end of list</span>}
         </UserListContainer>
