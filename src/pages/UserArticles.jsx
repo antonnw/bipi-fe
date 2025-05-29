@@ -29,6 +29,7 @@ import { HiDotsVertical } from "react-icons/hi";
 import { useMediaQuery } from "react-responsive";
 
 import AuthContext from "../components/shared/AuthContext";
+import { CreateRoomChat } from "../data/chat.js";
 
 const Layout = styled.div`
   .search h6 {
@@ -533,6 +534,8 @@ export function UserArticles() {
   const [showModal, setShowModal] = useState(false)
   const [modePopup, setModePopup] = useState('')
 
+  const [messageLoading, setMessageLoading] = useState(false)
+
   const handleChangeViewMode = (value) => {
     setSelectedViewMode(value)
     setShowViewMode(false)
@@ -572,6 +575,29 @@ export function UserArticles() {
   const handleClickPopupFollows = (mode) => {
     setModePopup(mode)
     setShowModal(true)
+  }
+
+  const handleMessageUser = (id) => {
+    if (!id) return
+
+    createRoom(id)
+  }
+
+  const createRoom = async(targetUserId) => {
+    if (!targetUserId) return
+
+    setMessageLoading(true)
+
+    const payload = { targetUserId, message: '' }
+
+    const result = await CreateRoomChat(payload)
+
+    if (result.code !== 200) {
+      setMessageLoading(false)
+      return Swal.fire({ title: 'Chat Interupted', text: 'somehting wrong while trying to chat', icon: 'warning'})
+    }
+
+    window.location.href = "/chat-list?user=" + targetUserId
   }
 
   useEffect(() => {
@@ -750,6 +776,21 @@ export function UserArticles() {
                         colorBg="black"
                         text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
                         onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
+                        styles={'w-100 pt-1 pb-1'}
+                      />
+                    )
+                  )}
+
+                  {!user ? (
+                    null
+                  ) : (
+                    user.username !== params.username && (
+                      <Button
+                        type="button"
+                        colorBg="black"
+                        text={messageLoading ? 'Loading...' :'Message'}
+                        disabled={messageLoading}
+                        onClick={() => handleMessageUser(userProfile?.id)}
                         styles={'w-100 pt-1 pb-1'}
                       />
                     )
