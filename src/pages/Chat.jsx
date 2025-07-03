@@ -8,7 +8,7 @@ import { ChatList, LoadingScreen, UserChat } from "../components";
 import { GetChatList } from "../data/chat";
 
 import { initializeSocket } from "../config/socket";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Container = styled.div`
   display: flex;
@@ -81,6 +81,7 @@ const SearchInput = styled.div`
 export function ChatPages() {
   const { user } = useContext(AuthContext)
   const { search } = useLocation()
+  const navigate = useNavigate()
 
   const [userList, setUserList] = useState([])
   const [searchQuery, setSearchQuery] = useState("");
@@ -111,7 +112,19 @@ export function ChatPages() {
     if (isLoading) setLoading(false)
   }
 
-  const handleBackAction = () => setChatActive(null)
+  const unassignActiveUser = () => {
+    const params = new URLSearchParams(search);
+    const targetUserId = params.get('user')
+
+    // Hapus user aktif
+    setChatActive(null);
+    // Hapus detail user aktif
+    setUserActiveDetail(null);
+
+    if (targetUserId) navigate('/chat-list', { replace: true });
+  }
+
+  const handleBackAction = () => unassignActiveUser()
 
   useEffect(() => {
     const fetchUserList = async() => {
