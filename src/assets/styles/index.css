@@ -55,3 +55,12 @@ code {
   overflow: hidden;
   border-radius: 5%;
 }
+.base-content {
+  padding-bottom: 60px;
+}
+
+@media only screen and (min-width: 991px) {
+  .base-content {
+    padding-bottom: 0;
+  }
+}

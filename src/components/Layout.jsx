@@ -35,7 +35,9 @@ export function Layout(props) {
     <div className="layout pb-0 mb-0">
       <Navbar toggleBottomMenuVisibility={toggleBottomMenuVisibility} />
       <ModalAuth />
-      <Outlet context={[windowSize]} />
+      <div className="base-content">
+        <Outlet context={[windowSize]} />
+      </div>
       <Footer isVisible={isBottomMenuVisible} onClose={closeBottomMenu} />
     </div>
   );

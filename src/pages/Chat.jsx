@@ -5,47 +5,55 @@ import styled from "styled-components";
 import AuthContext from "../components/shared/AuthContext";
 import { ChatList, LoadingScreen, UserChat } from "../components";
 
-import { CreateRoomChat, GetChatList } from "../data/chat";
+import { GetChatList } from "../data/chat";
 
 import { initializeSocket } from "../config/socket";
 import { useLocation } from "react-router-dom";
-import Swal from "sweetalert2";
 
 const Container = styled.div`
   display: flex;
-
+  flex-direction: row;
   background: white;
+  margin-top: 2rem;
   
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  @media only screen and (min-width: 992px) {
 
-  height: 500px;
-  max-height: 650px;
-  overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    height: 500px;
+    max-height: 650px;
+    overflow: hidden;
 
-  margin-top: 1rem;
+    margin: 5.5rem 4rem 0;
 
-  border-radius: 12px;
+    border-radius: 12px;
+  }
 `;
 
 const UserListContainer = styled.div`
-  display: flex;
+  display: ${props => props.isVisible ? 'flex' : 'none'};
   flex-direction: column;
 
   padding-bottom: 1rem;
   overflow-y: auto;
   position: relative;
 
-  width: 23%;
-  max-width: 25%;
-
-  // background: peru;
-
-  ._{}
+  width: 100%;
+  
+  @media only screen and (min-width: 992px) {
+    display: flex;
+    width: 23%;
+    max-width: 25%;
+  }
 `;
 
 const ChatListContainer = styled.div`
-  width: 72%;
+  display: ${props => props.isVisible ? 'flex' : 'none'};
   flex: 1;
+
+  @media only screen and (min-width: 992px) {
+    display: flex;
+    width: 77%;
+  }
 `;
 
 const SearchInput = styled.div`
@@ -75,12 +83,14 @@ export function ChatPages() {
   const { search } = useLocation()
 
   const [userList, setUserList] = useState([])
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredUsers, setFilteredUsers] = useState([]);
+  const [fetchingUser, setFetchingUser] = useState(false);
 
   const [chatActive, setChatActive] = useState(null)
   const [userActiveDetail, setUserActiveDetail] = useState(null)
 
   const [messageList, setMessageList] = useState([])
-  const [lastMessageActiveUser, setLastMessageActiveUser] = useState({})
   const [isLoading, setLoading] = useState(true)
 
   const handleClick = (userId) => {
@@ -101,17 +111,25 @@ export function ChatPages() {
     if (isLoading) setLoading(false)
   }
 
+  const handleBackAction = () => setChatActive(null)
+
   useEffect(() => {
     const fetchUserList = async() => {
-      const result = await GetChatList()
-
-      if (result.code !== 200) return alert('something went wrong')
-
-      const data = result.data
-
-      setUserList(data)
-
-      if (isLoading) setLoading(false)
+      setFetchingUser(true)
+      try {
+        const result = await GetChatList()
+  
+        if (result.code !== 200) return alert('something went wrong')
+  
+        const data = result.data
+  
+        setUserList(data)
+        if (isLoading) setLoading(false)
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setFetchingUser(false)
+      }
     }
 
     if (user) fetchUserList()
@@ -155,29 +173,46 @@ export function ChatPages() {
     
   }, [userList, search])
 
+  useEffect(() => {
+    if (!searchQuery) {
+      setFilteredUsers(userList);
+    } else {
+      const filtered = userList.filter((u) =>
+        u.username.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      setFilteredUsers(filtered);
+    }
+  }, [searchQuery, userList]);
+
   if (isLoading) return <div style={{ padding: '15rem 0 10rem', display: 'flex', justifyContent: 'center' }}><LoadingScreen /></div>
 
   return (
-    <div style={{ padding: '5rem 4rem 0'}}>
+    <div>
       <Container>
-        <UserListContainer>
+        <UserListContainer isVisible={!chatActive}>
           <SearchInput>
-            <input type="search" placeholder="Search a chat" />
+            <input
+              type="search"
+              placeholder="Search a chat"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)} />
           </SearchInput>
 
-          {userList.length > 0
-            ? userList.map((user, index) => (
-              <UserChat key={index} user={user} chatActive={chatActive} onClick={() => handleClick(user.userId)} />
-            ))
+          {!fetchingUser
+            ? filteredUsers.length > 0 
+              ? filteredUsers.map((user, index) => (
+                  <UserChat key={index} user={user} chatActive={chatActive} onClick={() => handleClick(user.userId)} />
+                ))
+                : <div style={{ textAlign: 'center', marginTop: '1rem' }}>No user found</div>
             : <span style={{ textAlign: 'center', marginTop: '1rem' }}><LoadingScreen /></span>
           }
-          {userList.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>end of list</span>}
+          {filteredUsers.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>end of list</span>}
         </UserListContainer>
 
-        <ChatListContainer>
+        <ChatListContainer isVisible={chatActive}>
           {chatActive 
-            ? <ChatList currentUserId={user.id} otherUserId={chatActive} userDetail={userActiveDetail} messageList={messageList} /> 
-            : <div className="d-flex justify-content-center align-items-center">
+            ? <ChatList currentUserId={user.id} otherUserId={chatActive} userDetail={userActiveDetail} messageList={messageList} backAction={handleBackAction} /> 
+            : <div className="d-flex justify-content-center w-100 mt-5">
                 <h1>Bipi Chat Connect with others</h1>
               </div>
           }

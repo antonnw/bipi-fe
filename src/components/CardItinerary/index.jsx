@@ -34,7 +34,7 @@ export function CardItineraryHorizontal(props) {
           <div className="d-flex flex-column gap-2 mt-3">
             <span className="flag-country" style={{ background: itinerary.color}}>{itinerary?.destinationCountry ?? 'Unavailable'}</span>
 
-            <table class="card-content-table">
+            <table className="card-content-table">
               <tr>
                 <td>
                   <span className="range-date">{`Date`}</span>
