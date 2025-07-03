@@ -1,8 +1,8 @@
 .card--img-section {
-  width: 22%;
-  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
   overflow: hidden;
-  position: relative;
   aspect-ratio: 1 / 1;
 
   ._ {}
@@ -13,6 +13,11 @@
     object-fit: cover;
     object-position: center;
   }
+
+  @media only screen and (min-width: 992px) {
+    width: 41px;
+    height: 41px;
+  }
 }
 
 .card--content-section {
@@ -20,7 +25,7 @@
   flex-direction: column;
   gap: 1px;
   padding-top: 3px;
-  width: 73%;
+  flex: 1;
 
   ._ {}
 
@@ -47,13 +52,14 @@
     display: flex;
     align-items: center;
     gap: 5px;
+    width: 90%;
+    max-width: 280px;
   }
 
   .message {
-    width: 90%;
-  
+    width: 100%;  
     font-size: 0.98em;
-    
+
     margin: 0;
     padding: 0;
   }
@@ -68,19 +74,25 @@
     font-size: 0.8em;
     background-color: #FF7C56;
   }
+  
+  @media only screen and (min-width: 992px) {
+    width: 73%;
+    flex: unset;
+  }
+
 }
 
 .text-dots {
-  text-overflow: ellipsis;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap; 
 }
 
 .chat-list--container {
-  height: 100%;
-  
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
 
   /* padding-bottom: 1rem; */
 }
@@ -183,7 +195,13 @@
   display: flex;
   flex-direction: column;
   overflow-y: scroll;
-  flex: 1;
+  height: 100%;
+
+  ._{}
+  
+  @media only screen and (min-width: 992px) {
+    flex: 1;
+  }
 }
 
 .chat-list {
@@ -207,7 +225,7 @@
 }
 
 .date-group {
-  background-color: rgba(0, 0, 0, 0.1);
+  /* background-color: rgba(0, 0, 0, 0.1); */
   border-radius: 12px;
   padding: 0.5rem 1rem;
 
@@ -228,9 +246,13 @@
   background-color: bisque;
 
   position: relative;
-  max-width: 75%;
-  padding: 7px 15px;
+  max-width: 85%;
+  padding: 7px 16px 15px;
   margin-bottom: 2px;
+
+  @media only screen and (min-width: 992px) {
+    max-width: 75%;
+  }
 }
 
 .chat-bubble.sent {
@@ -246,8 +268,16 @@
   border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad-sm);
   background: #f1f1f1;
   color: #555;
+  font-weight: 500;
   /* moves it to the left */
   margin-right: auto;
+}
+
+.chat-bubble > .chat-time {
+  position: absolute;
+  bottom: 2%;
+  right: 10px;
+  font-size: 0.55em;
 }
 
 .chat-bubble.sent:first-child,

@@ -9,10 +9,8 @@ import { ImageComponent } from "../Image";
 const UserChatCard = styled.div`
   display: flex;
   gap: 10px;
-
   width: 100%;
 
-  // margin: 0 0.5rem;
   padding: 0.5rem 0.7rem;
   border-radius: 12px;
 

@@ -1,16 +1,6 @@
-import { format, isValid, parseISO, addDays, isBefore, formatDistanceToNow, isToday, isYesterday, differenceInDays } from 'date-fns';
+import { format, isValid, parseISO, isToday, isYesterday, differenceInDays } from 'date-fns';
 
 export const formatDate = (date, givenFormat, timeAgo = false) => {
-  // if (!timeAgo) return format(new Date(date), givenFormat)
-
-  // const now = new Date();
-  // const twoDaysAgo = addDays(now, -2);
-  // const parsedDate = new Date(date);
-
-  // if (isBefore(twoDaysAgo, parsedDate)) return formatDistanceToNow(parsedDate, { addSuffix: true });
-  
-  // return format(new Date(date), givenFormat)
-
   const parsedDate = new Date(date);
 
   if (!timeAgo) return format(parsedDate, givenFormat);
@@ -19,18 +9,24 @@ export const formatDate = (date, givenFormat, timeAgo = false) => {
 
   if (isToday(parsedDate)) {
     // Jika tanggal adalah hari ini, format menjadi HH:mm (jam:menit)
-    return format(parsedDate, 'HH:mm');
+    // return format(parsedDate, 'HH:mm aaa');
+    return 'Today'
   }
 
   if (isYesterday(parsedDate)) {
-    // Jika tanggal adalah kemarin, tambahkan suffix "yesterday"
-    return 'yesterday';
+    // Jika tanggal adalah kemarin, tambahkan suf`fix "yesterday"
+    return 'Yesterday';
   }
 
   const dayDifference = differenceInDays(now, parsedDate);
 
-  if (dayDifference > 1) {
-    // Jika lebih dari satu hari yang lalu, format menjadi dd/MM/yyyy
+  if (dayDifference > 1 && dayDifference < 7) {
+    // Jika lebih dari kemarin tapi kurang dari seminggu, tampilkan nama hari
+    return format(parsedDate, 'EEEE'); // Misal: Monday, Tuesday
+  }
+
+  if (dayDifference >= 7) {
+    // Jika lebih dari atau sama dengan 7 hari, tampilkan format default
     return format(parsedDate, 'dd/MM/yyyy');
   }
 

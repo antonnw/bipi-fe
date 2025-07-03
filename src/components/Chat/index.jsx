@@ -3,10 +3,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { initializeSocket, getSocket } from '../../config/socket';
 
 import { FaPaperPlane } from "react-icons/fa6";
+import { HiArrowLeft } from "react-icons/hi";
+
 import { Link } from 'react-router-dom';
 import { ImageComponent } from '../Image';
+import { formatDate } from '../../utils/formatDate';
 
-export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }) => {
+export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, backAction }) => {
   const inputRef = useRef(null);
   const chatContainer = useRef(null)
 
@@ -66,6 +69,7 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
     <div className='chat-list--container'>
       <div className='user-receiver--container'>
         <div className='user-receiver--info'>
+          <HiArrowLeft size={20} onClick={backAction} style={{ cursor: 'pointer' }} />
           <div className='img'>
             <ImageComponent src={photo} alt="user receiver photo" />
           </div>
@@ -82,13 +86,15 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList }
           {messageList.length > 0 
             ? messageList.map((group) => (
                 <div key={group.date} style={{ display: 'flex', flexDirection: 'column' }}>
-                  <h3 className='date-group'>{group.date}</h3>
+                  <span className='date-group'>{formatDate(group.date, 'dd-MM-yyyy' , true)}</span>
                   <div className='chat-list'>
                     {group.messages.map((msg, index) => (
                         msg.message 
                         ?
                          <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
                             {msg.message}
+
+                            <span className='chat-time'>{formatDate(msg.createdAt, 'HH:mm')}</span>
                           </div>
                         : null
                     ))}
