@@ -12,7 +12,8 @@ import {
   CardItineraryHorizontal,
   CardArticleImage,
   ButtonModal,
-  ModalComponent
+  ModalComponent,
+  ImageComponent
 } from "../components";
 
 import "./style.css";
@@ -25,11 +26,12 @@ import Swal from "sweetalert2";
 import { getItineraries } from "../data/itinerary";
 import { followsActions } from "../data/users";
 
-import { HiOutlineChat, HiDotsVertical } from "react-icons/hi";
+import { HiDotsVertical } from "react-icons/hi";
 import { useMediaQuery } from "react-responsive";
 
 import AuthContext from "../components/shared/AuthContext";
 import { CreateRoomChat } from "../data/chat.js";
+import ChatIcon from '../assets/images/icon/chat.png'
 
 const Layout = styled.div`
   .search h6 {
@@ -765,7 +767,7 @@ export function UserArticles() {
                     {userProfile?.traveler?.bio}
                   </p>
                 )}
-                <div className="d-flex gap-2 mt-3">
+                <div className="d-flex gap-2 mt-3 px-1">
                   {!user ? (
                     <ButtonModal url="#authModal" text="Follow" styles="no-min-width fs-custom w-full" />
                   ) : (
@@ -776,7 +778,7 @@ export function UserArticles() {
                         colorBg="black"
                         text={isFollowSubmit ? "Loading..." : isFollowing ? "Unfollow" : "Follow"}
                         onClick={() => handleFollowsAction(isFollowing ? "unfollow" : "follow")}
-                        styles={'w-75 pt-1 pb-1'}
+                        styles={'w-100 pt-1 pb-1'}
                       />
                     )
                   )}
@@ -785,19 +787,16 @@ export function UserArticles() {
                     null
                   ) : (
                     user.username !== params.username && (
-                      // <Button
-                      //   type="button"
-                      //   colorBg="black"
-                      //   text={messageLoading ? 'Loading...' :'Message'}
-                      //   disabled={messageLoading}
-                      //   onClick={() => handleMessageUser(userProfile?.id)}
-                      //   styles={'w-100 pt-1 pb-1'}
-                      // />
-                      messageLoading ? '...' : <HiOutlineChat
-                        size={35}
-                        style={{ cursor: 'pointer' }}
-                        onClick={() => handleMessageUser(userProfile?.id)}
-                      />
+                      messageLoading ? '...' :
+                      <span onClick={() => handleMessageUser(userProfile?.id)}>
+                        <ImageComponent
+                          src={ChatIcon}
+                          alt={'chat me'}
+                          styles={
+                            { width: '30px', height: '30px', cursor: 'pointer' }
+                          }
+                        />
+                      </span>
                     )
                   )}
                 </div>

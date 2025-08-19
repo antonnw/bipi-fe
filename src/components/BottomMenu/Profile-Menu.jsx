@@ -113,24 +113,29 @@ export function ProfileMenu(props) {
       order: 2
     },
     {
+      name: 'Messages',
+      href: '/chat-list',
+      order: 3
+    },
+    {
       name: 'Settings',
       href: '/settings',
-      order: 3
+      order: 4
     },
     {
       name: 'Activity Logs',
       href: '/activity/logs/interaction/liked',
-      order: 4
+      order: 5
     },
     {
       name: 'Delete Account',
       href: '',
-      order: 5
+      order: 6
     },
     {
       name: 'Sign Out',
       href: '',
-      order: 6
+      order: 7
     }
   ]
 

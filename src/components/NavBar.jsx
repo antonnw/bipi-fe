@@ -462,15 +462,15 @@ export function Navbar(props) {
                       </p>
                     </span>
                     <ul
-                        className="dropdown-menu"
-                        style={{marginLeft: "-15px"}}
-                        aria-labelledby="navbarDropdown"
+                      className="dropdown-menu"
+                      style={{marginLeft: "-15px"}}
+                      aria-labelledby="navbarDropdown"
                     >
                       <li>
                         <b>
                           <a
-                              className="dropdown-item fw-bold"
-                              href={`/user-profile/${userProfile?.username}`}
+                            className="dropdown-item fw-bold"
+                            href={`/user-profile/${userProfile?.username}`}
                           >
                             {userProfile?.username}
                           </a>
@@ -485,6 +485,11 @@ export function Navbar(props) {
                       <li>
                         <a className="dropdown-item" href="/statistic">
                           Insight
+                        </a>
+                      </li>
+                      <li>
+                        <a className="dropdown-item" href="/chat-list">
+                          Messages
                         </a>
                       </li>
                       <li>
