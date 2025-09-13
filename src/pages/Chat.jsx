@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import styled from "styled-components";
 
 import AuthContext from "../components/shared/AuthContext";
-import { ChatList, LoadingScreen, UserChat } from "../components";
+import { Metadata, ChatList, LoadingScreen, UserChat } from "../components";
 
 import { GetChatList } from "../data/chat";
 
@@ -208,6 +208,7 @@ export function ChatPages() {
 
   return (
     <div>
+      <Metadata page={window.location.href} titlePage={`Chat • Bipi World`} />
       <Container>
         <UserListContainer isVisible={!chatActive}>
           <SearchInput>
