@@ -1,15 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useFloating, autoUpdate } from '@floating-ui/react-dom';
 
-import { initializeSocket, getSocket } from '../../config/socket';
+import { getSocket } from '../../config/socket';
 
 import { FaPaperPlane } from "react-icons/fa6";
-import { HiArrowLeft } from "react-icons/hi";
+import { HiArrowLeft, HiChevronDown } from "react-icons/hi";
 
 import { Link } from 'react-router-dom';
 import { ImageComponent } from '../Image';
 import { formatDate } from '../../utils/formatDate';
 
-export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, backAction }) => {
+export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, backAction, handleReportMsg }) => {
   const inputRef = useRef(null);
   const chatContainer = useRef(null)
 
@@ -17,6 +18,10 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, 
 
   const [input, setInput] = useState('');
   const [heightInput, setHeightInput] = useState('31px')
+  const [activeBubble, setActiveBubble] = useState(null)
+  const { refs } = useFloating({
+    placement: 'top',
+  });
   
   const sendMessage = () => {
     const value = input.trim()
@@ -46,6 +51,11 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, 
     if (key === 'Enter') sendMessage()
   }
 
+  const _handleReportMsg = (msg) => {
+    handleReportMsg(msg)
+    setActiveBubble(null)
+  }
+
   useEffect(() => {
     if (inputRef.current) {
       if (!input) {
@@ -65,6 +75,16 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, 
     }
   }, [otherUserId, messageList])
 
+  useEffect(() => {
+    const handleClickOutside = (event) => !event.target.closest(".chat-bubble") && setActiveBubble(null);
+
+    if (activeBubble) document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeBubble]);
+
   return (
     <div className='chat-list--container'>
       <div className='user-receiver--container'>
@@ -83,24 +103,41 @@ export const ChatList = ({ currentUserId, otherUserId, userDetail, messageList, 
       </div>
 
       <div className='chat-list--parent' ref={chatContainer}>
-          {messageList.length > 0 
-            ? messageList.map((group) => (
-                <div key={group.date} style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span className='date-group'>{formatDate(group.date, 'dd-MM-yyyy' , true)}</span>
+          {messageList.length > 0
+            ? messageList.map((group, index) => {
+              if (group.messages.length === 1 && !group.messages[0].message) return <div key={index} style={{ textAlign: 'center' }}>Send you first message...</div>
+              return (
+                <div key={index} style={{ display: 'flex', flexDirection: 'column' }}>
+                  {group.messages.some((msg) => msg.message) ? <span className='date-group'>{formatDate(group.date, 'dd-MM-yyyy' , true)}</span> : null}
                   <div className='chat-list'>
                     {group.messages.map((msg, index) => (
                         msg.message 
                         ?
                          <div key={index} className={`chat-bubble ${msg.senderId === currentUserId ? 'sent' : 'rcvd'}`}>
-                            {msg.message}
+                            {msg.isHidden ? <span className='hidden-message'>[reported message]</span> : msg.message}
 
                             <span className='chat-time'>{formatDate(msg.createdAt, 'HH:mm')}</span>
+                            {msg.senderId !== currentUserId && (!msg.isHidden && !msg.isDeleted) ?
+                              <HiChevronDown
+                                ref={refs.setReference}
+                                size={20}
+                                className='chat-actions'
+                                onClick={() => setActiveBubble(activeBubble === msg.id ? null : msg.id)}/>
+                              : null
+                            }
+
+                            {activeBubble === msg.id && (
+                              <div ref={refs.setFloating} className='more-actions'>
+                                <span onClick={() => _handleReportMsg(msg)}>Report</span>
+                              </div>
+                            )}
                           </div>
                         : null
                     ))}
                   </div>
                 </div>
-              )) 
+              )
+            }) 
             : <div style={{ textAlign: 'center' }}>No message available...</div>}
       </div>
 
