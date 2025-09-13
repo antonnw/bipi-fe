@@ -5,6 +5,7 @@
   "dependencies": {
     "@ckeditor/ckeditor5-build-classic": "^40.0.0",
     "@ckeditor/ckeditor5-react": "^6.1.0",
+    "@floating-ui/react-dom": "^2.1.6",
     "@fortawesome/fontawesome-free": "^6.2.0",
     "@react-google-maps/api": "^2.19.2",
     "@testing-library/jest-dom": "^5.16.5",
@@ -63,7 +64,6 @@
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
     "eject": "react-scripts eject",
-    
     "dev": "react-scripts start",
     "dev:build": "react-scripts build",
     "dev:test": "react-scripts test",

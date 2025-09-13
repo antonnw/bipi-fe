@@ -250,6 +250,7 @@
   background-color: bisque;
 
   position: relative;
+  width: fit-content;
   max-width: 85%;
   padding: 7px 16px 15px;
   margin-bottom: 2px;
@@ -282,6 +283,42 @@
   bottom: 2%;
   right: 10px;
   font-size: 0.55em;
+}
+
+.chat-bubble > .chat-actions {
+  display: flex;
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  padding: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.chat-bubble:hover > .chat-actions {
+  visibility: visible;
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad);
+}
+
+.chat-bubble.rcvd > .chat-actions, .chat-bubble.rcvd > .more-actions {
+  background-color: #f1f1f1;
+}
+
+.chat-bubble.sent > .chat-actions, .chat-bubble.sent > .more-actions {
+  background-color: black;
+}
+
+.more-actions {
+  position: absolute;
+  top: 1em;
+  right: -5em;
+  padding: 2px 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border-radius: var(--rad-sm) var(--rad) var(--rad) var(--rad);
+
+  span {
+    cursor: pointer;
+  }
 }
 
 .chat-bubble.sent:first-child,

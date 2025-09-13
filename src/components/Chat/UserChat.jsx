@@ -26,7 +26,7 @@ const UserChatCard = styled.div`
 `;
 
 export const UserChat = ({ user, chatActive, onClick }) => {
-  const { userId, username, photo, message,  createdAt } = user
+  const { userId, username, photo, message, isHidden, createdAt } = user
 
   return (
     <UserChatCard isActive={chatActive === userId} onClick={onClick ? onClick : () => {}}>
@@ -41,7 +41,7 @@ export const UserChat = ({ user, chatActive, onClick }) => {
         </div>
 
         <div className={`content-message`}>
-          <p className={`message text-dots`}>{message}</p>
+          <p className={`message text-dots`}>{isHidden ? '[Message reported]' : message || '[Send you first message first]'}</p>
           {/* <span className={`new-messages`}>1</span> */}
         </div>
       </div>

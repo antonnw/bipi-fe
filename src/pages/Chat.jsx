@@ -7,7 +7,7 @@ import { ChatList, LoadingScreen, UserChat } from "../components";
 
 import { GetChatList } from "../data/chat";
 
-import { initializeSocket } from "../config/socket";
+import { getSocket, initializeSocket } from "../config/socket";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const Container = styled.div`
@@ -102,13 +102,16 @@ export function ChatPages() {
 
   const assignActiveUser = (userId) => {
     if (!userId) return
+    
+    const params = new URLSearchParams(search);
+    params.set('user', userId);
+    navigate(`/chat-list?${params.toString()}`, { replace: true });
 
     setChatActive(userId)
 
-    const userActiveDetail = userList.find(item => item.userId === userId)
-    if (userActiveDetail) setUserActiveDetail(userActiveDetail)
+    const _userActiveDetail = userList.find(item => item.userId === userId)
+    if (_userActiveDetail) setUserActiveDetail(_userActiveDetail)
 
-      
     if (isLoading) setLoading(false)
   }
 
@@ -116,15 +119,25 @@ export function ChatPages() {
     const params = new URLSearchParams(search);
     const targetUserId = params.get('user')
 
-    // Hapus user aktif
     setChatActive(null);
-    // Hapus detail user aktif
     setUserActiveDetail(null);
 
     if (targetUserId) navigate('/chat-list', { replace: true });
   }
 
   const handleBackAction = () => unassignActiveUser()
+
+  const handleReportMsg = (message) => {
+    if (user.id === message.senderId) return
+
+    const socket = getSocket();
+
+    socket.emit("updateMessage", {
+      messageId: message.id, 
+      userId: user.id, 
+      action: "HIDE",
+    });
+  }
 
   useEffect(() => {
     const fetchUserList = async() => {
@@ -150,24 +163,18 @@ export function ChatPages() {
   }, [user])
 
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setChatActive(null)
-    };
-
-    const socket = initializeSocket(user.id);
-    
+    const handleKeyDown = (event) => event.key === "Escape" && handleBackAction()
     const handleUserChatListUpdated = (data) => setUserList(data.res.data);
-
     const handleMessagesUpdated = (updatedMessages) => setMessageList(updatedMessages);
 
-    socket.on('userChatListUpdated', handleUserChatListUpdated);
-    
+    const socket = initializeSocket(user.id);
+
     if (chatActive) {
       socket.emit('getMessages', { userId1: user.id, userId2: chatActive });
-
       window.addEventListener("keydown", handleKeyDown);
     }
-
+    
+    socket.on('userChatListUpdated', handleUserChatListUpdated);
     socket.on('messagesUpdated', handleMessagesUpdated);
 
     return () => {
@@ -219,12 +226,19 @@ export function ChatPages() {
                 : <div style={{ textAlign: 'center', marginTop: '1rem' }}>No user found</div>
             : <span style={{ textAlign: 'center', marginTop: '1rem' }}><LoadingScreen /></span>
           }
-          {filteredUsers.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>end of list</span>}
+          {filteredUsers.length > 9 && <span style={{ textAlign: 'center', fontSize: '0.8em' }}>End of list</span>}
         </UserListContainer>
 
         <ChatListContainer isVisible={chatActive}>
-          {chatActive 
-            ? <ChatList currentUserId={user.id} otherUserId={chatActive} userDetail={userActiveDetail} messageList={messageList} backAction={handleBackAction} /> 
+          {chatActive
+            ? <ChatList
+                currentUserId={user.id}
+                otherUserId={chatActive}
+                userDetail={userActiveDetail}
+                messageList={messageList}
+                backAction={handleBackAction}
+                handleReportMsg={handleReportMsg}
+              /> 
             : <div className="d-flex justify-content-center w-100 mt-5">
                 <h1>Bipi Chat Connect with others</h1>
               </div>
